@@ -1,0 +1,1023 @@
+exp,unit_id,bench,gold_type,n_attempts,verdict,error,seconds,completion_tokens
+A1_mg2_e4b,E1_h01_perm01,E1,association,2,exact,,9.82,1506
+A1_mg2_e4b,E1_h02_perm02,E1,association,1,exact,,3.99,613
+A1_mg2_e4b,E1_h03_perm03,E1,association,2,exact,,6.42,985
+A1_mg2_e4b,E1_h04_perm04,E1,association,1,exact,,3.42,520
+A1_mg2_e4b,E1_h05_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,278.36,32768
+A1_mg2_e4b,E1_h06_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,278.35,32768
+A1_mg2_e4b,E1_h07_perm02,E1,association,1,exact,,3.35,511
+A1_mg2_e4b,E1_h08_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,278.14,32768
+A1_mg2_e4b,E1_h09_perm04,E1,association,1,exact,,3.68,560
+A1_mg2_e4b,E1_h10_perm05,E1,association,1,exact,,3.97,605
+A1_mg2_e4b,E1_h11_perm01,E1,association,1,exact,,4.1,627
+A1_mg2_e4b,E1_h12_perm02,E1,association,2,invalid,"outcome 'mmse' direction: must be one of ['worse', 'better'], got 'lower'",143.95,17215
+A1_mg2_e4b,E1_h13_perm03,E1,association,1,exact,,2.95,450
+A1_mg2_e4b,E1_h14_perm04,E1,association,1,exact,,3.02,460
+A1_mg2_e4b,E1_h15_perm05,E1,association,2,exact,,5.65,866
+A1_mg2_e4b,E1_h16_perm01,E1,association,1,exact,,5.09,784
+A1_mg2_e4b,E1_h17_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,278.35,32768
+A1_mg2_e4b,E1_h18_perm03,E1,association,1,exact,,4.02,617
+A1_mg2_e4b,E1_h19_perm04,E1,association,1,exact,,5.69,876
+A1_mg2_e4b,E1_h20_perm05,E1,association,2,exact,,5.83,895
+A1_mg2_e4b,E1_h21_perm01,E1,association,1,exact,,5.84,899
+A1_mg2_e4b,E1_h22_perm02,E1,association,1,exact,,3.34,511
+A1_mg2_e4b,E1_h23_perm03,E1,association,1,exact,,5.22,805
+A1_mg2_e4b,E1_h24_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,278.33,32768
+A1_mg2_e4b,E1_h25_perm05,E1,association,2,exact,,5.16,793
+A1_mg2_e4b,E1_h26_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,278.33,32768
+A1_mg2_e4b,E1_h27_perm02,E1,association,2,exact,,144.02,17224
+A1_mg2_e4b,E1_h28_perm03,E1,association,1,exact,,5.92,914
+A1_mg2_e4b,E1_h29_perm04,E1,association,1,exact,,4.34,670
+A1_mg2_e4b,E1_h30_perm05,E1,association,1,exact,,3.82,587
+A1_mg2_e4b,E1_h31_perm01,E1,association,2,exact,,5.85,900
+A1_mg2_e4b,E1_h32_perm02,E1,association,1,exact,,3.06,470
+A1_mg2_e4b,E1_h33_perm03,E1,association,1,exact,,4.88,753
+A1_mg2_e4b,E1_h34_perm04,E1,association,2,exact,,6.26,962
+A1_mg2_e4b,E1_h35_perm05,E1,association,2,exact,,4.91,747
+A1_mg2_e4b,E1_h36_perm01,E1,association,2,exact,,7.02,1077
+A1_mg2_e4b,E1_h37_perm02,E1,association,2,exact,,143.49,17065
+A1_mg2_e4b,E1_h38_perm03,E1,association,2,exact,,6.35,976
+A1_mg2_e4b,E1_h39_perm04,E1,association,1,exact,,2.45,378
+A1_mg2_e4b,E1_h40_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,279.46,32768
+A1_mg2_e4b,E1_h41_perm01,E1,association,1,exact,,4.32,666
+A1_mg2_e4b,E1_h42_perm02,E1,association,1,exact,,4.48,690
+A1_mg2_e4b,E1_h43_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,147.04,17441
+A1_mg2_e4b,E1_h44_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,279.57,32768
+A1_mg2_e4b,E1_h45_perm05,E1,association,2,invalid,"outcome 'cdr_sb_slope_per_year' direction: must be one of ['worse', 'better'], g",142.76,16937
+A1_mg2_e4b,E1_h46_perm01,E1,association,2,exact,,6.11,932
+A1_mg2_e4b,E1_h47_perm02,E1,association,1,exact,,5.03,770
+A1_mg2_e4b,E1_h48_perm03,E1,association,2,exact,,4.95,754
+A1_mg2_e4b,E1_h49_perm04,E1,association,2,exact,,6.02,916
+A1_mg2_e4b,E1_h50_perm05,E1,association,1,exact,,4.67,714
+A1_mg2_e4b,E1_h01_perm02,E1,association,2,invalid,"outcome 'mmse' direction: must be one of ['worse', 'better'], got 'lower'",144.55,17082
+A1_mg2_e4b,E1_h02_perm03,E1,association,1,exact,,3.75,575
+A1_mg2_e4b,E1_h03_perm04,E1,association,2,exact,,5.98,909
+A1_mg2_e4b,E1_h04_perm05,E1,association,1,exact,,3.39,520
+A1_mg2_e4b,E1_h05_perm01,E1,association,2,exact,,151.56,17896
+A1_mg2_e4b,E1_h06_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,280.56,32768
+A1_mg2_e4b,E1_h07_perm03,E1,association,1,exact,,5.35,809
+A1_mg2_e4b,E1_h08_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,281.17,32768
+A1_mg2_e4b,E1_h09_perm05,E1,association,1,exact,,3.71,560
+A1_mg2_e4b,E1_h10_perm01,E1,association,1,exact,,4.0,605
+A1_mg2_e4b,E1_h11_perm02,E1,association,1,exact,,4.69,706
+A1_mg2_e4b,E1_h12_perm03,E1,association,2,exact,,13.18,1942
+A1_mg2_e4b,E1_h13_perm04,E1,association,1,exact,,2.99,450
+A1_mg2_e4b,E1_h14_perm05,E1,association,1,exact,,2.9,436
+A1_mg2_e4b,E1_h15_perm01,E1,association,2,exact,,5.79,866
+A1_mg2_e4b,E1_h16_perm02,E1,association,2,exact,,145.9,17082
+A1_mg2_e4b,E1_h17_perm03,E1,association,1,exact,,8.09,1203
+A1_mg2_e4b,E1_h18_perm04,E1,association,1,exact,,4.11,617
+A1_mg2_e4b,E1_h19_perm05,E1,association,1,exact,,5.86,876
+A1_mg2_e4b,E1_h20_perm01,E1,association,2,exact,,5.68,842
+A1_mg2_e4b,E1_h21_perm02,E1,association,1,exact,,6.06,900
+A1_mg2_e4b,E1_h22_perm03,E1,association,1,exact,,3.37,503
+A1_mg2_e4b,E1_h23_perm04,E1,association,1,exact,,5.42,805
+A1_mg2_e4b,E1_h24_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,282.84,32768
+A1_mg2_e4b,E1_h25_perm01,E1,association,2,exact,,5.39,793
+A1_mg2_e4b,E1_h26_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,282.89,32768
+A1_mg2_e4b,E1_h27_perm03,E1,association,2,exact,,147.92,17224
+A1_mg2_e4b,E1_h28_perm04,E1,association,1,exact,,6.24,914
+A1_mg2_e4b,E1_h29_perm05,E1,association,1,exact,,4.43,648
+A1_mg2_e4b,E1_h30_perm01,E1,association,1,exact,,13.88,1973
+A1_mg2_e4b,E1_h31_perm02,E1,association,2,exact,,6.22,899
+A1_mg2_e4b,E1_h32_perm03,E1,association,1,exact,,3.23,470
+A1_mg2_e4b,E1_h33_perm04,E1,association,1,exact,,5.22,753
+A1_mg2_e4b,E1_h34_perm05,E1,association,2,exact,,6.74,962
+A1_mg2_e4b,E1_h35_perm01,E1,association,2,exact,,5.84,834
+A1_mg2_e4b,E1_h36_perm02,E1,association,2,exact,,7.55,1074
+A1_mg2_e4b,E1_h37_perm03,E1,association,1,wrong,outcome,4.75,682
+A1_mg2_e4b,E1_h38_perm04,E1,association,2,exact,,6.31,894
+A1_mg2_e4b,E1_h39_perm05,E1,association,1,exact,,2.6,371
+A1_mg2_e4b,E1_h40_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.25,32768
+A1_mg2_e4b,E1_h41_perm02,E1,association,1,exact,,4.75,666
+A1_mg2_e4b,E1_h42_perm03,E1,association,1,exact,,6.53,909
+A1_mg2_e4b,E1_h43_perm04,E1,association,2,exact,,146.48,16808
+A1_mg2_e4b,E1_h44_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.94,32768
+A1_mg2_e4b,E1_h45_perm01,E1,association,2,exact,,7.7,1058
+A1_mg2_e4b,E1_h46_perm02,E1,association,2,exact,,6.54,899
+A1_mg2_e4b,E1_h47_perm03,E1,association,1,wrong,outcome,7.59,1040
+A1_mg2_e4b,E1_h48_perm04,E1,association,2,exact,,7.01,954
+A1_mg2_e4b,E1_h49_perm05,E1,association,2,exact,,6.21,844
+A1_mg2_e4b,E1_h50_perm01,E1,association,1,exact,,4.05,550
+A1_mg2_e4b,E1_h01_perm03,E1,association,2,invalid,"outcome 'mmse' direction: must be one of ['worse', 'better'], got 'lower'",149.8,17082
+A1_mg2_e4b,E1_h02_perm04,E1,association,1,exact,,4.57,613
+A1_mg2_e4b,E1_h03_perm05,E1,association,2,exact,,6.99,920
+A1_mg2_e4b,E1_h04_perm01,E1,association,1,exact,,3.92,520
+A1_mg2_e4b,E1_h05_perm02,E1,association,2,exact,,154.13,17588
+A1_mg2_e4b,E1_h06_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.63,32768
+A1_mg2_e4b,E1_h07_perm04,E1,association,1,exact,,6.72,878
+A1_mg2_e4b,E1_h08_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.64,32768
+A1_mg2_e4b,E1_h09_perm01,E1,association,1,exact,,4.07,530
+A1_mg2_e4b,E1_h10_perm02,E1,association,1,exact,,4.67,605
+A1_mg2_e4b,E1_h11_perm03,E1,association,2,exact,,153.11,17411
+A1_mg2_e4b,E1_h12_perm04,E1,association,2,invalid,"outcome 'mmse' direction: must be one of ['worse', 'better'], got 'lower'",151.58,17215
+A1_mg2_e4b,E1_h13_perm05,E1,association,1,exact,,3.54,450
+A1_mg2_e4b,E1_h14_perm01,E1,association,1,exact,,3.65,460
+A1_mg2_e4b,E1_h15_perm02,E1,association,2,exact,,7.01,866
+A1_mg2_e4b,E1_h16_perm03,E1,association,1,exact,,6.33,784
+A1_mg2_e4b,E1_h17_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.59,32768
+A1_mg2_e4b,E1_h18_perm05,E1,association,1,exact,,5.1,617
+A1_mg2_e4b,E1_h19_perm01,E1,association,2,invalid,"outcome 'cdr_sb_slope_per_year' direction: must be one of ['worse', 'better'], g",149.44,16944
+A1_mg2_e4b,E1_h20_perm02,E1,association,2,exact,,8.41,952
+A1_mg2_e4b,E1_h21_perm03,E1,association,1,exact,,3.91,438
+A1_mg2_e4b,E1_h22_perm04,E1,association,1,exact,,4.49,511
+A1_mg2_e4b,E1_h23_perm05,E1,association,1,exact,,7.04,805
+A1_mg2_e4b,E1_h24_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,282.99,32768
+A1_mg2_e4b,E1_h25_perm02,E1,association,2,exact,,6.77,793
+A1_mg2_e4b,E1_h26_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,283.08,32768
+A1_mg2_e4b,E1_h27_perm04,E1,association,1,exact,,10.1,1194
+A1_mg2_e4b,E1_h28_perm05,E1,association,1,exact,,13.29,1568
+A1_mg2_e4b,E1_h29_perm01,E1,association,1,exact,,5.5,654
+A1_mg2_e4b,E1_h30_perm02,E1,association,1,exact,,4.4,520
+A1_mg2_e4b,E1_h31_perm03,E1,association,2,exact,,7.67,899
+A1_mg2_e4b,E1_h32_perm04,E1,association,1,exact,,4.0,470
+A1_mg2_e4b,E1_h33_perm05,E1,association,1,exact,,4.81,562
+A1_mg2_e4b,E1_h34_perm01,E1,association,2,exact,,8.17,962
+A1_mg2_e4b,E1_h35_perm02,E1,association,2,exact,,6.61,778
+A1_mg2_e4b,E1_h36_perm03,E1,association,2,exact,,9.08,1074
+A1_mg2_e4b,E1_h37_perm04,E1,association,1,exact,,6.14,727
+A1_mg2_e4b,E1_h38_perm05,E1,association,2,exact,,7.14,847
+A1_mg2_e4b,E1_h39_perm01,E1,association,1,exact,,3.17,378
+A1_mg2_e4b,E1_h40_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,283.94,32768
+A1_mg2_e4b,E1_h41_perm03,E1,association,1,exact,,5.61,666
+A1_mg2_e4b,E1_h42_perm04,E1,association,1,exact,,7.64,909
+A1_mg2_e4b,E1_h43_perm05,E1,association,2,exact,,146.59,16808
+A1_mg2_e4b,E1_h44_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.07,32768
+A1_mg2_e4b,E1_h45_perm02,E1,association,2,exact,,10.69,1284
+A1_mg2_e4b,E1_h46_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.14,32768
+A1_mg2_e4b,E1_h47_perm04,E1,association,1,wrong,outcome,3.71,442
+A1_mg2_e4b,E1_h48_perm05,E1,association,2,exact,,6.24,754
+A1_mg2_e4b,E1_h49_perm01,E1,association,2,exact,,6.94,844
+A1_mg2_e4b,E1_h50_perm02,E1,association,2,exact,,147.21,16871
+A1_mg2_e4b,E1_h01_perm04,E1,association,1,exact,,9.64,1191
+A1_mg2_e4b,E1_h02_perm05,E1,association,1,exact,,4.67,575
+A1_mg2_e4b,E1_h03_perm01,E1,association,2,invalid,"outcome 'cdr_sb' direction: must be one of ['worse', 'better'], got 'higher'",146.57,16783
+A1_mg2_e4b,E1_h04_perm02,E1,association,1,exact,,4.6,573
+A1_mg2_e4b,E1_h05_perm03,E1,association,2,exact,,151.93,17425
+A1_mg2_e4b,E1_h06_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.05,32768
+A1_mg2_e4b,E1_h07_perm05,E1,association,1,exact,,4.14,508
+A1_mg2_e4b,E1_h08_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.22,32768
+A1_mg2_e4b,E1_h09_perm02,E1,association,1,exact,,4.6,560
+A1_mg2_e4b,E1_h10_perm03,E1,association,1,exact,,4.97,605
+A1_mg2_e4b,E1_h11_perm04,E1,association,2,exact,,155.67,17898
+A1_mg2_e4b,E1_h12_perm05,E1,association,2,invalid,"outcome 'mmse' direction: must be one of ['worse', 'better'], got 'lower'",150.15,17215
+A1_mg2_e4b,E1_h13_perm01,E1,association,1,exact,,3.71,450
+A1_mg2_e4b,E1_h14_perm02,E1,association,1,exact,,3.45,436
+A1_mg2_e4b,E1_h15_perm03,E1,association,2,exact,,6.95,866
+A1_mg2_e4b,E1_h16_perm04,E1,association,1,exact,,6.29,784
+A1_mg2_e4b,E1_h17_perm05,E1,association,1,exact,,28.05,3311
+A1_mg2_e4b,E1_h18_perm01,E1,association,1,exact,,5.06,617
+A1_mg2_e4b,E1_h19_perm02,E1,association,2,invalid,"outcome 'cdr_sb_slope_per_year' direction: must be one of ['worse', 'better'], g",147.02,16797
+A1_mg2_e4b,E1_h20_perm03,E1,association,2,exact,,7.91,875
+A1_mg2_e4b,E1_h21_perm04,E1,association,1,exact,,7.55,820
+A1_mg2_e4b,E1_h22_perm05,E1,association,1,exact,,4.79,511
+A1_mg2_e4b,E1_h23_perm01,E1,association,1,exact,,7.67,805
+A1_mg2_e4b,E1_h24_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.42,32768
+A1_mg2_e4b,E1_h25_perm03,E1,association,2,exact,,7.59,793
+A1_mg2_e4b,E1_h26_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.91,32768
+A1_mg2_e4b,E1_h27_perm05,E1,association,2,exact,,148.43,17188
+A1_mg2_e4b,E1_h28_perm01,E1,association,1,exact,,6.63,715
+A1_mg2_e4b,E1_h29_perm02,E1,association,1,exact,,6.01,648
+A1_mg2_e4b,E1_h30_perm03,E1,association,1,exact,,4.83,520
+A1_mg2_e4b,E1_h31_perm04,E1,association,2,exact,,8.28,900
+A1_mg2_e4b,E1_h32_perm05,E1,association,1,exact,,5.38,583
+A1_mg2_e4b,E1_h33_perm01,E1,association,1,exact,,5.19,562
+A1_mg2_e4b,E1_h34_perm02,E1,association,2,exact,,8.84,962
+A1_mg2_e4b,E1_h35_perm03,E1,association,2,exact,,7.15,778
+A1_mg2_e4b,E1_h36_perm04,E1,association,2,exact,,9.82,1074
+A1_mg2_e4b,E1_h37_perm05,E1,association,1,exact,,5.81,636
+A1_mg2_e4b,E1_h38_perm01,E1,association,2,exact,,8.1,894
+A1_mg2_e4b,E1_h39_perm02,E1,association,1,exact,,3.45,378
+A1_mg2_e4b,E1_h40_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.88,32768
+A1_mg2_e4b,E1_h41_perm04,E1,association,1,exact,,5.98,666
+A1_mg2_e4b,E1_h42_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.9,32768
+A1_mg2_e4b,E1_h43_perm01,E1,association,2,exact,,144.78,16808
+A1_mg2_e4b,E1_h44_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.95,32768
+A1_mg2_e4b,E1_h45_perm03,E1,association,2,exact,,9.42,1058
+A1_mg2_e4b,E1_h46_perm04,E1,association,2,exact,,7.06,794
+A1_mg2_e4b,E1_h47_perm05,E1,association,1,wrong,outcome,5.65,639
+A1_mg2_e4b,E1_h48_perm01,E1,association,2,exact,,7.11,800
+A1_mg2_e4b,E1_h49_perm02,E1,association,2,exact,,7.52,844
+A1_mg2_e4b,E1_h50_perm03,E1,association,1,exact,,6.05,681
+A1_mg2_e4b,E1_h01_perm05,E1,association,2,exact,,13.26,1506
+A1_mg2_e4b,E1_h02_perm01,E1,association,1,exact,,5.05,564
+A1_mg2_e4b,E1_h03_perm02,E1,association,2,exact,,8.18,920
+A1_mg2_e4b,E1_h04_perm03,E1,association,1,exact,,4.65,520
+A1_mg2_e4b,E1_h05_perm04,E1,association,2,exact,,187.41,21740
+A1_mg2_e4b,E1_h06_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.93,32768
+A1_mg2_e4b,E1_h07_perm01,E1,association,1,exact,,4.52,511
+A1_mg2_e4b,E1_h08_perm02,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.9,32768
+A1_mg2_e4b,E1_h09_perm03,E1,association,1,exact,,4.9,560
+A1_mg2_e4b,E1_h10_perm04,E1,association,1,exact,,5.3,605
+A1_mg2_e4b,E1_h11_perm05,E1,association,1,exact,,8.9,1034
+A1_mg2_e4b,E1_h12_perm01,E1,association,2,exact,,18.17,2146
+A1_mg2_e4b,E1_h13_perm02,E1,association,1,exact,,3.42,398
+A1_mg2_e4b,E1_h14_perm03,E1,association,1,exact,,3.74,436
+A1_mg2_e4b,E1_h15_perm04,E1,association,2,exact,,7.4,866
+A1_mg2_e4b,E1_h16_perm05,E1,association,1,exact,,6.68,784
+A1_mg2_e4b,E1_h17_perm01,E1,association,1,exact,,38.81,4725
+A1_mg2_e4b,E1_h18_perm02,E1,association,1,exact,,5.24,617
+A1_mg2_e4b,E1_h19_perm03,E1,association,2,invalid,"outcome 'cdr_sb_slope_per_year' direction: must be one of ['worse', 'better'], g",144.86,16797
+A1_mg2_e4b,E1_h20_perm04,E1,association,2,exact,,7.81,930
+A1_mg2_e4b,E1_h21_perm05,E1,association,1,exact,,6.11,730
+A1_mg2_e4b,E1_h22_perm01,E1,association,1,exact,,4.29,511
+A1_mg2_e4b,E1_h23_perm02,E1,association,1,exact,,6.73,805
+A1_mg2_e4b,E1_h24_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.31,32768
+A1_mg2_e4b,E1_h25_perm04,E1,association,2,exact,,6.63,793
+A1_mg2_e4b,E1_h26_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.39,32768
+A1_mg2_e4b,E1_h27_perm01,E1,association,2,exact,,148.48,17188
+A1_mg2_e4b,E1_h28_perm02,E1,association,1,exact,,7.54,914
+A1_mg2_e4b,E1_h29_perm03,E1,association,1,exact,,5.09,617
+A1_mg2_e4b,E1_h30_perm04,E1,association,1,exact,,4.28,520
+A1_mg2_e4b,E1_h31_perm05,E1,association,2,exact,,7.4,899
+A1_mg2_e4b,E1_h32_perm01,E1,association,1,exact,,3.86,470
+A1_mg2_e4b,E1_h33_perm02,E1,association,1,exact,,6.16,753
+A1_mg2_e4b,E1_h34_perm03,E1,association,2,exact,,7.83,962
+A1_mg2_e4b,E1_h35_perm04,E1,association,2,exact,,6.11,749
+A1_mg2_e4b,E1_h36_perm05,E1,association,2,exact,,8.69,1074
+A1_mg2_e4b,E1_h37_perm01,E1,association,1,wrong,outcome,4.41,547
+A1_mg2_e4b,E1_h38_perm02,E1,association,2,exact,,7.22,898
+A1_mg2_e4b,E1_h39_perm03,E1,association,1,exact,,2.95,371
+A1_mg2_e4b,E1_h40_perm04,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.14,32768
+A1_mg2_e4b,E1_h41_perm05,E1,association,1,exact,,8.31,1034
+A1_mg2_e4b,E1_h42_perm01,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,151.93,17521
+A1_mg2_e4b,E1_h43_perm02,E1,association,2,exact,,145.88,16808
+A1_mg2_e4b,E1_h44_perm03,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.34,32768
+A1_mg2_e4b,E1_h45_perm04,E1,association,2,exact,,8.72,1072
+A1_mg2_e4b,E1_h46_perm05,E1,association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.47,32768
+A1_mg2_e4b,E1_h47_perm01,E1,association,1,wrong,outcome,4.14,510
+A1_mg2_e4b,E1_h48_perm02,E1,association,2,exact,,7.06,857
+A1_mg2_e4b,E1_h49_perm03,E1,association,2,exact,,6.98,844
+A1_mg2_e4b,E1_h50_perm04,E1,association,1,exact,,8.35,1011
+A1_mg2_e4b,E2_e2t001_s1,E2,independent_association,2,exact,,155.22,17887
+A1_mg2_e4b,E2_e2t002_s1,E2,independent_association,1,exact,,7.44,902
+A1_mg2_e4b,E2_e2t003_s1,E2,independent_association,1,exact,,8.01,974
+A1_mg2_e4b,E2_e2t004_s1,E2,independent_association,1,exact,,7.83,953
+A1_mg2_e4b,E2_e2t005_s1,E2,independent_association,1,exact,,6.8,831
+A1_mg2_e4b,E2_e2t006_s1,E2,independent_association,1,exact,,7.67,936
+A1_mg2_e4b,E2_e2t007_s1,E2,independent_association,1,exact,,8.04,979
+A1_mg2_e4b,E2_e2t008_s1,E2,independent_association,1,exact,,7.44,906
+A1_mg2_e4b,E2_e2t009_s1,E2,independent_association,1,exact,,11.79,1429
+A1_mg2_e4b,E2_e2t010_s1,E2,independent_association,1,exact,,5.98,729
+A1_mg2_e4b,E2_e2t011_s1,E2,independent_association,1,exact,,8.5,1014
+A1_mg2_e4b,E2_e2t012_s1,E2,independent_association,1,exact,,8.01,954
+A1_mg2_e4b,E2_e2t013_s1,E2,independent_association,1,exact,,7.62,906
+A1_mg2_e4b,E2_e2t014_s1,E2,independent_association,1,exact,,9.25,1098
+A1_mg2_e4b,E2_e2t015_s1,E2,independent_association,1,exact,,7.41,871
+A1_mg2_e4b,E2_e2t016_s1,E2,independent_association,1,exact,,7.87,916
+A1_mg2_e4b,E2_e2t017_s1,E2,independent_association,1,exact,,6.53,762
+A1_mg2_e4b,E2_e2t018_s1,E2,independent_association,1,exact,,7.46,871
+A1_mg2_e4b,E2_e2t019_s1,E2,independent_association,1,exact,,10.55,1220
+A1_mg2_e4b,E2_e2t020_s1,E2,independent_association,1,exact,,6.58,759
+A1_mg2_e4b,E2_e2t021_s1,E2,independent_association,1,exact,,8.7,995
+A1_mg2_e4b,E2_e2t022_s1,E2,independent_association,1,exact,,6.43,735
+A1_mg2_e4b,E2_e2t023_s1,E2,independent_association,1,exact,,8.35,952
+A1_mg2_e4b,E2_e2t024_s1,E2,independent_association,1,exact,,8.52,963
+A1_mg2_e4b,E2_e2t025_s1,E2,independent_association,1,exact,,8.59,966
+A1_mg2_e4b,E2_e2t026_s1,E2,independent_association,1,exact,,5.32,598
+A1_mg2_e4b,E2_e2t027_s1,E2,independent_association,2,exact,,155.42,17601
+A1_mg2_e4b,E2_e2t028_s1,E2,independent_association,1,exact,,15.96,1771
+A1_mg2_e4b,E2_e2t029_s1,E2,independent_association,1,exact,,8.27,916
+A1_mg2_e4b,E2_e2t030_s1,E2,independent_association,1,exact,,8.27,916
+A1_mg2_e4b,E2_e2t031_s1,E2,independent_association,1,exact,,8.32,916
+A1_mg2_e4b,E2_e2t032_s1,E2,independent_association,1,exact,,10.05,1101
+A1_mg2_e4b,E2_e2t033_s1,E2,independent_association,1,exact,,7.81,857
+A1_mg2_e4b,E2_e2t034_s1,E2,independent_association,2,exact,,154.92,17484
+A1_mg2_e4b,E2_e2t035_s1,E2,independent_association,1,exact,,7.54,822
+A1_mg2_e4b,E2_e2t036_s1,E2,comparison,2,exact,,158.98,17914
+A1_mg2_e4b,E2_e2t037_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.87,32768
+A1_mg2_e4b,E2_e2t038_s1,E2,comparison,2,exact,,158.52,17862
+A1_mg2_e4b,E2_e2t039_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.08,32768
+A1_mg2_e4b,E2_e2t040_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.11,32768
+A1_mg2_e4b,E2_e2t041_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.1,32768
+A1_mg2_e4b,E2_e2t042_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.07,32768
+A1_mg2_e4b,E2_e2t043_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.92,32768
+A1_mg2_e4b,E2_e2t044_s1,E2,comparison,2,exact,,160.59,18183
+A1_mg2_e4b,E2_e2t045_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.93,32768
+A1_mg2_e4b,E2_e2t046_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.05,32768
+A1_mg2_e4b,E2_e2t047_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.07,32768
+A1_mg2_e4b,E2_e2t048_s1,E2,comparison,2,exact,,164.58,18671
+A1_mg2_e4b,E2_e2t049_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.08,32768
+A1_mg2_e4b,E2_e2t050_s1,E2,comparison,2,exact,,156.95,17799
+A1_mg2_e4b,E2_e2t051_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.13,32768
+A1_mg2_e4b,E2_e2t052_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.12,32768
+A1_mg2_e4b,E2_e2t053_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.15,32768
+A1_mg2_e4b,E2_e2t054_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.69,32768
+A1_mg2_e4b,E2_e2t055_s1,E2,comparison,2,exact,,156.91,17656
+A1_mg2_e4b,E2_e2t056_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.49,32768
+A1_mg2_e4b,E2_e2t057_s1,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.49,32768
+A1_mg2_e4b,E2_e2t058_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.43,32768
+A1_mg2_e4b,E2_e2t059_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.4,32768
+A1_mg2_e4b,E2_e2t060_s1,E2,modification,2,exact,,157.12,17722
+A1_mg2_e4b,E2_e2t061_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.3,32768
+A1_mg2_e4b,E2_e2t062_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.31,32768
+A1_mg2_e4b,E2_e2t063_s1,E2,modification,2,exact,,156.02,17616
+A1_mg2_e4b,E2_e2t064_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.21,32768
+A1_mg2_e4b,E2_e2t065_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.68,32768
+A1_mg2_e4b,E2_e2t066_s1,E2,modification,2,exact,,156.73,17732
+A1_mg2_e4b,E2_e2t067_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.92,32768
+A1_mg2_e4b,E2_e2t068_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.72,32768
+A1_mg2_e4b,E2_e2t069_s1,E2,modification,1,exact,,7.18,840
+A1_mg2_e4b,E2_e2t070_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.08,32768
+A1_mg2_e4b,E2_e2t071_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.25,32768
+A1_mg2_e4b,E2_e2t072_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.3,32768
+A1_mg2_e4b,E2_e2t073_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.3,32768
+A1_mg2_e4b,E2_e2t074_s1,E2,modification,2,exact,,155.69,17711
+A1_mg2_e4b,E2_e2t075_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.36,32768
+A1_mg2_e4b,E2_e2t076_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.32,32768
+A1_mg2_e4b,E2_e2t077_s1,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.25,32768
+A1_mg2_e4b,E2_e2t078_s1,E2,modification,1,exact,,6.96,788
+A1_mg2_e4b,E2_e2t001_s2,E2,independent_association,1,exact,,9.05,1020
+A1_mg2_e4b,E2_e2t002_s2,E2,independent_association,1,exact,,8.6,966
+A1_mg2_e4b,E2_e2t003_s2,E2,independent_association,1,exact,,8.63,973
+A1_mg2_e4b,E2_e2t004_s2,E2,independent_association,1,exact,,8.99,1020
+A1_mg2_e4b,E2_e2t005_s2,E2,independent_association,1,exact,,8.62,981
+A1_mg2_e4b,E2_e2t006_s2,E2,independent_association,1,exact,,8.27,942
+A1_mg2_e4b,E2_e2t007_s2,E2,independent_association,1,exact,,8.5,967
+A1_mg2_e4b,E2_e2t008_s2,E2,independent_association,1,exact,,8.83,1000
+A1_mg2_e4b,E2_e2t009_s2,E2,independent_association,1,exact,,13.74,1561
+A1_mg2_e4b,E2_e2t010_s2,E2,independent_association,1,exact,,5.96,674
+A1_mg2_e4b,E2_e2t011_s2,E2,independent_association,1,exact,,7.44,841
+A1_mg2_e4b,E2_e2t012_s2,E2,independent_association,1,exact,,8.43,954
+A1_mg2_e4b,E2_e2t013_s2,E2,independent_association,1,exact,,7.88,892
+A1_mg2_e4b,E2_e2t014_s2,E2,independent_association,1,exact,,9.52,1091
+A1_mg2_e4b,E2_e2t015_s2,E2,independent_association,1,exact,,7.59,871
+A1_mg2_e4b,E2_e2t016_s2,E2,independent_association,1,exact,,7.95,916
+A1_mg2_e4b,E2_e2t017_s2,E2,independent_association,1,exact,,6.6,762
+A1_mg2_e4b,E2_e2t018_s2,E2,independent_association,1,exact,,7.51,871
+A1_mg2_e4b,E2_e2t019_s2,E2,independent_association,2,exact,,154.17,17526
+A1_mg2_e4b,E2_e2t020_s2,E2,independent_association,1,exact,,6.54,763
+A1_mg2_e4b,E2_e2t021_s2,E2,independent_association,1,exact,,8.52,995
+A1_mg2_e4b,E2_e2t022_s2,E2,independent_association,1,exact,,5.78,674
+A1_mg2_e4b,E2_e2t023_s2,E2,independent_association,1,exact,,8.65,1008
+A1_mg2_e4b,E2_e2t024_s2,E2,independent_association,1,exact,,8.25,963
+A1_mg2_e4b,E2_e2t025_s2,E2,independent_association,1,exact,,8.28,966
+A1_mg2_e4b,E2_e2t026_s2,E2,independent_association,1,exact,,8.21,957
+A1_mg2_e4b,E2_e2t027_s2,E2,independent_association,1,exact,,7.95,927
+A1_mg2_e4b,E2_e2t028_s2,E2,independent_association,1,exact,,7.94,925
+A1_mg2_e4b,E2_e2t029_s2,E2,independent_association,1,exact,,7.87,916
+A1_mg2_e4b,E2_e2t030_s2,E2,independent_association,1,exact,,8.13,945
+A1_mg2_e4b,E2_e2t031_s2,E2,independent_association,1,exact,,7.87,916
+A1_mg2_e4b,E2_e2t032_s2,E2,independent_association,1,exact,,9.45,1101
+A1_mg2_e4b,E2_e2t033_s2,E2,independent_association,1,exact,,7.06,822
+A1_mg2_e4b,E2_e2t034_s2,E2,independent_association,2,exact,,157.06,17771
+A1_mg2_e4b,E2_e2t035_s2,E2,independent_association,1,exact,,10.07,1175
+A1_mg2_e4b,E2_e2t036_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.9,32768
+A1_mg2_e4b,E2_e2t037_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.0,32768
+A1_mg2_e4b,E2_e2t038_s2,E2,comparison,1,exact,,15.39,1827
+A1_mg2_e4b,E2_e2t039_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.23,32768
+A1_mg2_e4b,E2_e2t040_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.21,32768
+A1_mg2_e4b,E2_e2t041_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.27,32768
+A1_mg2_e4b,E2_e2t042_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.35,32768
+A1_mg2_e4b,E2_e2t043_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.37,32768
+A1_mg2_e4b,E2_e2t044_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.5,32768
+A1_mg2_e4b,E2_e2t045_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.46,32768
+A1_mg2_e4b,E2_e2t046_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.49,32768
+A1_mg2_e4b,E2_e2t047_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.44,32768
+A1_mg2_e4b,E2_e2t048_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.02,32768
+A1_mg2_e4b,E2_e2t049_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.88,32768
+A1_mg2_e4b,E2_e2t050_s2,E2,comparison,1,exact,,17.21,1909
+A1_mg2_e4b,E2_e2t051_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.99,32768
+A1_mg2_e4b,E2_e2t052_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.0,32768
+A1_mg2_e4b,E2_e2t053_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.02,32768
+A1_mg2_e4b,E2_e2t054_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.03,32768
+A1_mg2_e4b,E2_e2t055_s2,E2,comparison,2,exact,,154.33,17428
+A1_mg2_e4b,E2_e2t056_s2,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.07,32768
+A1_mg2_e4b,E2_e2t057_s2,E2,comparison,2,exact,,175.18,19685
+A1_mg2_e4b,E2_e2t058_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.0,32768
+A1_mg2_e4b,E2_e2t059_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.98,32768
+A1_mg2_e4b,E2_e2t060_s2,E2,modification,1,exact,,7.19,775
+A1_mg2_e4b,E2_e2t061_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.07,32768
+A1_mg2_e4b,E2_e2t062_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.09,32768
+A1_mg2_e4b,E2_e2t063_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.11,32768
+A1_mg2_e4b,E2_e2t064_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.14,32768
+A1_mg2_e4b,E2_e2t065_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.19,32768
+A1_mg2_e4b,E2_e2t066_s2,E2,modification,1,exact,,7.48,898
+A1_mg2_e4b,E2_e2t067_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.21,32768
+A1_mg2_e4b,E2_e2t068_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.22,32768
+A1_mg2_e4b,E2_e2t069_s2,E2,modification,1,exact,,7.33,788
+A1_mg2_e4b,E2_e2t070_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.96,32768
+A1_mg2_e4b,E2_e2t071_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.95,32768
+A1_mg2_e4b,E2_e2t072_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.89,32768
+A1_mg2_e4b,E2_e2t073_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.86,32768
+A1_mg2_e4b,E2_e2t074_s2,E2,modification,2,exact,,157.28,17721
+A1_mg2_e4b,E2_e2t075_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.61,32768
+A1_mg2_e4b,E2_e2t076_s2,E2,modification,2,exact,,155.86,17612
+A1_mg2_e4b,E2_e2t077_s2,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.68,32768
+A1_mg2_e4b,E2_e2t078_s2,E2,modification,1,exact,,7.33,839
+A1_mg2_e4b,E2_e2t001_s3,E2,independent_association,2,adjust_superset,,209.09,23865
+A1_mg2_e4b,E2_e2t002_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.72,32768
+A1_mg2_e4b,E2_e2t003_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.75,32768
+A1_mg2_e4b,E2_e2t004_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.85,32768
+A1_mg2_e4b,E2_e2t005_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.85,32768
+A1_mg2_e4b,E2_e2t006_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.84,32768
+A1_mg2_e4b,E2_e2t007_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.86,32768
+A1_mg2_e4b,E2_e2t008_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,192.64,21889
+A1_mg2_e4b,E2_e2t009_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.23,32768
+A1_mg2_e4b,E2_e2t010_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.24,32768
+A1_mg2_e4b,E2_e2t011_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.15,32768
+A1_mg2_e4b,E2_e2t012_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.15,32768
+A1_mg2_e4b,E2_e2t013_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.14,32768
+A1_mg2_e4b,E2_e2t014_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.11,32768
+A1_mg2_e4b,E2_e2t015_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.11,32768
+A1_mg2_e4b,E2_e2t016_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.82,32768
+A1_mg2_e4b,E2_e2t017_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.79,32768
+A1_mg2_e4b,E2_e2t018_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.66,32768
+A1_mg2_e4b,E2_e2t019_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.66,32768
+A1_mg2_e4b,E2_e2t020_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.68,32768
+A1_mg2_e4b,E2_e2t021_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.76,32768
+A1_mg2_e4b,E2_e2t022_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.75,32768
+A1_mg2_e4b,E2_e2t023_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.77,32768
+A1_mg2_e4b,E2_e2t024_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.79,32768
+A1_mg2_e4b,E2_e2t025_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.78,32768
+A1_mg2_e4b,E2_e2t026_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.79,32768
+A1_mg2_e4b,E2_e2t027_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.07,32768
+A1_mg2_e4b,E2_e2t028_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.05,32768
+A1_mg2_e4b,E2_e2t029_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.93,32768
+A1_mg2_e4b,E2_e2t030_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.89,32768
+A1_mg2_e4b,E2_e2t031_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.86,32768
+A1_mg2_e4b,E2_e2t032_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.97,32768
+A1_mg2_e4b,E2_e2t033_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.99,32768
+A1_mg2_e4b,E2_e2t034_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.99,32768
+A1_mg2_e4b,E2_e2t035_s3,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.98,32768
+A1_mg2_e4b,E2_e2t036_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.98,32768
+A1_mg2_e4b,E2_e2t037_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.99,32768
+A1_mg2_e4b,E2_e2t038_s3,E2,comparison,2,exact,,170.8,19469
+A1_mg2_e4b,E2_e2t039_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.97,32768
+A1_mg2_e4b,E2_e2t040_s3,E2,comparison,1,exact,,16.86,2052
+A1_mg2_e4b,E2_e2t041_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.47,32768
+A1_mg2_e4b,E2_e2t042_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.11,32768
+A1_mg2_e4b,E2_e2t043_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.02,32768
+A1_mg2_e4b,E2_e2t044_s3,E2,comparison,2,exact,,160.54,18159
+A1_mg2_e4b,E2_e2t045_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.92,32768
+A1_mg2_e4b,E2_e2t046_s3,E2,comparison,1,exact,,10.64,1208
+A1_mg2_e4b,E2_e2t047_s3,E2,comparison,1,exact,,9.68,1100
+A1_mg2_e4b,E2_e2t048_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.14,32768
+A1_mg2_e4b,E2_e2t049_s3,E2,comparison,1,exact,,9.91,1130
+A1_mg2_e4b,E2_e2t050_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.27,32768
+A1_mg2_e4b,E2_e2t051_s3,E2,comparison,1,exact,,10.58,1179
+A1_mg2_e4b,E2_e2t052_s3,E2,comparison,1,exact,,9.9,1086
+A1_mg2_e4b,E2_e2t053_s3,E2,comparison,1,exact,,9.9,1088
+A1_mg2_e4b,E2_e2t054_s3,E2,comparison,1,exact,,10.76,1174
+A1_mg2_e4b,E2_e2t055_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.34,32768
+A1_mg2_e4b,E2_e2t056_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.38,32768
+A1_mg2_e4b,E2_e2t057_s3,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.38,32768
+A1_mg2_e4b,E2_e2t058_s3,E2,modification,1,exact,,8.44,915
+A1_mg2_e4b,E2_e2t059_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.36,32768
+A1_mg2_e4b,E2_e2t060_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.35,32768
+A1_mg2_e4b,E2_e2t061_s3,E2,modification,2,exact,,154.33,17460
+A1_mg2_e4b,E2_e2t062_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.36,32768
+A1_mg2_e4b,E2_e2t063_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.36,32768
+A1_mg2_e4b,E2_e2t064_s3,E2,modification,1,exact,,8.43,1005
+A1_mg2_e4b,E2_e2t065_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.37,32768
+A1_mg2_e4b,E2_e2t066_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.48,32768
+A1_mg2_e4b,E2_e2t067_s3,E2,modification,2,exact,,154.5,17507
+A1_mg2_e4b,E2_e2t068_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.51,32768
+A1_mg2_e4b,E2_e2t069_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.73,32768
+A1_mg2_e4b,E2_e2t070_s3,E2,modification,1,exact,,12.93,1424
+A1_mg2_e4b,E2_e2t071_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.55,32768
+A1_mg2_e4b,E2_e2t072_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.58,32768
+A1_mg2_e4b,E2_e2t073_s3,E2,modification,1,exact,,8.14,912
+A1_mg2_e4b,E2_e2t074_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.57,32768
+A1_mg2_e4b,E2_e2t075_s3,E2,modification,1,exact,,6.8,763
+A1_mg2_e4b,E2_e2t076_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.7,32768
+A1_mg2_e4b,E2_e2t077_s3,E2,modification,2,exact,,156.2,17608
+A1_mg2_e4b,E2_e2t078_s3,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.85,32768
+A1_mg2_e4b,E2_e2t001_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.84,32768
+A1_mg2_e4b,E2_e2t002_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.55,32768
+A1_mg2_e4b,E2_e2t003_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.51,32768
+A1_mg2_e4b,E2_e2t004_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.48,32768
+A1_mg2_e4b,E2_e2t005_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.5,32768
+A1_mg2_e4b,E2_e2t006_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.51,32768
+A1_mg2_e4b,E2_e2t007_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.5,32768
+A1_mg2_e4b,E2_e2t008_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.52,32768
+A1_mg2_e4b,E2_e2t009_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.68,32768
+A1_mg2_e4b,E2_e2t010_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.7,32768
+A1_mg2_e4b,E2_e2t011_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.8,32768
+A1_mg2_e4b,E2_e2t012_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.86,32768
+A1_mg2_e4b,E2_e2t013_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.89,32768
+A1_mg2_e4b,E2_e2t014_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.83,32768
+A1_mg2_e4b,E2_e2t015_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.87,32768
+A1_mg2_e4b,E2_e2t016_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.93,32768
+A1_mg2_e4b,E2_e2t017_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.77,32768
+A1_mg2_e4b,E2_e2t018_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.76,32768
+A1_mg2_e4b,E2_e2t019_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.71,32768
+A1_mg2_e4b,E2_e2t020_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.66,32768
+A1_mg2_e4b,E2_e2t021_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.66,32768
+A1_mg2_e4b,E2_e2t022_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.64,32768
+A1_mg2_e4b,E2_e2t023_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.63,32768
+A1_mg2_e4b,E2_e2t024_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.61,32768
+A1_mg2_e4b,E2_e2t025_s4,E2,independent_association,1,adjust_superset,,73.5,8392
+A1_mg2_e4b,E2_e2t026_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.55,32768
+A1_mg2_e4b,E2_e2t027_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.53,32768
+A1_mg2_e4b,E2_e2t028_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.45,32768
+A1_mg2_e4b,E2_e2t029_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.42,32768
+A1_mg2_e4b,E2_e2t030_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.4,32768
+A1_mg2_e4b,E2_e2t031_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.42,32768
+A1_mg2_e4b,E2_e2t032_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.36,32768
+A1_mg2_e4b,E2_e2t033_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.38,32768
+A1_mg2_e4b,E2_e2t034_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.41,32768
+A1_mg2_e4b,E2_e2t035_s4,E2,independent_association,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.4,32768
+A1_mg2_e4b,E2_e2t036_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.48,32768
+A1_mg2_e4b,E2_e2t037_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.55,32768
+A1_mg2_e4b,E2_e2t038_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.56,32768
+A1_mg2_e4b,E2_e2t039_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.55,32768
+A1_mg2_e4b,E2_e2t040_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.57,32768
+A1_mg2_e4b,E2_e2t041_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.64,32768
+A1_mg2_e4b,E2_e2t042_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.52,32768
+A1_mg2_e4b,E2_e2t043_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,290.39,32768
+A1_mg2_e4b,E2_e2t044_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.7,32768
+A1_mg2_e4b,E2_e2t045_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.46,32768
+A1_mg2_e4b,E2_e2t046_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.32,32768
+A1_mg2_e4b,E2_e2t047_s4,E2,comparison,1,exact,,9.27,1036
+A1_mg2_e4b,E2_e2t048_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.23,32768
+A1_mg2_e4b,E2_e2t049_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.24,32768
+A1_mg2_e4b,E2_e2t050_s4,E2,comparison,1,exact,,10.24,1159
+A1_mg2_e4b,E2_e2t051_s4,E2,comparison,1,exact,,10.45,1150
+A1_mg2_e4b,E2_e2t052_s4,E2,comparison,1,exact,,10.13,1101
+A1_mg2_e4b,E2_e2t053_s4,E2,comparison,1,exact,,11.35,1235
+A1_mg2_e4b,E2_e2t054_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.94,32768
+A1_mg2_e4b,E2_e2t055_s4,E2,comparison,1,exact,,11.03,1206
+A1_mg2_e4b,E2_e2t056_s4,E2,comparison,1,exact,,10.81,1183
+A1_mg2_e4b,E2_e2t057_s4,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.93,32768
+A1_mg2_e4b,E2_e2t058_s4,E2,modification,1,exact,,8.22,915
+A1_mg2_e4b,E2_e2t059_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.93,32768
+A1_mg2_e4b,E2_e2t060_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.99,32768
+A1_mg2_e4b,E2_e2t061_s4,E2,modification,1,exact,,12.86,1500
+A1_mg2_e4b,E2_e2t062_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,288.99,32768
+A1_mg2_e4b,E2_e2t063_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.01,32768
+A1_mg2_e4b,E2_e2t064_s4,E2,modification,1,exact,,8.53,1005
+A1_mg2_e4b,E2_e2t065_s4,E2,modification,2,exact,,159.66,18106
+A1_mg2_e4b,E2_e2t066_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.51,32768
+A1_mg2_e4b,E2_e2t067_s4,E2,modification,2,exact,,154.32,17474
+A1_mg2_e4b,E2_e2t068_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.56,32768
+A1_mg2_e4b,E2_e2t069_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,289.56,32768
+A1_mg2_e4b,E2_e2t070_s4,E2,modification,1,exact,,16.06,1762
+A1_mg2_e4b,E2_e2t071_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.85,32768
+A1_mg2_e4b,E2_e2t072_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.65,32768
+A1_mg2_e4b,E2_e2t073_s4,E2,modification,1,exact,,8.21,915
+A1_mg2_e4b,E2_e2t074_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.59,32768
+A1_mg2_e4b,E2_e2t075_s4,E2,modification,1,exact,,14.72,1654
+A1_mg2_e4b,E2_e2t076_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.43,32768
+A1_mg2_e4b,E2_e2t077_s4,E2,modification,2,exact,,154.23,17508
+A1_mg2_e4b,E2_e2t078_s4,E2,modification,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.24,32768
+A1_mg2_e4b,E2_e2t036_s5,E2,comparison,1,exact,,9.01,1023
+A1_mg2_e4b,E2_e2t037_s5,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.18,32768
+A1_mg2_e4b,E2_e2t038_s5,E2,comparison,1,exact,,10.73,1174
+A1_mg2_e4b,E2_e2t039_s5,E2,comparison,1,exact,,11.36,1284
+A1_mg2_e4b,E2_e2t040_s5,E2,comparison,1,exact,,9.91,1139
+A1_mg2_e4b,E2_e2t041_s5,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.52,32768
+A1_mg2_e4b,E2_e2t042_s5,E2,comparison,1,exact,,9.45,1101
+A1_mg2_e4b,E2_e2t043_s5,E2,comparison,1,exact,,10.7,1254
+A1_mg2_e4b,E2_e2t044_s5,E2,comparison,1,exact,,10.38,1223
+A1_mg2_e4b,E2_e2t045_s5,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.83,32768
+A1_mg2_e4b,E2_e2t036_s6,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.8,32768
+A1_mg2_e4b,E2_e2t037_s6,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.87,32768
+A1_mg2_e4b,E2_e2t038_s6,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.0,32768
+A1_mg2_e4b,E2_e2t039_s6,E2,comparison,1,exact,,10.04,1197
+A1_mg2_e4b,E2_e2t040_s6,E2,comparison,2,exact,,156.55,17813
+A1_mg2_e4b,E2_e2t041_s6,E2,comparison,2,exact,,154.82,17604
+A1_mg2_e4b,E2_e2t042_s6,E2,comparison,1,exact,,9.57,1135
+A1_mg2_e4b,E2_e2t043_s6,E2,comparison,1,exact,,9.13,1082
+A1_mg2_e4b,E2_e2t044_s6,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.48,32768
+A1_mg2_e4b,E2_e2t045_s6,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.43,32768
+A1_mg2_e4b,E2_e2t036_s7,E2,comparison,1,exact,,9.35,1123
+A1_mg2_e4b,E2_e2t037_s7,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.48,32768
+A1_mg2_e4b,E2_e2t038_s7,E2,comparison,1,exact,,10.33,1201
+A1_mg2_e4b,E2_e2t039_s7,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.54,32768
+A1_mg2_e4b,E2_e2t040_s7,E2,comparison,2,exact,,156.67,17850
+A1_mg2_e4b,E2_e2t041_s7,E2,comparison,1,exact,,9.51,1048
+A1_mg2_e4b,E2_e2t042_s7,E2,comparison,1,exact,,9.94,1110
+A1_mg2_e4b,E2_e2t043_s7,E2,comparison,1,exact,,9.73,1088
+A1_mg2_e4b,E2_e2t044_s7,E2,comparison,1,exact,,10.4,1166
+A1_mg2_e4b,E2_e2t045_s7,E2,comparison,1,exact,,10.52,1183
+A1_mg2_e4b,E2_e2t036_s8,E2,comparison,1,exact,,10.29,1174
+A1_mg2_e4b,E2_e2t037_s8,E2,comparison,1,exact,,9.38,1069
+A1_mg2_e4b,E2_e2t038_s8,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.86,32768
+A1_mg2_e4b,E2_e2t039_s8,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.84,32768
+A1_mg2_e4b,E2_e2t040_s8,E2,comparison,2,exact,,154.71,17743
+A1_mg2_e4b,E2_e2t041_s8,E2,comparison,1,exact,,9.3,1048
+A1_mg2_e4b,E2_e2t042_s8,E2,comparison,1,exact,,9.79,1101
+A1_mg2_e4b,E2_e2t043_s8,E2,comparison,2,exact,,152.68,17544
+A1_mg2_e4b,E2_e2t044_s8,E2,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.49,32768
+A1_mg2_e4b,E2_e2t045_s8,E2,comparison,1,exact,,10.84,1183
+A1_mg2_e4b,E3_e3t001_s1,E3,association,1,exact,,4.49,486
+A1_mg2_e4b,E3_e3t002_s1,E3,association,1,exact,,4.38,473
+A1_mg2_e4b,E3_e3t003_s1,E3,association,1,exact,,6.91,759
+A1_mg2_e4b,E3_e3t004_s1,E3,association,1,exact,,4.66,507
+A1_mg2_e4b,E3_e3t005_s1,E3,association,1,exact,,4.73,521
+A1_mg2_e4b,E3_e3t006_s1,E3,association,1,exact,,6.43,715
+A1_mg2_e4b,E3_e3t007_s1,E3,association,1,exact,,6.35,707
+A1_mg2_e4b,E3_e3t008_s1,E3,association,1,exact,,6.16,688
+A1_mg2_e4b,E3_e3t009_s1,E3,association,1,exact,,6.16,688
+A1_mg2_e4b,E3_e3t010_s1,E3,association,1,exact,,5.53,614
+A1_mg2_e4b,E3_e3t011_s1,E3,association,1,exact,,6.02,668
+A1_mg2_e4b,E3_e3t012_s1,E3,association,1,exact,,5.98,668
+A1_mg2_e4b,E3_e3t013_s1,E3,association,1,exact,,6.78,761
+A1_mg2_e4b,E3_e3t014_s1,E3,association,1,exact,,5.94,668
+A1_mg2_e4b,E3_e3t015_s1,E3,association,1,exact,,5.95,671
+A1_mg2_e4b,E3_e3t016_s1,E3,association,1,exact,,4.7,531
+A1_mg2_e4b,E3_e3t017_s1,E3,association,1,exact,,4.65,531
+A1_mg2_e4b,E3_e3t018_s1,E3,association,1,exact,,4.57,531
+A1_mg2_e4b,E3_e3t019_s1,E3,association,1,exact,,5.16,601
+A1_mg2_e4b,E3_e3t020_s1,E3,association,1,exact,,4.42,516
+A1_mg2_e4b,E3_e3t021_s1,E3,association,1,exact,,3.74,436
+A1_mg2_e4b,E3_e3t022_s1,E3,association,1,exact,,3.43,398
+A1_mg2_e4b,E3_e3t023_s1,E3,association,1,exact,,4.3,504
+A1_mg2_e4b,E3_e3t024_s1,E3,association,1,exact,,3.43,402
+A1_mg2_e4b,E3_e3t025_s1,E3,association,1,exact,,5.25,616
+A1_mg2_e4b,E3_e3t026_s1,E3,association,1,exact,,4.2,491
+A1_mg2_e4b,E3_e3t027_s1,E3,association,1,exact,,6.22,730
+A1_mg2_e4b,E3_e3t028_s1,E3,association,1,exact,,4.23,495
+A1_mg2_e4b,E3_e3t029_s1,E3,association,1,exact,,4.96,582
+A1_mg2_e4b,E3_e3t030_s1,E3,association,1,exact,,5.99,703
+A1_mg2_e4b,E3_e3t031_s1,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,283.96,32768
+A1_mg2_e4b,E3_e3t032_s1,E3,comparison,2,exact,,153.94,17798
+A1_mg2_e4b,E3_e3t033_s1,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.07,32768
+A1_mg2_e4b,E3_e3t034_s1,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.14,32768
+A1_mg2_e4b,E3_e3t035_s1,E3,comparison,1,exact,,7.02,827
+A1_mg2_e4b,E3_e3t036_s1,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.22,32768
+A1_mg2_e4b,E3_e3t001_s2,E3,association,1,exact,,6.45,759
+A1_mg2_e4b,E3_e3t002_s2,E3,association,1,exact,,4.02,473
+A1_mg2_e4b,E3_e3t003_s2,E3,association,1,exact,,6.33,759
+A1_mg2_e4b,E3_e3t004_s2,E3,association,1,exact,,3.81,452
+A1_mg2_e4b,E3_e3t005_s2,E3,association,1,exact,,3.54,420
+A1_mg2_e4b,E3_e3t006_s2,E3,association,1,exact,,5.9,715
+A1_mg2_e4b,E3_e3t007_s2,E3,association,1,exact,,5.66,688
+A1_mg2_e4b,E3_e3t008_s2,E3,association,1,exact,,5.65,688
+A1_mg2_e4b,E3_e3t009_s2,E3,association,1,exact,,5.88,715
+A1_mg2_e4b,E3_e3t010_s2,E3,association,1,exact,,5.05,615
+A1_mg2_e4b,E3_e3t011_s2,E3,association,1,exact,,6.3,761
+A1_mg2_e4b,E3_e3t012_s2,E3,association,1,exact,,5.55,668
+A1_mg2_e4b,E3_e3t013_s2,E3,association,1,exact,,5.57,668
+A1_mg2_e4b,E3_e3t014_s2,E3,association,1,exact,,5.57,668
+A1_mg2_e4b,E3_e3t015_s2,E3,association,1,exact,,5.5,660
+A1_mg2_e4b,E3_e3t016_s2,E3,association,1,exact,,4.43,531
+A1_mg2_e4b,E3_e3t017_s2,E3,association,1,exact,,4.47,531
+A1_mg2_e4b,E3_e3t018_s2,E3,association,1,exact,,4.48,531
+A1_mg2_e4b,E3_e3t019_s2,E3,association,1,exact,,4.45,526
+A1_mg2_e4b,E3_e3t020_s2,E3,association,1,exact,,5.94,703
+A1_mg2_e4b,E3_e3t021_s2,E3,association,1,exact,,4.24,502
+A1_mg2_e4b,E3_e3t022_s2,E3,association,1,exact,,3.4,402
+A1_mg2_e4b,E3_e3t023_s2,E3,association,1,exact,,3.42,402
+A1_mg2_e4b,E3_e3t024_s2,E3,association,1,exact,,4.28,502
+A1_mg2_e4b,E3_e3t025_s2,E3,association,1,exact,,5.55,650
+A1_mg2_e4b,E3_e3t026_s2,E3,association,1,exact,,4.97,582
+A1_mg2_e4b,E3_e3t027_s2,E3,association,1,exact,,6.91,809
+A1_mg2_e4b,E3_e3t028_s2,E3,association,1,exact,,4.86,567
+A1_mg2_e4b,E3_e3t029_s2,E3,association,1,exact,,6.92,809
+A1_mg2_e4b,E3_e3t030_s2,E3,association,1,exact,,4.42,516
+A1_mg2_e4b,E3_e3t031_s2,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.45,32768
+A1_mg2_e4b,E3_e3t032_s2,E3,comparison,1,exact,,9.76,1142
+A1_mg2_e4b,E3_e3t033_s2,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.49,32768
+A1_mg2_e4b,E3_e3t034_s2,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.53,32768
+A1_mg2_e4b,E3_e3t035_s2,E3,comparison,1,exact,,10.41,1217
+A1_mg2_e4b,E3_e3t036_s2,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.54,32768
+A1_mg2_e4b,E3_e3t001_s3,E3,association,1,exact,,4.08,473
+A1_mg2_e4b,E3_e3t002_s3,E3,association,1,exact,,4.23,486
+A1_mg2_e4b,E3_e3t003_s3,E3,association,1,exact,,4.12,473
+A1_mg2_e4b,E3_e3t004_s3,E3,association,1,exact,,6.68,759
+A1_mg2_e4b,E3_e3t005_s3,E3,association,1,exact,,4.26,484
+A1_mg2_e4b,E3_e3t006_s3,E3,association,1,exact,,6.33,718
+A1_mg2_e4b,E3_e3t007_s3,E3,association,1,exact,,6.31,715
+A1_mg2_e4b,E3_e3t008_s3,E3,association,1,exact,,6.3,715
+A1_mg2_e4b,E3_e3t009_s3,E3,association,1,exact,,6.3,715
+A1_mg2_e4b,E3_e3t010_s3,E3,association,1,exact,,5.42,615
+A1_mg2_e4b,E3_e3t011_s3,E3,association,1,exact,,6.66,761
+A1_mg2_e4b,E3_e3t012_s3,E3,association,1,exact,,6.66,761
+A1_mg2_e4b,E3_e3t013_s3,E3,association,1,exact,,5.84,668
+A1_mg2_e4b,E3_e3t014_s3,E3,association,1,exact,,5.85,668
+A1_mg2_e4b,E3_e3t015_s3,E3,association,1,exact,,5.82,664
+A1_mg2_e4b,E3_e3t016_s3,E3,association,1,exact,,4.61,526
+A1_mg2_e4b,E3_e3t017_s3,E3,association,1,exact,,4.66,531
+A1_mg2_e4b,E3_e3t018_s3,E3,association,1,exact,,4.66,531
+A1_mg2_e4b,E3_e3t019_s3,E3,association,1,exact,,4.06,462
+A1_mg2_e4b,E3_e3t020_s3,E3,association,1,exact,,6.16,703
+A1_mg2_e4b,E3_e3t021_s3,E3,association,1,exact,,4.4,502
+A1_mg2_e4b,E3_e3t022_s3,E3,association,1,exact,,3.52,401
+A1_mg2_e4b,E3_e3t023_s3,E3,association,1,exact,,3.53,402
+A1_mg2_e4b,E3_e3t024_s3,E3,association,1,exact,,4.43,502
+A1_mg2_e4b,E3_e3t025_s3,E3,association,1,exact,,4.87,550
+A1_mg2_e4b,E3_e3t026_s3,E3,association,1,exact,,5.02,567
+A1_mg2_e4b,E3_e3t027_s3,E3,association,1,exact,,7.17,809
+A1_mg2_e4b,E3_e3t028_s3,E3,association,1,exact,,4.39,495
+A1_mg2_e4b,E3_e3t029_s3,E3,association,1,exact,,4.4,495
+A1_mg2_e4b,E3_e3t030_s3,E3,association,1,exact,,6.24,703
+A1_mg2_e4b,E3_e3t031_s3,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.68,32768
+A1_mg2_e4b,E3_e3t032_s3,E3,comparison,2,exact,,151.19,17453
+A1_mg2_e4b,E3_e3t033_s3,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.66,32768
+A1_mg2_e4b,E3_e3t034_s3,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.66,32768
+A1_mg2_e4b,E3_e3t035_s3,E3,comparison,1,exact,,10.64,1217
+A1_mg2_e4b,E3_e3t036_s3,E3,comparison,2,exact,,169.94,19601
+A1_mg2_e4b,E3_e3t001_s4,E3,association,1,exact,,3.96,452
+A1_mg2_e4b,E3_e3t002_s4,E3,association,1,exact,,4.24,486
+A1_mg2_e4b,E3_e3t003_s4,E3,association,1,exact,,4.13,472
+A1_mg2_e4b,E3_e3t004_s4,E3,association,1,exact,,4.14,473
+A1_mg2_e4b,E3_e3t005_s4,E3,association,1,exact,,3.67,420
+A1_mg2_e4b,E3_e3t006_s4,E3,association,1,exact,,7.1,815
+A1_mg2_e4b,E3_e3t007_s4,E3,association,1,exact,,6.23,715
+A1_mg2_e4b,E3_e3t008_s4,E3,association,1,exact,,6.2,712
+A1_mg2_e4b,E3_e3t009_s4,E3,association,1,exact,,6.2,712
+A1_mg2_e4b,E3_e3t010_s4,E3,association,1,exact,,5.31,615
+A1_mg2_e4b,E3_e3t011_s4,E3,association,1,exact,,5.77,668
+A1_mg2_e4b,E3_e3t012_s4,E3,association,1,exact,,6.51,761
+A1_mg2_e4b,E3_e3t013_s4,E3,association,1,exact,,6.6,771
+A1_mg2_e4b,E3_e3t014_s4,E3,association,1,exact,,5.72,668
+A1_mg2_e4b,E3_e3t015_s4,E3,association,1,exact,,5.66,660
+A1_mg2_e4b,E3_e3t016_s4,E3,association,1,exact,,4.52,526
+A1_mg2_e4b,E3_e3t017_s4,E3,association,1,exact,,5.21,601
+A1_mg2_e4b,E3_e3t018_s4,E3,association,1,exact,,4.79,553
+A1_mg2_e4b,E3_e3t019_s4,E3,association,1,exact,,4.6,531
+A1_mg2_e4b,E3_e3t020_s4,E3,association,1,exact,,6.12,703
+A1_mg2_e4b,E3_e3t021_s4,E3,association,1,exact,,4.37,502
+A1_mg2_e4b,E3_e3t022_s4,E3,association,1,exact,,3.49,402
+A1_mg2_e4b,E3_e3t023_s4,E3,association,1,exact,,3.51,401
+A1_mg2_e4b,E3_e3t024_s4,E3,association,1,exact,,3.51,401
+A1_mg2_e4b,E3_e3t025_s4,E3,association,1,exact,,4.92,560
+A1_mg2_e4b,E3_e3t026_s4,E3,association,1,exact,,7.14,811
+A1_mg2_e4b,E3_e3t027_s4,E3,association,1,exact,,7.15,809
+A1_mg2_e4b,E3_e3t028_s4,E3,association,1,exact,,7.18,809
+A1_mg2_e4b,E3_e3t029_s4,E3,association,1,exact,,4.39,495
+A1_mg2_e4b,E3_e3t030_s4,E3,association,1,exact,,6.26,703
+A1_mg2_e4b,E3_e3t031_s4,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.23,32768
+A1_mg2_e4b,E3_e3t032_s4,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.22,32768
+A1_mg2_e4b,E3_e3t033_s4,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.22,32768
+A1_mg2_e4b,E3_e3t034_s4,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.22,32768
+A1_mg2_e4b,E3_e3t035_s4,E3,comparison,1,exact,,7.45,827
+A1_mg2_e4b,E3_e3t036_s4,E3,comparison,2,exact,,170.44,19547
+A1_mg2_e4b,E3_e3t001_s5,E3,association,1,exact,,4.28,473
+A1_mg2_e4b,E3_e3t002_s5,E3,association,1,exact,,4.3,473
+A1_mg2_e4b,E3_e3t003_s5,E3,association,1,exact,,4.4,486
+A1_mg2_e4b,E3_e3t004_s5,E3,association,1,exact,,4.25,473
+A1_mg2_e4b,E3_e3t005_s5,E3,association,1,exact,,3.76,420
+A1_mg2_e4b,E3_e3t006_s5,E3,association,1,exact,,5.88,661
+A1_mg2_e4b,E3_e3t007_s5,E3,association,1,exact,,6.11,688
+A1_mg2_e4b,E3_e3t008_s5,E3,association,1,exact,,6.34,715
+A1_mg2_e4b,E3_e3t009_s5,E3,association,1,exact,,5.66,637
+A1_mg2_e4b,E3_e3t010_s5,E3,association,1,exact,,5.47,615
+A1_mg2_e4b,E3_e3t011_s5,E3,association,1,exact,,6.73,761
+A1_mg2_e4b,E3_e3t012_s5,E3,association,1,exact,,6.7,761
+A1_mg2_e4b,E3_e3t013_s5,E3,association,1,exact,,6.62,761
+A1_mg2_e4b,E3_e3t014_s5,E3,association,1,exact,,6.61,761
+A1_mg2_e4b,E3_e3t015_s5,E3,association,1,exact,,5.76,664
+A1_mg2_e4b,E3_e3t016_s5,E3,association,1,exact,,4.61,531
+A1_mg2_e4b,E3_e3t017_s5,E3,association,1,exact,,4.56,531
+A1_mg2_e4b,E3_e3t018_s5,E3,association,1,exact,,4.52,531
+A1_mg2_e4b,E3_e3t019_s5,E3,association,1,exact,,4.7,553
+A1_mg2_e4b,E3_e3t020_s5,E3,association,1,exact,,4.29,506
+A1_mg2_e4b,E3_e3t021_s5,E3,association,1,exact,,4.26,502
+A1_mg2_e4b,E3_e3t022_s5,E3,association,1,exact,,3.41,401
+A1_mg2_e4b,E3_e3t023_s5,E3,association,1,exact,,3.41,402
+A1_mg2_e4b,E3_e3t024_s5,E3,association,1,exact,,3.41,401
+A1_mg2_e4b,E3_e3t025_s5,E3,association,1,exact,,5.52,650
+A1_mg2_e4b,E3_e3t026_s5,E3,association,1,exact,,4.99,586
+A1_mg2_e4b,E3_e3t027_s5,E3,association,1,exact,,4.22,495
+A1_mg2_e4b,E3_e3t028_s5,E3,association,1,exact,,4.82,567
+A1_mg2_e4b,E3_e3t029_s5,E3,association,1,exact,,6.17,730
+A1_mg2_e4b,E3_e3t030_s5,E3,association,1,exact,,5.94,703
+A1_mg2_e4b,E3_e3t031_s5,E3,comparison,2,exact,,166.95,19181
+A1_mg2_e4b,E3_e3t032_s5,E3,comparison,1,exact,,10.47,1247
+A1_mg2_e4b,E3_e3t033_s5,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.49,32768
+A1_mg2_e4b,E3_e3t034_s5,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.6,32768
+A1_mg2_e4b,E3_e3t035_s5,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,285.59,32768
+A1_mg2_e4b,E3_e3t036_s5,E3,comparison,2,exact,,171.24,19668
+A1_mg2_e4b,E3_e3t001_s6,E3,association,1,exact,,6.35,759
+A1_mg2_e4b,E3_e3t002_s6,E3,association,1,exact,,3.96,473
+A1_mg2_e4b,E3_e3t003_s6,E3,association,1,exact,,3.44,409
+A1_mg2_e4b,E3_e3t004_s6,E3,association,1,exact,,3.98,473
+A1_mg2_e4b,E3_e3t005_s6,E3,association,1,exact,,3.55,420
+A1_mg2_e4b,E3_e3t006_s6,E3,association,1,exact,,5.84,688
+A1_mg2_e4b,E3_e3t007_s6,E3,association,1,exact,,6.08,715
+A1_mg2_e4b,E3_e3t008_s6,E3,association,1,exact,,6.02,707
+A1_mg2_e4b,E3_e3t009_s6,E3,association,1,exact,,5.54,649
+A1_mg2_e4b,E3_e3t010_s6,E3,association,1,exact,,5.26,615
+A1_mg2_e4b,E3_e3t011_s6,E3,association,1,exact,,6.57,761
+A1_mg2_e4b,E3_e3t012_s6,E3,association,1,exact,,5.78,668
+A1_mg2_e4b,E3_e3t013_s6,E3,association,1,exact,,6.6,761
+A1_mg2_e4b,E3_e3t014_s6,E3,association,1,exact,,6.6,761
+A1_mg2_e4b,E3_e3t015_s6,E3,association,1,exact,,5.73,660
+A1_mg2_e4b,E3_e3t016_s6,E3,association,1,exact,,4.77,553
+A1_mg2_e4b,E3_e3t017_s6,E3,association,1,exact,,4.0,462
+A1_mg2_e4b,E3_e3t018_s6,E3,association,1,exact,,4.7,553
+A1_mg2_e4b,E3_e3t019_s6,E3,association,1,exact,,4.53,531
+A1_mg2_e4b,E3_e3t020_s6,E3,association,1,exact,,4.4,516
+A1_mg2_e4b,E3_e3t021_s6,E3,association,1,exact,,3.44,401
+A1_mg2_e4b,E3_e3t022_s6,E3,association,1,exact,,3.32,401
+A1_mg2_e4b,E3_e3t023_s6,E3,association,1,exact,,3.31,402
+A1_mg2_e4b,E3_e3t024_s6,E3,association,1,exact,,3.28,401
+A1_mg2_e4b,E3_e3t025_s6,E3,association,1,exact,,4.92,600
+A1_mg2_e4b,E3_e3t026_s6,E3,association,1,exact,,6.66,809
+A1_mg2_e4b,E3_e3t027_s6,E3,association,1,exact,,6.67,809
+A1_mg2_e4b,E3_e3t028_s6,E3,association,1,exact,,4.48,542
+A1_mg2_e4b,E3_e3t029_s6,E3,association,1,exact,,6.72,809
+A1_mg2_e4b,E3_e3t030_s6,E3,association,1,exact,,4.19,504
+A1_mg2_e4b,E3_e3t031_s6,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.83,32768
+A1_mg2_e4b,E3_e3t032_s6,E3,comparison,2,exact,,152.51,17453
+A1_mg2_e4b,E3_e3t033_s6,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.93,32768
+A1_mg2_e4b,E3_e3t034_s6,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.93,32768
+A1_mg2_e4b,E3_e3t035_s6,E3,comparison,1,exact,,12.61,1486
+A1_mg2_e4b,E3_e3t036_s6,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,287.0,32768
+A1_mg2_e4b,E3_e3t001_s7,E3,association,1,exact,,4.13,473
+A1_mg2_e4b,E3_e3t002_s7,E3,association,1,exact,,4.18,473
+A1_mg2_e4b,E3_e3t003_s7,E3,association,1,exact,,4.24,473
+A1_mg2_e4b,E3_e3t004_s7,E3,association,1,exact,,4.29,473
+A1_mg2_e4b,E3_e3t006_s7,E3,association,1,exact,,6.0,666
+A1_mg2_e4b,E3_e3t007_s7,E3,association,1,exact,,5.9,688
+A1_mg2_e4b,E3_e3t008_s7,E3,association,1,exact,,6.97,815
+A1_mg2_e4b,E3_e3t009_s7,E3,association,1,exact,,6.09,712
+A1_mg2_e4b,E3_e3t011_s7,E3,association,1,exact,,6.59,761
+A1_mg2_e4b,E3_e3t012_s7,E3,association,1,exact,,6.69,771
+A1_mg2_e4b,E3_e3t013_s7,E3,association,1,exact,,5.8,668
+A1_mg2_e4b,E3_e3t014_s7,E3,association,1,exact,,5.81,668
+A1_mg2_e4b,E3_e3t016_s7,E3,association,1,exact,,4.86,553
+A1_mg2_e4b,E3_e3t017_s7,E3,association,1,exact,,4.87,553
+A1_mg2_e4b,E3_e3t018_s7,E3,association,1,exact,,4.68,531
+A1_mg2_e4b,E3_e3t019_s7,E3,association,1,exact,,4.65,526
+A1_mg2_e4b,E3_e3t021_s7,E3,association,1,exact,,3.55,402
+A1_mg2_e4b,E3_e3t022_s7,E3,association,1,exact,,3.53,401
+A1_mg2_e4b,E3_e3t023_s7,E3,association,1,exact,,4.41,502
+A1_mg2_e4b,E3_e3t024_s7,E3,association,1,exact,,3.5,398
+A1_mg2_e4b,E3_e3t026_s7,E3,association,1,exact,,6.96,789
+A1_mg2_e4b,E3_e3t027_s7,E3,association,1,exact,,7.19,809
+A1_mg2_e4b,E3_e3t028_s7,E3,association,1,exact,,7.2,809
+A1_mg2_e4b,E3_e3t029_s7,E3,association,1,exact,,7.22,809
+A1_mg2_e4b,E3_e3t031_s7,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.82,32768
+A1_mg2_e4b,E3_e3t032_s7,E3,comparison,1,exact,,10.89,1208
+A1_mg2_e4b,E3_e3t033_s7,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.81,32768
+A1_mg2_e4b,E3_e3t034_s7,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.78,32768
+A1_mg2_e4b,E3_e3t035_s7,E3,comparison,1,exact,,7.46,824
+A1_mg2_e4b,E3_e3t036_s7,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,286.69,32768
+A1_mg2_e4b,E3_e3t001_s8,E3,association,1,exact,,4.32,486
+A1_mg2_e4b,E3_e3t002_s8,E3,association,1,exact,,4.48,507
+A1_mg2_e4b,E3_e3t003_s8,E3,association,1,exact,,6.62,759
+A1_mg2_e4b,E3_e3t004_s8,E3,association,1,exact,,4.13,473
+A1_mg2_e4b,E3_e3t006_s8,E3,association,1,exact,,6.25,707
+A1_mg2_e4b,E3_e3t007_s8,E3,association,1,exact,,5.92,666
+A1_mg2_e4b,E3_e3t008_s8,E3,association,1,exact,,5.01,558
+A1_mg2_e4b,E3_e3t009_s8,E3,association,1,exact,,6.43,712
+A1_mg2_e4b,E3_e3t011_s8,E3,association,1,exact,,6.9,761
+A1_mg2_e4b,E3_e3t012_s8,E3,association,1,exact,,6.02,668
+A1_mg2_e4b,E3_e3t013_s8,E3,association,1,exact,,6.8,761
+A1_mg2_e4b,E3_e3t014_s8,E3,association,1,exact,,6.76,761
+A1_mg2_e4b,E3_e3t016_s8,E3,association,1,exact,,4.72,531
+A1_mg2_e4b,E3_e3t017_s8,E3,association,1,exact,,4.89,551
+A1_mg2_e4b,E3_e3t018_s8,E3,association,1,exact,,4.7,531
+A1_mg2_e4b,E3_e3t019_s8,E3,association,1,exact,,5.32,601
+A1_mg2_e4b,E3_e3t021_s8,E3,association,1,exact,,3.56,401
+A1_mg2_e4b,E3_e3t022_s8,E3,association,1,exact,,4.46,502
+A1_mg2_e4b,E3_e3t023_s8,E3,association,1,exact,,3.57,402
+A1_mg2_e4b,E3_e3t024_s8,E3,association,1,exact,,4.48,502
+A1_mg2_e4b,E3_e3t026_s8,E3,association,1,exact,,7.14,809
+A1_mg2_e4b,E3_e3t027_s8,E3,association,1,exact,,7.13,809
+A1_mg2_e4b,E3_e3t028_s8,E3,association,1,exact,,4.42,495
+A1_mg2_e4b,E3_e3t029_s8,E3,association,1,exact,,5.86,665
+A1_mg2_e4b,E3_e3t031_s8,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,284.02,32768
+A1_mg2_e4b,E3_e3t032_s8,E3,comparison,1,exact,,13.18,1524
+A1_mg2_e4b,E3_e3t033_s8,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,283.84,32768
+A1_mg2_e4b,E3_e3t034_s8,E3,comparison,2,exact,,157.65,18078
+A1_mg2_e4b,E3_e3t035_s8,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,283.63,32768
+A1_mg2_e4b,E3_e3t036_s8,E3,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,283.61,32768
+A1_mg2_e4b,E3b_e3b001_s1,E3b,association,1,exact,,4.02,468
+A1_mg2_e4b,E3b_e3b002_s1,E3b,association,1,exact,,4.24,490
+A1_mg2_e4b,E3b_e3b003_s1,E3b,association,1,exact,,4.05,463
+A1_mg2_e4b,E3b_e3b004_s1,E3b,association,1,exact,,4.85,554
+A1_mg2_e4b,E3b_e3b005_s1,E3b,association,1,exact,,4.25,479
+A1_mg2_e4b,E3b_e3b006_s1,E3b,association,1,exact,,4.55,513
+A1_mg2_e4b,E3b_e3b007_s1,E3b,association,1,exact,,4.69,527
+A1_mg2_e4b,E3b_e3b008_s1,E3b,association,1,exact,,4.66,527
+A1_mg2_e4b,E3b_e3b009_s1,E3b,association,1,exact,,4.06,460
+A1_mg2_e4b,E3b_e3b010_s1,E3b,association,1,exact,,4.03,460
+A1_mg2_e4b,E3b_e3b011_s1,E3b,association,1,exact,,4.64,532
+A1_mg2_e4b,E3b_e3b012_s1,E3b,association,1,exact,,4.62,530
+A1_mg2_e4b,E3b_e3b013_s1,E3b,comparison,2,exact,,150.57,17226
+A1_mg2_e4b,E3b_e3b014_s1,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,281.71,32768
+A1_mg2_e4b,E3b_e3b015_s1,E3b,comparison,1,exact,,8.2,949
+A1_mg2_e4b,E3b_e3b016_s1,E3b,comparison,2,exact,,171.6,19683
+A1_mg2_e4b,E3b_e3b017_s1,E3b,comparison,1,exact,,9.53,1115
+A1_mg2_e4b,E3b_e3b018_s1,E3b,comparison,1,exact,,8.52,1000
+A1_mg2_e4b,E3b_e3b001_s2,E3b,association,1,exact,,4.26,490
+A1_mg2_e4b,E3b_e3b002_s2,E3b,association,1,exact,,4.04,468
+A1_mg2_e4b,E3b_e3b003_s2,E3b,association,1,exact,,4.64,557
+A1_mg2_e4b,E3b_e3b004_s2,E3b,association,1,exact,,4.57,552
+A1_mg2_e4b,E3b_e3b005_s2,E3b,association,1,exact,,4.24,513
+A1_mg2_e4b,E3b_e3b006_s2,E3b,association,1,exact,,4.22,513
+A1_mg2_e4b,E3b_e3b007_s2,E3b,association,1,exact,,4.34,527
+A1_mg2_e4b,E3b_e3b008_s2,E3b,association,1,exact,,3.76,455
+A1_mg2_e4b,E3b_e3b009_s2,E3b,association,1,exact,,3.81,460
+A1_mg2_e4b,E3b_e3b010_s2,E3b,association,1,exact,,3.81,460
+A1_mg2_e4b,E3b_e3b011_s2,E3b,association,1,exact,,4.44,532
+A1_mg2_e4b,E3b_e3b012_s2,E3b,association,1,exact,,4.45,532
+A1_mg2_e4b,E3b_e3b013_s2,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,280.56,32768
+A1_mg2_e4b,E3b_e3b014_s2,E3b,comparison,1,exact,,10.55,1253
+A1_mg2_e4b,E3b_e3b015_s2,E3b,comparison,1,exact,,7.98,949
+A1_mg2_e4b,E3b_e3b016_s2,E3b,comparison,2,exact,,160.11,18301
+A1_mg2_e4b,E3b_e3b017_s2,E3b,comparison,1,exact,,9.46,1115
+A1_mg2_e4b,E3b_e3b018_s2,E3b,comparison,2,exact,,155.06,17704
+A1_mg2_e4b,E3b_e3b001_s3,E3b,association,1,exact,,4.21,490
+A1_mg2_e4b,E3b_e3b002_s3,E3b,association,1,exact,,4.23,490
+A1_mg2_e4b,E3b_e3b003_s3,E3b,association,1,exact,,4.03,463
+A1_mg2_e4b,E3b_e3b004_s3,E3b,association,1,exact,,5.05,580
+A1_mg2_e4b,E3b_e3b005_s3,E3b,association,1,exact,,4.48,513
+A1_mg2_e4b,E3b_e3b006_s3,E3b,association,1,exact,,4.52,513
+A1_mg2_e4b,E3b_e3b007_s3,E3b,association,1,exact,,4.07,462
+A1_mg2_e4b,E3b_e3b008_s3,E3b,association,1,exact,,4.64,527
+A1_mg2_e4b,E3b_e3b009_s3,E3b,association,1,exact,,4.03,460
+A1_mg2_e4b,E3b_e3b010_s3,E3b,association,1,exact,,4.0,460
+A1_mg2_e4b,E3b_e3b011_s3,E3b,association,1,exact,,4.56,532
+A1_mg2_e4b,E3b_e3b012_s3,E3b,association,1,exact,,4.54,530
+A1_mg2_e4b,E3b_e3b013_s3,E3b,comparison,1,exact,,11.79,1370
+A1_mg2_e4b,E3b_e3b014_s3,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,276.85,32768
+A1_mg2_e4b,E3b_e3b015_s3,E3b,comparison,1,exact,,8.14,949
+A1_mg2_e4b,E3b_e3b016_s3,E3b,comparison,2,exact,,166.72,18986
+A1_mg2_e4b,E3b_e3b017_s3,E3b,comparison,2,exact,,156.23,17799
+A1_mg2_e4b,E3b_e3b018_s3,E3b,comparison,1,exact,,8.75,1011
+A1_mg2_e4b,E3b_e3b001_s4,E3b,association,1,exact,,4.11,468
+A1_mg2_e4b,E3b_e3b002_s4,E3b,association,1,exact,,4.33,490
+A1_mg2_e4b,E3b_e3b003_s4,E3b,association,1,exact,,4.89,552
+A1_mg2_e4b,E3b_e3b004_s4,E3b,association,1,exact,,4.92,554
+A1_mg2_e4b,E3b_e3b005_s4,E3b,association,1,exact,,4.59,513
+A1_mg2_e4b,E3b_e3b006_s4,E3b,association,1,exact,,4.61,513
+A1_mg2_e4b,E3b_e3b007_s4,E3b,association,1,exact,,4.74,527
+A1_mg2_e4b,E3b_e3b008_s4,E3b,association,1,exact,,4.77,527
+A1_mg2_e4b,E3b_e3b009_s4,E3b,association,1,exact,,4.16,460
+A1_mg2_e4b,E3b_e3b010_s4,E3b,association,1,exact,,4.16,460
+A1_mg2_e4b,E3b_e3b011_s4,E3b,association,1,exact,,4.79,532
+A1_mg2_e4b,E3b_e3b012_s4,E3b,association,1,exact,,4.8,532
+A1_mg2_e4b,E3b_e3b013_s4,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,271.17,32768
+A1_mg2_e4b,E3b_e3b014_s4,E3b,comparison,2,exact,,152.97,17473
+A1_mg2_e4b,E3b_e3b015_s4,E3b,comparison,1,exact,,8.43,949
+A1_mg2_e4b,E3b_e3b016_s4,E3b,comparison,2,exact,,172.37,19862
+A1_mg2_e4b,E3b_e3b017_s4,E3b,comparison,1,exact,,9.6,1115
+A1_mg2_e4b,E3b_e3b018_s4,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,268.25,32768
+A1_mg2_e4b,E3b_e3b001_s5,E3b,association,1,exact,,3.97,463
+A1_mg2_e4b,E3b_e3b002_s5,E3b,association,1,exact,,4.19,490
+A1_mg2_e4b,E3b_e3b003_s5,E3b,association,1,exact,,5.1,590
+A1_mg2_e4b,E3b_e3b004_s5,E3b,association,1,exact,,4.8,554
+A1_mg2_e4b,E3b_e3b005_s5,E3b,association,1,exact,,4.5,513
+A1_mg2_e4b,E3b_e3b006_s5,E3b,association,1,exact,,4.5,513
+A1_mg2_e4b,E3b_e3b007_s5,E3b,association,1,exact,,4.62,527
+A1_mg2_e4b,E3b_e3b008_s5,E3b,association,1,exact,,4.09,462
+A1_mg2_e4b,E3b_e3b009_s5,E3b,association,1,exact,,4.07,460
+A1_mg2_e4b,E3b_e3b010_s5,E3b,association,1,exact,,4.08,460
+A1_mg2_e4b,E3b_e3b011_s5,E3b,association,1,exact,,4.77,532
+A1_mg2_e4b,E3b_e3b012_s5,E3b,association,1,exact,,4.78,532
+A1_mg2_e4b,E3b_e3b013_s5,E3b,comparison,2,exact,,149.52,17226
+A1_mg2_e4b,E3b_e3b014_s5,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,263.0,32768
+A1_mg2_e4b,E3b_e3b015_s5,E3b,comparison,1,exact,,8.91,979
+A1_mg2_e4b,E3b_e3b016_s5,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,260.56,32768
+A1_mg2_e4b,E3b_e3b017_s5,E3b,comparison,1,exact,,9.95,1143
+A1_mg2_e4b,E3b_e3b018_s5,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,258.75,32768
+A1_mg2_e4b,E3b_e3b001_s6,E3b,association,1,exact,,4.25,490
+A1_mg2_e4b,E3b_e3b002_s6,E3b,association,1,exact,,4.25,490
+A1_mg2_e4b,E3b_e3b003_s6,E3b,association,1,exact,,4.06,463
+A1_mg2_e4b,E3b_e3b004_s6,E3b,association,1,exact,,4.86,554
+A1_mg2_e4b,E3b_e3b005_s6,E3b,association,1,exact,,4.56,513
+A1_mg2_e4b,E3b_e3b006_s6,E3b,association,1,exact,,4.57,513
+A1_mg2_e4b,E3b_e3b007_s6,E3b,association,1,exact,,4.71,527
+A1_mg2_e4b,E3b_e3b008_s6,E3b,association,1,exact,,4.72,527
+A1_mg2_e4b,E3b_e3b009_s6,E3b,association,1,exact,,4.13,460
+A1_mg2_e4b,E3b_e3b010_s6,E3b,association,1,exact,,4.14,460
+A1_mg2_e4b,E3b_e3b011_s6,E3b,association,1,exact,,4.76,532
+A1_mg2_e4b,E3b_e3b012_s6,E3b,association,1,exact,,4.73,530
+A1_mg2_e4b,E3b_e3b013_s6,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,252.81,32768
+A1_mg2_e4b,E3b_e3b014_s6,E3b,comparison,1,exact,,10.73,1228
+A1_mg2_e4b,E3b_e3b015_s6,E3b,comparison,2,exact,,153.83,18393
+A1_mg2_e4b,E3b_e3b016_s6,E3b,comparison,2,exact,,157.49,18961
+A1_mg2_e4b,E3b_e3b017_s6,E3b,comparison,1,exact,,9.67,1115
+A1_mg2_e4b,E3b_e3b018_s6,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,250.76,32768
+A1_mg2_e4b,E3b_e3b001_s7,E3b,association,1,exact,,4.05,468
+A1_mg2_e4b,E3b_e3b002_s7,E3b,association,1,exact,,4.24,490
+A1_mg2_e4b,E3b_e3b003_s7,E3b,association,1,exact,,4.81,552
+A1_mg2_e4b,E3b_e3b004_s7,E3b,association,1,exact,,4.85,557
+A1_mg2_e4b,E3b_e3b005_s7,E3b,association,1,exact,,4.45,513
+A1_mg2_e4b,E3b_e3b006_s7,E3b,association,1,exact,,4.42,513
+A1_mg2_e4b,E3b_e3b007_s7,E3b,association,1,exact,,3.97,462
+A1_mg2_e4b,E3b_e3b008_s7,E3b,association,1,exact,,4.49,527
+A1_mg2_e4b,E3b_e3b009_s7,E3b,association,1,exact,,3.91,460
+A1_mg2_e4b,E3b_e3b010_s7,E3b,association,1,exact,,3.9,460
+A1_mg2_e4b,E3b_e3b011_s7,E3b,association,1,exact,,4.49,530
+A1_mg2_e4b,E3b_e3b012_s7,E3b,association,1,exact,,4.54,532
+A1_mg2_e4b,E3b_e3b013_s7,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,247.12,32768
+A1_mg2_e4b,E3b_e3b014_s7,E3b,comparison,2,exact,,148.92,18178
+A1_mg2_e4b,E3b_e3b015_s7,E3b,comparison,1,exact,,8.17,949
+A1_mg2_e4b,E3b_e3b016_s7,E3b,comparison,1,exact,,16.13,1849
+A1_mg2_e4b,E3b_e3b017_s7,E3b,comparison,1,exact,,9.72,1115
+A1_mg2_e4b,E3b_e3b018_s7,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,244.9,32768
+A1_mg2_e4b,E3b_e3b001_s8,E3b,association,1,exact,,4.3,490
+A1_mg2_e4b,E3b_e3b002_s8,E3b,association,1,exact,,4.31,490
+A1_mg2_e4b,E3b_e3b003_s8,E3b,association,1,exact,,4.12,463
+A1_mg2_e4b,E3b_e3b004_s8,E3b,association,1,exact,,4.89,552
+A1_mg2_e4b,E3b_e3b005_s8,E3b,association,1,exact,,4.55,513
+A1_mg2_e4b,E3b_e3b006_s8,E3b,association,1,exact,,4.48,513
+A1_mg2_e4b,E3b_e3b007_s8,E3b,association,1,exact,,4.57,527
+A1_mg2_e4b,E3b_e3b008_s8,E3b,association,1,exact,,4.55,527
+A1_mg2_e4b,E3b_e3b009_s8,E3b,association,1,exact,,3.98,460
+A1_mg2_e4b,E3b_e3b010_s8,E3b,association,1,exact,,3.98,460
+A1_mg2_e4b,E3b_e3b011_s8,E3b,association,1,exact,,4.62,532
+A1_mg2_e4b,E3b_e3b012_s8,E3b,association,1,exact,,4.62,530
+A1_mg2_e4b,E3b_e3b013_s8,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,240.85,32768
+A1_mg2_e4b,E3b_e3b014_s8,E3b,comparison,2,invalid,reply truncated at max_tokens; no JSON object found in the reply,240.2,32768
+A1_mg2_e4b,E3b_e3b015_s8,E3b,comparison,1,exact,,8.37,949
+A1_mg2_e4b,E3b_e3b016_s8,E3b,comparison,2,exact,,160.81,20743
+A1_mg2_e4b,E3b_e3b017_s8,E3b,comparison,1,exact,,10.17,1135
+A1_mg2_e4b,E3b_e3b018_s8,E3b,comparison,1,exact,,9.07,1011

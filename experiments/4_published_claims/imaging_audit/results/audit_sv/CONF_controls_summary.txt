@@ -1,0 +1,14 @@
+CONF_controls: claims in the input 12; testable 12; testable readings 12 of 12; tests 96
+  K1 amyloid higher in Dementia than CN            discovered True  log10 e     46.2 chunks 7 n 1870 d_RE +0.379 (I2 0.77)
+  K2 tau higher -> worse CDR-SB                    discovered True  log10 e     51.1 chunks 7 n 1411 d_RE +0.440 (I2 0.88)
+  K3 older -> lower hippocampal ratio              discovered True  log10 e     55.9 chunks 11 n 3822 d_RE +0.257 (I2 0.66)
+  K4 FDG lower in Dementia than CN                 discovered True  log10 e      7.0 chunks 2 n 181 d_RE +0.455 (I2 0.00)
+  K5 more APOE e4 -> higher amyloid                discovered True  log10 e     67.7 chunks 12 n 2245 d_RE +0.416 (I2 0.64)
+  K6 amyloid-positive -> higher tau                discovered True  log10 e     31.7 chunks 9 n 1343 d_RE +0.424 (I2 0.81)
+  K1 amyloid higher in Dementia than CN [FLIPPED]  discovered False log10 e    -20.0 chunks 7 n 1870 d_RE -0.379 (I2 0.77)
+  K2 tau higher -> worse CDR-SB [FLIPPED]          discovered False log10 e    -17.2 chunks 7 n 1411 d_RE -0.440 (I2 0.88)
+  K3 older -> lower hippocampal ratio [FLIPPED]    discovered False log10 e    -31.1 chunks 11 n 3822 d_RE -0.257 (I2 0.66)
+  K4 FDG lower in Dementia than CN [FLIPPED]       discovered False log10 e     -3.2 chunks 2 n 181 d_RE -0.455 (I2 0.00)
+  K5 more APOE e4 -> higher amyloid [FLIPPED]      discovered False log10 e    -28.0 chunks 12 n 2245 d_RE -0.416 (I2 0.64)
+  K6 amyloid-positive -> higher tau [FLIPPED]      discovered False log10 e    -16.5 chunks 9 n 1343 d_RE -0.424 (I2 0.81)
+  N1 stop rule (any flipped control discovered): pass

@@ -1,0 +1,21 @@
+{
+ "_doc": "Column types the compiler needs (no data values). categorical: allowed levels; binary: coded 0/1; not_usable: identifiers. Every other column of the dictionary is numeric. XD-S (NLSY79) dictionary, written 2026-11-19 from the data dictionary only.",
+ "categorical": {
+  "sex": [
+   "Female",
+   "Male"
+  ],
+  "race": [
+   "Hispanic",
+   "Black",
+   "Non-Hispanic non-Black"
+  ]
+ },
+ "binary": [
+  "negative_net_wealth_1996",
+  "ba_degree"
+ ],
+ "not_usable": [
+  "person_code"
+ ]
+}

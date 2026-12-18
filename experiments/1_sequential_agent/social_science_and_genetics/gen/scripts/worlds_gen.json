@@ -1,0 +1,566 @@
+[
+ {
+  "world": "F1a",
+  "family": "F1",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_18_57929432",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1b",
+  "family": "F1",
+  "outcome": "hdl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_19_11070872",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1c",
+  "family": "F1",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "super_population",
+    "shift": {
+     "AFR": 0.8,
+     "AMR": -0.2,
+     "EAS": -0.9,
+     "EUR": 0.5,
+     "SAS": 0.0
+    }
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1d",
+  "family": "F1",
+  "outcome": "systolic_bp",
+  "terms": [
+   {
+    "var": "super_population",
+    "shift": {
+     "AFR": 0.8,
+     "AMR": -0.2,
+     "EAS": -0.9,
+     "EUR": 0.5,
+     "SAS": 0.0
+    }
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2a",
+  "family": "F2",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_18_57929432",
+    "w": 1
+   },
+   {
+    "var": "snp_18_57959015",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2b",
+  "family": "F2",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_18_57955945",
+    "w": 1
+   },
+   {
+    "var": "snp_18_57962798",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2c",
+  "family": "F2",
+  "outcome": "hdl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_19_11075312",
+    "w": 1
+   },
+   {
+    "var": "snp_19_11088219",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2d",
+  "family": "F2",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_19_11061315",
+    "w": 1
+   },
+   {
+    "var": "snp_19_11070872",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2e",
+  "family": "F2",
+  "outcome": "systolic_bp",
+  "terms": [
+   {
+    "var": "snp_19_11058262",
+    "w": 1
+   },
+   {
+    "var": "snp_19_11084994",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t1",
+  "family": "F2",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_18_57922526",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t2",
+  "family": "F2",
+  "outcome": "systolic_bp",
+  "terms": [
+   {
+    "var": "snp_19_11047239",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3a",
+  "family": "F3",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_8_19871320",
+    "w": 1
+   },
+   {
+    "var": "EUR",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3b",
+  "family": "F3",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_8_19859120",
+    "w": 1
+   },
+   {
+    "var": "AFR",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3c",
+  "family": "F3",
+  "outcome": "systolic_bp",
+  "terms": [
+   {
+    "var": "snp_10_114636271",
+    "w": 1
+   },
+   {
+    "var": "EAS",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3d",
+  "family": "F3",
+  "outcome": "hdl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_18_57962798",
+    "w": 1
+   },
+   {
+    "var": "female",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3e",
+  "family": "F3",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_8_19874498",
+    "w": 1
+   },
+   {
+    "var": "EUR",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t1",
+  "family": "F3",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_8_19871320",
+    "w": 1,
+    "times": "EUR"
+   },
+   {
+    "var": "EUR",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t2",
+  "family": "F3",
+  "outcome": "systolic_bp",
+  "terms": [
+   {
+    "var": "snp_10_114636271",
+    "w": 1,
+    "times": "EAS"
+   },
+   {
+    "var": "EAS",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "S_LPL_19856079",
+  "family": "S",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_8_19856079",
+    "w": 1
+   }
+  ],
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "r2_by_f": {
+   "0.1": 0.001,
+   "0.25": 0.0025,
+   "0.5": 0.005,
+   "0.75": 0.0075
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "S_TCF7L2_114615903",
+  "family": "S",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_10_114615903",
+    "w": 1
+   }
+  ],
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "r2_by_f": {
+   "0.1": 0.001,
+   "0.25": 0.0025,
+   "0.5": 0.005,
+   "0.75": 0.0075
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "S_MC4R_57967107",
+  "family": "S",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_18_57967107",
+    "w": 1
+   }
+  ],
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "r2_by_f": {
+   "0.1": 0.001,
+   "0.25": 0.0025,
+   "0.5": 0.005,
+   "0.75": 0.0075
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "T_LPL_19856079",
+  "family": "T",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_8_19856079",
+    "w": 1
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "neighbour": "snp_8_19865263"
+ },
+ {
+  "world": "T_TCF7L2_114615903",
+  "family": "T",
+  "outcome": "ldl_cholesterol",
+  "terms": [
+   {
+    "var": "snp_10_114615903",
+    "w": 1
+   }
+  ],
+  "r2": 0.03,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "neighbour": "snp_10_114621993"
+ },
+ {
+  "world": "base",
+  "family": "P",
+  "outcome": "all",
+  "terms": [
+   {
+    "var": "snp_8_19865263",
+    "w": 0.5
+   },
+   {
+    "var": "snp_10_114621993",
+    "w": 0.4
+   },
+   {
+    "var": "snp_18_57944239",
+    "w": 0.4
+   },
+   {
+    "var": "super_population",
+    "shift": {
+     "AFR": 0.8,
+     "AMR": -0.2,
+     "EAS": -0.9,
+     "EUR": 0.5,
+     "SAS": 0.0
+    },
+    "w": 0.6
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+claim_id,status,category
+Lf0857_2,untypable,CTX context outside the claim sentence (modality / tracer)
+Lf1271_1,untypable,CTX context outside the claim sentence (modality / tracer)
+Lf1628_2,untypable,CTX context outside the claim sentence (modality / tracer)
+Lf1299_2,untypable,CTX context outside the claim sentence (modality / tracer)
+Lf1387_2,untypable,CTX context outside the claim sentence (modality / tracer)
+Lf1659_4,untypable,CTX context outside the claim sentence (modality / tracer)
+Lf1556_3,ok,CTX context outside the claim sentence (modality / tracer)
+Lf1556_4,ok,CTX context outside the claim sentence (modality / tracer)
+Lf1328_3,ok,CTX context outside the claim sentence (modality / tracer)
+Lf0816_3,ok,REG region set for a vague region word
+Lf1328_1,ok,REG region set for a vague region word
+Lf1387_4,ok,REG region set for a vague region word
+Lf1724_2,ok,REG region set for a vague region word
+Lf1082_1,ok,REG region set for a vague region word
+Lf0843_2,ok,ORI contrast orientation / role
+Lf1299_3,ok,ORI contrast orientation / role
+Lf1431_1,ok,ORI contrast orientation / role
+Lf1431_2,ok,ORI contrast orientation / role
+Lf1593_2,ok,ORI contrast orientation / role
+Lf1502_1,untypable,RULE codebook rule missed or over-applied
+Lf1678_1,untypable,RULE codebook rule missed or over-applied
+Lf1720_3,untypable,RULE codebook rule missed or over-applied
+Lf0996_2,untypable,RULE codebook rule missed or over-applied
+Lf1002_2,untypable,RULE codebook rule missed or over-applied
+Lf1198_2,untypable,RULE codebook rule missed or over-applied
+Lf1342_4,untypable,RULE codebook rule missed or over-applied
+Lf0809_3,untypable,RULE codebook rule missed or over-applied
+Lf1700_1,untypable,RULE codebook rule missed or over-applied
+Lf1049_2,ok,RULE codebook rule missed or over-applied
+Lf1266_4,ok,RULE codebook rule missed or over-applied
+Lf1214_1,ok,RULE codebook rule missed or over-applied
+Lf0771_2,untypable,AMB genuinely ambiguous (contested set or its sibling)
+Lf1480_2,untypable,AMB genuinely ambiguous (contested set or its sibling)
+Lf1480_3,untypable,AMB genuinely ambiguous (contested set or its sibling)
+Lf1720_1,untypable,AMB genuinely ambiguous (contested set or its sibling)
+Lf1732_1,untypable,AMB genuinely ambiguous (contested set or its sibling)

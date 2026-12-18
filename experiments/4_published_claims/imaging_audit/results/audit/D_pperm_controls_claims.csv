@@ -1,0 +1,13 @@
+claim_id,pmid,e,e_flip,n_testable,n_total,n_readings,disc,rev
+K1 amyloid higher in Dementia than CN,control,6.818986670658872e+29,7.243559329621279e-36,1,4013.0,1,True,False
+K1 amyloid higher in Dementia than CN [FLIPPED],control,7.243559329621279e-36,6.818986670658872e+29,1,4013.0,1,False,True
+K2 tau higher -> worse CDR-SB,control,1.9023395195870724e+20,3.66139154383844e-32,1,3196.0,1,True,False
+K2 tau higher -> worse CDR-SB [FLIPPED],control,4.744005432945529e-32,1.5377611013370724e+20,1,3196.0,1,False,True
+K3 older -> lower hippocampal ratio,control,1.5597775908058524e+28,8.474164476930293e-51,1,7286.0,1,True,False
+K3 older -> lower hippocampal ratio [FLIPPED],control,8.474164476930293e-51,4.127115238385044e+28,1,7286.0,1,False,True
+K4 FDG lower in Dementia than CN,control,292250792.3009846,2.588097623444747e-08,1,560.0,1,True,False
+K4 FDG lower in Dementia than CN [FLIPPED],control,2.588097623444747e-08,292250792.3009846,1,560.0,1,False,True
+K5 more APOE e4 -> higher amyloid,control,1.0355574268567798e+39,1.1032343836448597e-48,1,4948.0,1,True,False
+K5 more APOE e4 -> higher amyloid [FLIPPED],control,1.2417352247118346e-48,2.1009922220154214e+39,1,4948.0,1,False,True
+K6 amyloid-positive -> higher tau,control,3.1587916939719933e+38,3.92604116155096e-43,1,3266.0,1,True,False
+K6 amyloid-positive -> higher tau [FLIPPED],control,2.507962745559694e-44,2.8247618180191955e+38,1,3266.0,1,False,True

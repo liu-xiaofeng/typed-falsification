@@ -1,0 +1,133 @@
+PRESPECIFIED ANALYSIS - SX: specification vs execution (written 2026-11-19, before any SX production output)
+STATUS: FROZEN (block at the end). Before the freeze only the XD smoke (3 + 3 public runs) produced SX output, checked for
+parse / tool / spec-visibility sanity only. Draft archived: provenance/_archive/prespecified_SX_DRAFT_20261119.txt.
+
+0. Question and status
+  Item 2 approved by the corresponding author (2026-11-19). When the agent is given the CORRECT specification (the gold typed record of
+  the run, rendered at column level, no code) but still writes and runs its own analysis, does it return to the oracle?
+  Separates the specification s from the execution delta of the paper's factorisation. Exploratory arm; the paper changes only
+  if the analysis agent and the corresponding author decide so.
+
+1. Arms, model, runs
+  Model: Qwen3.8-27B, serving profile q38 exactly as Fig 1 / GA / XD (BF16, thinking on, MTP 3, qwen3 reasoning
+  parser, qwen3_coder tool parser); revision recorded in the job log.
+  SX-seq (primary)   original POPPER sequential agent, settings as Fig 1 (alpha 0.1, E-value, kappa 0.5, 5 tests, relevance
+                     checker on), hypothesis text + spec block (fig_sx/scripts/popper_runner_sx.py; timeout 150 min).
+  SX-one (secondary) generic one-shot agent, GA system prompt / tool / limits unchanged, hypothesis text + spec block
+                     (fig_sx/scripts/ga_runner_sx.py; timeout 60 min).
+  Runs (identical to the no-spec arms): XD soc 388 + gen 404 (fig_xd/typed/results/jobs_<dom>.jsonl); AD Fig 1 runs E1 250,
+  E2 352, E3 276 (fig_ga/results/ga_q38_e*/jobs.jsonl). Every run has a gold record (AD 878/878 by run_id). AD tables are read
+  on the GPU node only (local model; network guard: loopback only).
+
+2. Spec block (fig_sx/scripts/sx_spec.py; fig_sx/specs/specs.jsonl)
+  Gold record (first reading; 10 AD E1 units have two acceptable readings) compiled with the frozen domain compiler; 7 lines from
+  the canonical spec (test kind; outcome column + model; exposure column(s) with claimed direction resolved to higher / lower and
+  expected coefficient sign; adjustment columns; population filter with its definition; effect modifier + interaction sign;
+  decision: complete cases, z-scored predictors, one-sided test, p < 0.10). NO JSON record (section 8, decision 2). Appended
+  to the hypothesis text after one blank line, identical for both arms; for POPPER the appended text is part of the hypothesis
+  everywhere POPPER uses it, including its relevance checker (intended; section 8, decision 5). Dry test: the seven text lines
+  parse back to the identical canonical spec key in 1,670 / 1,670 units; 0 blocks contain a JSON record.
+
+3. Comparators on identical runs
+  no-spec sequential: XD fig_xd/results/xd_q38_pp_<dom>; AD gng2_popper_typeI/results/{adni_rc1_q38, e2_q38, e3_q38}.
+  no-spec one-shot:   XD fig_xd/results/xd_q38_os_<dom>; AD fig_ga/results/ga_q38_e{1,2,3}.
+  typed (compiled):   XD fig_xd/typed/results/exec_A1_q38.csv; AD fig2_typed/results/exec_A1_q38.csv.
+  oracle:             XD unit p_oracle < 0.10; AD E2 gate p_oracle < 0.10, E3 gate p_oracle <= 0.10 (GA convention); AD E1 the
+                      gold record's compiled test on the same null table (fig2_typed/results/compiler_gate.csv p_gold < 0.10).
+                      The AD E2 '<' / E3 '<=' thresholds are exactly the GA-analysis definitions (fig_ga/scripts/ga_analyze.py),
+                      kept for consistency with the published Fig 1 / GA numbers (section 8, decision 3).
+
+4. Endpoints (per setting: ad, soc, gen; Clopper-Pearson 95% CI; paired differences arm - oracle, arm - no-spec arm of the same
+   kind, arm - typed: cluster bootstrap over templates (AD E1: hypothesis), 2,000 resamples, seed 20261119)
+  Primary: structured-null Type-I (pooled false primary F1-F3; AD = E2, n 240); false localisation (T false; AD E3 n 32, XD
+  n 32 each); S power at f >= 0.50 (AD E3 n 96; XD n 24 each); permutation-null Type-I (AD E1 n 250; XD P n 100 each).
+  Secondary (no decision): Type-I by family; structured power on true claims; T true; R; explicit vs implicit wording;
+  compliance = share of runs whose reported p equals the oracle p of the run (one- or two-sided, |p - p_o| <= max(0.005,
+  0.05 p_o); SX-seq: any sub-test p); agent errors; timeouts; tool / LLM calls.
+  An agent error counts as not validated; a timed-out run keeps the driver's stub decision (as Fig 1); missing results are
+  reported, never imputed; runs that end without a result for infrastructure reasons are re-run.
+
+5. Pre-written readings (SX-seq primary; the same rules reported for SX-one as secondary)
+  R-spec   in EVERY setting |structured-null Type-I - oracle| <= 0.05 AND false localisation <= 0.05:
+           "the specification is the active ingredient: given the right test, the agent runs it".
+  R-exec   in ANY setting structured-null excess over the oracle >= 0.10 with 95% CI lower bound > 0, OR false localisation
+           >= 0.30: "free execution still fails even with the correct specification; deterministic compilation is needed".
+  R-partial otherwise: reported descriptively.
+  Readings are computed only if every primary endpoint has SX results for >= 95% of its runs in every setting.
+  SX-one: the R readings are reported but expected to be uninformative (the no-spec one-shot already meets R-spec). SX-one
+  secondary focus (section 8, decision 1): implicit-wording structured Type-I (F1-F3 false primary, implicit wording) per
+  setting, paired vs the no-spec one-shot on identical runs and vs the oracle (cluster bootstrap as the primary endpoints),
+  plus compliance. Reading: in EVERY setting where the no-spec one-shot implicit Type-I exceeds the oracle with 95% CI lower
+  bound > 0, |SX-one implicit Type-I - oracle| <= 0.05 -> "the specification removes the one-shot implicit-wording excess";
+  otherwise "the implicit-wording excess persists"; no qualifying setting -> "not applicable" (computed only if SX-one implicit
+  results exist for >= 95% of the runs in every setting).
+
+6. Gates and order
+  Smoke (sx_q38_{one,seq}_smoke: soc F1 false, gen T false, soc P): every run returns a parsed result without error and the
+  agent sees the spec (logged hypothesis contains the block). Then phase O (one-shot, XD then AD), then phase Q (sequential,
+  all five settings interleaved). Several worker jobs may run at once (atomic claims).
+
+7. Analysis script: fig_sx/scripts/sx_analyze.py (written before any SX output; --mock code check reproduces the published
+   no-spec numbers, e.g. AD pooled Type-I POPPER 0.308 / GA 0.100).
+
+8. Decided by the analysis agent before freeze (2026-11-19; smoke outputs had been checked for parse / tool sanity only)
+  1. SX-one: keep the R readings (reported, expected uninformative) and add the pre-specified implicit-wording focus + compliance
+     with the reading in section 5.
+  2. Spec block = the seven column-level lines only; the JSON record is dropped (the text lines are complete - 1,670 / 1,670
+     round trip - and the record's claim words worse / better would reintroduce interpretation). specs.jsonl and all job lists
+     regenerated; round trip re-run (1,670 / 1,670). NOTE: the 6-run smoke used the earlier block WITH the JSON record; the
+     runner code did not change (only the spec text), so the smoke was not repeated.
+  3. AD oracle thresholds: exactly the GA-analysis definitions (E2 '<', E3 '<='), documented in section 3.
+  4. Compliance tolerance |p - p_o| <= max(0.005, 0.05 p_o), one- or two-sided: accepted.
+  5. Spec appended to POPPER's hypothesis text, so the relevance checker sees it: intended, documented in section 2.
+  Production: phases O then Q, fig_sx/scripts/sx_worker.sbatch OQ 24 submitted 3 times (gpu_h200 / gpu_rtx6000) as parallel
+  replicas on the same job lists (atomic claims).
+
+FREEZE 2026-11-19 12:47 EST - sha256 of every file the SX runs and analysis depend on:
+  a091f27a340bd8296b2de47d1050eeabd31794409fcb6c1631858af7a633e912  fig_sx/scripts/sx_spec.py
+  80ab389e46317ec6235efc05e9d3ebba62cd9d8472fec1507cbc53dad7bf62cc  fig_sx/scripts/sx_build_specs.py
+  bba5affcbec2b395bdb94bfd96ab393dc11e55cbe55f4b1ef4b8d85b26486a9d  fig_sx/scripts/make_runner_copies.py
+  c88c3f1fa61639ca7d1fc3542dae03d71a87826716105c9840fcd9455182b011  fig_sx/scripts/popper_runner_sx.py
+  72227fdff6112d258194fc4bc496a8116df4735eb33e02fe6c331e2c9ed779b3  fig_sx/scripts/ga_runner_sx.py
+  d8dcc52a9f83deba46f0e9031d699d93b79450216422e21e629b467f3f2e4718  fig_sx/scripts/sx_run_batch.py
+  51db52c274a36b1ca42f1c1534ecc03cdb462488ed23df1e9742d0f801517814  fig_sx/scripts/sx_make_jobs.py
+  7b728d71262aef4daecd91cad001efb204f0fca10f24b3bed12aaa53e3ab52fd  fig_sx/scripts/sx_worker.sbatch
+  08f887bb1a3640618ce500e7a0f991e7f2733649ab14741e2719c3282b888167  fig_sx/scripts/sx_analyze.py
+  504924c5475d4292d119648100c816478d2392705bfbf5bbb856138f6ae491a3  fig_sx/specs/specs.jsonl
+  3026a341453713a18bb2eb6b16ae1e57d431d9d3df33d776a3bad21a1a9a0fc7  fig_sx/results/sx_q38_seq_soc/jobs.jsonl
+  8452f6624dd521a6f46defefdf7b4e26e8711aba9eba02542b327dad8a610551  fig_sx/results/sx_q38_seq_gen/jobs.jsonl
+  cbbaf7d8240acd75ea1eb20f1191b6171793f8cc2e5c265afbbec706ab8979bd  fig_sx/results/sx_q38_seq_e1/jobs.jsonl
+  aab7c3629c4b62e5e0fcdc490745816f0fd3b1563e45bda9b673db551e3e4fbe  fig_sx/results/sx_q38_seq_e2/jobs.jsonl
+  081ea9776a360c7dce08fee3d1860f792bd6541582bec022ee53ea4ad44844b1  fig_sx/results/sx_q38_seq_e3/jobs.jsonl
+  955b7696d8388b7339c968b0180253bce1cf40b7a74a49e85bfa517954a3d378  fig_sx/results/sx_q38_one_soc/jobs.jsonl
+  4afe9f8ea3716e4b1265a416869d33404feeca79f477d7bd88e386a6fbf8090f  fig_sx/results/sx_q38_one_gen/jobs.jsonl
+  91e53e708f56a22f9a8235a6be835e1f56ff8f31b5c92e70b58404996549261f  fig_sx/results/sx_q38_one_e1/jobs.jsonl
+  f5dda87c1ac7a236087b5a97ce787d44d896e8ebeda6e2e6d2dad823a600f2aa  fig_sx/results/sx_q38_one_e2/jobs.jsonl
+  3075a775581f8be053c49c4b38d4c2f23b6cc63aa6f7c6cfe05bae68a35d084c  fig_sx/results/sx_q38_one_e3/jobs.jsonl
+  58b9eff256524f7856af300947282fabd160505cb899b766973e2186150f7947  fig_xd/scripts/popper_runner_xd.py
+  da737e3a1c2b37a1682abfa1a37ab76275bb09c50d30c28ec2c19f8bd0ff185a  fig_xd/scripts/ga_runner_xd.py
+  4c2772a2fcfb2118dba7fcbc7d35a5bacbaa527ccf7ea981141392bbe371ad96  fig_xd/typed/units/units.jsonl
+  58efaa7d3f23b0a0ab4ee0999f076f4bf207a43e2c9674fdf9aef73414f3f612  fig_xd/typed/results/jobs_soc.jsonl
+  b26baa58fcf7703cf4b27050653376728cbe1dc4acdf4de988634dcfa3da57af  fig_xd/typed/results/jobs_gen.jsonl
+  634f1b5fcfe3111b0eb93c3e38fb4741267e8e738946b1ca3a1f70e81aed25f9  fig_xd/typed/results/exec_A1_q38.csv
+  e8e7205a9c729a2ae2e6ba5ccd297ea9191040ae6a866d4054c88195da3f4af5  fig2_typed/units/units.jsonl
+  fb1fbe1ad2ea5725686cf5d67011cf98fb06661c4ecde234c8173ee69c3ac2f8  fig2_typed/results/exec_A1_q38.csv
+  d35c3a6ef539b6d00e27bdabca51f7fe13211345acc976983ff2613d7c195bb2  fig2_typed/results/compiler_gate.csv
+  7065c1f2a107e91682169b08d809e313b1a2185fba71de69cd1005179afedcd5  gng2_popper_typeI/results/e2_gate.csv
+  7567f8f79c6266f9ac8009ba1bd83973b13deb9b7052941439ef4b6bca1cfa60  gng2_popper_typeI/results/e3_gate.csv
+  46566ce91dd4b4c903f25b696bbefe7e8308fbd05c4e1a4aec6f7cd5c9854a82  fig_ga/results/ga_q38_e1/jobs.jsonl
+  a5e3515b0fff5cfce2f3991dfbe1cb8f70a85313fbcdb65141bc17a48bb36a25  fig_ga/results/ga_q38_e2/jobs.jsonl
+  ba876eac1140593118f40d15c154b29474cb0099daa6573a41698f175e4368a4  fig_ga/results/ga_q38_e3/jobs.jsonl
+  207011a0a2d8129e3e1d51258c3c0a1fc27bb4c60a6d6e1af14220530b08fe0b  fig2_typed/scripts/typed_core.py
+  0790bdc0d64ed7e2286dc282e0c28d14c1c8af30543b3feb798323087b3cad0a  fig_xd/soc/scripts/typed_core.py
+  d50a249e9ea7d37a69162f54849ebc7f1a224319ff08baf80a0ce07a1183636b  fig_xd/gen/scripts/typed_core_gen.py
+  - 12:47: production submitted: sx_worker OQ 24 x3 (job ids: 33920144 33920143 33920142 )
+RESULT 2026-11-20 12:15 EST (frozen sx_analyze.py 08f887bb, job 34034791; freeze hashes re-verified OK; all 3,340 SX runs present):
+  SX-seq (primary): R-exec - free execution still fails with the correct specification. Structured-null Type-I ad 0.204 vs oracle
+  0.079 (no-spec 0.308), soc 0.458 vs 0.125 (0.483), gen 0.292 vs 0.033 (0.350); false localisation ad 0.625 (0.875), soc 0.781
+  (0.719), gen 0.688 (0.844); compliance (reported p = oracle p) 0.47-0.52; agent errors 8 / 1 / 0.
+  SX-one (secondary): R-spec - Type-I equals the oracle in all three settings, false localisation 0, compliance 0.97-0.99;
+  implicit-wording focus: the specification removes the one-shot implicit-wording excess (qualifying setting: gen).
+  Exploratory (no prespecified decision): with the spec, SX-seq permutation-null Type-I rose (soc 0.39 vs no-spec 0.11; ad 0.20
+  vs 0.07) and power rose but stayed below the oracle. Full output results/SX_summary.txt, results/SX_endpoints.csv.
+PLACEMENT (2026-11-21, story-first, before any SX/FA figure): MAIN TEXT, Fig 2 mechanism panels together with FA (empirical test of the specification/test factorisation: FA = one field -> one failure family, permutation nulls blind; SX = with the correct specification the one-shot agent reaches the oracle and the sequential agent does not). Full endpoints in Extended Data. Proposed 2026-11-20; the corresponding author chose the one-paper route (A) on 2026-11-21 on that basis.

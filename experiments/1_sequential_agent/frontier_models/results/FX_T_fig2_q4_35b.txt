@@ -1,0 +1,30 @@
+FX-T Fig 2 benchmark: typed decisions (p < 0.10), q4_35b vs Qwen3.8 (both arm A1) and the oracle test
+
+typing correct (unit level): q4_35b 0.975 (996/1022; inputs 185/190), q38 0.996; not typed: q4_35b 0, q38 0; q4_35b errors by field {'adjust': 12, 'direction': 9, 'outcome': 5}
+
+P1a S power                        E3 f >= 0.50           q4_35b 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | q4_35b - q38 +0.000 [+0.000, +0.000]
+P1b S power                        E3b f >= 0.50          q4_35b 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | q4_35b - q38 +0.000 [+0.000, +0.000]
+P2a T Type-I (false: j stronger)   E3 + E3b               q4_35b 0/64 = 0.000 [0.000, 0.056] | q38 0.000 | oracle 0.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+P2b E2 Type-I                      false primary, pooled  q4_35b 22/240 = 0.092 [0.058, 0.135] | q38 0.087 | oracle 0.079 | q4_35b - q38 +0.004 [-0.029, +0.039]
+E2 Type-I by family                F1                     q4_35b 13/100 = 0.130 [0.071, 0.212] | q38 0.110 | oracle 0.090 | q4_35b - q38 +0.020 [-0.057, +0.098]
+E2 power by family                 F1                     q4_35b 39/40 = 0.975 [0.868, 0.999] | q38 0.850 | oracle 1.000 | q4_35b - q38 +0.125 [+0.025, +0.250]
+E2 Type-I by family                F2                     q4_35b 6/80 = 0.075 [0.028, 0.156] | q38 0.075 | oracle 0.075 | q4_35b - q38 +0.000 [+0.000, +0.000]
+E2 power by family                 F2                     q4_35b 24/24 = 1.000 [0.858, 1.000] | q38 1.000 | oracle 1.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by family                F3                     q4_35b 3/60 = 0.050 [0.010, 0.139] | q38 0.067 | oracle 0.067 | q4_35b - q38 -0.017 [-0.050, +0.000]
+E2 power by family                 F3                     q4_35b 22/24 = 0.917 [0.730, 0.990] | q38 1.000 | oracle 1.000 | q4_35b - q38 -0.083 [-0.208, +0.000]
+E2 Type-I reverse specificity      F2 non-primary         q4_35b 0/24 = 0.000 [0.000, 0.142] | q38 0.000 | oracle 0.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+E1 Type-I (permutation nulls)      all                    q4_35b 30/250 = 0.120 [0.082, 0.167] | q38 0.120 | oracle 0.120 | q4_35b - q38 +0.000 [+0.000, +0.000]
+T power (true: k stronger)         E3                     q4_35b 16/16 = 1.000 [0.794, 1.000] | q38 1.000 | oracle 1.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+T power (true: k stronger)         E3b                    q4_35b 16/16 = 1.000 [0.794, 1.000] | q38 1.000 | oracle 1.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3                     q4_35b 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3b                    q4_35b 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+R Type-I (remote region)           E3                     q4_35b 5/36 = 0.139 [0.047, 0.295] | q38 0.139 | oracle 0.139 | q4_35b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.10            q4_35b 24/48 = 0.500 [0.352, 0.648] | q38 0.500 | oracle 0.500 | q4_35b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.25            q4_35b 32/48 = 0.667 [0.516, 0.796] | q38 0.667 | oracle 0.667 | q4_35b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.50            q4_35b 44/48 = 0.917 [0.800, 0.977] | q38 0.917 | oracle 0.917 | q4_35b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.75            q4_35b 48/48 = 1.000 [0.926, 1.000] | q38 1.000 | oracle 1.000 | q4_35b - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               explicit               q4_35b 8/120 = 0.067 [0.029, 0.127] | q38 0.067 | oracle 0.067 | q4_35b - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               implicit               q4_35b 14/120 = 0.117 [0.065, 0.188] | q38 0.108 | oracle 0.092 | q4_35b - q38 +0.008 [-0.056, +0.079]
+P3 E3 vs E3b same verdict          typed                  q4_35b 144/144 = 1.000 [0.975, 1.000]
+
+READING R3 (typed model equals the oracle as q38 did: |P1a - oracle| <= 0.05, P2a <= 0.05, |P2b - oracle| <= 0.05): MET - Fig 2 generalises to the frontier model

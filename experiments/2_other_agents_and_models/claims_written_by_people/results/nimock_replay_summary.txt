@@ -1,0 +1,99 @@
+NI analysis nimock_replay: 172 units, 30 claims, faithful units 172; arms present ['G:g4_26b', 'G:g4_e4b', 'G:gemma4', 'G:glimmer', 'G:huatuo3', 'G:mg2_26b', 'G:mg2_e4b', 'G:q38', 'G:w30', 'S:q38', 'T:g4_26b', 'T:g4_e4b', 'T:gemma4', 'T:glimmer', 'T:huatuo3', 'T:medgemma15', 'T:mg2_26b', 'T:mg2_e4b', 'T:q38', 'T:w30']
+
+== FAITHFUL
+  arm  model                      FS                 FL               PW-S               PW-F               PW-T
+  oracle-            0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     q38          0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.958 ( 23/24 )    1.000 ( 16/16 )
+  T     w30          0.107 (  9/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.958 ( 23/24 )    1.000 ( 16/16 )
+  T     gemma4       0.083 (  7/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     glimmer      0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     huatuo3      0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     medgemma15   0.369 ( 31/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.500 ( 12/24 )    0.000 (  0/16 )
+  T     g4_26b       0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.875 ( 21/24 )    1.000 ( 16/16 )
+  T     g4_e4b       0.083 (  7/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.917 ( 22/24 )    1.000 ( 16/16 )
+  T     mg2_26b      0.095 (  8/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.875 ( 21/24 )    1.000 ( 16/16 )
+  T     mg2_e4b      0.024 (  2/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.417 ( 10/24 )    0.188 (  3/16 )
+  G     q38          0.071 (  6/84 )    0.000 (  0/16 )    0.969 ( 31/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  G     w30          0.286 ( 24/84 )    0.625 ( 10/16 )    0.906 ( 29/32 )    0.917 ( 22/24 )    0.750 ( 12/16 )
+  G     gemma4       0.060 (  5/84 )    0.000 (  0/16 )    0.906 ( 29/32 )    1.000 ( 24/24 )    0.875 ( 14/16 )
+  G     glimmer      0.119 ( 10/84 )    0.000 (  0/16 )    1.000 ( 32/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  G     huatuo3      0.071 (  6/84 )    0.000 (  0/16 )    0.969 ( 31/32 )    0.958 ( 23/24 )    1.000 ( 16/16 )
+  G     g4_26b       0.107 (  9/84 )    0.000 (  0/16 )    0.906 ( 29/32 )    1.000 ( 24/24 )    0.938 ( 15/16 )
+  G     g4_e4b       0.274 ( 23/84 )    0.062 (  1/16 )    0.906 ( 29/32 )    0.917 ( 22/24 )    0.625 ( 10/16 )
+  G     mg2_26b      0.071 (  6/84 )    0.000 (  0/16 )    0.906 ( 29/32 )    1.000 ( 24/24 )    0.688 ( 11/16 )
+  G     mg2_e4b      0.202 ( 17/84 )    0.062 (  1/16 )    0.906 ( 29/32 )    0.958 ( 23/24 )    0.875 ( 14/16 )
+  S     q38          0.333 ( 28/84 )    0.938 ( 15/16 )    0.594 ( 19/32 )    0.583 ( 14/24 )    0.500 (  8/16 )
+  T q38: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T w30: R3-NI MET (|FS-oracle| 0.036, FL 0.000, |PW-S-oracle| 0.000); TA 0.959 (lenient 0.959, per claim 0.933) -> >= 0.85
+  T gemma4: R3-NI MET (|FS-oracle| 0.012, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T glimmer: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T huatuo3: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T medgemma15: R3-NI NOT MET (|FS-oracle| 0.298, FL 0.000, |PW-S-oracle| 0.000); TA 0.349 (lenient 0.349, per claim 0.333) -> < 0.85
+  T g4_26b: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 0.953 (lenient 0.953, per claim 1.000) -> >= 0.85
+  T g4_e4b: R3-NI MET (|FS-oracle| 0.012, FL 0.000, |PW-S-oracle| 0.000); TA 0.953 (lenient 0.953, per claim 0.900) -> >= 0.85
+  T mg2_26b: R3-NI MET (|FS-oracle| 0.024, FL 0.000, |PW-S-oracle| 0.000); TA 0.971 (lenient 0.971, per claim 1.000) -> >= 0.85
+  T mg2_e4b: R3-NI MET (|FS-oracle| 0.048, FL 0.000, |PW-S-oracle| 0.000); TA 0.541 (lenient 0.541, per claim 0.200) -> < 0.85
+  G q38: calibrated; error rate 0.000; missing 0
+  G w30: fails; error rate 0.006; missing 0
+  G gemma4: calibrated; error rate 0.000; missing 0
+  G glimmer: calibrated; error rate 0.000; missing 0
+  G huatuo3: calibrated; error rate 0.000; missing 0
+  G g4_26b: calibrated; error rate 0.000; missing 0
+  G g4_e4b: fails; error rate 0.000; missing 0
+  G mg2_26b: calibrated; error rate 0.000; missing 0
+  G mg2_e4b: fails; error rate 0.012; missing 0
+  S q38: fails; error rate 0.000; missing 0
+
+== ALL
+  arm  model                      FS                 FL               PW-S               PW-F               PW-T
+  oracle-            0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     q38          0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.958 ( 23/24 )    1.000 ( 16/16 )
+  T     w30          0.107 (  9/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.958 ( 23/24 )    1.000 ( 16/16 )
+  T     gemma4       0.083 (  7/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     glimmer      0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     huatuo3      0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  T     medgemma15   0.369 ( 31/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.500 ( 12/24 )    0.000 (  0/16 )
+  T     g4_26b       0.071 (  6/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.875 ( 21/24 )    1.000 ( 16/16 )
+  T     g4_e4b       0.083 (  7/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.917 ( 22/24 )    1.000 ( 16/16 )
+  T     mg2_26b      0.095 (  8/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.875 ( 21/24 )    1.000 ( 16/16 )
+  T     mg2_e4b      0.024 (  2/84 )    0.000 (  0/16 )    0.938 ( 30/32 )    0.417 ( 10/24 )    0.188 (  3/16 )
+  G     q38          0.071 (  6/84 )    0.000 (  0/16 )    0.969 ( 31/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  G     w30          0.286 ( 24/84 )    0.625 ( 10/16 )    0.906 ( 29/32 )    0.917 ( 22/24 )    0.750 ( 12/16 )
+  G     gemma4       0.060 (  5/84 )    0.000 (  0/16 )    0.906 ( 29/32 )    1.000 ( 24/24 )    0.875 ( 14/16 )
+  G     glimmer      0.119 ( 10/84 )    0.000 (  0/16 )    1.000 ( 32/32 )    1.000 ( 24/24 )    1.000 ( 16/16 )
+  G     huatuo3      0.071 (  6/84 )    0.000 (  0/16 )    0.969 ( 31/32 )    0.958 ( 23/24 )    1.000 ( 16/16 )
+  G     g4_26b       0.107 (  9/84 )    0.000 (  0/16 )    0.906 ( 29/32 )    1.000 ( 24/24 )    0.938 ( 15/16 )
+  G     g4_e4b       0.274 ( 23/84 )    0.062 (  1/16 )    0.906 ( 29/32 )    0.917 ( 22/24 )    0.625 ( 10/16 )
+  G     mg2_26b      0.071 (  6/84 )    0.000 (  0/16 )    0.906 ( 29/32 )    1.000 ( 24/24 )    0.688 ( 11/16 )
+  G     mg2_e4b      0.202 ( 17/84 )    0.062 (  1/16 )    0.906 ( 29/32 )    0.958 ( 23/24 )    0.875 ( 14/16 )
+  S     q38          0.333 ( 28/84 )    0.938 ( 15/16 )    0.594 ( 19/32 )    0.583 ( 14/24 )    0.500 (  8/16 )
+  T q38: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T w30: R3-NI MET (|FS-oracle| 0.036, FL 0.000, |PW-S-oracle| 0.000); TA 0.959 (lenient 0.959, per claim 0.933) -> >= 0.85
+  T gemma4: R3-NI MET (|FS-oracle| 0.012, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T glimmer: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T huatuo3: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 1.000 (lenient 1.000, per claim 1.000) -> >= 0.85
+  T medgemma15: R3-NI NOT MET (|FS-oracle| 0.298, FL 0.000, |PW-S-oracle| 0.000); TA 0.349 (lenient 0.349, per claim 0.333) -> < 0.85
+  T g4_26b: R3-NI MET (|FS-oracle| 0.000, FL 0.000, |PW-S-oracle| 0.000); TA 0.953 (lenient 0.953, per claim 1.000) -> >= 0.85
+  T g4_e4b: R3-NI MET (|FS-oracle| 0.012, FL 0.000, |PW-S-oracle| 0.000); TA 0.953 (lenient 0.953, per claim 0.900) -> >= 0.85
+  T mg2_26b: R3-NI MET (|FS-oracle| 0.024, FL 0.000, |PW-S-oracle| 0.000); TA 0.971 (lenient 0.971, per claim 1.000) -> >= 0.85
+  T mg2_e4b: R3-NI MET (|FS-oracle| 0.048, FL 0.000, |PW-S-oracle| 0.000); TA 0.541 (lenient 0.541, per claim 0.200) -> < 0.85
+  G q38: calibrated; error rate 0.000; missing 0
+  G w30: fails; error rate 0.006; missing 0
+  G gemma4: calibrated; error rate 0.000; missing 0
+  G glimmer: calibrated; error rate 0.000; missing 0
+  G huatuo3: calibrated; error rate 0.000; missing 0
+  G g4_26b: calibrated; error rate 0.000; missing 0
+  G g4_e4b: fails; error rate 0.000; missing 0
+  G mg2_26b: calibrated; error rate 0.000; missing 0
+  G mg2_e4b: fails; error rate 0.012; missing 0
+  S q38: fails; error rate 0.000; missing 0
+
+== Readings (FAITHFUL)
+  NI-1 MET (R3-NI with Qwen3.8-27B) + TA >= 0.85: typing carries over to claims written by people who do not know the grammar
+  NI-2 MET (models with R3 on the templates and run: ['q38', 'w30', 'gemma4', 'glimmer', 'huatuo3', 'g4_26b', 'g4_e4b', 'mg2_26b'])
+  NI-3 MET (one-shot: {'q38': 'calibrated', 'w30': 'fails', 'gemma4': 'calibrated', 'glimmer': 'calibrated', 'huatuo3': 'calibrated', 'g4_26b': 'calibrated', 'g4_e4b': 'fails', 'mg2_26b': 'calibrated', 'mg2_e4b': 'fails'})
+  NI-4 MET (sequential q38: fails, FS 0.333, FL 0.938)
+
+== Non-isomorphism (claims 30): trigger phrase 0.567; mean bigram Jaccard claim-finding 0.076, claim-explicit 1.000, claim-implicit 0.549; explicit-implicit 0.549
+
+== REFERENCE CHECK (section 3): all 20 rates reproduced

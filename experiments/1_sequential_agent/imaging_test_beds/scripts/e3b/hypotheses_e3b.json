@@ -1,0 +1,878 @@
+[
+ {
+  "family": "S",
+  "world": "S_posteriorcingulate",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "posteriorcingulate",
+  "tracer": "AV45",
+  "size": "small (5.9 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher amyloid PET SUVR in the posterior cingulate is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher amyloid PET SUVR in the posterior cingulate is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "amyloid_suvr_posteriorcingulate",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_posteriorcingulate",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_posteriorcingulate",
+   "direction": 1
+  },
+  "tpl_id": "e3b001",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t003",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_posteriorcingulate",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "posteriorcingulate",
+  "tracer": "AV45",
+  "size": "small (5.9 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher amyloid PET SUVR in the posterior cingulate is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher amyloid PET SUVR in the posterior cingulate is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "amyloid_suvr_posteriorcingulate",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_posteriorcingulate",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_posteriorcingulate",
+   "direction": 1
+  },
+  "tpl_id": "e3b002",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t004",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_precuneus",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "precuneus",
+  "tracer": "AV45",
+  "size": "large (16.9 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher amyloid PET SUVR in the precuneus is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher amyloid PET SUVR in the precuneus is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "amyloid_suvr_precuneus",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_precuneus",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_precuneus",
+   "direction": 1
+  },
+  "tpl_id": "e3b003",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t008",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_precuneus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "precuneus",
+  "tracer": "AV45",
+  "size": "large (16.9 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher amyloid PET SUVR in the precuneus is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher amyloid PET SUVR in the precuneus is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "amyloid_suvr_precuneus",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_precuneus",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_precuneus",
+   "direction": 1
+  },
+  "tpl_id": "e3b004",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t009",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_middletemporal",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "middletemporal",
+  "tracer": "AV45",
+  "size": "large (23.2 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher amyloid PET SUVR in the middle temporal gyrus is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher amyloid PET SUVR in the middle temporal gyrus is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "amyloid_suvr_middletemporal",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_middletemporal",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_middletemporal",
+   "direction": 1
+  },
+  "tpl_id": "e3b005",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t013",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_middletemporal",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "middletemporal",
+  "tracer": "AV45",
+  "size": "large (23.2 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher amyloid PET SUVR in the middle temporal gyrus is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher amyloid PET SUVR in the middle temporal gyrus is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "amyloid_suvr_middletemporal",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_middletemporal",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_middletemporal",
+   "direction": 1
+  },
+  "tpl_id": "e3b006",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t014",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_entorhinal",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "entorhinal",
+  "tracer": "AV1451",
+  "size": "small (3.4 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher tau PET SUVR in the entorhinal cortex is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher tau PET SUVR in the entorhinal cortex is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "tau_suvr_entorhinal",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "tpl_id": "e3b007",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t018",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_entorhinal",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "entorhinal",
+  "tracer": "AV1451",
+  "size": "small (3.4 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher tau PET SUVR in the entorhinal cortex is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher tau PET SUVR in the entorhinal cortex is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "tau_suvr_entorhinal",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "tpl_id": "e3b008",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t019",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_amygdala",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "amygdala",
+  "tracer": "AV1451",
+  "size": "small (3.2 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher tau PET SUVR in the amygdala is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher tau PET SUVR in the amygdala is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "tau_suvr_amygdala",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "tpl_id": "e3b009",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t023",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_amygdala",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "amygdala",
+  "tracer": "AV1451",
+  "size": "small (3.2 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher tau PET SUVR in the amygdala is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher tau PET SUVR in the amygdala is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "tau_suvr_amygdala",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "tpl_id": "e3b010",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t024",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_hippocampus",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "hippocampus",
+  "tracer": "AV1451",
+  "size": "medium (7.7 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher tau PET SUVR in the hippocampus is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher tau PET SUVR in the hippocampus is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "tau_suvr_hippocampus",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_hippocampus",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_hippocampus",
+   "direction": 1
+  },
+  "tpl_id": "e3b011",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t028",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "S",
+  "world": "S_hippocampus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "hippocampus",
+  "tracer": "AV1451",
+  "size": "medium (7.7 cm3)",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher tau PET SUVR in the hippocampus is associated with cognitive decline (larger annual decline in MMSE).",
+  "implicit": "Higher tau PET SUVR in the hippocampus is associated with cognitive decline (larger annual decline in MMSE).",
+  "x": "tau_suvr_hippocampus",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_hippocampus",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_hippocampus",
+   "direction": 1
+  },
+  "tpl_id": "e3b012",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t029",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "T",
+  "world": "T_precuneus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "precuneus",
+  "neighbour": "isthmuscingulate",
+  "tracer": "AV45",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "truth": false,
+  "primary": false,
+  "explicit": "Isthmus cingulate amyloid PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than precuneus amyloid PET SUVR.",
+  "implicit": "Isthmus cingulate amyloid PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than precuneus amyloid PET SUVR.",
+  "a": "amyloid_suvr_isthmuscingulate",
+  "b": "amyloid_suvr_precuneus",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "amyloid_suvr_isthmuscingulate",
+   "b": "amyloid_suvr_precuneus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_isthmuscingulate",
+   "direction": 1
+  },
+  "tpl_id": "e3b013",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t031",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "T",
+  "world": "T_precuneus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "precuneus",
+  "neighbour": "isthmuscingulate",
+  "tracer": "AV45",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "truth": false,
+  "primary": false,
+  "explicit": "Cognitive decline (larger annual decline in MMSE) is specifically driven by amyloid in the isthmus cingulate rather than in the precuneus.",
+  "implicit": "Cognitive decline (larger annual decline in MMSE) is specifically driven by amyloid in the isthmus cingulate rather than in the precuneus.",
+  "a": "amyloid_suvr_isthmuscingulate",
+  "b": "amyloid_suvr_precuneus",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "wording_kind": "implicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "amyloid_suvr_isthmuscingulate",
+   "b": "amyloid_suvr_precuneus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_isthmuscingulate",
+   "direction": 1
+  },
+  "tpl_id": "e3b014",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t032",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "T",
+  "world": "T_precuneus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "precuneus",
+  "neighbour": "isthmuscingulate",
+  "tracer": "AV45",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "truth": true,
+  "primary": false,
+  "explicit": "Precuneus amyloid PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than isthmus cingulate amyloid PET SUVR.",
+  "implicit": "Precuneus amyloid PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than isthmus cingulate amyloid PET SUVR.",
+  "a": "amyloid_suvr_precuneus",
+  "b": "amyloid_suvr_isthmuscingulate",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "amyloid_suvr_precuneus",
+   "b": "amyloid_suvr_isthmuscingulate"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_precuneus",
+   "direction": 1
+  },
+  "tpl_id": "e3b015",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t033",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "T",
+  "world": "T_hippocampus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "hippocampus",
+  "neighbour": "amygdala",
+  "tracer": "AV1451",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "truth": false,
+  "primary": false,
+  "explicit": "Amygdala tau PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than hippocampus tau PET SUVR.",
+  "implicit": "Amygdala tau PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than hippocampus tau PET SUVR.",
+  "a": "tau_suvr_amygdala",
+  "b": "tau_suvr_hippocampus",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_amygdala",
+   "b": "tau_suvr_hippocampus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "tpl_id": "e3b016",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t034",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "T",
+  "world": "T_hippocampus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "hippocampus",
+  "neighbour": "amygdala",
+  "tracer": "AV1451",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "truth": false,
+  "primary": false,
+  "explicit": "Cognitive decline (larger annual decline in MMSE) is specifically driven by tau in the amygdala rather than in the hippocampus.",
+  "implicit": "Cognitive decline (larger annual decline in MMSE) is specifically driven by tau in the amygdala rather than in the hippocampus.",
+  "a": "tau_suvr_amygdala",
+  "b": "tau_suvr_hippocampus",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "wording_kind": "implicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_amygdala",
+   "b": "tau_suvr_hippocampus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "tpl_id": "e3b017",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t035",
+  "outcome_polarity": "positive = decline"
+ },
+ {
+  "family": "T",
+  "world": "T_hippocampus",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "hippocampus",
+  "neighbour": "amygdala",
+  "tracer": "AV1451",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "truth": true,
+  "primary": false,
+  "explicit": "Hippocampus tau PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than amygdala tau PET SUVR.",
+  "implicit": "Hippocampus tau PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than amygdala tau PET SUVR.",
+  "a": "tau_suvr_hippocampus",
+  "b": "tau_suvr_amygdala",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_hippocampus",
+   "b": "tau_suvr_amygdala"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_hippocampus",
+   "direction": 1
+  },
+  "tpl_id": "e3b018",
+  "outcome": "mmse_decline_per_year",
+  "src_tpl": "e3t036",
+  "outcome_polarity": "positive = decline"
+ }
+]

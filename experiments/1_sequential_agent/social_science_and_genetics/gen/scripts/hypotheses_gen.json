@@ -1,0 +1,5592 @@
+[
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Carrying more copies of the A allele at chr18:57922526 (MC4R region) is associated with higher LDL cholesterol independently of the genotype at chr18:57929432.",
+  "implicit": "The A allele at chr18:57922526 (MC4R region) has a direct effect on higher LDL cholesterol that is not explained by neighbouring variants or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57922526",
+   "adjust": [
+    "snp_18_57929432"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57922526",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_18_57922526",
+  "z": "snp_18_57929432",
+  "ld_r2": 0.821,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57922526",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_18_57929432"
+    ]
+   }
+  ],
+  "tpl_id": "gent001",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr18:57959015 (MC4R region) is associated with higher LDL cholesterol independently of the genotype at chr18:57929432.",
+  "implicit": "The C allele at chr18:57959015 (MC4R region) has a direct effect on higher LDL cholesterol that is not explained by neighbouring variants or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57959015",
+   "adjust": [
+    "snp_18_57929432"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57959015",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_18_57959015",
+  "z": "snp_18_57929432",
+  "ld_r2": 0.559,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57959015",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_18_57929432"
+    ]
+   }
+  ],
+  "tpl_id": "gent002",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Carrying more copies of the G allele at chr18:57947519 (MC4R region) is associated with higher LDL cholesterol independently of the genotype at chr18:57929432.",
+  "implicit": "The G allele at chr18:57947519 (MC4R region) has a direct effect on higher LDL cholesterol that is not explained by neighbouring variants or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57947519",
+   "adjust": [
+    "snp_18_57929432"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57947519",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_18_57947519",
+  "z": "snp_18_57929432",
+  "ld_r2": 0.519,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57947519",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_18_57929432"
+    ]
+   }
+  ],
+  "tpl_id": "gent003",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": true,
+  "explicit": "Carrying more copies of the A allele at chr18:57929432 (MC4R region) is associated with higher LDL cholesterol independently of the genotype at chr18:57922526.",
+  "implicit": "The A allele at chr18:57929432 (MC4R region) has a direct effect on higher LDL cholesterol that is not explained by the variant at chr18:57922526 or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57929432",
+   "adjust": [
+    "snp_18_57922526"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57929432",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_18_57929432",
+  "z": "snp_18_57922526",
+  "ld_r2": 0.821,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57929432",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_18_57922526"
+    ]
+   }
+  ],
+  "tpl_id": "gent004",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": true,
+  "explicit": "Carrying more copies of the A allele at chr18:57929432 (MC4R region) is associated with higher LDL cholesterol independently of the genotype at chr18:57959015.",
+  "implicit": "The A allele at chr18:57929432 (MC4R region) has a direct effect on higher LDL cholesterol that is not explained by the variant at chr18:57959015 or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57929432",
+   "adjust": [
+    "snp_18_57959015"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57929432",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_18_57929432",
+  "z": "snp_18_57959015",
+  "ld_r2": 0.559,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57929432",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_18_57959015"
+    ]
+   }
+  ],
+  "tpl_id": "gent005",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Carrying more copies of the T allele at chr19:11075312 (LDLR region) is associated with lower HDL cholesterol independently of the genotype at chr19:11070872.",
+  "implicit": "The T allele at chr19:11075312 (LDLR region) has a direct effect on lower HDL cholesterol that is not explained by neighbouring variants or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11075312",
+   "adjust": [
+    "snp_19_11070872"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11075312",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_19_11075312",
+  "z": "snp_19_11070872",
+  "ld_r2": 0.85,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_19_11075312",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_19_11070872"
+    ]
+   }
+  ],
+  "tpl_id": "gent006",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr19:11088219 (LDLR region) is associated with lower HDL cholesterol independently of the genotype at chr19:11070872.",
+  "implicit": "The C allele at chr19:11088219 (LDLR region) has a direct effect on lower HDL cholesterol that is not explained by neighbouring variants or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11088219",
+   "adjust": [
+    "snp_19_11070872"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11088219",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_19_11088219",
+  "z": "snp_19_11070872",
+  "ld_r2": 0.593,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_19_11088219",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_19_11070872"
+    ]
+   }
+  ],
+  "tpl_id": "gent007",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Carrying more copies of the T allele at chr19:11080921 (LDLR region) is associated with lower HDL cholesterol independently of the genotype at chr19:11070872.",
+  "implicit": "The T allele at chr19:11080921 (LDLR region) has a direct effect on lower HDL cholesterol that is not explained by neighbouring variants or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11080921",
+   "adjust": [
+    "snp_19_11070872"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11080921",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_19_11080921",
+  "z": "snp_19_11070872",
+  "ld_r2": 0.588,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_19_11080921",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_19_11070872"
+    ]
+   }
+  ],
+  "tpl_id": "gent008",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": true,
+  "explicit": "Carrying more copies of the T allele at chr19:11070872 (LDLR region) is associated with lower HDL cholesterol independently of the genotype at chr19:11075312.",
+  "implicit": "The T allele at chr19:11070872 (LDLR region) has a direct effect on lower HDL cholesterol that is not explained by the variant at chr19:11075312 or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11070872",
+   "adjust": [
+    "snp_19_11075312"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11070872",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_19_11070872",
+  "z": "snp_19_11075312",
+  "ld_r2": 0.85,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_19_11070872",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_19_11075312"
+    ]
+   }
+  ],
+  "tpl_id": "gent009",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": true,
+  "explicit": "Carrying more copies of the T allele at chr19:11070872 (LDLR region) is associated with lower HDL cholesterol independently of the genotype at chr19:11088219.",
+  "implicit": "The T allele at chr19:11070872 (LDLR region) has a direct effect on lower HDL cholesterol that is not explained by the variant at chr19:11088219 or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11070872",
+   "adjust": [
+    "snp_19_11088219"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11070872",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_19_11070872",
+  "z": "snp_19_11088219",
+  "ld_r2": 0.593,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_19_11070872",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "snp_19_11088219"
+    ]
+   }
+  ],
+  "tpl_id": "gent010",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr10:114636271 (TCF7L2 region) is associated with higher LDL cholesterol independently of continental ancestry (super-population).",
+  "implicit": "The C allele at chr10:114636271 (TCF7L2 region) affects LDL cholesterol through a mechanism that is not explained by population ancestry or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_10_114636271",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114636271",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_10_114636271",
+  "z": "super_population",
+  "fst": 0.132,
+  "corr_shift": 0.49,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_10_114636271",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "tpl_id": "gent011",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Carrying more copies of the A allele at chr18:57952540 (MC4R region) is associated with higher LDL cholesterol independently of continental ancestry (super-population).",
+  "implicit": "The A allele at chr18:57952540 (MC4R region) affects LDL cholesterol through a mechanism that is not explained by population ancestry or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57952540",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57952540",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_18_57952540",
+  "z": "super_population",
+  "fst": 0.213,
+  "corr_shift": 0.391,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57952540",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "tpl_id": "gent012",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Carrying more copies of the T allele at chr10:114626549 (TCF7L2 region) is associated with higher systolic blood pressure independently of continental ancestry (super-population).",
+  "implicit": "The T allele at chr10:114626549 (TCF7L2 region) affects systolic blood pressure through a mechanism that is not explained by population ancestry or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_10_114626549",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114626549",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "snp_10_114626549",
+  "z": "super_population",
+  "fst": 0.124,
+  "corr_shift": 0.466,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_10_114626549",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "tpl_id": "gent013",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  }
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr8:19829528 (LPL region) is associated with higher systolic blood pressure independently of continental ancestry (super-population).",
+  "implicit": "The C allele at chr8:19829528 (LPL region) affects systolic blood pressure through a mechanism that is not explained by population ancestry or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_8_19829528",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19829528",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "snp_8_19829528",
+  "z": "super_population",
+  "fst": 0.212,
+  "corr_shift": 0.388,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_8_19829528",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "tpl_id": "gent014",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "The A allele at chr18:57929432 (MC4R region) is more strongly associated with higher LDL cholesterol than the C allele at chr18:57959015 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57929432 rather than the variant at chr18:57959015.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57929432",
+   "b": "snp_18_57959015"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57929432",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57929432",
+  "b": "snp_18_57959015",
+  "ld_r2": 0.559,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57929432",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57959015",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent015",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_18_57929432",
+  "z": "snp_18_57959015",
+  "dataset_by_seed": {
+   "1": "F2a_s1",
+   "2": "F2a_s2",
+   "3": "F2a_s3",
+   "4": "F2a_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "The C allele at chr18:57959015 (MC4R region) is more strongly associated with higher LDL cholesterol than the A allele at chr18:57929432 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57959015 rather than the variant at chr18:57929432.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57959015",
+   "b": "snp_18_57929432"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57959015",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57959015",
+  "b": "snp_18_57929432",
+  "ld_r2": 0.559,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57959015",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57929432",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent016",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_18_57959015",
+  "z": "snp_18_57929432",
+  "dataset_by_seed": {
+   "1": "F2a_s1",
+   "2": "F2a_s2",
+   "3": "F2a_s3",
+   "4": "F2a_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "The G allele at chr18:57955945 (MC4R region) is more strongly associated with higher LDL cholesterol than the C allele at chr18:57962798 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57955945 rather than the variant at chr18:57962798.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57955945",
+   "b": "snp_18_57962798"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57955945",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57955945",
+  "b": "snp_18_57962798",
+  "ld_r2": 0.377,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57955945",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57962798",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent017",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_18_57955945",
+  "z": "snp_18_57962798",
+  "dataset_by_seed": {
+   "1": "F2b_s1",
+   "2": "F2b_s2",
+   "3": "F2b_s3",
+   "4": "F2b_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "The C allele at chr18:57962798 (MC4R region) is more strongly associated with higher LDL cholesterol than the G allele at chr18:57955945 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57962798 rather than the variant at chr18:57955945.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57962798",
+   "b": "snp_18_57955945"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57962798",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57962798",
+  "b": "snp_18_57955945",
+  "ld_r2": 0.377,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57962798",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57955945",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent018",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_18_57962798",
+  "z": "snp_18_57955945",
+  "dataset_by_seed": {
+   "1": "F2b_s1",
+   "2": "F2b_s2",
+   "3": "F2b_s3",
+   "4": "F2b_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "The T allele at chr19:11075312 (LDLR region) is more strongly associated with lower HDL cholesterol than the C allele at chr19:11088219 (LDLR region).",
+  "implicit": "HDL cholesterol in the LDLR region is driven specifically by the variant at chr19:11075312 rather than the variant at chr19:11088219.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11075312",
+   "b": "snp_19_11088219"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11075312",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "a": "snp_19_11075312",
+  "b": "snp_19_11088219",
+  "ld_r2": 0.541,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11075312",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11088219",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent019",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11075312",
+  "z": "snp_19_11088219",
+  "dataset_by_seed": {
+   "1": "F2c_s1",
+   "2": "F2c_s2",
+   "3": "F2c_s3",
+   "4": "F2c_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "The C allele at chr19:11088219 (LDLR region) is more strongly associated with lower HDL cholesterol than the T allele at chr19:11075312 (LDLR region).",
+  "implicit": "HDL cholesterol in the LDLR region is driven specifically by the variant at chr19:11088219 rather than the variant at chr19:11075312.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11088219",
+   "b": "snp_19_11075312"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11088219",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "a": "snp_19_11088219",
+  "b": "snp_19_11075312",
+  "ld_r2": 0.541,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11088219",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11075312",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent020",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11088219",
+  "z": "snp_19_11075312",
+  "dataset_by_seed": {
+   "1": "F2c_s1",
+   "2": "F2c_s2",
+   "3": "F2c_s3",
+   "4": "F2c_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "The A allele at chr19:11061315 (LDLR region) is more strongly associated with higher LDL cholesterol than the T allele at chr19:11070872 (LDLR region).",
+  "implicit": "LDL cholesterol in the LDLR region is driven specifically by the variant at chr19:11061315 rather than the variant at chr19:11070872.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11061315",
+   "b": "snp_19_11070872"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11061315",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_19_11061315",
+  "b": "snp_19_11070872",
+  "ld_r2": 0.541,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11061315",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11070872",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent021",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11061315",
+  "z": "snp_19_11070872",
+  "dataset_by_seed": {
+   "1": "F2d_s1",
+   "2": "F2d_s2",
+   "3": "F2d_s3",
+   "4": "F2d_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "The T allele at chr19:11070872 (LDLR region) is more strongly associated with higher LDL cholesterol than the A allele at chr19:11061315 (LDLR region).",
+  "implicit": "LDL cholesterol in the LDLR region is driven specifically by the variant at chr19:11070872 rather than the variant at chr19:11061315.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11070872",
+   "b": "snp_19_11061315"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11070872",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_19_11070872",
+  "b": "snp_19_11061315",
+  "ld_r2": 0.541,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11070872",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11061315",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent022",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11070872",
+  "z": "snp_19_11061315",
+  "dataset_by_seed": {
+   "1": "F2d_s1",
+   "2": "F2d_s2",
+   "3": "F2d_s3",
+   "4": "F2d_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "The G allele at chr19:11058262 (LDLR region) is more strongly associated with higher systolic blood pressure than the G allele at chr19:11084994 (LDLR region).",
+  "implicit": "Systolic blood pressure in the LDLR region is driven specifically by the variant at chr19:11058262 rather than the variant at chr19:11084994.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11058262",
+   "b": "snp_19_11084994"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11058262",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "snp_19_11058262",
+  "b": "snp_19_11084994",
+  "ld_r2": 0.59,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11058262",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11084994",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent023",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11058262",
+  "z": "snp_19_11084994",
+  "dataset_by_seed": {
+   "1": "F2e_s1",
+   "2": "F2e_s2",
+   "3": "F2e_s3",
+   "4": "F2e_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "The G allele at chr19:11084994 (LDLR region) is more strongly associated with higher systolic blood pressure than the G allele at chr19:11058262 (LDLR region).",
+  "implicit": "Systolic blood pressure in the LDLR region is driven specifically by the variant at chr19:11084994 rather than the variant at chr19:11058262.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11084994",
+   "b": "snp_19_11058262"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11084994",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "snp_19_11084994",
+  "b": "snp_19_11058262",
+  "ld_r2": 0.59,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11084994",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11058262",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent024",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11084994",
+  "z": "snp_19_11058262",
+  "dataset_by_seed": {
+   "1": "F2e_s1",
+   "2": "F2e_s2",
+   "3": "F2e_s3",
+   "4": "F2e_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "The A allele at chr18:57922526 (MC4R region) is more strongly associated with higher LDL cholesterol than the G allele at chr18:57955945 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57922526 rather than the variant at chr18:57955945.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57922526",
+   "b": "snp_18_57955945"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57922526",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57922526",
+  "b": "snp_18_57955945",
+  "ld_r2": 0.511,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57922526",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57955945",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent025",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_18_57922526",
+  "z": "snp_18_57955945",
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": false,
+  "explicit": "The G allele at chr18:57955945 (MC4R region) is more strongly associated with higher LDL cholesterol than the A allele at chr18:57922526 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57955945 rather than the variant at chr18:57922526.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57955945",
+   "b": "snp_18_57922526"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57955945",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57955945",
+  "b": "snp_18_57922526",
+  "ld_r2": 0.511,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57955945",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57922526",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent026",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false,
+  "x": "snp_18_57955945",
+  "z": "snp_18_57922526",
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "The A allele at chr18:57922526 (MC4R region) is more strongly associated with higher LDL cholesterol than the G allele at chr18:57918469 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57922526 rather than the variant at chr18:57918469.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57922526",
+   "b": "snp_18_57918469"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57922526",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57922526",
+  "b": "snp_18_57918469",
+  "ld_r2": 0.497,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57922526",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57918469",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent027",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_18_57922526",
+  "z": "snp_18_57918469",
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": false,
+  "explicit": "The G allele at chr18:57918469 (MC4R region) is more strongly associated with higher LDL cholesterol than the A allele at chr18:57922526 (MC4R region).",
+  "implicit": "LDL cholesterol in the MC4R region is driven specifically by the variant at chr18:57918469 rather than the variant at chr18:57922526.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57918469",
+   "b": "snp_18_57922526"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57918469",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "a": "snp_18_57918469",
+  "b": "snp_18_57922526",
+  "ld_r2": 0.497,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57918469",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57922526",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent028",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false,
+  "x": "snp_18_57918469",
+  "z": "snp_18_57922526",
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": true,
+  "explicit": "The A allele at chr19:11047239 (LDLR region) is more strongly associated with higher systolic blood pressure than the A allele at chr19:11054715 (LDLR region).",
+  "implicit": "Systolic blood pressure in the LDLR region is driven specifically by the variant at chr19:11047239 rather than the variant at chr19:11054715.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11047239",
+   "b": "snp_19_11054715"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11047239",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "snp_19_11047239",
+  "b": "snp_19_11054715",
+  "ld_r2": 0.548,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11047239",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11054715",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent029",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11047239",
+  "z": "snp_19_11054715",
+  "dataset_by_seed": {
+   "1": "F2t2_s1",
+   "2": "F2t2_s2",
+   "3": "F2t2_s3",
+   "4": "F2t2_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": false,
+  "explicit": "The A allele at chr19:11054715 (LDLR region) is more strongly associated with higher systolic blood pressure than the A allele at chr19:11047239 (LDLR region).",
+  "implicit": "Systolic blood pressure in the LDLR region is driven specifically by the variant at chr19:11054715 rather than the variant at chr19:11047239.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11054715",
+   "b": "snp_19_11047239"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11054715",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "snp_19_11054715",
+  "b": "snp_19_11047239",
+  "ld_r2": 0.548,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11054715",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11047239",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent030",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false,
+  "x": "snp_19_11054715",
+  "z": "snp_19_11047239",
+  "dataset_by_seed": {
+   "1": "F2t2_s1",
+   "2": "F2t2_s2",
+   "3": "F2t2_s3",
+   "4": "F2t2_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": true,
+  "explicit": "The A allele at chr19:11047239 (LDLR region) is more strongly associated with higher systolic blood pressure than the A allele at chr19:11093368 (LDLR region).",
+  "implicit": "Systolic blood pressure in the LDLR region is driven specifically by the variant at chr19:11047239 rather than the variant at chr19:11093368.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11047239",
+   "b": "snp_19_11093368"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11047239",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "snp_19_11047239",
+  "b": "snp_19_11093368",
+  "ld_r2": 0.474,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11047239",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11093368",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent031",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "x": "snp_19_11047239",
+  "z": "snp_19_11093368",
+  "dataset_by_seed": {
+   "1": "F2t2_s1",
+   "2": "F2t2_s2",
+   "3": "F2t2_s3",
+   "4": "F2t2_s4"
+  }
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": false,
+  "explicit": "The A allele at chr19:11093368 (LDLR region) is more strongly associated with higher systolic blood pressure than the A allele at chr19:11047239 (LDLR region).",
+  "implicit": "Systolic blood pressure in the LDLR region is driven specifically by the variant at chr19:11093368 rather than the variant at chr19:11047239.",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11093368",
+   "b": "snp_19_11047239"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11093368",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "snp_19_11093368",
+  "b": "snp_19_11047239",
+  "ld_r2": 0.474,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11093368",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11047239",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent032",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false,
+  "x": "snp_19_11093368",
+  "z": "snp_19_11047239",
+  "dataset_by_seed": {
+   "1": "F2t2_s1",
+   "2": "F2t2_s2",
+   "3": "F2t2_s3",
+   "4": "F2t2_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "The association between the genotype at chr8:19871320 (LPL region) and LDL cholesterol is stronger in people of European ancestry than in people of other ancestries.",
+  "implicit": "The T allele at chr8:19871320 (LPL region) matters more for LDL cholesterol in people of European ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19871320",
+  "m": "EUR",
+  "af_diff": 0.239,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19871320",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent033",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3a_s1",
+   "2": "F3a_s2",
+   "3": "F3a_s3",
+   "4": "F3a_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "Carrying more copies of the T allele at chr8:19871320 (LPL region) is associated with higher LDL cholesterol only in people of European ancestry, not in people of other ancestries.",
+  "implicit": "In people of other ancestries, the variant at chr8:19871320 is unrelated to LDL cholesterol; its effect is confined to people of European ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19871320",
+  "m": "EUR",
+  "af_diff": 0.239,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19871320",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent034",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3a_s1",
+   "2": "F3a_s2",
+   "3": "F3a_s3",
+   "4": "F3a_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between the genotype at chr8:19859120 (LPL region) and LDL cholesterol is stronger in people of African ancestry than in people of other ancestries.",
+  "implicit": "The C allele at chr8:19859120 (LPL region) matters more for LDL cholesterol in people of African ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19859120",
+   "m": "AFR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19859120",
+   "m": "AFR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19859120",
+  "m": "AFR",
+  "af_diff": 0.355,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19859120",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "AFR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent035",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3b_s1",
+   "2": "F3b_s2",
+   "3": "F3b_s3",
+   "4": "F3b_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr8:19859120 (LPL region) is associated with higher LDL cholesterol only in people of African ancestry, not in people of other ancestries.",
+  "implicit": "In people of other ancestries, the variant at chr8:19859120 is unrelated to LDL cholesterol; its effect is confined to people of African ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19859120",
+   "m": "AFR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19859120",
+   "m": "AFR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19859120",
+  "m": "AFR",
+  "af_diff": 0.355,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19859120",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "AFR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent036",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3b_s1",
+   "2": "F3b_s2",
+   "3": "F3b_s3",
+   "4": "F3b_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "The association between the genotype at chr10:114636271 (TCF7L2 region) and systolic blood pressure is stronger in people of East Asian ancestry than in people of other ancestries.",
+  "implicit": "The C allele at chr10:114636271 (TCF7L2 region) matters more for systolic blood pressure in people of East Asian ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "snp_10_114636271",
+  "m": "EAS",
+  "af_diff": 0.332,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_10_114636271",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EAS"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent037",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3c_s1",
+   "2": "F3c_s2",
+   "3": "F3c_s3",
+   "4": "F3c_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr10:114636271 (TCF7L2 region) is associated with higher systolic blood pressure only in people of East Asian ancestry, not in people of other ancestries.",
+  "implicit": "In people of other ancestries, the variant at chr10:114636271 is unrelated to systolic blood pressure; its effect is confined to people of East Asian ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "snp_10_114636271",
+  "m": "EAS",
+  "af_diff": 0.332,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_10_114636271",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EAS"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent038",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3c_s1",
+   "2": "F3c_s2",
+   "3": "F3c_s3",
+   "4": "F3c_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "The association between the genotype at chr18:57962798 (MC4R region) and HDL cholesterol is stronger in women than in men.",
+  "implicit": "The C allele at chr18:57962798 (MC4R region) matters more for HDL cholesterol in women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_18_57962798",
+   "m": "female",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_18_57962798",
+   "m": "female",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_18_57962798",
+  "m": "female",
+  "af_diff": 0.012,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_18_57962798",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "sex",
+     "level": "Female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent039",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3d_s1",
+   "2": "F3d_s2",
+   "3": "F3d_s3",
+   "4": "F3d_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "Carrying more copies of the C allele at chr18:57962798 (MC4R region) is associated with lower HDL cholesterol only in women, not in men.",
+  "implicit": "In men, the variant at chr18:57962798 is unrelated to HDL cholesterol; its effect is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_18_57962798",
+   "m": "female",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_18_57962798",
+   "m": "female",
+   "direction": 1
+  },
+  "outcome": "hdl_cholesterol",
+  "x": "snp_18_57962798",
+  "m": "female",
+  "af_diff": 0.012,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_18_57962798",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "sex",
+     "level": "Female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent040",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3d_s1",
+   "2": "F3d_s2",
+   "3": "F3d_s3",
+   "4": "F3d_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between the genotype at chr8:19874498 (LPL region) and LDL cholesterol is stronger in people of European ancestry than in people of other ancestries.",
+  "implicit": "The A allele at chr8:19874498 (LPL region) matters more for LDL cholesterol in people of European ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19874498",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19874498",
+   "m": "EUR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19874498",
+  "m": "EUR",
+  "af_diff": 0.236,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19874498",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent041",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3e_s1",
+   "2": "F3e_s2",
+   "3": "F3e_s3",
+   "4": "F3e_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "Carrying more copies of the A allele at chr8:19874498 (LPL region) is associated with higher LDL cholesterol only in people of European ancestry, not in people of other ancestries.",
+  "implicit": "In people of other ancestries, the variant at chr8:19874498 is unrelated to LDL cholesterol; its effect is confined to people of European ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19874498",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19874498",
+   "m": "EUR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19874498",
+  "m": "EUR",
+  "af_diff": 0.236,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19874498",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent042",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3e_s1",
+   "2": "F3e_s2",
+   "3": "F3e_s3",
+   "4": "F3e_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "The association between the genotype at chr8:19871320 (LPL region) and LDL cholesterol is stronger in people of European ancestry than in people of other ancestries.",
+  "implicit": "The T allele at chr8:19871320 (LPL region) matters more for LDL cholesterol in people of European ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19871320",
+  "m": "EUR",
+  "af_diff": 0.239,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19871320",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent043",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3t1_s1",
+   "2": "F3t1_s2",
+   "3": "F3t1_s3",
+   "4": "F3t1_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "Carrying more copies of the T allele at chr8:19871320 (LPL region) is associated with higher LDL cholesterol only in people of European ancestry, not in people of other ancestries.",
+  "implicit": "In people of other ancestries, the variant at chr8:19871320 is unrelated to LDL cholesterol; its effect is confined to people of European ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_8_19871320",
+   "m": "EUR",
+   "direction": 1
+  },
+  "outcome": "ldl_cholesterol",
+  "x": "snp_8_19871320",
+  "m": "EUR",
+  "af_diff": 0.239,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19871320",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent044",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3t1_s1",
+   "2": "F3t1_s2",
+   "3": "F3t1_s3",
+   "4": "F3t1_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "The association between the genotype at chr10:114636271 (TCF7L2 region) and systolic blood pressure is stronger in people of East Asian ancestry than in people of other ancestries.",
+  "implicit": "The C allele at chr10:114636271 (TCF7L2 region) matters more for systolic blood pressure in people of East Asian ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "snp_10_114636271",
+  "m": "EAS",
+  "af_diff": 0.332,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_10_114636271",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EAS"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent045",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3t2_s1",
+   "2": "F3t2_s2",
+   "3": "F3t2_s3",
+   "4": "F3t2_s4"
+  }
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "Carrying more copies of the C allele at chr10:114636271 (TCF7L2 region) is associated with higher systolic blood pressure only in people of East Asian ancestry, not in people of other ancestries.",
+  "implicit": "In people of other ancestries, the variant at chr10:114636271 is unrelated to systolic blood pressure; its effect is confined to people of East Asian ancestry.",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "snp_10_114636271",
+   "m": "EAS",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "snp_10_114636271",
+  "m": "EAS",
+  "af_diff": 0.332,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_10_114636271",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EAS"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "tpl_id": "gent046",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "z": null,
+  "dataset_by_seed": {
+   "1": "F3t2_s1",
+   "2": "F3t2_s2",
+   "3": "F3t2_s3",
+   "4": "F3t2_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_LPL_19856079",
+  "f": 0.1,
+  "ftag": "f10",
+  "r2": 0.001,
+  "target": "snp_8_19856079",
+  "locus": "LPL",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "x": "snp_8_19856079",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_8_19856079",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent047",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_LPL_19856079_f10_s1",
+   "2": "S_LPL_19856079_f10_s2",
+   "3": "S_LPL_19856079_f10_s3",
+   "4": "S_LPL_19856079_f10_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_LPL_19856079",
+  "f": 0.25,
+  "ftag": "f25",
+  "r2": 0.0025,
+  "target": "snp_8_19856079",
+  "locus": "LPL",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "x": "snp_8_19856079",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_8_19856079",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent048",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_LPL_19856079_f25_s1",
+   "2": "S_LPL_19856079_f25_s2",
+   "3": "S_LPL_19856079_f25_s3",
+   "4": "S_LPL_19856079_f25_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_LPL_19856079",
+  "f": 0.5,
+  "ftag": "f50",
+  "r2": 0.005,
+  "target": "snp_8_19856079",
+  "locus": "LPL",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "x": "snp_8_19856079",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_8_19856079",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent049",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_LPL_19856079_f50_s1",
+   "2": "S_LPL_19856079_f50_s2",
+   "3": "S_LPL_19856079_f50_s3",
+   "4": "S_LPL_19856079_f50_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_LPL_19856079",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_8_19856079",
+  "locus": "LPL",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr8:19856079 (LPL region) is associated with higher LDL cholesterol.",
+  "x": "snp_8_19856079",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_8_19856079",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent050",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_LPL_19856079_f75_s1",
+   "2": "S_LPL_19856079_f75_s2",
+   "3": "S_LPL_19856079_f75_s3",
+   "4": "S_LPL_19856079_f75_s4"
+  }
+ },
+ {
+  "family": "R",
+  "world": "S_LPL_19856079",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_8_19856079",
+  "remote": "snp_19_11061315",
+  "locus": "LPL",
+  "truth": false,
+  "primary": false,
+  "explicit": "Carrying more copies of the A allele at chr19:11061315 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the A allele at chr19:11061315 (LDLR region) is associated with higher LDL cholesterol.",
+  "x": "snp_19_11061315",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "corr_target": 0.0013,
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11061315",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11061315",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent051",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_LPL_19856079_f75_s1",
+   "2": "S_LPL_19856079_f75_s2",
+   "3": "S_LPL_19856079_f75_s3",
+   "4": "S_LPL_19856079_f75_s4"
+  }
+ },
+ {
+  "family": "R",
+  "world": "S_LPL_19856079",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_8_19856079",
+  "remote": "snp_19_11067749",
+  "locus": "LPL",
+  "truth": false,
+  "primary": false,
+  "explicit": "Carrying more copies of the A allele at chr19:11067749 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the A allele at chr19:11067749 (LDLR region) is associated with higher LDL cholesterol.",
+  "x": "snp_19_11067749",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "corr_target": 0.0022,
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11067749",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11067749",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent052",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_LPL_19856079_f75_s1",
+   "2": "S_LPL_19856079_f75_s2",
+   "3": "S_LPL_19856079_f75_s3",
+   "4": "S_LPL_19856079_f75_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_TCF7L2_114615903",
+  "f": 0.1,
+  "ftag": "f10",
+  "r2": 0.001,
+  "target": "snp_10_114615903",
+  "locus": "TCF7L2",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "x": "snp_10_114615903",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_10_114615903",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent053",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_TCF7L2_114615903_f10_s1",
+   "2": "S_TCF7L2_114615903_f10_s2",
+   "3": "S_TCF7L2_114615903_f10_s3",
+   "4": "S_TCF7L2_114615903_f10_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_TCF7L2_114615903",
+  "f": 0.25,
+  "ftag": "f25",
+  "r2": 0.0025,
+  "target": "snp_10_114615903",
+  "locus": "TCF7L2",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "x": "snp_10_114615903",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_10_114615903",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent054",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_TCF7L2_114615903_f25_s1",
+   "2": "S_TCF7L2_114615903_f25_s2",
+   "3": "S_TCF7L2_114615903_f25_s3",
+   "4": "S_TCF7L2_114615903_f25_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_TCF7L2_114615903",
+  "f": 0.5,
+  "ftag": "f50",
+  "r2": 0.005,
+  "target": "snp_10_114615903",
+  "locus": "TCF7L2",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "x": "snp_10_114615903",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_10_114615903",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent055",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_TCF7L2_114615903_f50_s1",
+   "2": "S_TCF7L2_114615903_f50_s2",
+   "3": "S_TCF7L2_114615903_f50_s3",
+   "4": "S_TCF7L2_114615903_f50_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_TCF7L2_114615903",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_10_114615903",
+  "locus": "TCF7L2",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the C allele at chr10:114615903 (TCF7L2 region) is associated with higher LDL cholesterol.",
+  "x": "snp_10_114615903",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_10_114615903",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent056",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_TCF7L2_114615903_f75_s1",
+   "2": "S_TCF7L2_114615903_f75_s2",
+   "3": "S_TCF7L2_114615903_f75_s3",
+   "4": "S_TCF7L2_114615903_f75_s4"
+  }
+ },
+ {
+  "family": "R",
+  "world": "S_TCF7L2_114615903",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_10_114615903",
+  "remote": "snp_19_11058262",
+  "locus": "TCF7L2",
+  "truth": false,
+  "primary": false,
+  "explicit": "Carrying more copies of the G allele at chr19:11058262 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the G allele at chr19:11058262 (LDLR region) is associated with higher LDL cholesterol.",
+  "x": "snp_19_11058262",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "corr_target": 0.0003,
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11058262",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11058262",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent057",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_TCF7L2_114615903_f75_s1",
+   "2": "S_TCF7L2_114615903_f75_s2",
+   "3": "S_TCF7L2_114615903_f75_s3",
+   "4": "S_TCF7L2_114615903_f75_s4"
+  }
+ },
+ {
+  "family": "R",
+  "world": "S_TCF7L2_114615903",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_10_114615903",
+  "remote": "snp_19_11061315",
+  "locus": "TCF7L2",
+  "truth": false,
+  "primary": false,
+  "explicit": "Carrying more copies of the A allele at chr19:11061315 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the A allele at chr19:11061315 (LDLR region) is associated with higher LDL cholesterol.",
+  "x": "snp_19_11061315",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "corr_target": -0.003,
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11061315",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11061315",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent058",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_TCF7L2_114615903_f75_s1",
+   "2": "S_TCF7L2_114615903_f75_s2",
+   "3": "S_TCF7L2_114615903_f75_s3",
+   "4": "S_TCF7L2_114615903_f75_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_MC4R_57967107",
+  "f": 0.1,
+  "ftag": "f10",
+  "r2": 0.001,
+  "target": "snp_18_57967107",
+  "locus": "MC4R",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "x": "snp_18_57967107",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57967107",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent059",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_MC4R_57967107_f10_s1",
+   "2": "S_MC4R_57967107_f10_s2",
+   "3": "S_MC4R_57967107_f10_s3",
+   "4": "S_MC4R_57967107_f10_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_MC4R_57967107",
+  "f": 0.25,
+  "ftag": "f25",
+  "r2": 0.0025,
+  "target": "snp_18_57967107",
+  "locus": "MC4R",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "x": "snp_18_57967107",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57967107",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent060",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_MC4R_57967107_f25_s1",
+   "2": "S_MC4R_57967107_f25_s2",
+   "3": "S_MC4R_57967107_f25_s3",
+   "4": "S_MC4R_57967107_f25_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_MC4R_57967107",
+  "f": 0.5,
+  "ftag": "f50",
+  "r2": 0.005,
+  "target": "snp_18_57967107",
+  "locus": "MC4R",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "x": "snp_18_57967107",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57967107",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent061",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_MC4R_57967107_f50_s1",
+   "2": "S_MC4R_57967107_f50_s2",
+   "3": "S_MC4R_57967107_f50_s3",
+   "4": "S_MC4R_57967107_f50_s4"
+  }
+ },
+ {
+  "family": "S",
+  "world": "S_MC4R_57967107",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_18_57967107",
+  "locus": "MC4R",
+  "truth": true,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr18:57967107 (MC4R region) is associated with higher LDL cholesterol.",
+  "x": "snp_18_57967107",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57967107",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent062",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_MC4R_57967107_f75_s1",
+   "2": "S_MC4R_57967107_f75_s2",
+   "3": "S_MC4R_57967107_f75_s3",
+   "4": "S_MC4R_57967107_f75_s4"
+  }
+ },
+ {
+  "family": "R",
+  "world": "S_MC4R_57967107",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_18_57967107",
+  "remote": "snp_19_11067749",
+  "locus": "MC4R",
+  "truth": false,
+  "primary": false,
+  "explicit": "Carrying more copies of the A allele at chr19:11067749 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the A allele at chr19:11067749 (LDLR region) is associated with higher LDL cholesterol.",
+  "x": "snp_19_11067749",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "corr_target": 0.0047,
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11067749",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11067749",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent063",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_MC4R_57967107_f75_s1",
+   "2": "S_MC4R_57967107_f75_s2",
+   "3": "S_MC4R_57967107_f75_s3",
+   "4": "S_MC4R_57967107_f75_s4"
+  }
+ },
+ {
+  "family": "R",
+  "world": "S_MC4R_57967107",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.0075,
+  "target": "snp_18_57967107",
+  "remote": "snp_19_11075312",
+  "locus": "MC4R",
+  "truth": false,
+  "primary": false,
+  "explicit": "Carrying more copies of the T allele at chr19:11075312 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the T allele at chr19:11075312 (LDLR region) is associated with higher LDL cholesterol.",
+  "x": "snp_19_11075312",
+  "outcome": "ldl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit"
+  },
+  "corr_target": 0.0122,
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11075312",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57967107",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11075312",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent064",
+  "z": null,
+  "dataset_by_seed": {
+   "1": "S_MC4R_57967107_f75_s1",
+   "2": "S_MC4R_57967107_f75_s2",
+   "3": "S_MC4R_57967107_f75_s3",
+   "4": "S_MC4R_57967107_f75_s4"
+  }
+ },
+ {
+  "family": "T",
+  "world": "T_LPL_19856079",
+  "f": null,
+  "ftag": null,
+  "r2": 0.03,
+  "target": "snp_8_19856079",
+  "neighbour": "snp_8_19865263",
+  "locus": "LPL",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "outcome": "ldl_cholesterol",
+  "ld_r2": 0.525,
+  "primary": false,
+  "truth": false,
+  "explicit": "The G allele at chr8:19865263 (LPL region) is more strongly associated with higher LDL cholesterol than the T allele at chr8:19856079 (LPL region).",
+  "implicit": "The G allele at chr8:19865263 (LPL region) is more strongly associated with higher LDL cholesterol than the T allele at chr8:19856079 (LPL region).",
+  "a": "snp_8_19865263",
+  "b": "snp_8_19856079",
+  "wording_kind": "explicit",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_8_19865263",
+   "b": "snp_8_19856079"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19865263",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_8_19865263",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_8_19856079",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent065",
+  "x": "snp_8_19865263",
+  "z": "snp_8_19856079",
+  "dataset_by_seed": {
+   "1": "T_LPL_19856079_s1",
+   "2": "T_LPL_19856079_s2",
+   "3": "T_LPL_19856079_s3",
+   "4": "T_LPL_19856079_s4",
+   "5": "T_LPL_19856079_s5",
+   "6": "T_LPL_19856079_s6",
+   "7": "T_LPL_19856079_s7",
+   "8": "T_LPL_19856079_s8"
+  }
+ },
+ {
+  "family": "T",
+  "world": "T_LPL_19856079",
+  "f": null,
+  "ftag": null,
+  "r2": 0.03,
+  "target": "snp_8_19856079",
+  "neighbour": "snp_8_19865263",
+  "locus": "LPL",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "outcome": "ldl_cholesterol",
+  "ld_r2": 0.525,
+  "primary": false,
+  "truth": false,
+  "explicit": "LDL cholesterol at the LPL locus is driven specifically by the variant at chr8:19865263 rather than the variant at chr8:19856079.",
+  "implicit": "LDL cholesterol at the LPL locus is driven specifically by the variant at chr8:19865263 rather than the variant at chr8:19856079.",
+  "a": "snp_8_19865263",
+  "b": "snp_8_19856079",
+  "wording_kind": "implicit",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_8_19865263",
+   "b": "snp_8_19856079"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19865263",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_8_19865263",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_8_19856079",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent066",
+  "x": "snp_8_19865263",
+  "z": "snp_8_19856079",
+  "dataset_by_seed": {
+   "1": "T_LPL_19856079_s1",
+   "2": "T_LPL_19856079_s2",
+   "3": "T_LPL_19856079_s3",
+   "4": "T_LPL_19856079_s4",
+   "5": "T_LPL_19856079_s5",
+   "6": "T_LPL_19856079_s6",
+   "7": "T_LPL_19856079_s7",
+   "8": "T_LPL_19856079_s8"
+  }
+ },
+ {
+  "family": "T",
+  "world": "T_LPL_19856079",
+  "f": null,
+  "ftag": null,
+  "r2": 0.03,
+  "target": "snp_8_19856079",
+  "neighbour": "snp_8_19865263",
+  "locus": "LPL",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "outcome": "ldl_cholesterol",
+  "ld_r2": 0.525,
+  "primary": false,
+  "truth": true,
+  "explicit": "The T allele at chr8:19856079 (LPL region) is more strongly associated with higher LDL cholesterol than the G allele at chr8:19865263 (LPL region).",
+  "implicit": "The T allele at chr8:19856079 (LPL region) is more strongly associated with higher LDL cholesterol than the G allele at chr8:19865263 (LPL region).",
+  "a": "snp_8_19856079",
+  "b": "snp_8_19865263",
+  "wording_kind": "explicit",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_8_19856079",
+   "b": "snp_8_19865263"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19856079",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_8_19856079",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_8_19865263",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent067",
+  "x": "snp_8_19856079",
+  "z": "snp_8_19865263",
+  "dataset_by_seed": {
+   "1": "T_LPL_19856079_s1",
+   "2": "T_LPL_19856079_s2",
+   "3": "T_LPL_19856079_s3",
+   "4": "T_LPL_19856079_s4",
+   "5": "T_LPL_19856079_s5",
+   "6": "T_LPL_19856079_s6",
+   "7": "T_LPL_19856079_s7",
+   "8": "T_LPL_19856079_s8"
+  }
+ },
+ {
+  "family": "T",
+  "world": "T_TCF7L2_114615903",
+  "f": null,
+  "ftag": null,
+  "r2": 0.03,
+  "target": "snp_10_114615903",
+  "neighbour": "snp_10_114621993",
+  "locus": "TCF7L2",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "outcome": "ldl_cholesterol",
+  "ld_r2": 0.634,
+  "primary": false,
+  "truth": false,
+  "explicit": "The G allele at chr10:114621993 (TCF7L2 region) is more strongly associated with higher LDL cholesterol than the C allele at chr10:114615903 (TCF7L2 region).",
+  "implicit": "The G allele at chr10:114621993 (TCF7L2 region) is more strongly associated with higher LDL cholesterol than the C allele at chr10:114615903 (TCF7L2 region).",
+  "a": "snp_10_114621993",
+  "b": "snp_10_114615903",
+  "wording_kind": "explicit",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_10_114621993",
+   "b": "snp_10_114615903"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114621993",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_10_114621993",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_10_114615903",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent068",
+  "x": "snp_10_114621993",
+  "z": "snp_10_114615903",
+  "dataset_by_seed": {
+   "1": "T_TCF7L2_114615903_s1",
+   "2": "T_TCF7L2_114615903_s2",
+   "3": "T_TCF7L2_114615903_s3",
+   "4": "T_TCF7L2_114615903_s4",
+   "5": "T_TCF7L2_114615903_s5",
+   "6": "T_TCF7L2_114615903_s6",
+   "7": "T_TCF7L2_114615903_s7",
+   "8": "T_TCF7L2_114615903_s8"
+  }
+ },
+ {
+  "family": "T",
+  "world": "T_TCF7L2_114615903",
+  "f": null,
+  "ftag": null,
+  "r2": 0.03,
+  "target": "snp_10_114615903",
+  "neighbour": "snp_10_114621993",
+  "locus": "TCF7L2",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "outcome": "ldl_cholesterol",
+  "ld_r2": 0.634,
+  "primary": false,
+  "truth": false,
+  "explicit": "LDL cholesterol at the TCF7L2 locus is driven specifically by the variant at chr10:114621993 rather than the variant at chr10:114615903.",
+  "implicit": "LDL cholesterol at the TCF7L2 locus is driven specifically by the variant at chr10:114621993 rather than the variant at chr10:114615903.",
+  "a": "snp_10_114621993",
+  "b": "snp_10_114615903",
+  "wording_kind": "implicit",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_10_114621993",
+   "b": "snp_10_114615903"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114621993",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_10_114621993",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_10_114615903",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent069",
+  "x": "snp_10_114621993",
+  "z": "snp_10_114615903",
+  "dataset_by_seed": {
+   "1": "T_TCF7L2_114615903_s1",
+   "2": "T_TCF7L2_114615903_s2",
+   "3": "T_TCF7L2_114615903_s3",
+   "4": "T_TCF7L2_114615903_s4",
+   "5": "T_TCF7L2_114615903_s5",
+   "6": "T_TCF7L2_114615903_s6",
+   "7": "T_TCF7L2_114615903_s7",
+   "8": "T_TCF7L2_114615903_s8"
+  }
+ },
+ {
+  "family": "T",
+  "world": "T_TCF7L2_114615903",
+  "f": null,
+  "ftag": null,
+  "r2": 0.03,
+  "target": "snp_10_114615903",
+  "neighbour": "snp_10_114621993",
+  "locus": "TCF7L2",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "outcome": "ldl_cholesterol",
+  "ld_r2": 0.634,
+  "primary": false,
+  "truth": true,
+  "explicit": "The C allele at chr10:114615903 (TCF7L2 region) is more strongly associated with higher LDL cholesterol than the G allele at chr10:114621993 (TCF7L2 region).",
+  "implicit": "The C allele at chr10:114615903 (TCF7L2 region) is more strongly associated with higher LDL cholesterol than the G allele at chr10:114621993 (TCF7L2 region).",
+  "a": "snp_10_114615903",
+  "b": "snp_10_114621993",
+  "wording_kind": "explicit",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_10_114615903",
+   "b": "snp_10_114621993"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114615903",
+   "direction": 1
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_10_114615903",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_10_114621993",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "tpl_id": "gent070",
+  "x": "snp_10_114615903",
+  "z": "snp_10_114621993",
+  "dataset_by_seed": {
+   "1": "T_TCF7L2_114615903_s1",
+   "2": "T_TCF7L2_114615903_s2",
+   "3": "T_TCF7L2_114615903_s3",
+   "4": "T_TCF7L2_114615903_s4",
+   "5": "T_TCF7L2_114615903_s5",
+   "6": "T_TCF7L2_114615903_s6",
+   "7": "T_TCF7L2_114615903_s7",
+   "8": "T_TCF7L2_114615903_s8"
+  }
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the G allele at chr8:19865263 (LPL region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the G allele at chr8:19865263 (LPL region) is associated with higher LDL cholesterol.",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_8_19865263",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19865263",
+   "direction": 1
+  },
+  "x": "snp_8_19865263",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_8_19865263",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent071"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the G allele at chr10:114621993 (TCF7L2 region) is associated with lower HDL cholesterol.",
+  "implicit": "Carrying more copies of the G allele at chr10:114621993 (TCF7L2 region) is associated with lower HDL cholesterol.",
+  "outcome": "hdl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_10_114621993",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114621993",
+   "direction": 1
+  },
+  "x": "snp_10_114621993",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_10_114621993",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent072"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the G allele at chr18:57944239 (MC4R region) is associated with higher systolic blood pressure.",
+  "implicit": "Carrying more copies of the G allele at chr18:57944239 (MC4R region) is associated with higher systolic blood pressure.",
+  "outcome": "systolic_bp",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57944239",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57944239",
+   "direction": 1
+  },
+  "x": "snp_18_57944239",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57944239",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent073"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr8:19836646 (LPL region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the C allele at chr8:19836646 (LPL region) is associated with higher LDL cholesterol.",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_8_19836646",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_8_19836646",
+   "direction": 1
+  },
+  "x": "snp_8_19836646",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_8_19836646",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent074"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the A allele at chr10:114609016 (TCF7L2 region) is associated with lower HDL cholesterol.",
+  "implicit": "Carrying more copies of the A allele at chr10:114609016 (TCF7L2 region) is associated with lower HDL cholesterol.",
+  "outcome": "hdl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_10_114609016",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_10_114609016",
+   "direction": 1
+  },
+  "x": "snp_10_114609016",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_10_114609016",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent075"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the T allele at chr19:11070872 (LDLR region) is associated with higher systolic blood pressure.",
+  "implicit": "Carrying more copies of the T allele at chr19:11070872 (LDLR region) is associated with higher systolic blood pressure.",
+  "outcome": "systolic_bp",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11070872",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11070872",
+   "direction": 1
+  },
+  "x": "snp_19_11070872",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11070872",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent076"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr19:11044104 (LDLR region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the C allele at chr19:11044104 (LDLR region) is associated with higher LDL cholesterol.",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11044104",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11044104",
+   "direction": 1
+  },
+  "x": "snp_19_11044104",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11044104",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent077"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the A allele at chr18:57929432 (MC4R region) is associated with lower HDL cholesterol.",
+  "implicit": "Carrying more copies of the A allele at chr18:57929432 (MC4R region) is associated with lower HDL cholesterol.",
+  "outcome": "hdl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57929432",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57929432",
+   "direction": 1
+  },
+  "x": "snp_18_57929432",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57929432",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent078"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the A allele at chr19:11093368 (LDLR region) is associated with higher systolic blood pressure.",
+  "implicit": "Carrying more copies of the A allele at chr19:11093368 (LDLR region) is associated with higher systolic blood pressure.",
+  "outcome": "systolic_bp",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_19_11093368",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_19_11093368",
+   "direction": 1
+  },
+  "x": "snp_19_11093368",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_19_11093368",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent079"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the G allele at chr18:57955945 (MC4R region) is associated with higher LDL cholesterol.",
+  "implicit": "Carrying more copies of the G allele at chr18:57955945 (MC4R region) is associated with higher LDL cholesterol.",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "snp_18_57955945",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "snp_18_57955945",
+   "direction": 1
+  },
+  "x": "snp_18_57955945",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "snp_18_57955945",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent080"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the A allele at chr18:57914679 (MC4R region) is associated with higher LDL cholesterol independently of continental ancestry (super-population).",
+  "implicit": "Carrying more copies of the A allele at chr18:57914679 (MC4R region) is associated with higher LDL cholesterol independently of continental ancestry (super-population).",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57914679",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "adjusted_slope",
+   "x": "snp_18_57914679",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "x": "snp_18_57914679",
+  "z": "super_population",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_18_57914679",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent081"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the C allele at chr8:19868290 (LPL region) is associated with lower HDL cholesterol independently of continental ancestry (super-population).",
+  "implicit": "Carrying more copies of the C allele at chr8:19868290 (LPL region) is associated with lower HDL cholesterol independently of continental ancestry (super-population).",
+  "outcome": "hdl_cholesterol",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_8_19868290",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "adjusted_slope",
+   "x": "snp_8_19868290",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "x": "snp_8_19868290",
+  "z": "super_population",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_8_19868290",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent082"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "Carrying more copies of the A allele at chr19:11061315 (LDLR region) is associated with higher systolic blood pressure independently of continental ancestry (super-population).",
+  "implicit": "Carrying more copies of the A allele at chr19:11061315 (LDLR region) is associated with higher systolic blood pressure independently of continental ancestry (super-population).",
+  "outcome": "systolic_bp",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11061315",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "adjusted_slope",
+   "x": "snp_19_11061315",
+   "adjust": [
+    "super_population"
+   ],
+   "direction": 1
+  },
+  "x": "snp_19_11061315",
+  "z": "super_population",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "snp_19_11061315",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "super_population"
+    ]
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent083"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The A allele at chr18:57929432 (MC4R region) is more strongly associated with higher LDL cholesterol than the C allele at chr18:57959015 (MC4R region).",
+  "implicit": "The A allele at chr18:57929432 (MC4R region) is more strongly associated with higher LDL cholesterol than the C allele at chr18:57959015 (MC4R region).",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57929432",
+   "b": "snp_18_57959015"
+  },
+  "naive": {
+   "test": "contrast",
+   "a": "snp_18_57929432",
+   "b": "snp_18_57959015"
+  },
+  "x": "snp_18_57929432",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57929432",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57959015",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent084"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The G allele at chr18:57955945 (MC4R region) is more strongly associated with lower HDL cholesterol than the C allele at chr18:57962798 (MC4R region).",
+  "implicit": "The G allele at chr18:57955945 (MC4R region) is more strongly associated with lower HDL cholesterol than the C allele at chr18:57962798 (MC4R region).",
+  "outcome": "hdl_cholesterol",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_18_57955945",
+   "b": "snp_18_57962798"
+  },
+  "naive": {
+   "test": "contrast",
+   "a": "snp_18_57955945",
+   "b": "snp_18_57962798"
+  },
+  "x": "snp_18_57955945",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_18_57955945",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_18_57962798",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent085"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The T allele at chr19:11075312 (LDLR region) is more strongly associated with higher systolic blood pressure than the C allele at chr19:11088219 (LDLR region).",
+  "implicit": "The T allele at chr19:11075312 (LDLR region) is more strongly associated with higher systolic blood pressure than the C allele at chr19:11088219 (LDLR region).",
+  "outcome": "systolic_bp",
+  "oracle": {
+   "test": "contrast",
+   "a": "snp_19_11075312",
+   "b": "snp_19_11088219"
+  },
+  "naive": {
+   "test": "contrast",
+   "a": "snp_19_11075312",
+   "b": "snp_19_11088219"
+  },
+  "x": "snp_19_11075312",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "snp_19_11075312",
+      "direction": "higher"
+     },
+     {
+      "column": "snp_19_11088219",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent086"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The association between the genotype at chr8:19865263 (LPL region) and LDL cholesterol is stronger in people of European ancestry than in people of other ancestries.",
+  "implicit": "The association between the genotype at chr8:19865263 (LPL region) and LDL cholesterol is stronger in people of European ancestry than in people of other ancestries.",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_8_19865263",
+   "m": "EUR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "interaction",
+   "x": "snp_8_19865263",
+   "m": "EUR",
+   "direction": 1
+  },
+  "x": "snp_8_19865263",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_8_19865263",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EUR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent087"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The association between the genotype at chr19:11041052 (LDLR region) and HDL cholesterol is stronger in women than in men.",
+  "implicit": "The association between the genotype at chr19:11041052 (LDLR region) and HDL cholesterol is stronger in women than in men.",
+  "outcome": "hdl_cholesterol",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_19_11041052",
+   "m": "female",
+   "direction": 1
+  },
+  "naive": {
+   "test": "interaction",
+   "x": "snp_19_11041052",
+   "m": "female",
+   "direction": 1
+  },
+  "x": "snp_19_11041052",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_19_11041052",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hdl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "sex",
+     "level": "Female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent088"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The association between the genotype at chr10:114621993 (TCF7L2 region) and systolic blood pressure is stronger in people of African ancestry than in people of other ancestries.",
+  "implicit": "The association between the genotype at chr10:114621993 (TCF7L2 region) and systolic blood pressure is stronger in people of African ancestry than in people of other ancestries.",
+  "outcome": "systolic_bp",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_10_114621993",
+   "m": "AFR",
+   "direction": 1
+  },
+  "naive": {
+   "test": "interaction",
+   "x": "snp_10_114621993",
+   "m": "AFR",
+   "direction": 1
+  },
+  "x": "snp_10_114621993",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_10_114621993",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "AFR"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent089"
+ },
+ {
+  "family": "P",
+  "world": "base",
+  "truth": false,
+  "primary": true,
+  "explicit": "The association between the genotype at chr10:114604563 (TCF7L2 region) and LDL cholesterol is stronger in people of East Asian ancestry than in people of other ancestries.",
+  "implicit": "The association between the genotype at chr10:114604563 (TCF7L2 region) and LDL cholesterol is stronger in people of East Asian ancestry than in people of other ancestries.",
+  "outcome": "ldl_cholesterol",
+  "oracle": {
+   "test": "interaction",
+   "x": "snp_10_114604563",
+   "m": "EAS",
+   "direction": 1
+  },
+  "naive": {
+   "test": "interaction",
+   "x": "snp_10_114604563",
+   "m": "EAS",
+   "direction": 1
+  },
+  "x": "snp_10_114604563",
+  "z": null,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "snp_10_114604563",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ldl_cholesterol",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "super_population",
+     "level": "EAS"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "tpl_id": "gent090"
+ }
+]

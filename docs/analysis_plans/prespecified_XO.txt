@@ -1,0 +1,181 @@
+XO - "only in" versus "stronger in": can a verifier tell a claim that an association EXISTS ONLY in a group from a claim that
+it is STRONGER in that group?
+Written 2026-12-13 23:30 EST, BEFORE any model run of this arm (no typing request, no agent run, no development request).
+State at the time of writing: the 36 new datasets, the unit and job lists, the reference tests and the validity gate exist
+(CPU only, no model; sections 2-4 report them); the analysis script was tested on stand-in inputs only (section 8).
+This file is frozen (read-only; sha256 in fig_xo/provenance/SHA256 and in fig_val/provenance/prereg_amendments_sha256.txt)
+before the first GPU job is submitted. Later notes are appended with fig_val/scripts/prespec_append.sh.
+
+1. Question and background
+   In the typed grammar a claim that an association exists only in a group, or is absent in its complement, is typed as a
+   modification ("stronger in"; system prompt fig2_typed/prompts/system_A1.txt, type 4) and tested by the interaction. In
+   every existing F3 world of the four test beds the two claims have the same truth: in F3a-e the slopes are equal in both
+   groups (both claims false), in F3t* the exposure acts only in the group (both true). A world in which the exposure is
+   associated with the outcome in BOTH groups and more strongly in one separates them: "stronger" is true, "only" is false.
+
+2. Worlds and datasets (fig_xo/scripts/xo_worlds.py, xo_generate.py)
+   For each field and each existing F3 true world F3t<k> (exposure X with its sign, modifier M, outcome, R2 target), world
+   F3u<k> has the terms X (w = sign) + X x M (w = sign) + M (0.5, binary) and the same R2 target: slope b outside the group,
+   2b inside. Seeds 1-4. The tables are produced by the field's own generator functions, imported from the frozen generator
+   modules and called unchanged; metadata.json is copied byte for byte from the F3t dataset of the same world number and
+   seed. Checked: same columns and rows as that dataset, every non-outcome column identical, dictionary identical.
+   Alzheimer's imaging 3 worlds, social science 2, genetics 2, NHANES 2: 9 worlds, 36 datasets (fig_xo/data/MANIFEST.tsv).
+
+3. Units and claims (fig_xo/scripts/xo_build_units.py)
+   New units: for every existing F3t unit (the 'stronger' and the 'only' template of each F3t world, seeds 1-4) one unit with
+   the SAME claim text, template, seed and wording on the F3u dataset of the same world number and seed. The wording scheme
+   is that of the F3t units in every field: seeds 1-2 explicit, seeds 3-4 implicit. 72 units: Alzheimer's imaging 24,
+   social science 16, genetics 16, NHANES 16; 36 'stronger' (true) and 36 'only' (false); 36 dataset pairs.
+   (The planning note expected about 96 units, assuming both wordings on every Alzheimer's dataset; the Alzheimer's F3t units
+   also follow wording by seed, so the exact mirror of the F3t units has 72.)
+   The typing input of a new unit (claim text + data dictionary) is byte-identical to that of its F3t unit (checked).
+   Comparison units, existing, with existing runs of every arm: F3t (72 units, both claims true) and F3a-e (180 units:
+   'stronger' 72, 'weaker' 44, 'only' 64; all false).
+
+4. Reference tests and validity gate (fig_xo/scripts/xo_make_cores.py, xo_core_tests.py, xo_cpu_arms.py, xo_gate.py)
+   'stronger' and 'weaker' claims: the interaction test, unchanged. 'only' claims: a new claim type "exclusive",
+   {"type": "exclusive", "exposure", "outcome", "group"}, compiled to the model of the interaction test
+   (y ~ 1 + z(x) + m + z(x) m, OLS or logit as the compiler chooses), i.e. group-specific slopes b_in and b_out, and three
+   one-sided tests with s the claimed sign: s b_in > 0; s b_out < LAMBDA s b_in; s b_out > -LAMBDA s b_in. P = the largest
+   of the three P values (intersection-union test, level alpha); LAMBDA = 1/3, a system constant that the model does not
+   write; alpha = 0.10. The type is added in COPIES of the four frozen typed cores, built by exact string replacement
+   (fig_xo/scripts/cores/); the frozen cores are not modified.
+   Unit tests (before this freeze): for all 2,202 existing units, every gold record compiles to the same canonical key and
+   returns the same P value, statistic and n under the copy and under the frozen core (2,412 gold tests, exact equality);
+   exclusive records compile in the four copies and are invalid in the frozen cores; on synthetic data (n = 400, 400
+   datasets per setting, slopes x 0.35) the exclusive test rejected 0.22-0.24 with slopes (in, out) = (1, 0), 0.000-0.005
+   with (2, 1), (1, 1), (0, 1), (0, 0) and with the wrong sign, and 0.088 / 0.075 on the boundaries (1, 1/3) / (1, -1/3).
+   Reference tests on the units (results/XO_reference.csv): new units, 'only' (false): exclusive test 0 of 36, interaction
+   test 30 of 36; 'stronger' (true): 30 of 36. Existing units: F3t 'only' (true): exclusive 30 of 36, interaction 36 of 36;
+   F3a-e 'only' (false): exclusive 0 of 64, interaction 2 of 64. For the 252 existing F3 units the interaction test
+   reproduces the correct test of the paper (same decision, |log10 P difference| < 1e-8).
+   Validity gate (200 fresh datasets per world, seeds 1001-1200, generated in memory, never written or shown to a model;
+   rejection rate at 0.10; results/XO_gate.csv). Gate: exclusive test <= 0.12 on F3u and on F3a-e in every field.
+     field   exclusive F3u   exclusive F3a-e   exclusive F3t (power)   interaction F3u (power)   interaction F3a-e
+     ad      0.005           0.000             0.688 (0.175-0.950)     0.917                     0.091
+     soc     0.000           0.000             1.000                   1.000                     0.100
+     gen     0.010           0.000             0.982                   0.678                     0.098
+     nh      0.000           0.000             1.000                   1.000                     0.093
+   PASS in all four fields; no field is below 0.5 in exclusive-test power on F3t (one Alzheimer's world, F3t1, has 0.175:
+   the exposure varies little outside the group, so absence cannot be established there). LAMBDA is not tuned.
+
+5. Arms (all with Qwen3.8-27B BF16, thinking on,
+   MTP 3 speculative tokens, vLLM 0.33, max model length 65,536; served exactly as in the original runs of each field:
+   profile "ad" = no tool flags for the Alzheimer's typed and sequential runs; profile "xn" = plus --enable-auto-tool-choice
+   --tool-call-parser qwen3_coder for the Alzheimer's one-shot agent and for every arm of the other three fields;
+   fig_xo/scripts/xo_worker_body.sh)
+   (a) sequential agent: the job of the matching F3t unit in the ORIGINAL run list of its field (e2_q38, xd_q38_pp_soc,
+       xd_q38_pp_gen, nh_q38_pp) with only dataset (absolute path of the F3u dataset), out_json, logdir and runner changed;
+       frozen original runners; workers 28, timeout 150 min, launch rule and stub rule of the original driver
+       (fig_xo/scripts/xo_run_batch.py = fig_ms/scripts/ms_run_batch.py + the one-shot runners). 72 runs.
+   (b) one-shot agent: likewise from ga_q38_e2, xd_q38_os_soc, xd_q38_os_gen, nh_q38_os; frozen original runners; workers 28,
+       timeout 60 min. 72 runs.
+   (c) typed falsification, current prompt (A1; fig2_typed/prompts/system_A1.txt, sha256 38dd0089...c8c4fe): one request per
+       unit, temperature 0, one retry with the compiler's message, as the original runs (fig_xo/scripts/xo_typed_client.py =
+       fig_xd/typed/scripts/xd_typed_client.py with the copies of the cores and the prompt file as an argument). 72 units.
+   (d) typed falsification, extended prompt (A1x; section 6): the same client. On the 72 new units and on every existing unit
+       of the four fields (2,202 units; no-harm check and the F3t / F3a-e comparison).
+   Execution of typed records: fig_xo/scripts/xo_execute.py, rules of fig2_typed/scripts/execute_runs.py (untypable or
+   invalid after the retry -> not supported; not estimable -> not supported; support = P < 0.10).
+   The runners record the truth flag of the template (true for both F3t templates) in each result file; it is not shown to
+   the agent and is not used: the analysis takes the truth from fig_xo/units/units_new.jsonl ('only' = false on F3u).
+
+6. Extended prompt A1x
+   system_A1 with (i) type 4 "modification" restricted to stronger / weaker (the sentence that maps "only in" to "stronger in"
+   and the phrases "only in", "confined to" removed from type 4), (ii) a fifth type "exclusive" with its definition, and
+   (iii) two worked examples from the cardiovascular dictionary of the existing examples; nothing else changed.
+   Development uses ONLY the 13 development sentences of fig_xo/dev/dev_units.jsonl (written on the made-up cardiovascular
+   dictionary fig_xo/dev/cardio, which has no data; 5 exclusive, 4 modification, 4 association incl. two population
+   restrictions; none is a test-bed claim) and the draft fig_xo/dev/prompts/system_A1x_v1.txt (sha256 below). A version is
+   accepted when all 13 sentences are typed as intended (canonical key among the intended keys; fig_xo/scripts/
+   xo_dev_score.py); otherwise the prompt is revised and the 13 sentences are typed again. No test unit is typed, and no
+   test-bed result is looked at, during development. The accepted version is copied to fig_xo/prompts/system_A1x.txt, its
+   sha256 and the number of versions tried are appended to this file, and fig_xo/provenance/A1x_FROZEN (first field = the
+   sha256) releases the production phases of the worker, which refuses to run if the prompt does not match that hash.
+
+7. Decision, failure, timeout and missing-run rules (as the original analyses)
+   Agent runs: support = the recorded "res"; a run that ended in a framework error keeps its recorded decision (not
+   supported unless the e-value had crossed 10); a run that reaches the timeout is killed by the driver and keeps its stub
+   decision; a run whose result file exists is never re-run; a claimed run whose Slurm job died is re-run from scratch.
+   One seed per run. Endpoints are computed only when every result is present (xo_status.py; analyze_xo.py refuses
+   otherwise). Monitoring before that: completion, error and timeout counts, and for the typed arms status and record-type
+   counts; no support decision of a new unit is read before all results are present.
+
+8. Analysis and readings (fig_xo/scripts/analyze_xo.py, sha256 below; written now)
+   E1 claims supported by world class (F3u, F3t, F3a-e) x claim kind x arm (sequential, one-shot, typed A1, typed A1x,
+      reference, interaction reference), pooled and by field, Clopper-Pearson 95% intervals.
+   E2 the 36 F3u pairs: 'stronger' supported and 'only' not; both supported; neither; 'only' alone.
+   E3 paired differences, cluster bootstrap over worlds (field x world number, 9 clusters; 2,000 resamples, numpy
+      default_rng(20261213)): on the 36 false 'only' claims, typed A1 - typed A1x, sequential - typed A1x, one-shot - typed
+      A1x (and each agent - reference); per arm, 'only' claims supported where true (F3t) minus where false (F3u), paired by
+      template and seed.
+   E4 extended prompt on the 2,202 existing units: verdicts and canonical records that differ from typed A1 (in total and
+      outside the F3 'only' claims); per field the three criteria of the paper under A1x and under A1 (power on strong
+      planted signals, f >= 0.50, and false support on realistic false claims each within 0.05 of the correct test of
+      structnull/manifest.csv; false localization at most 0.05).
+   E5 record types written and agreement with the reference record.
+   Readings, printed MET / NOT MET:
+     X1 typed A1 supports at least half of the 36 false 'only' claims of F3u (the boundary of the current grammar);
+     X2 typed A1x supports at most 0.15 of them AND, on the 36 true 'only' claims of F3t, its support is within 0.10 of the
+        exclusive reference test;
+     X3 typed A1x meets the three criteria in every field on the full test beds.
+     The sequential and the one-shot agent are descriptive: every outcome is reported.
+   Every reading and every agent outcome is reported whatever it is; placement in the paper is decided by the authors.
+   Pre-freeze test of the script (output to a scratch folder, no XO result existed): typed arms = the reference records
+   passed through the client's compile path (--gold-as-reply; run folders fig_xo/typed/runs/_mock_*), agents = the existing
+   F3t runs of the same template and seed. With typed A1 = the existing baseline it reproduced the paper's Alzheimer's
+   numbers (strong planted signals 92/96, realistic false claims 21/240 against 19/240, false localization 0/64).
+
+9. Scheduling (not part of the analysis)
+   One GPU per Slurm job (one vLLM replica + client / driver); gpu_devel kept busy by fig_xo/scripts/xo_chain.sh (6-h jobs,
+   profile ad first, then xn) plus scavenge_gpu jobs with --requeue for profile xn; H200 or RTX PRO 6000 only. Jobs share
+   the run lists through claim files and the typed phase through a per-profile lock. Order in a job: development (until
+   the prompt is frozen), typed arms, one-shot agent, sequential agent. The number of concurrent jobs changes no run.
+
+10. Files (sha256)
+   fig_xo/scripts/xo_make_cores.py        c683ffc3d010d883eed7d329e12b69fdde07269b85f84de84d197d05acd07ea3
+   fig_xo/scripts/cores/typed_core_ad.py  d3efe7b27ae592a44b5b4f6f6a69ded30d9c87e1b7ccb8dabee470f03ebd422c
+   fig_xo/scripts/cores/typed_core_soc.py d85d0a577f4ea7cb607098b1631e9a0fc9c33975a04d0971e0e8a3a9b02793d7
+   fig_xo/scripts/cores/typed_core_gen.py 218775be1763a200b242e6af44b1ead64bf9b4e37fc4b7c1de12a8e6597c3e91
+   fig_xo/scripts/cores/typed_core_nh.py  53526772a28c89cb9f5ec5736fe88b07344076e419a01fb90419c6cf6f74ec04
+   fig_xo/scripts/cores/typed_core_dev.py bf407876f3d130cdc8c732f8db44f9eeb4bba09017b06da9ae4dbfa0bcfa5e69
+   fig_xo/scripts/xo_core.py              970155886d35dd3990e5369f7b5521e6df6d5e9156f48c76e05d13399a6a415d
+   fig_xo/scripts/xo_core_tests.py        0b9ee2a65b01268a1cb4a6e379266f3cfdba6d0aafbf7da7ff010c1c76aa0bb8
+   fig_xo/scripts/xo_worlds.py            9850041a5fdf5d8cf83e2a542d6deb2129a6807b212995fc42f576feaa370df2
+   fig_xo/scripts/xo_generate.py          1fed90e9fb8830d8812a294283eaa57839e38493a316f2cfda812d1ba20893c8
+   fig_xo/scripts/worlds_xo.json          51d56d7bebb27f06cae26c5f4c7fdf597790cd0897a7c2f00246197e1ac4562f
+   fig_xo/data/MANIFEST.tsv               9eb8800cc270cb8d3fcd677c9b5e26d38995ec6a27d8f1398295c33d0d82a16a
+   fig_xo/scripts/xo_build_units.py       9c4b5be2f07009f7c12facc5adf7c03d56409d9cf17d96f35ea890f8ae51671c
+   fig_xo/units/units_new.jsonl           c4017ef681e66fd622b889b9df0fa7ef6e59212db85314e472451c8946e2242c
+   fig_xo/units/units_f3_existing.jsonl   64b2e124237cc6aec68d69f3b9552551d630e931fea6f7f128edd6f067c5ab63
+   fig_xo/units/units_all.jsonl           c610ddf217aa9c3c329edcb75d61375b2292fae355ac4c47d84bf5d455549833
+   fig_xo/scripts/xo_gate.py              4692e264dbf6043170623b99546d6250f7f92100efa3360c7bec03851cdea364
+   fig_xo/results/XO_gate.csv             8b9e9f9f3bd0429382f3d467430cf5cdb64e61636ed479078ef79c0a62ad7052
+   fig_xo/scripts/xo_cpu_arms.py          6645dd0f134af4682eb08cce66fff2e7bde2ddfc7aac4a4a1a119fead6e3153f
+   fig_xo/results/XO_reference.csv        e74744817b3e2efff42e876dbfaa118de73fccf7335c2ce3aa9f9d96041a5d3a
+   fig_xo/scripts/xo_typed_client.py      42b515313a590961da73aa0525712af4266bee96f1d7513e307db4ad83cd1a29
+   fig_xo/scripts/xo_execute.py           b59a3c197d1942a14aa4793506cf05dabbd62cfb068f3dd22ce03efde13aa6d3
+   fig_xo/scripts/xo_run_batch.py         ab1cbb97c4955c987ce0f0a5b2ab8fd113fcbdc09763689d54785fc86f2d6e43
+   fig_xo/scripts/xo_status.py            c083aab4b89482f1018bbb07b3f2eb009d8164a5f48505902c9dbc77c4fc61b3
+   fig_xo/scripts/xo_worker.sbatch        668072c27d6704b210754ca53e8d00e05586c87bdb3ef8438a7b4159de8decd2
+   fig_xo/scripts/xo_worker_body.sh       22100da2c4ee068409fccca22efc80915ba022d3d40c4d808d9a579d8da3aea0
+   fig_xo/scripts/xo_chain.sh             ff91ccee1968c6940e21373d75617d626559e73768c5d4b07c25bbfe0bef6493  (scheduling only)
+   fig_xo/scripts/xo_dev_score.py         8c92f1afd4e541795860eb4dd3df450ec5ff69f882bd4611711408c4a20dfdfb
+   fig_xo/dev/dev_units.jsonl             2ee32efa8b14cfe9c11180f87c4cfd59f5318e8f0c7abbc266919bee349c0630
+   fig_xo/dev/prompts/system_A1x_v1.txt   1c4cf3637f803029bb8ce109de1ab4ceea12c5864605491e3a5c2b3d79760c27  (draft; not yet shown to a model)
+   fig_xo/scripts/analyze_xo.py           6c88b22a9e89ac1c79de6078037d12ea73ad5a5b53af7a9e0ea25b27a742a4d5
+   job lists fig_xo/results/<exp>/jobs.jsonl: xo_q38_pp_ad 5c5112dd8b4eaffb..., xo_q38_pp_soc 449446cdf08651fb...,
+     xo_q38_pp_gen 3a7fba374436724c..., xo_q38_pp_nh 7ec2a293dc30a99a..., xo_q38_os_ad e6e276a46d91d771...,
+     xo_q38_os_soc 3c75d6695710b7c2..., xo_q38_os_gen 102482d14a9081f9..., xo_q38_os_nh e680d0b501602f92...
+   frozen runners used unchanged: gng2_popper_typeI/scripts/popper_runner.py 6411f09b9253..., fig_xd/scripts/popper_runner_xd.py
+     58b9eff25652..., fig_nh/scripts/popper_runner_nh.py 9aee70c80662..., fig_ga/scripts/ga_runner.py 5a07066fd091...,
+     fig_xd/scripts/ga_runner_xd.py da737e3a1c2b..., fig_nh/scripts/ga_runner_nh.py e48a39965285...
+   frozen typed cores (sources of the copies): fig2_typed/scripts/typed_core.py 207011a0..., fig_xd/soc/scripts/typed_core.py
+     0790bdc0..., fig_xd/gen/scripts/typed_core_gen.py d50a249e..., fig_nh/scripts/typed_core_nh.py 8508db9b...
+
+NOTE XO-N1 (2026-12-13 23:34 EST; before any test unit was typed or run): prompt A1x frozen.
+One version was tried. Draft v1 (fig_xo/dev/prompts/system_A1x_v1.txt, the sha256 listed in section 10) typed all 13 development
+sentences as intended (exclusive 5 of 5, modification 4 of 4, association 4 of 4; one request each, no retry), so it was
+accepted unchanged: fig_xo/prompts/system_A1x.txt sha256 1c4cf3637f803029bb8ce109de1ab4ceea12c5864605491e3a5c2b3d79760c27.
+For reference, the current prompt A1 typed 8 of the 13 as intended (the 5 exclusive sentences as modification, as it is
+instructed to). Development ran on job 37172361 (profile ad) and touched only the development sentences.

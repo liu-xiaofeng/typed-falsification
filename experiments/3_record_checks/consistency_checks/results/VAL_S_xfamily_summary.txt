@@ -1,0 +1,7 @@
+S-V2 (secondary): 164 papers, 1804 paper-cohort pairs; Gemini 164, GPT 164 papers
+  Gemini: agrees with the Claude call on 1800/1804 pairs; MISSED 13 in 6 papers; EXTRA 39 in 39 papers
+  GPT: agrees with the Claude call on 1793/1804 pairs; MISSED 7 in 7 papers; EXTRA 38 in 38 papers
+  adjudication set: Claude MISSED 9, Gemini and GPT both 4, overlap 3, union 10 pairs in 5 papers
+    abstract + full-text methods (reviewed): 10 pairs
+    no full text -> abstract-named cohorts: 0 pairs
+    no full text, unnamed -> ADNI: 0 pairs

@@ -1,0 +1,104 @@
+PRESPECIFIED PLAN FC: blind semantic-fidelity check of the readings of the Alzheimer's audit (Fig 5 / prespecified_Fig3)
+Written 2026-12-12 01:02 EST, before the rater kits were zipped or sent and before any rater answer exists. Post hoc with
+respect to the audit: the audit results (verdicts, e-values) have been seen by the authors; the raters do not see them.
+Origin: review 9 (paper/latex/Review.md, item 15) and paper/review9_plan_20261212.md section 4; approved by the author
+2026-12-12 (raters S.L. and F.Z.; adjudicator X.L.).
+
+1. Question
+Do the readings that the audit tested keep the scientific meaning of the published claims? Does the audit's share of
+supported claims depend on readings that change the claim, and does the share of claims testable as written in the
+random sample (20 of 637) change when such claims are moved out?
+
+2. Population
+All 266 audited claims (fig3_audit/lit/t_claims.jsonl, sha256 a0af8575f16f49c476e0461f844390e0cf144d277145a12a52854f7cbac7360f)
+and all 851 of their readings: one per compiled specification, as in run_audit.items (arm confirmed), from
+fig3_audit/lit/t_claim_readings.jsonl (2576763d02e9b9a901264c563b0765f60e1382e9eb4c6a29c45efb1e21a0e566; 1,024 records,
+173 of which compile to the same specification as an earlier record of the same claim and are the same test). The 851
+equal the readings of Supplementary Table 2 (checked), including the 106 readings untestable outside the source cohorts.
+
+3. Material shown to each rater (one xlsx workbook, own order)
+Per reading: the claim as extracted, the reading as a plain-English sentence and a one-line description of its test,
+both produced deterministically from the record by fig3_audit/scripts/audit/build_fc_kit.py (render(), how(); the test
+description comes from the frozen compiler fig2_typed/scripts/typed_core.compile_record). Per claim: the sentence of
+the abstract it came from. Per paper: title, journal, year and abstract (fig2_external/lit/abstracts*.jsonl). The
+48-column dictionary with descriptions; a sheet of the written conventions (definitions taken from
+fig2_external/lit/GUIDELINE_v1.md). Hidden: verdicts, e-values, testability, the deciding reading, convention flags,
+model drafts, the sample label, source cohorts and claim ids (items C001-C266, papers P001-P164 by a permutation with
+seed 20261212; reading labels R1.. per claim by the same generator). Order: papers shuffled, claims within a paper
+shuffled, readings within a claim shuffled, with seed 2026121201 (FORM_FC1, S.L.) and 2026121202 (FORM_FC2, F.Z.).
+Render check (before freeze): all 851 render; every column of each record is visible in its sentence; no two readings
+of a claim render identically; 45 renders (two of each of 22 record shapes and the five claims named by the reviewer) were
+read against the Supplementary Table 2 record strings and were faithful.
+
+4. Judgment
+Per reading, one category: 1 keeps the meaning; 2 approximation by a stated convention (name it: diagnosis grouping,
+positivity read as the continuous measure, event or conversion read as progression, unnamed covariates, continuous
+modifier dichotomized, population approximation, region mapped to a table region, cut-off or stage defined by the
+table, roles of exposure and outcome swapped, other); 3 changes the claim (main change: drops exclusivity or
+specificity, drops a comparison, drops an interaction or subgroup difference, causal claim read as association,
+temporal or predictive claim read as association, threshold or positivity read as continuous, population changed,
+endpoint changed, other); 4 cannot judge. Per claim: "Do the readings, taken together, represent the claim?"
+(yes / partly / no). Raters work alone, without AI tools and without discussion, blind to every audit result and to
+each other, and sign a statement (template in the kit).
+
+5. Consensus and adjudication
+Groups: A = category 1 or 2; C = category 3; U = category 4. Same group -> that group. A vs U -> A. C vs A and C vs U ->
+X.L. decides (A, C or U) from a sheet that shows the claim, the abstract sentence, the reading, its test and both
+raters' answers and notes, and no audit result. No endpoint is computed before every such reading is decided.
+
+6. Endpoints (analysis script fig3_audit/scripts/audit/analyze_fc.py, sha256 in section 9)
+FC-1 Agreement and shares. Per rater, the shares of categories 1-4 over the 851 readings; the 4 x 4 cross-table; Cohen's
+     kappa for the 4 categories and for the groups A / C / U, each with a cluster bootstrap over claims (2,000
+     resamples, seed 20261212); consensus shares A / C / U; the changes and conventions named by each rater. Per claim:
+     every reading A, any reading C, every reading C; the yes / partly / no answers per rater, their 3 x 3
+     cross-table and kappa.
+FC-2 Audit support in the strict subset.
+     PRIMARY on the CORRECTED audit: CONF_confirmed tests with the 10 adjudicated paper-cohort pairs of VAL-S
+     (fig_val/results/VAL_S_confirmed_missed.json) treated as source cohorts; 154 of 241 claims supported (the author
+     made this the primary audit on 2026-12-12). Aggregation unchanged (reading e = product over eligible non-source
+     chunks; claim e = minimum over testable readings; e-BH at q = 0.10), reused from analyze_audit.py and
+     fig_val/scripts/val_source_sensitivity.py. Strict subset = audit-testable claims whose testable readings are all
+     consensus A. Reported: supported share in all claims, in the strict subset, in claims with any consensus-C
+     testable reading, and in the rest, with Clopper-Pearson intervals; the difference strict minus all with a
+     paper-cluster bootstrap interval.
+     READING: met if |share(strict) - share(all)| <= 0.10 ("the supported share does not depend on readings that change
+     the claim"); not met otherwise (reported as found; the text then gives the strict-subset share beside the overall).
+     SENSITIVITY: claims with any consensus-C testable reading removed from the tests and e-BH rerun over the remaining
+     claims (same aggregation): supported k / n with intervals.
+     SECONDARY: the same on the frozen audit (155 of 242).
+FC-3 Testable as written. Among the 20 testable claims of the random sample (L_random; 20 of the 637 claims of
+     fig2_external/lit/claims_test.jsonl), PRIMARY: claims with any consensus-C reading (all readings, testable or not)
+     move out of "testable as written": (20 - m) / 637 with a Clopper-Pearson interval. LENIENT: only claims whose
+     readings are all consensus C move out.
+
+7. Placement (decided before any answer)
+One sentence in Methods (who checked the readings, blind to results, and the agreement); one paragraph in
+Supplementary Note 2 (FC-1 to FC-3); a new column in Supplementary Table 1 (consensus fidelity of each claim). If FC-3
+changes 20/637 or FC-2 is not met, the corresponding numbers in the Results and the Abstract are updated (3.1%; the
+audit share), with the original numbers kept in the Supplement. Individual examples of changed readings are
+not reported. Nothing else in the paper changes on account of FC.
+
+8. Rater background (recorded for the record)
+S.L. adjudicated the 10 VAL-S source pairs (paper texts only, no audit results) and was a rater of the 40-claim gold
+check; F.Z. was the other rater of that check. Neither typed the 293 round-2 claims (Y.H., Y.G. and X.Y. did, and are
+therefore not raters here). The statement asks each rater to confirm that they did not see any result of these tests.
+
+9. Frozen files (sha256)
+fig3_audit/scripts/audit/build_fc_kit.py                      8e3c03bef405deb585e606d96e2379e3d438a356c074729988b63a7da47733c4
+fig3_audit/scripts/audit/analyze_fc.py                        c568e94af966c1cf8e3f444b259bddbb0e557eb3c904169d33bf4ff77f3577a9
+fig3_audit/fidelity/distribution/Rater_SL/FORM_FC1.xlsx       1e1738d7706dbc7ecf31c43416dc23b46d51dc1276f60f7dcdd78d273244c650
+fig3_audit/fidelity/distribution/Rater_FZ/FORM_FC2.xlsx       005f5e3514c7bb7780d64ce7c30b53e5adb678af60cc7badbd33709928e329c2
+fig3_audit/fidelity/distribution/*/INSTRUCTIONS.md            a98fa36992dd6697bf04e1aea6383f206a1a73ade7f9e40c8170c947e8dbc76b
+fig3_audit/fidelity/distribution/Rater_SL/STATEMENT_FC1_SL.txt f578235dc7655428588fe1495619ca5dd14b9057cd988eaee2ef98bfe400d7ab
+fig3_audit/fidelity/distribution/Rater_FZ/STATEMENT_FC2_FZ.txt 37c298139698e4dbf17fa285524ead14aed651cf88f51ae8ee02e3a6bf23f3ca
+fig3_audit/fidelity/private/KEY_FC.json                       96e8b57c16e0b106034d581577c16dabf90af7e782db981d156de9862022ed91
+fig3_audit/fidelity/private/RENDERS_all.tsv                   5a6f29a121233b2faf3bf2b1b9af8cdd9ce33e6cc8684d2f8641b2ec157af4aa
+fig3_audit/results/audit/CONF_confirmed_tests.csv             b9468f663090ca78debfabce343a77aadec750b6892a9b699441c7bb274a2bcc
+fig_val/results/VAL_S_confirmed_missed.json                   88dd71a3020f583286db85db958ddfdec01e1ee3f1114e67f264b7b345564644
+fig3_audit/scripts/audit/analyze_audit.py                     eb71edf46c0e8a6385184240533f72bce449f1724f6d948521bd72f3d3b4c4c4
+fig_val/scripts/val_source_sensitivity.py                     1ade6909eac04c7081a1e151d634df84bc5eb4e8e31bdb787130eeed6e23bb87
+Dry run before freeze on two fake filled forms and a fake adjudication (scratchpad only, not kept): the adjudication
+stop, the integrity check (an edited non-answer cell and blank answers were caught) and every endpoint ran; the
+corrected and frozen audits reproduced 154/241 and 155/242.
+
+==== FROZEN 2026-12-12 01:02:49 EST

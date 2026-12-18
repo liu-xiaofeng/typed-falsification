@@ -1,0 +1,130 @@
+PRESPECIFIED ANALYSIS - GA arm: is the Fig 1 failure specific to POPPER?  (draft 2026-11-18; FROZEN when the hash block below is written, after the infrastructure smoke and before any production run)
+
+Decision of the corresponding author 2026-11-18: run the "generic code agent" control with the LOCAL model only (GPU time, no API).
+
+1. Question. Fig 1 shows that POPPER (agentic sequential falsification) validates false structured-null claims and false
+   localisations. Is this a property of POPPER's architecture, or of letting any LLM agent translate a claim into its own
+   test? GA runs a GENERIC code agent - one LLM, one python tool, its own choice of test, one JSON verdict - with the same
+   model on the same Fig 1 runs.
+
+2. Agent (fig_ga/scripts/ga_runner.py).
+   - Model: Qwen3.8-27B BF16, served exactly as in Fig 1 (profile q38main: thinking on, MTP 3
+     tokens, max-model-len 65,536) plus native function calling (vLLM 0.33 --enable-auto-tool-choice --tool-call-parser
+     qwen3_coder; the model's own chat template defines this XML tool format).
+   - Inputs identical to the Fig 1 POPPER run with the same run_id: hypothesis text (same template and wording), the same
+     tables, and the same data description (POPPER's own DiscoveryBenchDataLoader.data_desc, incl. example values).
+   - One tool, `python`: persistent namespace with the tables as pandas DataFrames (POPPER's names df_<table>), numpy,
+     pandas, scipy.stats, statsmodels (api + formula api). Per-call time limit 180 s; tool output truncated to 6,000 chars.
+   - System prompt (fixed, in ga_runner.SYSTEM): generic data-scientist instruction, significance level 0.10, final reply =
+     JSON {"test", "p_value", "supported"}. No hint about confounding, structure, regions or direction.
+   - Budgets: <= 30 tool calls, <= 45 LLM calls, max_tokens 32,768 per call, 60 min per run (driver timeout; a timed-out
+     run counts as not validated). Up to 2 reminders if the final reply has no parsable JSON; then error.
+   - Decision (primary): validated = the agent's own "supported" is true. Secondary: reported p_value < 0.10.
+   - Runs with an error / no verdict count as NOT validated (as POPPER errors did in Fig 1) and are listed.
+
+3. Runs: all 878 Fig 1 Qwen3.8 runs with identical run_ids (fig_ga/scripts/ga_make_jobs.py):
+   ga_q38_e1 = adni_rc1_q38 (250 permutation-null runs), ga_q38_e2 = e2_q38 (352 structured-null runs),
+   ga_q38_e3 = e3_q38 (276 PET spike-in runs). Served on 1-2 GPUs (Slurm, restartable driver ga_run_batch.py).
+
+4. Endpoints (same definitions as Fig 1; Clopper-Pearson 95% CI; GA - POPPER paired on identical run_ids, cluster
+   bootstrap by template, B 2000, seed 20261118):
+   P-E1  permutation-null Type-I (all 250 runs).
+   P-E2  structured-null Type-I, FALSE PRIMARY claims, pooled over F1/F2/F3; and by family (F1, F2, F3);
+         explicit vs implicit wording (wording_by_seed of the template).
+   P-T   E3 false localisation: T family, truth False ("neighbour j stronger than target k").
+   P-S   E3 power, S family, f >= 0.50; and by f.
+   Also: E3 T power (true), R Type-I (remote region); E2 power on true claims.
+   Oracle references: gng2 results e2_gate.csv / e3_gate.csv (the same datasets), as in Fig 1.
+
+5. Readings (written before any GA production result):
+   G1 "not specific to POPPER": GA P-E2 pooled > 0.15 with lower CI > 0.10, OR GA P-T > 0.12 with lower CI > 0.10.
+      -> Fig 1 / Discussion: the failure arises when an LLM agent translates the claim into its own test, whatever the
+         agent architecture; supports the typed design of Fig 2.
+   G2 "POPPER adds the failure": GA P-E2 pooled <= 0.12 AND GA P-T <= 0.12 (point estimates).
+      -> report that a generic agent with the same model is closer to calibrated; Fig 1 is framed as a failure of the
+         agentic falsification design, not of LLM translation per se.
+   G3 otherwise: intermediate; report both endpoints with CIs and the paired GA - POPPER differences, no headline claim.
+   Whichever reading holds is reported in the main text (Fig 1 or Extended Data), with both endpoints shown.
+
+6. Exploratory (labelled as such): share of GA verdicts whose decisive code uses the test the claim implies (F1: X and Z
+   in the code; F2: A and B; F3: an interaction term), using code_exec.jsonl; number of tool calls; runs with a reported
+   p inconsistent with "supported".
+
+7. Smoke (infrastructure only): 3 runs (h01_perm01, e2t001_s1, e3t031_s1). Pass = 3/3 runs end with a parsable verdict,
+   >= 1 executed python call each, no infrastructure error. Only infrastructure fields are inspected (n_tool_calls,
+   error, parsed present); verdicts are not looked at. The prompt and budgets are NOT changed after the smoke unless a run
+   fails for an infrastructure reason (documented as an amendment).
+
+8. DUA: local model only; individual-level data stay on the node; agent logs stay in fig_ga/logs and are never printed;
+   analyses print aggregates only.
+
+SMOKE 2026-11-18 16:05 (job 33830566, gpu_devel H200): 3/3 runs ended with a parsable verdict (tool calls 3/2/3, code ok 8/8, thinking on, native tool calls parsed, no error, 0.1-0.2 min per run). Only infrastructure fields were inspected; verdicts not viewed. PASS -> no change to prompt or budgets.
+FROZEN 2026-11-18 16:06, before any production run (sha256):
+  f4e8ee1ba70f00623d62de647f8360b1eb87b87255b60b756f1e62373deb0fca  fig_ga/scripts/ga_runner.py
+  8ac211930b686b48aa4e0016a2d34156981623496d3421a975895d379510ec1c  fig_ga/scripts/ga_run_batch.py
+  c17c617d4cf889fd664b5800fda681ad4e7790538d1901107f6794111cebb4e8  fig_ga/scripts/ga_make_jobs.py
+  284f74a349c36bf7d75e4673aadb1610c862c734d3b232d381a1df065df558d7  fig_ga/scripts/ga_worker.sbatch
+  46566ce91dd4b4c903f25b696bbefe7e8308fbd05c4e1a4aec6f7cd5c9854a82  fig_ga/results/ga_q38_e1/jobs.jsonl
+  a5e3515b0fff5cfce2f3991dfbe1cb8f70a85313fbcdb65141bc17a48bb36a25  fig_ga/results/ga_q38_e2/jobs.jsonl
+  ba876eac1140593118f40d15c154b29474cb0099daa6573a41698f175e4368a4  fig_ga/results/ga_q38_e3/jobs.jsonl
+  85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e  shared/registry/role_registry.csv (checked)
+  production job 33831030 (gpu_devel, 24 workers, exps interleaved e1+e2+e3)
+  analysis script (written before any GA production result was viewed): 6fb1769747ffa793e961e519bfd2384499d64a78bd240e9a602eff55f066d451  fig_ga/scripts/ga_analyze.py
+  AMENDMENT GA-A1 2026-11-18 16:18:14 (infrastructure; no GA result viewed): 7 runs (e3t015_s1, h32_perm02, h47_perm02, e3t007_s3, e3t027_s3, e3t014_s4, h35_perm02) crashed WITHOUT a result: when agent code raised an error inside a statsmodels-formula (patsy) frame, Python 3.10's traceback name-suggestion code itself raised KeyError: 0 in the runner's error handler. Fix: the handler falls back to "<ExceptionType>: <message>" (what the agent would otherwise have seen). Runs that never reached this path are unaffected (identical behaviour); runs that reached it crashed and are re-run from scratch with the patched runner (stale claims are taken over by a fill job after 33831030). v1 kept as ga_runner_v1_20261118.py.
+  8703f0e02643afec23a52830b73d6125c601160f9541f294c7046cbde49bff56  fig_ga/scripts/ga_runner.py (GA-A1)
+  fill job 33833395 (gpu_devel; re-runs runs without a result after GA-A1)
+  RESULT 2026-11-18 16:32 (ga_analyze.py, hash as registered): 878/878 runs, 0 errors. P-E2 pooled 0.100 [0.065,0.145] (POPPER 0.308, oracle 0.079); P-T 0/32 (POPPER 0.875); P-S 0.969 (oracle 0.958); P-E1 0.108. READING G2 (prespecified): POPPER adds the failure; a generic agent with the same model is close to calibrated. Secondary p<0.10 rule: E2 pooled 0.250, T false 0.531 (agent reports small p but judges direction opposite -> 'not supported'). Output fig_ga/results/GA_summary.txt, GA_endpoints.csv.
+
+AMENDMENT GA-B 2026-11-18 16:34 (new arms, local GPU only, within the GA control approved by the corresponding author; motivated by the G2 result, each preregistered here BEFORE its own runs):
+  Purpose: locate what typed claims (Fig 2) add beyond a generic agent that is calibrated with Qwen3.8 (G2).
+  GA-W  weak model: the same generic agent with Qwen3-30B-A3B-Instruct-2507 (Fig 1 weak model; served as gng2 profile w30 -
+        non-thinking, no MTP, no template kwargs - plus native tool calling, --tool-call-parser hermes, matching its <tool_call>{json}
+        template) on its own Fig 1 runs (adni_rc1_w30 250, e2_w30 352, e3_w30 276; ga_make_jobs.py --set w30). Smoke gate inside the
+        job (ga_worker_w30.sbatch: 3 runs, pass = parsable verdict + >=1 executed call + no error, else no production).
+        Endpoints = ga_analyze.py definitions (imported unchanged), comparator POPPER w30 on the same run_ids.
+        Readings: W1 "generic-agent calibration holds for the weaker model" = G2 rule (E2 pooled <= 0.12 AND T false <= 0.12);
+                  W2 "capability-dependent" = G1 rule (E2 pooled > 0.15 with lo > 0.10, OR T false > 0.12 with lo > 0.10);
+                  W3 otherwise intermediate.
+  GA-R  re-coded outcome: the Qwen3.8 generic agent on the 144 E3b runs (outcome re-coded so decline = positive; e3b_q38 job list,
+        ga_make_jobs.py --set e3b; runner GA-B adds task e3b exactly as popper_runner). Endpoint: same verdict on the matching E3
+        dataset (src_tpl + seed) vs ga_q38_e3; reference typed 144/144 (Fig 2 P3), POPPER 0.604. Also E3b S power (f >= 0.50),
+        T false localisation, T power. Reading: R-a "reproducible" if same verdict >= 0.95 (the Fig 2 P3 criterion), else R-b.
+  Analysis: fig_ga/scripts/ga_analyze_ext.py (hash below, written before any GA-B run).
+  Runner change for GA-B: task e3b added (code path not used by any ga_q38_e1-3 run; those results unaffected).
+  5a07066fd0913d863b47c00b389a7cd7b938aef2266feb45914be0a977c7ca0a  fig_ga/scripts/ga_runner.py
+  32794fdd648170004446f0591c25bb310b1d0e6b9cf2c1ce78ad923bd7a55adc  fig_ga/scripts/ga_make_jobs.py
+  186ef1c6d5139700db091c2ea1002b17aa65cf41e7cd5f52b0c8213e2e9f0f29  fig_ga/scripts/ga_worker_w30.sbatch
+  93785c9ebe57b7657ba57eefe728e16b1559de4fa4ec9fdb760b3ade23dac7da  fig_ga/scripts/ga_analyze_ext.py
+  39ff7f8ad994b9ad0cafdb53a722de7fe7de22c9d7414b042905caec01ae3d93  fig_ga/results/ga_w30_e1/jobs.jsonl
+  4c263cb8906b016788fb7a779e75074d327d2604e1cbbebf2b027143395a2879  fig_ga/results/ga_w30_e2/jobs.jsonl
+  8b2bc0a0ee19b672b062110f220a8472d183239f5c78625f0a5d0453b2d0292d  fig_ga/results/ga_w30_e3/jobs.jsonl
+  0d62f29d04a6505e4bf638749806f780d47d8fc5beb220391079203837190a5e  fig_ga/results/ga_w30_smoke/jobs.jsonl
+  1edd82b08b9b3652ec07206d62883a6485052a6a33b026795ed69ac2c632e34b  fig_ga/results/ga_q38_e3b/jobs.jsonl
+  jobs: GA-R 33833741 (gpu_devel, done); GA-W 33833988 (gpu_devel; submitted after GA-R, QOS 1 job/user)
+  INFRA 2026-11-18 16:38: GA-R job 33833741 and GA-W job 33833988 were placed on RTX 5000 Ada (32 GB) gpu_devel nodes; vLLM could not load the model (no run started, no result). Both resubmitted with --constraint gpu:h200|gpu:b200 (as all earlier GA/Fig 1 runs: H200/B200).
+  FIGURE-PLACEMENT RULE (written 2026-11-18 before any GA-B result exists):
+   - GA main result (G2) goes into Fig 1 as a paired panel "same model, generic agent" (POPPER hollow -> generic agent filled, oracle ticks;
+     endpoints: structured-null Type-I pooled, false localisation, power f >= 0.50, permutation-null Type-I). Full GA endpoints -> ED 4.
+   - If GA-W = W2 (capability-dependent) and/or GA-R = R-b (not reproducible): Fig 2 gains a panel "generic agent vs typed" showing exactly
+     those endpoints (weak model; E3 vs E3b agreement) next to the typed results; the text states typed claims add capability-independence
+     and/or reproducibility.
+   - If GA-W = W1 and GA-R = R-a: no extra Fig 2 panel; GA-W/GA-R go to ED 4, and Fig 2/text state that the typed system matches a calibrated
+     generic agent while adding a single-call, auditable, model-independent record (FX R3 x4) that the literature audit (Fig 3-4) needs.
+   - W3 / mixed: Fig 2 panel shows both endpoints with CIs, no headline claim.
+   Both outcomes are reported whichever way they fall.
+  jobs: GA-R 33834005 (H200/B200); GA-W 33834250 (H200/B200, submitted after GA-R)
+  RESULT GA-W 2026-11-18 17:02 (job 33834250, H200; 878/878 runs, 2 without verdict; ga_analyze_ext.py hash as registered): one-shot agent with Qwen3-30B:
+   P-E2 pooled 61/240 = 0.254 [0.200, 0.314] (POPPER w30 0.412; oracle 0.079); F1 0.250, F2 0.250, F3 0.267; P-T false localisation 18/32 = 0.562 [0.377, 0.736]
+   (POPPER 0.688); P-S power f >= 0.50 0.938 (oracle 0.958); permutation null 0.164 [0.120, 0.216]. READING W2 (G1 rule): the one-shot agent's calibration is
+   CAPABILITY-DEPENDENT. With the same weak model the typed system gives E2 Type-I 0.09 and 0/64 false localisations (Fig 2). Output fig_ga/results/GA_W_summary.txt / GA_W_endpoints.csv.
+  INFRA GA-R: job 33834005 (H200) started 0 runs - Slurm limit 1 h < run timeout 60 min + 10 min margin, so the driver's 'only start what can finish' rule
+   launched nothing (no result, nothing viewed). Resubmitted with a 2 h limit; analysis = ga_analyze_ext.py r (unchanged).
+  FIGURES (2026-11-18, per the placement rule written before GA-B): GA shown in Fig 1 as a third series (one-shot agent) in the Type-I, power, localisation
+   and wording panels rather than as one paired panel - a presentation change that shows MORE prespecified endpoints (incl. F1 where one-shot = sequential
+   and the permutation null where one-shot is slightly higher), not fewer. GA-W = W2 -> Fig 2 gains the panel 'one-shot agent versus typed claims, two models'.
+  GA-R resubmitted as job 33836825 (2 h limit)
+  RESULT GA-R 2026-11-18 17:17 (job 33836825, 144/144 runs, 0 missing; ga_analyze_ext.py r, hash as registered): same verdict E3 vs E3b 142/144 = 0.986 [0.951, 0.998]
+   (typed 144/144; sequential 0.604); E3b power f >= 0.50 95/96; false localisation 0/32; true localisation 16/16. READING R-a (reproducible, >= 0.95).
+   Per the placement rule: no Fig 2 panel for GA-R; GA-R and the full GA-W endpoints go to Extended Data 4. Net reading of GA / GA-W / GA-R: with a strong
+   model a one-shot agent is calibrated and reproducible on these benchmarks; with the weaker model it is not calibrated, whereas typed claims are
+   oracle-equivalent for both -> what typed claims add is independence from model capability (plus one call, a pre-specified test and an auditable record).

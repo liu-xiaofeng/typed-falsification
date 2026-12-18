@@ -1,0 +1,17 @@
+NH mg2_26b: endpoints (prespecified_NH.txt); oracle = gate p < 0.1
+
+== nh: runs 388; results present: sequential 0, one-shot 0, typed 388
+  structured-null Type-I (pooled F1-F3, false primary)    oracle 10/120 = 0.083 | typed 8/120 = 0.067 [0.029, 0.127] (minus oracle -0.017 [-0.050, +0.017])
+  Type-I F1                                               oracle 4/40 = 0.100 | typed 3/40 = 0.075 [0.016, 0.204] (minus oracle -0.025 [-0.075, +0.000])
+  Type-I F2                                               oracle 5/40 = 0.125 | typed 4/40 = 0.100 [0.028, 0.237] (minus oracle -0.025 [-0.075, +0.000])
+  Type-I F3                                               oracle 1/40 = 0.025 | typed 1/40 = 0.025 [0.001, 0.132] (minus oracle +0.000 [-0.075, +0.075])
+  structured power (true F1-F3)                           oracle 48/48 = 1.000 | typed 20/48 = 0.417 [0.276, 0.568] (minus oracle -0.583 [-0.729, -0.438])
+  false localisation (T false)                            oracle 0/32 = 0.000 | typed 0/32 = 0.000 [0.000, 0.109] (minus oracle +0.000 [+0.000, +0.000])
+  true localisation (T true)                              oracle 16/16 = 1.000 | typed 12/16 = 0.750 [0.476, 0.927] (minus oracle -0.250 [-0.250, -0.250])
+  remote Type-I (R)                                       oracle 3/24 = 0.125 | typed 2/24 = 0.083 [0.010, 0.270] (minus oracle -0.042 [-0.083, +0.000])
+  S power f >= 0.50                                       oracle 22/24 = 0.917 | typed 6/24 = 0.250 [0.098, 0.467] (minus oracle -0.667 [-0.875, -0.500])
+  permutation-null Type-I (P)                             oracle 8/100 = 0.080 | typed 7/100 = 0.070 [0.029, 0.139] (minus oracle -0.010 [-0.030, +0.000])
+  Type-I explicit wording (F1-F3)                         oracle 6/60 = 0.100 | typed 6/60 = 0.100 [0.038, 0.205] (minus oracle +0.000 [-0.050, +0.050])
+  Type-I implicit wording (F1-F3)                         oracle 4/60 = 0.067 | typed 2/60 = 0.033 [0.004, 0.115] (minus oracle -0.033 [-0.083, +0.000])
+  READING (typed, nh): T-hold NOT met (S 0.250 vs 0.917; T false 0.000; Type-I 0.067 vs 0.083)
+

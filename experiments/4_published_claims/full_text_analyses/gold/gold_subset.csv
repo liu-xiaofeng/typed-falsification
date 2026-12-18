@@ -1,0 +1,81 @@
+claim_id,pmid,pmcid,sample,stratum,claim
+Lt143_2,26161436,PMC4492165,random,discordant,"In cognitively normal adults, early Aβ aggregation is associated with deleterious changes in cognitive function, even in midlife."
+Le035_2,38755703,PMC11097559,enriched,discordant,Cognitive decline was significantly predicted in MCI by baseline centiloid (β=-0.38) (p < 0.05).
+Le035_3,38755703,PMC11097559,enriched,discordant,Cognitive decline was significantly predicted in MCI by baseline tau-SUVR (β=-0.66) (p < 0.05).
+Le245_2,26595683,PMC4710552,enriched,discordant,"In cognitively normal persons selected from a population-based study, elevated amyloid levels at baseline were associated with reduced hippocampal volume at baseline."
+Le245_4,26595683,PMC4710552,enriched,discordant,"In cognitively normal persons selected from a population-based study, elevated amyloid levels at baseline were associated with greater clinical decline."
+Le361_5,26428666,PMC4655341,enriched,discordant,"In cognitively non-impaired subjects, across all neurodegeneration (N+) definitions, N+ subjects tended to be more often male than N- subjects."
+Le418_3,26505746,PMC4738026,enriched,discordant,The association of cognitive impairment was stronger with inferior temporal (18)F T807 than with mean cortical (11)C PIB.
+Le512_2,25775353,PMC4428984,enriched,discordant,Male sex is associated with worse adjusted hippocampal volume (HVa) among cognitively normal individuals.
+Le514_1,38159060,PMC10947949,enriched,discordant,A-T+ participants show an association with lower cognitive performance.
+Le618_5,35217635,PMC8881582,enriched,discordant,"Increases in tau pathology in occipital cortices, visualized with [18F]-AV1451 binding, are associated with a more rapid cognitive decline."
+Le700_1,40619807,PMC12240214,enriched,discordant,"In cognitively unimpaired older adults, elevated tau deposition in the medial temporal lobe (MTL) is associated with diminished cognitive function."
+Lf0974_5,40145384,PMC11947745,fresh,discordant,Amyloid burden in the unimpaired group was associated with faster decline in global cognition.
+Lf0976_3,28138509,PMC5257028,fresh,discordant,Tau pathology is associated with neurodegeneration in healthy and diseased elderly individuals.
+Lf1002_1,39044488,PMC11266444,fresh,discordant,"In a large cohort of cognitively unimpaired individuals enrolled in a Phase 3 clinical trial and companion observational study, higher baseline levels of amyloid markers are associated with increased rates of cognitive decline."
+Lf1099_3,34049062,PMC8820163,fresh,discordant,"In amyloid-positive patients, females had higher temporal Flortaucipir SUVR (ηp²=.070, p=.004), adjusting for age and CDR-SoB."
+Lf1226_1,36909142,PMC9997077,fresh,discordant,"In cognitively unimpaired (CU) persons, those with increased PiB at baseline declined faster (two-way interaction)."
+Lf1266_2,33178360,PMC7647774,fresh,discordant,Elevated brain amyloid was associated with a higher risk of conversion from MCI to AD (41.5%) relative to Abeta levels of <1.231 (5.5%).
+Lf1266_4,33178360,PMC7647774,fresh,discordant,"In the multivariate Cox regression analyses, elevated Abeta increased the risk of AD."
+Lf1389_2,26028932,PMC4444480,fresh,discordant,"Of the voxel-based statistical comparisons of baseline neuroimaging data, the MCI subjects who converted to AD (MCIc) showed reduced cerebral glucose metabolism (CMgl) in the temporo-parietal regions compared to the MCI subjects who did not convert (MCInc)."
+Lf1431_2,40773016,PMC12830480,fresh,discordant,AD showed glucose hypometabolism in frontal regions.
+Lf1659_1,35897078,PMC9327167,fresh,discordant,"In amyloid-positive patients, 18F-PI-2620 PET imaging of neuropathologic tau deposits may reflect underlying neurodegeneration in AD with significant correlations with hippocampal volume."
+Lf1659_5,35897078,PMC9327167,fresh,discordant,"In amyloid-positive patients, low hippocampal volume was associated with increased tau load at baseline (p=0.006 (mesial temporal); p=0.01 (fusiform gyrus))."
+Lf0857_3,32848542,PMC7405850,fresh,fresh|yes,"In AD patients, global SUVR was significantly higher than those of NC subjects (1.73 ± 0.62 vs. 1.13 ± 0.43, P < 0.001)."
+Lf1008_3,36522743,PMC9753236,fresh,fresh|yes,"In cognitively unimpaired older individuals, APOE genotype was associated with abnormal amyloid-β status."
+Lf0974_1,40145384,PMC11947745,fresh,fresh|yes,Amyloid positivity was associated with progression from unimpaired to mild cognitive impairment and dementia.
+Lf1117_2,36619188,PMC9803624,fresh,fresh|yes,The SPM analysis showed that the bilateral parietotemporal FDG accumulations and MMSE scores were positively correlated.
+Lf0857_2,32848542,PMC7405850,fresh,fresh|yes,"In AD patients, global SUVR was significantly higher than those of MCI patients (1.73 ± 0.62 vs. 1.55 ± 0.11, P < 0.001)."
+Lf0935_2,39179903,PMC11746147,fresh,fresh|yes,High tau PET uptake is coupled with accelerated cognitive decline.
+Lf1058_4,40670684,PMC12321570,fresh,fresh|yes,Aβ status was associated with a higher prevalence of tau PET positivity across groups.
+Lf1574_2,29897009,PMC6826855,fresh,fresh|yes,"Compared to controls, Alzheimer's disease patients had evidence for cortical Aβ pathology."
+Lf1732_1,34384484,PMC8361801,fresh,fresh|yes,Tau-PET is a highly predictive marker of future cognitive decline.
+Lf1659_4,35897078,PMC9327167,fresh,fresh|yes,"In amyloid-positive patients, 18F-PI-2620 standardized uptake value ratio (SUVR) was correlated with increased 18F-florbetaben CL in several regions of interest."
+Lf1724_1,39121123,PMC11776372,fresh,fresh|yes,"When using 18F-flortaucipir, meta temporal suprathreshold classification was associated with increased risk of cognitive decline."
+Lf0976_4,28138509,PMC5257028,fresh,fresh|yes,Tau pathology is associated with cognitive impairment in healthy and diseased elderly individuals.
+Lf1002_2,39044488,PMC11266444,fresh,fresh|yes,"In a large cohort of cognitively unimpaired individuals enrolled in a Phase 3 clinical trial and companion observational study, higher baseline levels of amyloid markers are associated with increased rates of progression to functional impairment."
+Lf1387_2,31191427,PMC6538951,fresh,fresh|yes,"In addition, the SUVRs of 18F-THK-5351 were increased in the medial parietal areas (P < 0.001) in the patients with sAD compared with the HCs."
+Lf1628_2,40137577,PMC11945403,fresh,fresh|yes,"Among 180 patients with MCI, 76 (42.2%) were converters, who exhibited significantly higher baseline values for SUVR than nonconverters (p < 0.001)."
+Lf1387_4,31191427,PMC6538951,fresh,fresh|yes,"In addition, the SUVRs of 18F-THK-5351 were increased in the lateral temporal areas (P < 0.001) in the patients with sAD compared with the HCs."
+Lf1427_1,35948658,PMC9734046,fresh,fresh|yes,Structural equation modeling revealed that hippocampal atrophy was further associated with cognitive impairment.
+Lf0771_2,38391707,PMC10886563,fresh,fresh|yes,"In patients with amnestic MCI, AD converters showed higher scores in modified RCTU scores."
+Lf1145_3,34617688,PMC8528464,fresh,fresh|yes,Amyloid-β in Alzheimer's disease influences cognition by potentiating the deleterious effects of tau pathology.
+Lf1120_4,41437118,PMC12837085,fresh,fresh|yes,"Among risk factors, higher education was associated with better cognitive performance."
+Lf1157_3,34852837,PMC8638526,fresh,fresh|yes,Univariate analyses indicated that greater baseline [18F]GTP1 tau PET signal was associated with faster rates of subsequent decline on the ADAS-Cog13 across regions of interest (ROIs).
+Lf1593_4,30775991,PMC6615551,fresh,fresh|yes,Baseline cognitive impairment was significantly associated greater global Pittsburg Imaging Compound B (PiB) index (p = 0.0008).
+Lf0935_1,39179903,PMC11746147,fresh,fresh|yes,High tau PET uptake is coupled with Aβ pathology.
+Le278_5,28077397,PMC5382945,enriched,enriched|yes,"Within the Aβ+ group, increasing levels of flortaucipir tau binding were associated with increased cognitive impairment, as assessed by Alzheimer's Disease Assessment Scale."
+Le413_3,29036824,PMC5773095,enriched,enriched|yes,"In cognitively normal subjects, a CDR score increase was associated with higher global cortical PiB retention."
+Le418_2,26505746,PMC4738026,enriched,enriched|yes,The presence of elevated neocortical (18)F T807 binding particularly in the inferior temporal gyrus was associated with clinical impairment.
+Le675_2,32319236,PMC7174126,enriched,enriched|yes,[¹⁸F]THK5351 retention in the mesial temporal cortex was significantly greater in amnestic MCI (aMCI) patients than in normal cognition (NC) subjects.
+Le073_1,38486040,PMC10940585,enriched,enriched|yes,Tau-PET was strongly associated with subsequent cognitive decline.
+Le490_5,34721001,PMC8548365,enriched,enriched|yes,The bilateral hippocampus showed significantly higher [18F]-THK5317 accumulation in AD patients.
+Le465_1,33614894,PMC7882543,enriched,enriched|yes,Higher baseline aggregated tau neurofibrillary tangle burden correlated with poorer baseline 13-item Alzheimer's Disease Assessment Scale-Cognitive Subscale scores.
+Le647_1,29213988,PMC5619321,enriched,enriched|yes,The AD group exhibited regional brain glucose metabolism (rBGM) reduction in the posterior cingulate cortex (PCC) when compared to the cognitively normal older adults (CG).
+Le070_1,31211176,PMC6562030,enriched,enriched|yes,Amyloid positivity was a significant risk factor for clinical progression.
+Le618_3,35217635,PMC8881582,enriched,enriched|yes,"Increases in tau pathology in medial temporal cortices, visualized with [18F]-AV1451 binding, are associated with a more rapid cognitive decline."
+Le330_4,29967578,PMC6015901,enriched,enriched|yes,"Lastly, ApoE4 increased the PiB+ rate in the control group."
+Le675_3,32319236,PMC7174126,enriched,enriched|yes,[¹⁸F]THK5351 retention in the parietal cortex was significantly greater in amnestic MCI (aMCI) patients than in normal cognition (NC) subjects.
+Le615_1,33587110,PMC7885097,enriched,enriched|yes,"The adjusted mean CDR-SB changes were 2.28 and 0.98 for advanced and nonadvanced AD pattern groups, respectively (P < .001)."
+Le756_2,37438991,PMC10848089,enriched,enriched|yes,Neuroimaging-T (flortaucipir tau-PET) correlates well with cognitive performances in a negative correlation manner.
+Le675_1,32319236,PMC7174126,enriched,enriched|yes,[¹⁸F]THK5351 retention in the lateral temporal cortex was significantly greater in amnestic MCI (aMCI) patients than in normal cognition (NC) subjects.
+Le663_3,28984586,PMC5679746,enriched,enriched|yes,Hippocampus volume was associated with time to progression to dementia using a Cox proportional hazards model.
+Le465_5,33614894,PMC7882543,enriched,enriched|yes,Higher baseline aggregated tau neurofibrillary tangle burden correlated with poorer baseline Mini-Mental State Examination scores.
+Le663_1,28984586,PMC5679746,enriched,enriched|yes,[11C]PIB binding potential (BPND) was associated with time to progression to dementia using a Cox proportional hazards model.
+Lf1678_1,38762725,PMC11102270,fresh,fresh|no,Decreased hippocampal volume was observed in cognitively unimpaired APOEε4 homozygotes compared to non-carriers.
+Lf1099_1,34049062,PMC8820163,fresh,fresh|no,"In amyloid-positive patients, overall, females demonstrated greater AD regional tau-PET burden than males despite clinical comparability."
+Lf1099_2,34049062,PMC8820163,fresh,fresh|no,"In amyloid-positive patients, females had higher global PIB SUVR (ηp²=.043, p=.025), adjusting for age and CDR-SoB."
+Lf0809_1,32694971,PMC7338611,fresh,fresh|no,Individual tauopathy correlated with impaired cerebral glucose metabolism.
+Lf1198_2,28553176,PMC5436315,fresh,fresh|no,"In subjects with suspected AD, the results of correlation test between the value of FDG metabolic activity and MMSE score shows that the value of metabolic activity in the posterior cingulate cortex (PCC) area tends to increase along with the increase of MMSE score (rs = 0.411, P = 0.024)."
+Lf1359_5,32748322,PMC7855234,fresh,fresh|no,"In cognitively unimpaired participants, in comparison to PiB(-) participants (n = 63), PiB(+) participants were less educated."
+Lf1057_4,31538428,PMC6753349,fresh,fresh|no,"On average, aMCI Aβ- subjects maintained their level of clinical severity, whereas aMCI Aβ+ subjects showed progression."
+Lf1592_3,39609257,PMC11775450,fresh,fresh|no,"In amyloid-positive participants, after amyloid onset, men demonstrated steeper declines in cognitive performance."
+Le539_1,34189460,PMC8226193,enriched,enriched|no,Interactive rather than independent effect of APOE and sex potentiates early tau deposition in women.
+Le622_1,39994995,PMC12994888,enriched,enriched|no,"In cognitively normal individuals, higher tau PET was generally associated with worse cross-sectional cognitive performance."
+Le700_2,40619807,PMC12240214,enriched,enriched|no,"In cognitively unimpaired older adults, elevated tau deposition in the temporal neocortex (NEO) is associated with diminished cognitive function."
+Le663_5,28984586,PMC5679746,enriched,enriched|no,[11C]PIB binding potential (BPND) was predictive of progression to dementia independently of [18F]FDG SUVR.
+Le290_4,35796269,PMC9262461,enriched,enriched|no,"In patients with AD dementia, the frequency of the apolipoprotein E ε4 allele was higher in amyloid-positive patients."
+Lt076_2,36448771,PMC10107141,random,random|yes,Voxelwise analysis revealed that APOE ε4 carriers exhibited greater baseline Aβ deposition than APOE ε4 noncarriers in healthy controls.
+Lt071_3,39698592,PMC11651969,random,random|yes,"In addition, more number of positive gray matter voxels were observed in AD patients than in elderly healthy control subjects (P=0.036)."
+Lt041_2,28326120,PMC5355020,random,random|yes,"In patients with MCI, the effect size for predicting conversion to AD was 1.316 (95% CI 0.920-1.412) for amyloid PET imaging (p<0.001)."
+Lt005_2,31156534,PMC6530456,random,random|yes,18F-AV1451 tau deposition in the amygdala was strongly associated with cognitive impairment.

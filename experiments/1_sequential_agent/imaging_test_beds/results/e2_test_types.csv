@@ -1,0 +1,9 @@
+exp,family,kind,base_share,n_base,crossing_n,crossing_total
+e2_q38,F2,comparison,0.784,292,8,36
+e2_q38,F2,single region,0.216,292,28,36
+e2_q38,F3,interaction,0.789,213,3,24
+e2_q38,F3,subgroup only,0.211,213,21,24
+e2_w30,F2,comparison,0.851,242,40,53
+e2_w30,F2,single region,0.149,242,13,53
+e2_w30,F3,interaction,0.82,255,6,18
+e2_w30,F3,subgroup only,0.18,255,12,18

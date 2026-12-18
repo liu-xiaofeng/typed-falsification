@@ -1,0 +1,50 @@
+claim_id,category
+Le035_1,R1 refused: claim names no single measure / region
+Le148_4,R1 refused: claim names no single measure / region
+Le322_4,R1 refused: claim names no single measure / region
+Le408_2,R1 refused: claim names no single measure / region
+Le278_3,R1 refused: claim names no single measure / region
+Le630_1,R1 refused: claim names no single measure / region
+Le756_2,R1 refused: claim names no single measure / region
+Le229_1,R1 refused: claim names no single measure / region
+Le229_2,R1 refused: claim names no single measure / region
+Lt003_1,"R2 refused: construct differs, gold maps by convention"
+Lt071_3,"R2 refused: construct differs, gold maps by convention"
+Le361_4,"R2 refused: construct differs, gold maps by convention"
+Le361_5,"R2 refused: construct differs, gold maps by convention"
+Le505_2,"R2 refused: construct differs, gold maps by convention"
+Le514_1,"R2 refused: construct differs, gold maps by convention"
+Le514_2,"R2 refused: construct differs, gold maps by convention"
+Le615_1,"R2 refused: construct differs, gold maps by convention"
+Le629_2,"R2 refused: construct differs, gold maps by convention"
+Le663_1,"R2 refused: construct differs, gold maps by convention"
+Le663_3,"R2 refused: construct differs, gold maps by convention"
+Le517_1,"R2 refused: construct differs, gold maps by convention"
+Le377_5,R3 refused: misread the dictionary
+Lt087_3,"A1 typed: same contrast, other orientation (group as exposure)"
+Le137_3,"A1 typed: same contrast, other orientation (group as exposure)"
+Le137_4,"A1 typed: same contrast, other orientation (group as exposure)"
+Le490_1,"A1 typed: same contrast, other orientation (group as exposure)"
+Le490_3,"A1 typed: same contrast, other orientation (group as exposure)"
+Le647_1,"A1 typed: same contrast, other orientation (group as exposure)"
+Le048_1,A2 typed: composite instead of named sub-regions
+Le539_1,A2 typed: composite instead of named sub-regions
+Le618_3,A2 typed: composite instead of named sub-regions
+Le675_1,A2 typed: composite instead of named sub-regions
+Le675_2,A2 typed: composite instead of named sub-regions
+Le700_1,A2 typed: composite instead of named sub-regions
+Le700_2,A2 typed: composite instead of named sub-regions
+Le769_4,A2 typed: composite instead of named sub-regions
+Lt005_2,A3 typed: 'cognitive impairment' read as diagnosis
+Lt005_3,A3 typed: 'cognitive impairment' read as diagnosis
+Lt059_1,A3 typed: 'cognitive impairment' read as diagnosis
+Le278_2,A3 typed: 'cognitive impairment' read as diagnosis
+Le418_2,A3 typed: 'cognitive impairment' read as diagnosis
+Le418_3,A3 typed: 'cognitive impairment' read as diagnosis
+Le277_1,A4 typed: other defensible operationalisation
+Le292_1,A4 typed: other defensible operationalisation
+Le310_3,A4 typed: other defensible operationalisation
+Le413_3,A4 typed: other defensible operationalisation
+Le413_4,A4 typed: other defensible operationalisation
+Le769_5,A4 typed: other defensible operationalisation
+Le615_2,E typed: substantive misreading

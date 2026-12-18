@@ -1,0 +1,42 @@
+group,view,n,standard,inverted,unclear,p_le_0025,p_gt_09,median_p
+e3_q38 R false,framing share (all sub-tests),170,0.724,0.024,0.253,,,
+e3_q38 R false,standard: p distribution,123,,,,0.033,0.114,0.569
+e3_q38 R false,inverted: p distribution,4,,,,0.0,0.0,0.709
+e3_q38 R false,unclear: p distribution,43,,,,0.0,0.116,0.506
+e3_q38 S true,framing share (all sub-tests),236,0.682,0.072,0.246,,,
+e3_q38 S true,standard: p distribution,161,,,,0.286,0.528,0.955
+e3_q38 S true,inverted: p distribution,17,,,,0.059,0.706,0.996
+e3_q38 S true,unclear: p distribution,58,,,,0.259,0.517,0.9550000000000001
+e3_q38 T false,framing share (all sub-tests),56,0.589,0.054,0.357,,,
+e3_q38 T false,standard: p distribution,33,,,,0.485,0.424,0.183
+e3_q38 T false,inverted: p distribution,3,,,,0.667,0.333,3.005185e-08
+e3_q38 T false,unclear: p distribution,20,,,,0.55,0.25,1.282e-11
+e3_q38 T true,framing share (all sub-tests),54,0.426,0.315,0.259,,,
+e3_q38 T true,standard: p distribution,23,,,,0.261,0.609,1.0
+e3_q38 T true,inverted: p distribution,17,,,,0.059,0.765,1.0
+e3_q38 T true,unclear: p distribution,14,,,,0.143,0.714,1.0
+e3_w30 R false,framing share (all sub-tests),174,0.477,0.0,0.523,,,
+e3_w30 R false,standard: p distribution,83,,,,0.012,0.181,0.55
+e3_w30 R false,unclear: p distribution,91,,,,0.011,0.198,0.568
+e3_w30 S true,framing share (all sub-tests),254,0.587,0.016,0.398,,,
+e3_w30 S true,standard: p distribution,149,,,,0.228,0.128,0.144
+e3_w30 S true,inverted: p distribution,4,,,,0.0,0.0,0.177
+e3_w30 S true,unclear: p distribution,101,,,,0.267,0.129,0.041
+e3_w30 T false,framing share (all sub-tests),87,0.655,0.0,0.345,,,
+e3_w30 T false,standard: p distribution,57,,,,0.228,0.404,0.641
+e3_w30 T false,unclear: p distribution,30,,,,0.3,0.433,0.5175
+e3_w30 T true,framing share (all sub-tests),42,0.619,0.0,0.381,,,
+e3_w30 T true,standard: p distribution,26,,,,0.308,0.577,0.9984999999999999
+e3_w30 T true,unclear: p distribution,16,,,,0.312,0.625,1.0
+e3b_q38 S true,framing share (all sub-tests),217,0.631,0.088,0.281,,,
+e3b_q38 S true,standard: p distribution,137,,,,0.401,0.46,0.378
+e3b_q38 S true,inverted: p distribution,19,,,,0.105,0.632,0.99968
+e3b_q38 S true,unclear: p distribution,61,,,,0.23,0.689,0.99961
+e3b_q38 T false,framing share (all sub-tests),42,0.429,0.214,0.357,,,
+e3b_q38 T false,standard: p distribution,18,,,,0.444,0.333,0.485
+e3b_q38 T false,inverted: p distribution,9,,,,0.889,0.111,6.94e-13
+e3b_q38 T false,unclear: p distribution,15,,,,0.933,0.067,2.43e-18
+e3b_q38 T true,framing share (all sub-tests),65,0.354,0.046,0.6,,,
+e3b_q38 T true,standard: p distribution,23,,,,0.217,0.783,1.0
+e3b_q38 T true,inverted: p distribution,3,,,,0.0,1.0,1.0
+e3b_q38 T true,unclear: p distribution,39,,,,0.051,0.769,1.0

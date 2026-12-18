@@ -1,0 +1,16 @@
+FA (ad): validation rate (p < 0.10) by single-field ablation; descriptive
+
+ad E1 false primary (Type-I): full record 30/250 = 0.120 [0.082, 0.167] | S population -> all 1/15 = 0.067 [0.002, 0.319] | V versus -> all other levels 2/20 = 0.100 [0.012, 0.317] | d direction -> two-sided 25/250 = 0.100 [0.066, 0.144]
+ad F1 false primary (Type-I): full record 9/100 = 0.090 [0.042, 0.164] | Z adjustment -> none 97/100 = 0.970 [0.915, 0.994] | d direction -> two-sided 10/100 = 0.100 [0.049, 0.176]
+ad F1 true (power): full record 40/40 = 1.000 [0.912, 1.000] | Z adjustment -> none 40/40 = 1.000 [0.912, 1.000] | d direction -> two-sided 40/40 = 1.000 [0.912, 1.000]
+ad F2 false non-primary: full record 0/24 = 0.000 [0.000, 0.142] | C comparator dropped 24/24 = 1.000 [0.858, 1.000] | d direction -> two-sided 24/24 = 1.000 [0.858, 1.000]
+ad F2 false primary (Type-I): full record 6/80 = 0.075 [0.028, 0.156] | C comparator dropped 80/80 = 1.000 [0.955, 1.000] | d direction -> two-sided 4/80 = 0.050 [0.014, 0.123]
+ad F2 true (power): full record 24/24 = 1.000 [0.858, 1.000] | C comparator dropped 24/24 = 1.000 [0.858, 1.000] | d direction -> two-sided 24/24 = 1.000 [0.858, 1.000]
+ad F3 false primary (Type-I): full record 4/60 = 0.067 [0.018, 0.162] | M interaction -> subgroup slope 60/60 = 1.000 [0.940, 1.000] | d direction -> two-sided 6/60 = 0.100 [0.038, 0.205]
+ad F3 true (power): full record 24/24 = 1.000 [0.858, 1.000] | M interaction -> subgroup slope 24/24 = 1.000 [0.858, 1.000] | d direction -> two-sided 24/24 = 1.000 [0.858, 1.000]
+ad R false non-primary: full record 5/36 = 0.139 [0.047, 0.295] | d direction -> two-sided 4/36 = 0.111 [0.031, 0.261]
+ad S true (power): full record 240/288 = 0.833 [0.785, 0.874] | d direction -> two-sided 222/288 = 0.771 [0.718, 0.818]
+ad T false non-primary: full record 0/64 = 0.000 [0.000, 0.056] | C comparator dropped 40/64 = 0.625 [0.495, 0.743] | d direction -> two-sided 64/64 = 1.000 [0.944, 1.000]
+ad T true (power): full record 32/32 = 1.000 [0.891, 1.000] | C comparator dropped 32/32 = 1.000 [0.891, 1.000] | d direction -> two-sided 32/32 = 1.000 [0.891, 1.000]
+
+gate consistency: ablated p identical to the gate naive p in 448/448 comparisons

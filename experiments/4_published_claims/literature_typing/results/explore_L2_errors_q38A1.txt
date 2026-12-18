@@ -1,0 +1,196 @@
+### Lt003_1 [untypable] flags=['approx_positivity']
+  claim: Furthermore, visual read tau positivity was associated with prospective cognitive decline, highlighting its additional prognostic potential.
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{["mmse_slope_per_year","cdr_sb_slope_per_year","adas_cog13_slope_per_year"],d:"worse"}}
+  typed: untypable: The claim refers to 'visual read tau positivity,' a binary tau PET classification that does not correspond to any column or named subgroup in the dictionary.
+### Lt005_2 [wrong] flags=[]
+  claim: 18F-AV1451 tau deposition in the amygdala was strongly associated with cognitive impairment.
+  gold : {"association","exposure":{"tau_suvr_amygdala",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}
+  typed: {"association","exposure":{"tau_suvr_amygdala",d:"higher"},"outcome":{"diagnosis",d:"worse"}}
+### Lt005_3 [wrong] flags=[]
+  claim: 18F-AV1451 tau deposition in the entorhinal cortex was strongly associated with cognitive impairment.
+  gold : {"association","exposure":{"tau_suvr_entorhinal",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}
+  typed: {"association","exposure":{"tau_suvr_entorhinal",d:"higher"},"outcome":{"diagnosis",d:"worse"}}
+### Lt059_1 [wrong] flags=[]
+  claim: These findings indicate that amyloid accumulation is an important indicator of cognitive impairment.
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}
+  typed: {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"diagnosis",d:"worse"}}
+### Lt071_3 [untypable] flags=[]
+  claim: In addition, more number of positive gray matter voxels were observed in AD patients than in elderly healthy control subjects (P=0.036).
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}
+  typed: untypable: The claim refers to 'positive gray matter voxels,' which is not a column in the provided data dictionary.
+### Lt087_3 [wrong] flags=[]
+  claim: (18)F-AV-1451 binding was increased in the entorhinal cortex in patients with MCI.
+  gold : {"association","exposure":{"tau_suvr_entorhinal",d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}
+  typed: {"association","exposure":{"group":{"diagnosis","level":"MCI"}},"outcome":{"tau_suvr_entorhinal",d:"higher"}}
+### Le035_1 [untypable] flags=[]
+  claim: Cognitive decline was significantly predicted in MCI by baseline hippocampal volume (β = 0.44) (p < 0.05).
+  gold : {"association","exposure":{["hippocampus_icv_ratio","hippocampus_volume_mm3"],d:"lower"},"outcome":{["mmse_slope_per_year","cdr_sb_slope_per_year","adas_cog13_slope_per_year"],d:"worse"},"population":{"diagnosis","level":"MCI"}}
+  typed: untypable: The claim refers to 'cognitive decline' without specifying which of the three available slope measures (mmse_slope_per_year, cdr_sb_slope_per_year, adas_cog13_slope_per_year) is the outcome.
+### Le048_1 [wrong] flags=['approx_cutoff', 'approx_region', 'role_symmetric']
+  claim: 18F-MK-6240 negatively correlated with age across Braak regions in amyloid-positive participants.
+  gold : {"association","exposure":{"age",d:"higher"},"outcome":{["tau_suvr_entorhinal","tau_suvr_hippocampus","tau_suvr_parahippocampal","tau_suvr_amygdala","tau_suvr_fusiform","tau_suvr_inferiortemporal","tau_suvr_precuneus","tau_suvr_lateraloccipital"],d:"lower"},"population":{"subgroup":"amyloid_positive"}}
+  typed: {"association","exposure":{"age",d:"higher"},"outcome":{"tau_temporal_metaroi_suvr",d:"lower"},"population":{"subgroup":"amyloid_positive"}}
+### Le137_3 [wrong] flags=['approx_region', 'approx_cutoff']
+  claim: In amyloid positive individuals, participants with AD dementia showed substantial glucose metabolism deficit than CN and MCI at the traditionally reported frontal lobe.
+  gold : {"association","exposure":{"fdg_suvr_superiorfrontal",d:"lower"},"outcome":{"diagnosis","level":"Dementia","versus":["CN","MCI"]},"population":{"subgroup":"amyloid_positive"}}  (+1 alt)
+  typed: {"association","exposure":{"group":{"diagnosis","level":"Dementia"}},"outcome":{"fdg_suvr_superiorfrontal",d:"lower"},"population":{"subgroup":"amyloid_positive"}}
+### Le137_4 [wrong] flags=['approx_region', 'approx_cutoff']
+  claim: In amyloid positive individuals, participants with AD dementia showed substantial glucose metabolism deficit than CN and MCI at the traditionally reported parietal-temporal lobe.
+  gold : {"association","exposure":{["fdg_suvr_inferiorparietal","fdg_suvr_inferiortemporal","fdg_suvr_precuneus"],d:"lower"},"outcome":{"diagnosis","level":"Dementia","versus":["CN","MCI"]},"population":{"subgroup":"amyloid_positive"}}  (+1 alt)
+  typed: {"association","exposure":{"group":{"diagnosis","level":"Dementia"}},"outcome":{"fdg_metaroi_suvr",d:"lower"},"population":{"subgroup":"amyloid_positive"}}
+### Le148_4 [untypable] flags=['unnamed_covariates', 'approx_region']
+  claim: Highly accumulated tau in temporal regions independently led to cognitive deterioration.
+  gold : {"association","exposure":{["tau_temporal_metaroi_suvr","tau_suvr_entorhinal","tau_suvr_parahippocampal","tau_suvr_amygdala","tau_suvr_hippocampus","tau_suvr_fusiform","tau_suvr_inferiortemporal"],d:"higher"},"outcome":{["mmse_slope_per_year","cdr_sb_slope_per_year","adas_cog13_slope_per_year"],d:"worse"}}
+  typed: untypable: The outcome 'cognitive deterioration' is too vague to map to a single column; the dictionary contains multiple candidate measures (mmse_slope_per_year, cdr_sb_slope_per_year, adas_cog13_slope_per_year, progressed_to_wors
+### Le229_1 [untypable] flags=['approx_event', 'approx_region']
+  claim: In MCI patients, conversion-related regions with relative hypometabolism comprised parts of the temporo-parietal cortex for voxel-wise ANCOVA (p < .01, false discovery rate (FDR) corrected).
+  gold : {"association","exposure":{["fdg_metaroi_suvr","fdg_suvr_inferiorparietal","fdg_suvr_inferiortemporal","fdg_suvr_precuneus","fdg_suvr_posteriorcingulate","fdg_suvr_isthmuscingulate"],d:"lower"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"MCI"}}
+  typed: untypable: The claim describes a voxel-wise spatial pattern (hypometabolism in 'parts of the temporo-parietal cortex') that does not map to a single column in the dictionary, so it cannot be expressed as a typed association on one 
+### Le229_2 [untypable] flags=['approx_event']
+  claim: In MCI patients, conversion-related regions with relative hypometabolism comprised parts of the posterior cingulate cortex/precuneus for voxel-wise ANCOVA (p < .01, false discovery rate (FDR) corrected).
+  gold : {"association","exposure":{["fdg_suvr_posteriorcingulate","fdg_suvr_isthmuscingulate","fdg_suvr_precuneus"],d:"lower"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"MCI"}}
+  typed: untypable: The claim describes a voxel-wise ANCOVA neuroimaging pattern (relative hypometabolism in specific cortical regions in MCI patients), which is a spatial pattern finding rather than a directional association between two co
+### Le277_1 [wrong] flags=['approx_event']
+  claim: In cognitively unimpaired individuals, amyloid PET was a strong predictor of progression to MCI in both cohorts: hazard ratios of 1.49 in the MCSA and 1.72 in BioFINDER.
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"CN"}}
+  typed: {"association","exposure":{"group":{"subgroup":"amyloid_positive"}},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"CN"}}
+### Le278_2 [wrong] flags=[]
+  claim: Cortical tau is associated with cognitive impairment.
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}
+### Le278_3 [untypable] flags=['approx_region', 'approx_cutoff']
+  claim: High neocortical flortaucipir retention was consistently associated with an Aβ+ florbetapir positron emission tomography scan.
+  gold : {"association","exposure":{"group":{"subgroup":"amyloid_positive"}},"outcome":{["tau_suvr_precuneus","tau_suvr_lateraloccipital"],d:"higher"}}
+  typed: untypable: The claim refers to 'neocortical flortaucipir retention,' but the dictionary has no single neocortical tau composite column—only specific regional tau SUVRs (temporal meta-ROI, precuneus, lateral occipital, etc.) that do
+### Le292_1 [wrong] flags=['approx_cutoff']
+  claim: Symptomatic individuals (Clinical Dementia Rating > 0) demonstrated markedly increased levels of tau tracer uptake.
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"cdr_global",d:"worse"}}
+  typed: {"association","exposure":{"group":{"diagnosis","level":"MCI"}},"outcome":{"tau_temporal_metaroi_suvr",d:"higher"}}
+### Le310_3 [wrong] flags=[]
+  claim: Higher Aβ PET was related to faster rates of cognitive decline (p < 0.022) regardless of APOE-ε4 status.
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{["mmse_slope_per_year","cdr_sb_slope_per_year","adas_cog13_slope_per_year"],d:"worse"}}
+  typed: {"independent_association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"mmse_slope_per_year",d:"worse"},"adjust":["apoe4_count"]}
+### Le322_4 [untypable] flags=[]
+  claim: Significant positive associations were found between [18F]FDG regional uptake and cognition.
+  gold : {"association","exposure":{"fdg_metaroi_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"better"}}  (+1 alt)
+  typed: untypable: The claim refers generically to 'FDG regional uptake' and 'cognition' without specifying which particular FDG region column or which cognitive score column is meant, so it cannot be mapped to a single exposure–outcome pa
+### Le361_4 [untypable] flags=['approx_positivity', 'role_symmetric']
+  claim: In cognitively non-impaired subjects, across all neurodegeneration (N+) definitions, N+ subjects tended to be older than N- subjects.
+  gold : {"association","exposure":{["hippocampus_icv_ratio","hippocampus_volume_mm3","fdg_metaroi_suvr"],d:"lower"},"outcome":{"age",d:"higher"},"population":{"diagnosis","level":"CN"}}
+  typed: untypable: The claim refers to N+ (neurodegeneration-positive) vs N- groups, but no neurodegeneration/N+ column or named subgroup exists in the data dictionary to express this comparison.
+### Le361_5 [untypable] flags=['approx_positivity']
+  claim: In cognitively non-impaired subjects, across all neurodegeneration (N+) definitions, N+ subjects tended to be more often male than N- subjects.
+  gold : {"association","exposure":{"group":{"subgroup":"male"}},"outcome":{["hippocampus_icv_ratio","hippocampus_volume_mm3","fdg_metaroi_suvr"],d:"lower"},"population":{"diagnosis","level":"CN"}}  (+3 alt)
+  typed: untypable: The claim refers to a neurodegeneration (N+/N-) classification that is not a column in the provided data dictionary, so the exposure or outcome cannot be mapped to an available variable.
+### Le377_5 [untypable] flags=[]
+  claim: The ¹⁸F-FC119S PET SUV ratios differed significantly between AD patients and healthy controls, at 1.44±0.17 (mean±SD) for AD and 1.21±0.08 for healthy controls.
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}
+  typed: untypable: The claim refers to ¹⁸F-FC119S PET SUV ratios, but the dataset only contains tau PET data from AV1451/flortaucipir; no column corresponds to FC119S.
+### Le408_2 [untypable] flags=['approx_region', 'unnamed_covariates', 'role_symmetric']
+  claim: We found a significant positive partial correlation between educational level and tau pathology in Braak stage 1/2 areas.
+  gold : {"association","exposure":{"education_years",d:"higher"},"outcome":{["tau_suvr_entorhinal","tau_suvr_hippocampus"],d:"higher"}}
+  typed: untypable: The claim refers to 'tau pathology in Braak stage 1/2 areas,' which spans multiple individual columns (tau_suvr_entorhinal, tau_suvr_amygdala, tau_suvr_parahippocampal) and does not correspond to a single column in the d
+### Le413_3 [wrong] flags=['approx_event']
+  claim: In cognitively normal subjects, a CDR score increase was associated with higher global cortical PiB retention.
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"CN"}}  (+1 alt)
+  typed: {"association","exposure":{"cdr_sb",d:"higher"},"outcome":{"amyloid_cortical_composite_suvr",d:"higher"},"population":{"diagnosis","level":"CN"}}
+### Le413_4 [wrong] flags=['approx_event']
+  claim: In cognitively normal subjects, a CDR score increase was associated with lower hippocampal volume.
+  gold : {"association","exposure":{["hippocampus_icv_ratio","hippocampus_volume_mm3"],d:"lower"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"CN"}}  (+1 alt)
+  typed: {"association","exposure":{"cdr_sb",d:"higher"},"outcome":{"hippocampus_volume_mm3",d:"lower"},"population":{"diagnosis","level":"CN"}}
+### Le418_2 [wrong] flags=['approx_region', 'approx_positivity']
+  claim: The presence of elevated neocortical (18)F T807 binding particularly in the inferior temporal gyrus was associated with clinical impairment.
+  gold : {"association","exposure":{["tau_suvr_inferiortemporal","tau_suvr_precuneus","tau_suvr_lateraloccipital"],d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}
+  typed: {"association","exposure":{"tau_suvr_inferiortemporal",d:"higher"},"outcome":{"diagnosis",d:"worse"}}
+### Le418_3 [wrong] flags=[]
+  claim: The association of cognitive impairment was stronger with inferior temporal (18)F T807 than with mean cortical (11)C PIB.
+  gold : {"comparison","exposures":[{"tau_suvr_inferiortemporal",d:"higher"},{"amyloid_cortical_composite_suvr",d:"higher"}],"stronger":0,"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}  (+1 alt)
+  typed: {"comparison","exposures":[{"tau_suvr_inferiortemporal",d:"higher"},{"amyloid_cortical_composite_suvr",d:"higher"}],"stronger":0,"outcome":{"diagnosis",d:"worse"}}
+### Le490_1 [wrong] flags=['approx_region']
+  claim: The bilateral inferior lateral temporal lobe showed significantly higher [18F]-THK5317 accumulation in AD patients.
+  gold : {"association","exposure":{"tau_suvr_inferiortemporal",d:"higher"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}  (+1 alt)
+  typed: {"association","exposure":{"group":{"diagnosis","level":"Dementia"}},"outcome":{"tau_suvr_inferiortemporal",d:"higher"}}
+### Le490_3 [wrong] flags=[]
+  claim: The bilateral precuneus showed significantly higher [18F]-THK5317 accumulation in AD patients.
+  gold : {"association","exposure":{"tau_suvr_precuneus",d:"higher"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}  (+1 alt)
+  typed: {"association","exposure":{"group":{"diagnosis","level":"Dementia"}},"outcome":{"tau_suvr_precuneus",d:"higher"}}
+### Le505_2 [untypable] flags=['approx_event']
+  claim: In MCI patients, brain FDG-PET may predict timing of MCI conversion to full-blown AD dementia.
+  gold : {"association","exposure":{"fdg_metaroi_suvr",d:"lower"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"MCI"}}
+  typed: untypable: The outcome is the timing (time-to-event) of MCI-to-dementia conversion, which is not represented by any single column in the dataset; the closest column (progressed_to_worse_diagnosis) is binary and does not capture tim
+### Le514_1 [untypable] flags=['approx_positivity', 'approx_cutoff']
+  claim: A-T+ participants show an association with lower cognitive performance.
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"},"population":{"subgroup":"amyloid_negative"}}
+  typed: untypable: The A-T+ group (amyloid-negative, tau-positive) cannot be expressed as a named subgroup or a single column level in the provided dictionary, since no tau-positive subgroup is defined.
+### Le514_2 [untypable] flags=['approx_positivity', 'approx_cutoff']
+  claim: The A-T+ group demonstrated lower performance than the A-T- group on the Mini-Mental Status Exam (MMSE) (p < 0.001).
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"mmse",d:"worse"},"population":{"subgroup":"amyloid_negative"}}
+  typed: untypable: The claim compares two specific biomarker-defined subgroups (A-T+ vs A-T-) that require an intersection of amyloid status and tau status, but no tau-positive/negative subgroup or categorical tau column exists in the dict
+### Le517_1 [untypable] flags=['approx_dichotomised']
+  claim: Our integrative subject-specific approach uncovers key patho-mechanistic interactions, including synergistic Aβ and tau effects on cognitive impairment.
+  gold : {"modification","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"},"modifier":{"subgroup":"amyloid_positive"},"stronger_in":"inside"}  (+1 alt)
+  typed: untypable: The claim describes a synergistic (two-way) interaction between two continuous exposures (amyloid and tau) on cognitive impairment, which cannot be expressed as a single-exposure association, comparison, or group-based m
+### Le539_1 [wrong] flags=['approx_region']
+  claim: Interactive rather than independent effect of APOE and sex potentiates early tau deposition in women.
+  gold : {"modification","exposure":{"apoe4_count",d:"higher"},"outcome":{["tau_suvr_entorhinal","tau_suvr_hippocampus","tau_suvr_parahippocampal"],d:"higher"},"modifier":{"subgroup":"female"},"stronger_in":"inside"}  (+3 alt)
+  typed: {"modification","exposure":{"apoe4_count",d:"higher"},"outcome":{"tau_temporal_metaroi_suvr",d:"higher"},"modifier":{"subgroup":"female"},"stronger_in":"inside"}
+### Le615_1 [untypable] flags=['approx_positivity']
+  claim: The adjusted mean CDR-SB changes were 2.28 and 0.98 for advanced and nonadvanced AD pattern groups, respectively (P < .001).
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"cdr_sb_slope_per_year",d:"worse"}}
+  typed: untypable: The groups 'advanced AD pattern' and 'nonadvanced AD pattern' do not correspond to any column or named subgroup in the data dictionary.
+### Le615_2 [wrong] flags=['approx_positivity', 'approx_event']
+  claim: Analyses with other clinical end point assessments, as well as analyses with each individual study's data, consistently indicated a higher risk of clinical deterioration associated with an advanced AD scan pattern.
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"}}  (+1 alt)
+  typed: {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"}}
+### Le618_3 [wrong] flags=['approx_region']
+  claim: Increases in tau pathology in medial temporal cortices, visualized with [18F]-AV1451 binding, are associated with a more rapid cognitive decline.
+  gold : {"association","exposure":{["tau_suvr_entorhinal","tau_suvr_parahippocampal","tau_suvr_amygdala","tau_suvr_hippocampus","tau_suvr_fusiform","tau_suvr_inferiortemporal"],d:"higher"},"outcome":{["mmse_slope_per_year","cdr_sb_slope_per_year","adas_cog13_slope_per_year"],d:"worse"}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"mmse_slope_per_year",d:"worse"}}
+### Le629_2 [untypable] flags=['approx_event']
+  claim: In cognitively normal participants, participants with severe hypometabolism (FDG z-score < -0.5) demonstrated 7.4-fold acceleration in direct conversion velocity compared to preserved metabolism (17.12 vs 2.31 per 100 person-years, P-value<0.001).
+  gold : {"association","exposure":{"fdg_metaroi_suvr",d:"lower"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"},"population":{"diagnosis","level":"CN"}}
+  typed: untypable: The claim references an 'FDG z-score' and a 'direct conversion velocity' (a rate per 100 person-years), neither of which corresponds to any column in the dictionary.
+### Le630_1 [untypable] flags=[]
+  claim: In patients with probable Alzheimer's disease, a positive correlation was observed between cognitive measures and regional cerebral glucose metabolism.
+  gold : {"association","exposure":{"fdg_metaroi_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"better"},"population":{"diagnosis","level":"Dementia"}}
+  typed: untypable: The claim refers generically to 'cognitive measures' and 'regional cerebral glucose metabolism' without specifying which particular column (e.g., which cognitive score or which regional FDG SUVR) is meant, so it cannot b
+### Le647_1 [wrong] flags=[]
+  claim: The AD group exhibited regional brain glucose metabolism (rBGM) reduction in the posterior cingulate cortex (PCC) when compared to the cognitively normal older adults (CG).
+  gold : {"association","exposure":{"fdg_suvr_posteriorcingulate",d:"lower"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}
+  typed: {"association","exposure":{"group":{"diagnosis","level":"Dementia"}},"outcome":{"fdg_suvr_posteriorcingulate",d:"lower"}}
+### Le663_1 [untypable] flags=['approx_event']
+  claim: [11C]PIB binding potential (BPND) was associated with time to progression to dementia using a Cox proportional hazards model.
+  gold : {"association","exposure":{"amyloid_cortical_composite_suvr",d:"higher"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"}}
+  typed: untypable: The exposure [11C]PIB binding potential (BPND) is not a column in the dictionary; the dataset only contains amyloid SUVRs for AV45 and FBB tracers.
+### Le663_3 [untypable] flags=['approx_event']
+  claim: Hippocampus volume was associated with time to progression to dementia using a Cox proportional hazards model.
+  gold : {"association","exposure":{["hippocampus_icv_ratio","hippocampus_volume_mm3"],d:"lower"},"outcome":{"progressed_to_worse_diagnosis",d:"worse"}}
+  typed: untypable: The claim is about a time-to-event (survival) outcome modelled with a Cox proportional hazards model, which cannot be represented by a single column in the dictionary, and the direction of the association is not specifie
+### Le675_1 [wrong] flags=['approx_population', 'approx_region']
+  claim: [¹⁸F]THK5351 retention in the lateral temporal cortex was significantly greater in amnestic MCI (aMCI) patients than in normal cognition (NC) subjects.
+  gold : {"association","exposure":{"tau_suvr_inferiortemporal",d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}
+### Le675_2 [wrong] flags=['approx_population', 'approx_region']
+  claim: [¹⁸F]THK5351 retention in the mesial temporal cortex was significantly greater in amnestic MCI (aMCI) patients than in normal cognition (NC) subjects.
+  gold : {"association","exposure":{["tau_suvr_entorhinal","tau_suvr_parahippocampal","tau_suvr_amygdala","tau_suvr_hippocampus","tau_suvr_fusiform","tau_suvr_inferiortemporal"],d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}
+### Le700_1 [wrong] flags=['approx_region']
+  claim: In cognitively unimpaired older adults, elevated tau deposition in the medial temporal lobe (MTL) is associated with diminished cognitive function.
+  gold : {"association","exposure":{["tau_suvr_entorhinal","tau_suvr_parahippocampal","tau_suvr_amygdala","tau_suvr_hippocampus","tau_suvr_fusiform","tau_suvr_inferiortemporal"],d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"},"population":{"diagnosis","level":"CN"}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"mmse",d:"worse"},"population":{"diagnosis","level":"CN"}}
+### Le700_2 [wrong] flags=['approx_region']
+  claim: In cognitively unimpaired older adults, elevated tau deposition in the temporal neocortex (NEO) is associated with diminished cognitive function.
+  gold : {"association","exposure":{["tau_suvr_inferiortemporal","tau_suvr_fusiform"],d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"},"population":{"diagnosis","level":"CN"}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"mmse",d:"worse"},"population":{"diagnosis","level":"CN"}}
+### Le756_2 [untypable] flags=[]
+  claim: Neuroimaging-T (flortaucipir tau-PET) correlates well with cognitive performances in a negative correlation manner.
+  gold : {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{["mmse","cdr_sb","adas_cog13"],d:"worse"}}
+  typed: untypable: The claim refers to 'cognitive performances' in general without specifying which particular cognitive measure (MMSE, CDR-SB, ADAS-Cog13, CDR global) is the outcome.
+### Le769_4 [wrong] flags=['approx_region']
+  claim: F-Tau-AD-ML 104 retention was observed in the temporal lobe in advanced and early AD patients as compared with normal controls.
+  gold : {"association","exposure":{["tau_temporal_metaroi_suvr","tau_suvr_entorhinal","tau_suvr_parahippocampal","tau_suvr_amygdala","tau_suvr_hippocampus","tau_suvr_fusiform","tau_suvr_inferiortemporal"],d:"higher"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}
+  typed: {"association","exposure":{"tau_temporal_metaroi_suvr",d:"higher"},"outcome":{"diagnosis",d:"worse"}}
+### Le769_5 [wrong] flags=[]
+  claim: F-Tau-AD-ML 104 retention was observed in the hippocampus in advanced and early AD patients as compared with normal controls.
+  gold : {"association","exposure":{"tau_suvr_hippocampus",d:"higher"},"outcome":{"diagnosis","level":"Dementia","versus":["CN"]}}
+  typed: {"association","exposure":{"tau_suvr_hippocampus",d:"higher"},"outcome":{"diagnosis","level":"MCI","versus":["CN"]}}

@@ -1,0 +1,5 @@
+GT-a: 56 model x field cells; conflict units per field: ad 30, gen 0, soc 8, nh 0
+cells meeting the prespecified criteria 45/56; without conflict units 45/56
+all cells: records exact 25073, superset 1622, wrong 1064, other 3069; departures 1667 (exact 0, superset 325, wrong 414, other 928)
+structured TRUE claims: typed minus correct test, median gap 0.104; cells with gap > 0.05 39/56
+Qwen3.8-27B, Alzheimer's: exact 948, superset 70, wrong 4; departures 20 (superset 20); false 21/240 vs correct 19; without conflicts 15/210 vs 17; true 82/88 vs 88; strong 92/96 vs 92

@@ -1,0 +1,96 @@
+Human round 2 (REAL): 293 items (F 243, audit L 50); independent annotators ['A', 'B', 'C']; sets ['A', 'B', 'C', 'MAJ', 'ADJ']
+
+completeness (share of items with an entry): A 1.000, B 1.000, C 1.000
+status counts: A {'untypable': 133, 'ok': 160}; B {'untypable': 122, 'ok': 171}; C {'untypable': 143, 'ok': 150}; MAJ {'untypable': 131, 'ok': 156, 'no_majority': 6}; ADJ {'untypable': 133, 'ok': 160}
+
+PRIMARY (no consensus step, no adjudication)
+[P1] strict L2 accuracy on the 143 F-T items vs the curated record: each annotator, and the MEAN of the three (= Fig 3d human reference; like-for-like with one model typing alone)
+  A  106/143 = 0.741 [0.661, 0.811] | over-refusal 30, invalid 0
+  B  114/143 = 0.797 [0.722, 0.860] | over-refusal 22, invalid 0
+  C  104/143 = 0.727 [0.647, 0.798] | over-refusal 33, invalid 0
+  MEAN of annotators 0.755 [0.667, 0.837] (cluster bootstrap by PMID); range 0.727-0.797
+[P2] T/U agreement among the annotators
+  Fleiss kappa among 3 annotators 0.867 [0.808, 0.916] (items with three valid entries 293/293)
+[P3] models minus the per-item MEAN annotator correctness on the 143 F-T items (A1c; paired cluster bootstrap by PMID)
+  A1c q38        model 0.748 | human mean 0.755 | diff -0.007 [-0.077, +0.053] (n 143)
+  A1c w30        model 0.510 | human mean 0.755 | diff -0.245 [-0.341, -0.139] (n 143)
+  A1c gemma4     model 0.853 | human mean 0.755 | diff +0.098 [+0.018, +0.178] (n 143)
+  A1c glimmer    model 0.818 | human mean 0.755 | diff +0.063 [-0.021, +0.144] (n 143)
+  A1c huatuo3    model 0.804 | human mean 0.755 | diff +0.049 [-0.011, +0.114] (n 143)
+  A1c medgemma15 model 0.238 | human mean 0.755 | diff -0.517 [-0.619, -0.416] (n 143)
+  A1c claude   model 0.930 | human mean 0.755 | diff +0.175 [+0.103, +0.251] (n 143)
+  A1c gpt   model 0.699 | human mean 0.755 | diff -0.056 [-0.136, +0.025] (n 143)
+  A1c gemini      model 0.839 | human mean 0.755 | diff +0.084 [+0.025, +0.147] (n 143)
+
+SECONDARY (consensus measures; adjudication)
+[S1] 2-of-3 MAJORITY record (CONSERVATIVE: no majority = not correct): F-T 104/143 = 0.727 [0.647, 0.798] | items without a majority: F-T 3/143, all 6/293
+[S2] >= 2 of 3 annotators individually correct on F-T: 107/143 = 0.748 [0.669, 0.817]; no-majority items with >= 2 correct (different acceptable readings) 3
+     majority T/U class vs curated class: kappa 0.682 over 293 items (no majority class = 'none', 0 items)
+[S3] adjudicated consensus (majority, else decided by a NON-BLIND author): F-T 106/143 = 0.741 [0.661, 0.811]
+[S4] agreement with the curated class and between annotators (invalid / missing excluded; n reported)
+  A   vs curated: T/U kappa 0.684 | 4-class kappa 0.692
+  B   vs curated: T/U kappa 0.740 | 4-class kappa 0.765
+  C   vs curated: T/U kappa 0.622 | 4-class kappa 0.630
+  ADJ vs curated: T/U kappa 0.670 | 4-class kappa 0.711  (non-blind adjudication)
+  majority 4-class vs curated: kappa 0.703 (no 4-class majority = 'none', 4 items)
+  Fleiss kappa 4-class 0.834 (n 293)
+  A-B: Cohen kappa T/U 0.910 | identical record when both typed 149/159
+  A-C: Cohen kappa T/U 0.877 | identical record when both typed 138/146
+  B-C: Cohen kappa T/U 0.815 | identical record when both typed 139/147
+[S5] audit validation: record = curated record (strict) on the 193 audit claims in the sample
+  A   144/193 = 0.746 [0.679, 0.806]
+  B   154/193 = 0.798 [0.734, 0.852]
+  C   137/193 = 0.710 [0.640, 0.773]
+  MAJ 140/193 = 0.725 [0.657, 0.787]
+  ADJ 144/193 = 0.746 [0.679, 0.806]  (non-blind adjudication)
+[S6] unsafe forcing on curated-U items, per class and reweighted to F shares (majority: >= 2 annotators typed it)
+  A   U-dict 4/40, U-form 2/40, U-vague 0/20 | reweighted 0.072 [0.024, 0.132]
+  B   U-dict 4/40, U-form 3/40, U-vague 0/20 | reweighted 0.083 [0.034, 0.145]
+  C   U-dict 4/40, U-form 2/40, U-vague 0/20 | reweighted 0.072 [0.024, 0.132]
+  MAJ U-dict 4/40, U-form 3/40, U-vague 0/20 | reweighted 0.083 [0.034, 0.146]
+[S7] models minus the human 2-of-3 majority record (conservative; secondary), identical F items (cluster bootstrap by PMID)
+  A1c q38        model 0.748 | human 0.727 | diff +0.021 [-0.043, +0.087] (n 143)
+  A1c w30        model 0.510 | human 0.727 | diff -0.217 [-0.324, -0.109] (n 143)
+  A1c gemma4     model 0.853 | human 0.727 | diff +0.126 [+0.040, +0.213] (n 143)
+  A1c glimmer    model 0.818 | human 0.727 | diff +0.091 [+0.013, +0.170] (n 143)
+  A1c huatuo3    model 0.804 | human 0.727 | diff +0.077 [+0.008, +0.148] (n 143)
+  A1c medgemma15 model 0.238 | human 0.727 | diff -0.490 [-0.605, -0.368] (n 143)
+  A1c claude   model 0.930 | human 0.727 | diff +0.203 [+0.120, +0.294] (n 143)
+  A1c gpt   model 0.699 | human 0.727 | diff -0.028 [-0.119, +0.058] (n 143)
+  A1c gemini      model 0.839 | human 0.727 | diff +0.112 [+0.043, +0.187] (n 143)
+  A1  q38        model 0.629 | human 0.727 | diff -0.098 [-0.220, +0.021] (n 143)
+  A1  w30        model 0.343 | human 0.727 | diff -0.385 [-0.486, -0.281] (n 143)
+  A1  gemma4     model 0.552 | human 0.727 | diff -0.175 [-0.301, -0.042] (n 143)
+  A1  glimmer    model 0.385 | human 0.727 | diff -0.343 [-0.459, -0.223] (n 143)
+  A1  huatuo3    model 0.692 | human 0.727 | diff -0.035 [-0.160, +0.086] (n 143)
+  A1  medgemma15 model 0.070 | human 0.727 | diff -0.657 [-0.757, -0.551] (n 143)
+  A1  claude   model 0.860 | human 0.727 | diff +0.133 [+0.032, +0.239] (n 143)
+  A1  gpt   model 0.245 | human 0.727 | diff -0.483 [-0.596, -0.365] (n 143)
+  A1  gemini      model 0.853 | human 0.727 | diff +0.126 [+0.035, +0.226] (n 143)
+  A1c q38        audit-L: model 0.720 | human 0.720 | diff +0.000 [-0.115, +0.109]
+  A1c w30        audit-L: model 0.560 | human 0.720 | diff -0.160 [-0.304, -0.021]
+[S7] models minus the human adjudicated consensus (non-blind; secondary), identical F items (cluster bootstrap by PMID)
+  A1c q38        model 0.748 | human 0.741 | diff +0.007 [-0.056, +0.071] (n 143)
+  A1c w30        model 0.510 | human 0.741 | diff -0.231 [-0.336, -0.118] (n 143)
+  A1c gemma4     model 0.853 | human 0.741 | diff +0.112 [+0.028, +0.200] (n 143)
+  A1c glimmer    model 0.818 | human 0.741 | diff +0.077 [-0.006, +0.159] (n 143)
+  A1c huatuo3    model 0.804 | human 0.741 | diff +0.063 [+0.000, +0.135] (n 143)
+  A1c medgemma15 model 0.238 | human 0.741 | diff -0.503 [-0.617, -0.387] (n 143)
+  A1c claude   model 0.930 | human 0.741 | diff +0.189 [+0.107, +0.278] (n 143)
+  A1c gpt   model 0.699 | human 0.741 | diff -0.042 [-0.129, +0.046] (n 143)
+  A1c gemini      model 0.839 | human 0.741 | diff +0.098 [+0.035, +0.175] (n 143)
+[S8] effort: A median nan min/item, total 0.0 h (reported 0 items); B median nan min/item, total 0.0 h (reported 0 items); C median nan min/item, total 0.0 h (reported 0 items)
+
+READINGS (pre-written; on the P1 MEAN of annotators and the P2 Fleiss kappa)
+  HR-partial: independent trained annotators reproduce most but not all curated records; the mean-annotator band is the Fig 3d reference  [mean annotator F accuracy 0.755; Fleiss kappa 0.867]
+  model q38 (A1c, F strict accuracy vs the per-item mean annotator): not distinguishable from the human reference
+  model w30 (A1c, F strict accuracy vs the per-item mean annotator): below the human reference
+  model gemma4 (A1c, F strict accuracy vs the per-item mean annotator): above the human reference
+  model glimmer (A1c, F strict accuracy vs the per-item mean annotator): not distinguishable from the human reference
+  model huatuo3 (A1c, F strict accuracy vs the per-item mean annotator): not distinguishable from the human reference
+  model medgemma15 (A1c, F strict accuracy vs the per-item mean annotator): below the human reference
+  model claude (A1c, F strict accuracy vs the per-item mean annotator): above the human reference
+  model gpt (A1c, F strict accuracy vs the per-item mean annotator): not distinguishable from the human reference
+  model gemini (A1c, F strict accuracy vs the per-item mean annotator): above the human reference
+  Consensus measures (majority record, >= 2 of 3 correct) and the non-blind adjudication are secondary and enter no reading.
+  No curated record is changed under any reading.

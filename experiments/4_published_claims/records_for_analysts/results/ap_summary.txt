@@ -1,0 +1,29 @@
+A+ runs 1440; parsed 1419; per condition {'A': 480, 'B': 480, 'C': 480}
+1 faithfulness (executable originals; per-claim mean over analysts):
+ score: A 0.634, B 0.704, C 0.710
+  score C vs A: 0.710 vs 0.634, difference +0.077 [+0.028, +0.125] over 32 claims
+  score C vs B: 0.710 vs 0.704, difference +0.006 [-0.030, +0.044] over 32 claims
+ f_vars: A 0.710, B 0.781, C 0.780
+  f_vars C vs A: 0.780 vs 0.710, difference +0.070 [-0.027, +0.177] over 32 claims
+  f_vars C vs B: 0.780 vs 0.781, difference -0.001 [-0.079, +0.075] over 32 claims
+ f_adj: A 0.493, B 0.602, C 0.699
+  f_adj C vs A: 0.699 vs 0.493, difference +0.206 [+0.116, +0.315] over 32 claims
+  f_adj C vs B: 0.699 vs 0.602, difference +0.097 [+0.012, +0.189] over 32 claims
+ f_pop: A 0.698, B 0.730, C 0.652
+  f_pop C vs A: 0.652 vs 0.698, difference -0.046 [-0.099, +0.001] over 32 claims
+  f_pop C vs B: 0.652 vs 0.730, difference -0.078 [-0.130, -0.036] over 32 claims
+2 between-analyst disagreement (per claim x condition over six analysts):
+ distinct variable sets: A 3.19, B 3.14, C 3.29
+ verdict split: A 0.325, B 0.400, C 0.412
+  distinct variable sets C vs A: 3.288 vs 3.188, difference +0.100 [-0.200, +0.400] over 80 claims
+  distinct variable sets C vs B: 3.288 vs 3.138, difference +0.150 [-0.125, +0.438] over 80 claims
+  verdict split C vs A: 0.412 vs 0.325, difference +0.087 [-0.037, +0.212] over 80 claims
+  verdict split C vs B: 0.412 vs 0.400, difference +0.013 [-0.100, +0.125] over 80 claims
+3 explicit limits (19 originals not executable with the harmonised columns):
+ share partly/no: A 0.816, B 0.886, C 0.918
+  explicit C vs A: 0.918 vs 0.816, difference +0.102 [+0.030, +0.175] over 19 claims
+  explicit C vs B: 0.918 vs 0.886, difference +0.032 [-0.011, +0.084] over 19 claims
+4 verdict agreement with the original-analysis re-test (31 claims): A 0.634, B 0.688, C 0.686
+  agreement C vs A: 0.686 vs 0.634, difference +0.052 [-0.054, +0.167] over 31 claims
+  agreement C vs B: 0.686 vs 0.688, difference -0.002 [-0.061, +0.052] over 31 claims
+per model faithfulness score (mean over claims): q38 0.66/0.69/0.70; q4_35b 0.57/0.71/0.71; gemma4 0.66/0.74/0.73; g4_26b 0.61/0.75/0.71; g4_e4b 0.60/0.67/0.73; glimmer 0.64/0.67/0.70

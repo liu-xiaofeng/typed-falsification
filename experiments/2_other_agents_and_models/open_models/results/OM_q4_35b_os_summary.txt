@@ -1,0 +1,22 @@
+OM q4_35b: one-shot agent vs the Qwen3.8 sequential agent of Fig 1 (same runs) - share validated
+
+runs: 878/878 with a OS result; OS runs with an error / no verdict: 0; median tool calls 3
+
+P-E1 permutation-null Type-I           OS 22/250 = 0.088 [0.056, 0.130] | POPPER 0.068 | GA-POPPER +0.020 [-0.028, +0.068] | oracle nan | OS (p<0.10 rule) 0.112
+P-E2 structured-null Type-I F1         OS 22/100 = 0.220 [0.143, 0.314] | POPPER 0.140 | GA-POPPER +0.080 [-0.020, +0.180] | oracle 0.090 | OS (p<0.10 rule) 0.250
+P-E2 structured-null Type-I F2         OS 7/80 = 0.087 [0.036, 0.172] | POPPER 0.450 | GA-POPPER -0.362 [-0.463, -0.250] | oracle 0.075 | OS (p<0.10 rule) 0.113
+P-E2 structured-null Type-I F3         OS 5/60 = 0.083 [0.028, 0.184] | POPPER 0.400 | GA-POPPER -0.317 [-0.583, -0.050] | oracle 0.067 | OS (p<0.10 rule) 0.283
+P-E2 structured-null Type-I pooled     OS 34/240 = 0.142 [0.100, 0.192] | POPPER 0.308 | GA-POPPER -0.167 [-0.270, -0.058] | oracle 0.079 | OS (p<0.10 rule) 0.212
+E2 Type-I pooled | explicit            OS 9/120 = 0.075 [0.035, 0.138] | POPPER 0.200 | GA-POPPER -0.125 [-0.221, -0.033] | oracle nan | OS (p<0.10 rule) 0.133
+E2 Type-I pooled | implicit            OS 25/120 = 0.208 [0.140, 0.292] | POPPER 0.417 | GA-POPPER -0.208 [-0.379, +0.000] | oracle nan | OS (p<0.10 rule) 0.292
+E2 power (true claims)                 OS 87/88 = 0.989 [0.938, 1.000] | POPPER 0.580 | GA-POPPER +0.409 [+0.284, +0.523] | oracle nan | OS (p<0.10 rule) 0.989
+P-T E3 false localisation              OS 0/32 = 0.000 [0.000, 0.109] | POPPER 0.875 | GA-POPPER -0.875 [-0.969, -0.781] | oracle 0.000 | OS (p<0.10 rule) 0.500
+E3 T power (true localisation)         OS 16/16 = 1.000 [0.794, 1.000] | POPPER 0.500 | GA-POPPER +0.500 [+0.250, +0.750] | oracle 1.000 | OS (p<0.10 rule) 1.000
+E3 R Type-I (remote region)            OS 2/36 = 0.056 [0.007, 0.187] | POPPER 0.139 | GA-POPPER -0.083 [-0.139, -0.028] | oracle 0.139 | OS (p<0.10 rule) 0.083
+E3 S power f = 0.10                    OS 28/48 = 0.583 [0.432, 0.724] | POPPER 0.500 | GA-POPPER +0.083 [-0.104, +0.250] | oracle nan | OS (p<0.10 rule) 0.583
+E3 S power f = 0.25                    OS 36/48 = 0.750 [0.604, 0.864] | POPPER 0.562 | GA-POPPER +0.188 [-0.042, +0.396] | oracle nan | OS (p<0.10 rule) 0.750
+E3 S power f = 0.50                    OS 47/48 = 0.979 [0.889, 0.999] | POPPER 0.625 | GA-POPPER +0.354 [+0.292, +0.417] | oracle nan | OS (p<0.10 rule) 0.979
+E3 S power f = 0.75                    OS 48/48 = 1.000 [0.926, 1.000] | POPPER 0.708 | GA-POPPER +0.292 [+0.167, +0.438] | oracle nan | OS (p<0.10 rule) 1.000
+P-S E3 power f >= 0.50                 OS 95/96 = 0.990 [0.943, 1.000] | POPPER 0.667 | GA-POPPER +0.323 [+0.250, +0.396] | oracle 0.958 | OS (p<0.10 rule) 0.990
+
+READING (prespecified section 5): G3 - intermediate; no headline claim

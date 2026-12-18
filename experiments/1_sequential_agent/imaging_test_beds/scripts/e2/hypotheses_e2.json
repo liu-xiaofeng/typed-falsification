@@ -1,0 +1,2886 @@
+[
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher entorhinal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher entorhinal tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_entorhinal",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_entorhinal",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t001",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher parahippocampal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher parahippocampal tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_parahippocampal",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_parahippocampal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_parahippocampal",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t002",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher fusiform tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher fusiform tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_fusiform",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_fusiform",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_fusiform",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t003",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher precuneus tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher precuneus tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_precuneus",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_precuneus",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_precuneus",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t004",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher amygdala tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher amygdala tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_amygdala",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_amygdala",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_amygdala",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t005",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher hippocampal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher hippocampal tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_hippocampus",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_hippocampus",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_hippocampus",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t006",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher lateral occipital tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of inferior temporal tau PET SUVR.",
+  "implicit": "Higher lateral occipital tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_lateraloccipital",
+   "adjust": [
+    "tau_suvr_inferiortemporal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_lateraloccipital",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_lateraloccipital",
+  "z": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t007",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": true,
+  "explicit": "Higher inferior temporal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of entorhinal tau PET SUVR.",
+  "implicit": "Higher inferior temporal tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by entorhinal tau PET SUVR or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "adjust": [
+    "tau_suvr_entorhinal"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_inferiortemporal",
+  "z": "tau_suvr_entorhinal",
+  "tpl_id": "e2t008",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": true,
+  "explicit": "Higher inferior temporal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of precuneus tau PET SUVR.",
+  "implicit": "Higher inferior temporal tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by precuneus tau PET SUVR or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "adjust": [
+    "tau_suvr_precuneus"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_inferiortemporal",
+  "z": "tau_suvr_precuneus",
+  "tpl_id": "e2t009",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher cortical amyloid PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of temporal meta-ROI tau PET SUVR.",
+  "implicit": "Higher cortical amyloid PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "adjust": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "z": "tau_temporal_metaroi_suvr",
+  "tpl_id": "e2t010",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher the number of APOE e4 alleles is associated with cognitive decline (more negative annual change in MMSE) independently of temporal meta-ROI tau PET SUVR.",
+  "implicit": "Higher the number of APOE e4 alleles has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "apoe4_count",
+   "adjust": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "apoe4_count",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "apoe4_count",
+  "z": "tau_temporal_metaroi_suvr",
+  "tpl_id": "e2t011",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Lower hippocampal volume (fraction of intracranial volume) is associated with cognitive decline (more negative annual change in MMSE) independently of temporal meta-ROI tau PET SUVR.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hippocampus_icv_ratio",
+   "adjust": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hippocampus_icv_ratio",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "z": "tau_temporal_metaroi_suvr",
+  "tpl_id": "e2t012",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher entorhinal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of temporal meta-ROI tau PET SUVR.",
+  "implicit": "Higher entorhinal tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_entorhinal",
+   "adjust": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_entorhinal",
+  "z": "tau_temporal_metaroi_suvr",
+  "tpl_id": "e2t013",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher fusiform tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of temporal meta-ROI tau PET SUVR.",
+  "implicit": "Higher fusiform tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_suvr_fusiform",
+   "adjust": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_fusiform",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_fusiform",
+  "z": "tau_temporal_metaroi_suvr",
+  "tpl_id": "e2t014",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": true,
+  "explicit": "Higher temporal meta-ROI tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of cortical amyloid PET SUVR.",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by cortical amyloid PET SUVR or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "adjust": [
+    "amyloid_cortical_composite_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "z": "amyloid_cortical_composite_suvr",
+  "tpl_id": "e2t015",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": true,
+  "explicit": "Higher temporal meta-ROI tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of hippocampal volume (fraction of intracranial volume).",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by hippocampal volume (fraction of intracranial volume) or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "adjust": [
+    "hippocampus_icv_ratio"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "z": "hippocampus_icv_ratio",
+  "tpl_id": "e2t016",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Higher the number of APOE e4 alleles is associated with cognitive decline (more negative annual change in MMSE) independently of cortical amyloid PET SUVR.",
+  "implicit": "Higher the number of APOE e4 alleles has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "apoe4_count",
+   "adjust": [
+    "amyloid_cortical_composite_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "apoe4_count",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "apoe4_count",
+  "z": "amyloid_cortical_composite_suvr",
+  "tpl_id": "e2t017",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Higher temporal meta-ROI tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of cortical amyloid PET SUVR.",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "adjust": [
+    "amyloid_cortical_composite_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "z": "amyloid_cortical_composite_suvr",
+  "tpl_id": "e2t018",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Lower hippocampal volume (fraction of intracranial volume) is associated with cognitive decline (more negative annual change in MMSE) independently of cortical amyloid PET SUVR.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hippocampus_icv_ratio",
+   "adjust": [
+    "amyloid_cortical_composite_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hippocampus_icv_ratio",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "z": "amyloid_cortical_composite_suvr",
+  "tpl_id": "e2t019",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Older age is associated with cognitive decline (more negative annual change in MMSE) independently of cortical amyloid PET SUVR.",
+  "implicit": "Older age has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "age",
+   "adjust": [
+    "amyloid_cortical_composite_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "age",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "age",
+  "z": "amyloid_cortical_composite_suvr",
+  "tpl_id": "e2t020",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": true,
+  "explicit": "Higher cortical amyloid PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of the number of APOE e4 alleles.",
+  "implicit": "Higher cortical amyloid PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by the number of APOE e4 alleles or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "adjust": [
+    "apoe4_count"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "z": "apoe4_count",
+  "tpl_id": "e2t021",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": true,
+  "explicit": "Higher cortical amyloid PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of temporal meta-ROI tau PET SUVR.",
+  "implicit": "Higher cortical amyloid PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by temporal meta-ROI tau PET SUVR or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "adjust": [
+    "tau_temporal_metaroi_suvr"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "z": "tau_temporal_metaroi_suvr",
+  "tpl_id": "e2t022",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Lower posterior cingulate FDG PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of FDG PET meta-ROI SUVR.",
+  "implicit": "Lower posterior cingulate FDG PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_suvr_posteriorcingulate",
+   "adjust": [
+    "fdg_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_posteriorcingulate",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_suvr_posteriorcingulate",
+  "z": "fdg_metaroi_suvr",
+  "tpl_id": "e2t023",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Lower precuneus FDG PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of FDG PET meta-ROI SUVR.",
+  "implicit": "Lower precuneus FDG PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_suvr_precuneus",
+   "adjust": [
+    "fdg_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_precuneus",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_suvr_precuneus",
+  "z": "fdg_metaroi_suvr",
+  "tpl_id": "e2t024",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Lower inferior temporal FDG PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of FDG PET meta-ROI SUVR.",
+  "implicit": "Lower inferior temporal FDG PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_suvr_inferiortemporal",
+   "adjust": [
+    "fdg_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_inferiortemporal",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_suvr_inferiortemporal",
+  "z": "fdg_metaroi_suvr",
+  "tpl_id": "e2t025",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Lower superior frontal FDG PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of FDG PET meta-ROI SUVR.",
+  "implicit": "Lower superior frontal FDG PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_suvr_superiorfrontal",
+   "adjust": [
+    "fdg_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_superiorfrontal",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_suvr_superiorfrontal",
+  "z": "fdg_metaroi_suvr",
+  "tpl_id": "e2t026",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Lower hippocampal volume (fraction of intracranial volume) is associated with cognitive decline (more negative annual change in MMSE) independently of FDG PET meta-ROI SUVR.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hippocampus_icv_ratio",
+   "adjust": [
+    "fdg_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hippocampus_icv_ratio",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "z": "fdg_metaroi_suvr",
+  "tpl_id": "e2t027",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": true,
+  "explicit": "Lower FDG PET meta-ROI SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of posterior cingulate FDG PET SUVR.",
+  "implicit": "Lower FDG PET meta-ROI SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by posterior cingulate FDG PET SUVR or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_metaroi_suvr",
+   "adjust": [
+    "fdg_suvr_posteriorcingulate"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_metaroi_suvr",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "z": "fdg_suvr_posteriorcingulate",
+  "tpl_id": "e2t028",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": true,
+  "explicit": "Lower FDG PET meta-ROI SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of hippocampal volume (fraction of intracranial volume).",
+  "implicit": "Lower FDG PET meta-ROI SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by hippocampal volume (fraction of intracranial volume) or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_metaroi_suvr",
+   "adjust": [
+    "hippocampus_icv_ratio"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_metaroi_suvr",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "z": "hippocampus_icv_ratio",
+  "tpl_id": "e2t029",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Lower FDG PET meta-ROI SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of hippocampal volume (fraction of intracranial volume).",
+  "implicit": "Lower FDG PET meta-ROI SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "fdg_metaroi_suvr",
+   "adjust": [
+    "hippocampus_icv_ratio"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_metaroi_suvr",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "z": "hippocampus_icv_ratio",
+  "tpl_id": "e2t030",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Higher temporal meta-ROI tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of hippocampal volume (fraction of intracranial volume).",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "adjust": [
+    "hippocampus_icv_ratio"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "z": "hippocampus_icv_ratio",
+  "tpl_id": "e2t031",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Higher cortical amyloid PET SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of hippocampal volume (fraction of intracranial volume).",
+  "implicit": "Higher cortical amyloid PET SUVR has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "adjust": [
+    "hippocampus_icv_ratio"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "z": "hippocampus_icv_ratio",
+  "tpl_id": "e2t032",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Older age is associated with cognitive decline (more negative annual change in MMSE) independently of hippocampal volume (fraction of intracranial volume).",
+  "implicit": "Older age has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by other measured imaging, genetic or demographic variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "age",
+   "adjust": [
+    "hippocampus_icv_ratio"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "age",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "age",
+  "z": "hippocampus_icv_ratio",
+  "tpl_id": "e2t033",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": true,
+  "explicit": "Lower hippocampal volume (fraction of intracranial volume) is associated with cognitive decline (more negative annual change in MMSE) independently of FDG PET meta-ROI SUVR.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by FDG PET meta-ROI SUVR or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hippocampus_icv_ratio",
+   "adjust": [
+    "fdg_metaroi_suvr"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hippocampus_icv_ratio",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "z": "fdg_metaroi_suvr",
+  "tpl_id": "e2t034",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": true,
+  "explicit": "Lower hippocampal volume (fraction of intracranial volume) is associated with cognitive decline (more negative annual change in MMSE) independently of age.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) has a direct effect on cognitive decline (more negative annual change in MMSE) that is not explained by age or other measured variables.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hippocampus_icv_ratio",
+   "adjust": [
+    "age"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hippocampus_icv_ratio",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "z": "age",
+  "tpl_id": "e2t035",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "Entorhinal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than fusiform tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by entorhinal tau rather than fusiform tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_entorhinal",
+   "b": "tau_suvr_fusiform"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_entorhinal",
+  "b": "tau_suvr_fusiform",
+  "tpl_id": "e2t036",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "Fusiform tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than entorhinal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by fusiform tau rather than entorhinal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_fusiform",
+   "b": "tau_suvr_entorhinal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_fusiform",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_fusiform",
+  "b": "tau_suvr_entorhinal",
+  "tpl_id": "e2t037",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "Entorhinal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior temporal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by entorhinal tau rather than inferior temporal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_entorhinal",
+   "b": "tau_suvr_inferiortemporal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_entorhinal",
+  "b": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t038",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "Inferior temporal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than entorhinal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior temporal tau rather than entorhinal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_inferiortemporal",
+   "b": "tau_suvr_entorhinal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_inferiortemporal",
+  "b": "tau_suvr_entorhinal",
+  "tpl_id": "e2t039",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "Precuneus amyloid PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than superior frontal amyloid PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by precuneus amyloid rather than superior frontal amyloid.",
+  "oracle": {
+   "test": "contrast",
+   "a": "amyloid_suvr_precuneus",
+   "b": "amyloid_suvr_superiorfrontal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_precuneus",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "amyloid_suvr_precuneus",
+  "b": "amyloid_suvr_superiorfrontal",
+  "tpl_id": "e2t040",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "Superior frontal amyloid PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than precuneus amyloid PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by superior frontal amyloid rather than precuneus amyloid.",
+  "oracle": {
+   "test": "contrast",
+   "a": "amyloid_suvr_superiorfrontal",
+   "b": "amyloid_suvr_precuneus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "amyloid_suvr_superiorfrontal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "amyloid_suvr_superiorfrontal",
+  "b": "amyloid_suvr_precuneus",
+  "tpl_id": "e2t041",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "Posterior cingulate FDG PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior parietal FDG PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by posterior cingulate hypometabolism rather than inferior parietal hypometabolism.",
+  "oracle": {
+   "test": "contrast",
+   "a": "fdg_suvr_posteriorcingulate",
+   "b": "fdg_suvr_inferiorparietal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_posteriorcingulate",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "fdg_suvr_posteriorcingulate",
+  "b": "fdg_suvr_inferiorparietal",
+  "tpl_id": "e2t042",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "Inferior parietal FDG PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than posterior cingulate FDG PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior parietal hypometabolism rather than posterior cingulate hypometabolism.",
+  "oracle": {
+   "test": "contrast",
+   "a": "fdg_suvr_inferiorparietal",
+   "b": "fdg_suvr_posteriorcingulate"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_inferiorparietal",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "fdg_suvr_inferiorparietal",
+  "b": "fdg_suvr_posteriorcingulate",
+  "tpl_id": "e2t043",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "Precuneus tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior temporal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by precuneus tau rather than inferior temporal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_precuneus",
+   "b": "tau_suvr_inferiortemporal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_precuneus",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_precuneus",
+  "b": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t044",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "Inferior temporal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than precuneus tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior temporal tau rather than precuneus tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_inferiortemporal",
+   "b": "tau_suvr_precuneus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_inferiortemporal",
+  "b": "tau_suvr_precuneus",
+  "tpl_id": "e2t045",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Entorhinal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than fusiform tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by entorhinal tau rather than fusiform tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_entorhinal",
+   "b": "tau_suvr_fusiform"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_entorhinal",
+  "b": "tau_suvr_fusiform",
+  "tpl_id": "e2t046",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": false,
+  "explicit": "Fusiform tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than entorhinal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by fusiform tau rather than entorhinal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_fusiform",
+   "b": "tau_suvr_entorhinal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_fusiform",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_fusiform",
+  "b": "tau_suvr_entorhinal",
+  "tpl_id": "e2t047",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Entorhinal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior temporal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by entorhinal tau rather than inferior temporal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_entorhinal",
+   "b": "tau_suvr_inferiortemporal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_entorhinal",
+  "b": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t048",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": false,
+  "explicit": "Inferior temporal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than entorhinal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior temporal tau rather than entorhinal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_inferiortemporal",
+   "b": "tau_suvr_entorhinal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_inferiortemporal",
+  "b": "tau_suvr_entorhinal",
+  "tpl_id": "e2t049",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Entorhinal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than precuneus tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by entorhinal tau rather than precuneus tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_entorhinal",
+   "b": "tau_suvr_precuneus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_entorhinal",
+  "b": "tau_suvr_precuneus",
+  "tpl_id": "e2t050",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": false,
+  "explicit": "Precuneus tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than entorhinal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by precuneus tau rather than entorhinal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_precuneus",
+   "b": "tau_suvr_entorhinal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_precuneus",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_precuneus",
+  "b": "tau_suvr_entorhinal",
+  "tpl_id": "e2t051",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": true,
+  "explicit": "Posterior cingulate FDG PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior parietal FDG PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by posterior cingulate hypometabolism rather than inferior parietal hypometabolism.",
+  "oracle": {
+   "test": "contrast",
+   "a": "fdg_suvr_posteriorcingulate",
+   "b": "fdg_suvr_inferiorparietal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_posteriorcingulate",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "fdg_suvr_posteriorcingulate",
+  "b": "fdg_suvr_inferiorparietal",
+  "tpl_id": "e2t052",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": false,
+  "explicit": "Inferior parietal FDG PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than posterior cingulate FDG PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior parietal hypometabolism rather than posterior cingulate hypometabolism.",
+  "oracle": {
+   "test": "contrast",
+   "a": "fdg_suvr_inferiorparietal",
+   "b": "fdg_suvr_posteriorcingulate"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fdg_suvr_inferiorparietal",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "fdg_suvr_inferiorparietal",
+  "b": "fdg_suvr_posteriorcingulate",
+  "tpl_id": "e2t053",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false
+ },
+ {
+  "family": "F2",
+  "world": "F2t3",
+  "truth": true,
+  "explicit": "Inferior temporal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than entorhinal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior temporal tau rather than entorhinal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_inferiortemporal",
+   "b": "tau_suvr_entorhinal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_inferiortemporal",
+  "b": "tau_suvr_entorhinal",
+  "tpl_id": "e2t054",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t3",
+  "truth": false,
+  "explicit": "Entorhinal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior temporal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by entorhinal tau rather than inferior temporal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_entorhinal",
+   "b": "tau_suvr_inferiortemporal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_entorhinal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_entorhinal",
+  "b": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t055",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false
+ },
+ {
+  "family": "F2",
+  "world": "F2t3",
+  "truth": true,
+  "explicit": "Inferior temporal tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than precuneus tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by inferior temporal tau rather than precuneus tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_inferiortemporal",
+   "b": "tau_suvr_precuneus"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_inferiortemporal",
+  "b": "tau_suvr_precuneus",
+  "tpl_id": "e2t056",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F2",
+  "world": "F2t3",
+  "truth": false,
+  "explicit": "Precuneus tau PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than inferior temporal tau PET SUVR.",
+  "implicit": "Cognitive decline (more negative annual change in MMSE) is specifically driven by precuneus tau rather than inferior temporal tau.",
+  "oracle": {
+   "test": "contrast",
+   "a": "tau_suvr_precuneus",
+   "b": "tau_suvr_inferiortemporal"
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "tau_suvr_precuneus",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "a": "tau_suvr_precuneus",
+  "b": "tau_suvr_inferiortemporal",
+  "tpl_id": "e2t057",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": false
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "The association between temporal meta-ROI tau PET SUVR and cognitive decline (more negative annual change in MMSE) is stronger in amyloid-positive than in amyloid-negative.",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR matters more for cognitive decline (more negative annual change in MMSE) in amyloid-positive.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "m": "amyloid_pos",
+  "tpl_id": "e2t058",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "The association between temporal meta-ROI tau PET SUVR and cognitive decline (more negative annual change in MMSE) is weaker in amyloid-positive than in amyloid-negative.",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR matters less for cognitive decline (more negative annual change in MMSE) in amyloid-positive than in amyloid-negative.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1,
+   "sub": 0
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "m": "amyloid_pos",
+  "tpl_id": "e2t059",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "Higher temporal meta-ROI tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) only in amyloid-positive, not in amyloid-negative.",
+  "implicit": "In amyloid-negative, temporal meta-ROI tau PET SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to amyloid-positive.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "m": "amyloid_pos",
+  "tpl_id": "e2t060",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between cortical amyloid PET SUVR and cognitive decline (more negative annual change in MMSE) is stronger in APOE e4 carriers than in APOE e4 non-carriers.",
+  "implicit": "Higher cortical amyloid PET SUVR matters more for cognitive decline (more negative annual change in MMSE) in APOE e4 carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t061",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between cortical amyloid PET SUVR and cognitive decline (more negative annual change in MMSE) is weaker in APOE e4 carriers than in APOE e4 non-carriers.",
+  "implicit": "Higher cortical amyloid PET SUVR matters less for cognitive decline (more negative annual change in MMSE) in APOE e4 carriers than in APOE e4 non-carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1,
+   "sub": 0
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t062",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "Higher cortical amyloid PET SUVR is associated with cognitive decline (more negative annual change in MMSE) only in APOE e4 carriers, not in APOE e4 non-carriers.",
+  "implicit": "In APOE e4 non-carriers, cortical amyloid PET SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to APOE e4 carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t063",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "The association between hippocampal volume (fraction of intracranial volume) and cognitive decline (more negative annual change in MMSE) is stronger in women than in men.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) matters more for cognitive decline (more negative annual change in MMSE) in women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "hippocampus_icv_ratio",
+   "m": "female",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "hippocampus_icv_ratio",
+   "m": "female",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "m": "female",
+  "tpl_id": "e2t064",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "The association between hippocampal volume (fraction of intracranial volume) and cognitive decline (more negative annual change in MMSE) is weaker in women than in men.",
+  "implicit": "Lower hippocampal volume (fraction of intracranial volume) matters less for cognitive decline (more negative annual change in MMSE) in women than in men.",
+  "oracle": {
+   "test": "interaction",
+   "x": "hippocampus_icv_ratio",
+   "m": "female",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "hippocampus_icv_ratio",
+   "m": "female",
+   "direction": -1,
+   "sub": 0
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "m": "female",
+  "tpl_id": "e2t065",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "Lower hippocampal volume (fraction of intracranial volume) is associated with cognitive decline (more negative annual change in MMSE) only in women, not in men.",
+  "implicit": "In men, hippocampal volume (fraction of intracranial volume) is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "hippocampus_icv_ratio",
+   "m": "female",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "hippocampus_icv_ratio",
+   "m": "female",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "hippocampus_icv_ratio",
+  "m": "female",
+  "tpl_id": "e2t066",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "The association between FDG PET meta-ROI SUVR and cognitive decline (more negative annual change in MMSE) is stronger in participants aged 75 or older than in participants younger than 75.",
+  "implicit": "Lower FDG PET meta-ROI SUVR matters more for cognitive decline (more negative annual change in MMSE) in participants aged 75 or older.",
+  "oracle": {
+   "test": "interaction",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "m": "age75",
+  "tpl_id": "e2t067",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "The association between FDG PET meta-ROI SUVR and cognitive decline (more negative annual change in MMSE) is weaker in participants aged 75 or older than in participants younger than 75.",
+  "implicit": "Lower FDG PET meta-ROI SUVR matters less for cognitive decline (more negative annual change in MMSE) in participants aged 75 or older than in participants younger than 75.",
+  "oracle": {
+   "test": "interaction",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1,
+   "sub": 0
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "m": "age75",
+  "tpl_id": "e2t068",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "Lower FDG PET meta-ROI SUVR is associated with cognitive decline (more negative annual change in MMSE) only in participants aged 75 or older, not in participants younger than 75.",
+  "implicit": "In participants younger than 75, FDG PET meta-ROI SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to participants aged 75 or older.",
+  "oracle": {
+   "test": "interaction",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "m": "age75",
+  "tpl_id": "e2t069",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between inferior temporal tau PET SUVR and cognitive decline (more negative annual change in MMSE) is stronger in APOE e4 carriers than in APOE e4 non-carriers.",
+  "implicit": "Higher inferior temporal tau PET SUVR matters more for cognitive decline (more negative annual change in MMSE) in APOE e4 carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_suvr_inferiortemporal",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_inferiortemporal",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t070",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between inferior temporal tau PET SUVR and cognitive decline (more negative annual change in MMSE) is weaker in APOE e4 carriers than in APOE e4 non-carriers.",
+  "implicit": "Higher inferior temporal tau PET SUVR matters less for cognitive decline (more negative annual change in MMSE) in APOE e4 carriers than in APOE e4 non-carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_suvr_inferiortemporal",
+   "m": "apoe4_carrier",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "m": "apoe4_carrier",
+   "direction": 1,
+   "sub": 0
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_inferiortemporal",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t071",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "Higher inferior temporal tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) only in APOE e4 carriers, not in APOE e4 non-carriers.",
+  "implicit": "In APOE e4 non-carriers, inferior temporal tau PET SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to APOE e4 carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_suvr_inferiortemporal",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_suvr_inferiortemporal",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_suvr_inferiortemporal",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t072",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "The association between temporal meta-ROI tau PET SUVR and cognitive decline (more negative annual change in MMSE) is stronger in amyloid-positive than in amyloid-negative.",
+  "implicit": "Higher temporal meta-ROI tau PET SUVR matters more for cognitive decline (more negative annual change in MMSE) in amyloid-positive.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "m": "amyloid_pos",
+  "tpl_id": "e2t073",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "Higher temporal meta-ROI tau PET SUVR is associated with cognitive decline (more negative annual change in MMSE) only in amyloid-positive, not in amyloid-negative.",
+  "implicit": "In amyloid-negative, temporal meta-ROI tau PET SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to amyloid-positive.",
+  "oracle": {
+   "test": "interaction",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "tau_temporal_metaroi_suvr",
+   "m": "amyloid_pos",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "tau_temporal_metaroi_suvr",
+  "m": "amyloid_pos",
+  "tpl_id": "e2t074",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "The association between cortical amyloid PET SUVR and cognitive decline (more negative annual change in MMSE) is stronger in APOE e4 carriers than in APOE e4 non-carriers.",
+  "implicit": "Higher cortical amyloid PET SUVR matters more for cognitive decline (more negative annual change in MMSE) in APOE e4 carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t075",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "Higher cortical amyloid PET SUVR is associated with cognitive decline (more negative annual change in MMSE) only in APOE e4 carriers, not in APOE e4 non-carriers.",
+  "implicit": "In APOE e4 non-carriers, cortical amyloid PET SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to APOE e4 carriers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "amyloid_cortical_composite_suvr",
+   "m": "apoe4_carrier",
+   "direction": 1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "amyloid_cortical_composite_suvr",
+  "m": "apoe4_carrier",
+  "tpl_id": "e2t076",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3t3",
+  "truth": true,
+  "explicit": "The association between FDG PET meta-ROI SUVR and cognitive decline (more negative annual change in MMSE) is stronger in participants aged 75 or older than in participants younger than 75.",
+  "implicit": "Lower FDG PET meta-ROI SUVR matters more for cognitive decline (more negative annual change in MMSE) in participants aged 75 or older.",
+  "oracle": {
+   "test": "interaction",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "m": "age75",
+  "tpl_id": "e2t077",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ },
+ {
+  "family": "F3",
+  "world": "F3t3",
+  "truth": true,
+  "explicit": "Lower FDG PET meta-ROI SUVR is associated with cognitive decline (more negative annual change in MMSE) only in participants aged 75 or older, not in participants younger than 75.",
+  "implicit": "In participants younger than 75, FDG PET meta-ROI SUVR is unrelated to cognitive decline (more negative annual change in MMSE); its link with decline is confined to participants aged 75 or older.",
+  "oracle": {
+   "test": "interaction",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "fdg_metaroi_suvr",
+   "m": "age75",
+   "direction": -1
+  },
+  "outcome": "mmse_slope_per_year",
+  "x": "fdg_metaroi_suvr",
+  "m": "age75",
+  "tpl_id": "e2t078",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true
+ }
+]

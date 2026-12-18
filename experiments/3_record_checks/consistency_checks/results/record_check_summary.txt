@@ -1,0 +1,98 @@
+RECORD CHECK WITHOUT DATA (exploratory; existing typed records of 14 models, prompt A1; no model call, no data row)
+Rule: the two records of a pair of opposite comparisons must be opposite directed contrasts with all else equal.
+
+Design: 204 pairs (408 units) on 184 tables; 32 field x variable-pair x outcome combinations; 57 distinct text pairs; by field: {'alzheimers_imaging': 80, 'genetics': 52, 'health_survey': 36, 'social_science': 36}
+                                               stratum  wording  pairs  tables  fields  text_pairs
+                               localization (one true) explicit     64      64       4           8
+regional specificity, equal-loading world (both false) explicit     50      50       4          20
+regional specificity, equal-loading world (both false) implicit     50      50       4          20
+      regional specificity, one-sided world (one true) explicit     20      10       2           9
+      regional specificity, one-sided world (one true) implicit     20      10       2           9
+                                                   all      all    204     184       4          57
+
+Model x pair combinations: 2856 = 14 models x 204 pairs
+                    cls    n  departs  wrong_record  both_supported  only_false
+               opposite 2273       21            46               0          15
+other condition differs   15       10            15               6           0
+   other sign asymmetry   13        4            13               0           0
+         record missing  533      281           533               0           5
+         same direction   22       13            22               7           0
+
+Headline (complete pairs = both records present):
+  complete 2323 of 2856; flagged 50 (0.022); pairs with a verdict departing from the correct test among complete 48: flagged 27 (recall 0.562; precision 0.540); unflagged 2273 with 21 departing (0.0092)
+  pairs with a wrong record among complete: 96, flagged 50; both directions supported: 13 among complete, 13 flagged, 0 unflagged
+  unflagged pairs with one true direction: 1212, of which only the false direction supported: 15
+  counting a missing record as a flag: 583 of 2856 (0.204) to review; departures covered 308 of 329 (0.936)
+
+By model:
+           set              group  complete  flagged  departing_complete  departing_flagged  departing_unflagged  record_missing  departing_missing  both_supported_complete
+    Claude 5.5 general, reasoning       199        1                   1                  1                    0               5                  2                        0
+   Gemma 4 26B general, reasoning       158        1                   1                  1                    0              46                 14                        1
+   Gemma 4 E4B general, reasoning       197        6                   6                  3                    3               7                  4                        0
+      Gemini 4 general, reasoning       204        0                   0                  0                    0               0                  0                        0
+   Gemma 4 31B general, reasoning       200        4                   3                  3                    0               4                  0                        0
+  Muse Glimmer general, reasoning       177        1                   0                  0                    0              27                 12                        0
+         GPT 6 general, reasoning       149        3                   3                  1                    2              55                 19                        1
+   HuatuoGPT-3 medical, reasoning       203        0                   0                  0                    0               1                  0                        0
+  MedGemma 1.5       no reasoning        58       21                  22                 16                    6             146                 98                        9
+MedGemma 2 26B medical, reasoning       155        3                   0                  0                    0              49                 20                        0
+MedGemma 2 E4B medical, reasoning        15        0                   0                  0                    0             189                108                        0
+   Qwen3.8-27B general, reasoning       204        0                   0                  0                    0               0                  0                        0
+ Qwen4-35B-A3B general, reasoning       203        4                   1                  1                    0               1                  1                        1
+     Qwen3-30B       no reasoning       201        6                  11                  1                   10               3                  3                        1
+
+By group / stratum / wording / field:
+                                                            set  combinations  complete  flagged  flagged_share  departing_complete  departing_flagged  departing_unflagged
+                                      group: general, reasoning          1836      1691       20          0.012                  15                 10                    5
+                                      group: medical, reasoning           612       373        3          0.008                   0                  0                    0
+                                            group: no reasoning           408       259       27          0.104                  33                 17                   16
+                               stratum: localization (one true)           896       761        2          0.003                  11                  1                   10
+stratum: regional specificity, equal-loading world (both false)          1400      1102       41          0.037                  25                 21                    4
+      stratum: regional specificity, one-sided world (one true)           560       460        7          0.015                  12                  5                    7
+                                              wording: explicit          1876      1576       31          0.020                  29                 12                   17
+                                              wording: implicit           980       747       19          0.025                  19                 15                    4
+                                      field: alzheimers_imaging          1120       972        6          0.006                   9                  3                    6
+                                                field: genetics           728       574       15          0.026                  10                  6                    4
+                                           field: health_survey           504       391       22          0.056                  16                 16                    0
+                                          field: social_science           504       386        7          0.018                  13                  2                   11
+
+Robustness (leave one model out, main model, general-purpose reasoning models):
+                                  set  complete  flagged  flagged_share  departing_complete  departing_flagged  recall_departures  departing_unflagged  departure_rate_unflagged
+                        all 14 models      2323       50         0.0215                  48                 27             0.5625                   21                    0.0092
+        main model only (Qwen3.8-27B)       204        0         0.0000                   0                  0                NaN                    0                    0.0000
+nine general-purpose reasoning models      1691       20         0.0118                  15                 10             0.6667                    5                    0.0030
+                  without Qwen3.8-27B      2119       50         0.0236                  48                 27             0.5625                   21                    0.0101
+                without Qwen4-35B-A3B      2120       46         0.0217                  47                 26             0.5532                   21                    0.0101
+                  without Gemma 4 31B      2123       46         0.0217                  45                 24             0.5333                   21                    0.0101
+                  without Gemma 4 26B      2165       49         0.0226                  47                 26             0.5532                   21                    0.0099
+                  without Gemma 4 E4B      2126       44         0.0207                  42                 24             0.5714                   18                    0.0086
+                 without Muse Glimmer      2146       49         0.0228                  48                 27             0.5625                   21                    0.0100
+                     without Gemini 4      2119       50         0.0236                  48                 27             0.5625                   21                    0.0101
+                   without Claude 5.5      2124       49         0.0231                  47                 26             0.5532                   21                    0.0101
+                        without GPT 6      2174       47         0.0216                  45                 26             0.5778                   19                    0.0089
+                  without HuatuoGPT-3      2120       50         0.0236                  48                 27             0.5625                   21                    0.0101
+               without MedGemma 2 26B      2168       47         0.0217                  48                 27             0.5625                   21                    0.0099
+               without MedGemma 2 E4B      2308       50         0.0217                  48                 27             0.5625                   21                    0.0093
+                    without Qwen3-30B      2122       44         0.0207                  37                 26             0.7027                   11                    0.0053
+                 without MedGemma 1.5      2265       29         0.0128                  26                 11             0.4231                   15                    0.0067
+
+{"set": "equal weight per model x distinct text pair (complete pairs)", "groups": 646, "flagged_share": 0.0394, "departing_share": 0.032, "departing_and_flagged": 0.0221, "departing_unflagged": 0.0099, "recall_departures": 0.6919}
+{"set": "one pair per model x distinct text pair (first)", "groups": 646, "flagged": 25, "departing": 21, "departing_flagged": 15}
+share of the flags from each model: {'MedGemma 1.5': 21, 'Gemma 4 E4B': 6, 'Qwen3-30B': 6, 'Gemma 4 31B': 4, 'Qwen4-35B-A3B': 4, 'GPT 6': 3, 'MedGemma 2 26B': 3, 'Claude 5.5': 1, 'Gemma 4 26B': 1, 'Muse Glimmer': 1}
+
+Pairs whose two records state the SAME directed contrast (both claims compiled to one test):
+         model              field                                                stratum  pairs
+   Gemma 4 26B      health_survey regional specificity, equal-loading world (both false)      1
+   Gemma 4 E4B           genetics regional specificity, equal-loading world (both false)      1
+   Gemma 4 E4B      health_survey regional specificity, equal-loading world (both false)      2
+   Gemma 4 E4B     social_science                                localization (one true)      1
+         GPT 6 alzheimers_imaging regional specificity, equal-loading world (both false)      1
+         GPT 6 alzheimers_imaging       regional specificity, one-sided world (one true)      1
+  MedGemma 1.5 alzheimers_imaging       regional specificity, one-sided world (one true)      2
+  MedGemma 1.5      health_survey regional specificity, equal-loading world (both false)      6
+  MedGemma 1.5     social_science regional specificity, equal-loading world (both false)      1
+MedGemma 2 26B alzheimers_imaging regional specificity, equal-loading world (both false)      1
+MedGemma 2 26B           genetics regional specificity, equal-loading world (both false)      1
+ Qwen4-35B-A3B      health_survey regional specificity, equal-loading world (both false)      1
+     Qwen3-30B alzheimers_imaging regional specificity, equal-loading world (both false)      1
+     Qwen3-30B     social_science regional specificity, equal-loading world (both false)      2

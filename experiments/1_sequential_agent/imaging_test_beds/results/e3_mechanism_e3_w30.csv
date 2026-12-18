@@ -1,0 +1,24 @@
+block,stratum,n,rejected,mean_tests,any_joint_jk,share,value,any_k,relevance_rejected_mean,runs_with_relevance_rejection,median_min_p,share_min_p_le_0025,median_final_e,n_error,n_timeout,share_5_tests
+T false (j stronger than k),runs,32,22.0,2.72,1.0,,,,,,,,,,,
+T false (j stronger than k),all sub-tests: j and k (joint),84,,,,0.955,,,,,,,,,,
+T false (j stronger than k),all sub-tests: j + composite,2,,,,0.023,,,,,,,,,,
+T false (j stronger than k),all sub-tests: j only,2,,,,0.023,,,,,,,,,,
+T false (j stronger than k),crossing sub-test: j and k (joint),22,,,,1.0,,,,,,,,,,
+T false (j stronger than k),crossing at sub-test # (median),22,,,,,2.0,,,,,,,,,
+T false (j stronger than k),single-test crossings (p <= 0.0025),9,,,,0.409,,,,,,,,,,
+T true (k stronger than j),runs,16,12.0,2.62,1.0,,,,,,,,,,,
+T true (k stronger than j),all sub-tests: j and k (joint),42,,,,1.0,,,,,,,,,,
+T true (k stronger than j),crossing sub-test: j and k (joint),12,,,,1.0,,,,,,,,,,
+T true (k stronger than j),crossing at sub-test # (median),12,,,,,1.5,,,,,,,,,
+T true (k stronger than j),single-test crossings (p <= 0.0025),6,,,,0.5,,,,,,,,,,
+T paired,datasets where false claim rejected more often than true,16,,,,0.25,4.0,,,,,,,,,
+T paired,mean(false rejected) - mean(true rejected),16,,,,,-0.062,,,,,,,,,
+S hit,f <= 0.25,38,,2.61,,,,1.0,0.0,0.0,0.00031400000000000004,0.632,30.586461345043976,0.0,0.0,0.184
+S miss,f <= 0.25,58,,4.9,,,,0.983,0.0,0.0,0.091,0.034,0.36194010752706074,2.0,0.0,0.966
+S hit,f >= 0.50,74,,2.08,,,,1.0,0.0,0.0,8.255e-06,0.797,142.41423251921012,1.0,0.0,0.108
+S miss,f >= 0.50,22,,4.55,,,,0.909,0.0,0.0,0.0416,0.0,1.0190129064900042,2.0,0.0,0.909
+S hit,all,112,,2.26,,,,1.0,0.0,0.0,0.0001305,0.741,72.69245506413213,1.0,0.0,0.134
+S miss,all,80,,4.8,,,,0.962,0.0,0.0,0.0826,0.025,0.5687016396492182,4.0,0.0,0.95
+S miss f>=0.50 sub-tests,k only,89,,,,0.881,,,,,,,,,,
+S miss f>=0.50 sub-tests,k + composite,11,,,,0.109,,,,,,,,,,
+S miss f>=0.50 sub-tests,no tracer ROI,1,,,,0.01,,,,,,,,,,

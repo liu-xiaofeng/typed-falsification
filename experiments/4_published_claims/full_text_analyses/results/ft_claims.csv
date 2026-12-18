@@ -1,0 +1,195 @@
+claim_id,sample,testable,discordant,audit_supported,status_abstract,status_fulltext,n_alt_abstract,n_alt_fulltext,n_readings,ft_subset_of_abstract,ft_any_in_readings,ft_all_in_readings,ft_selected_readings,ft_selected_testable,ft_selected_supported,ft_selected_unsupported,ab_any_in_readings,ab_all_in_readings,ab_selected_testable,ab_selected_supported,ab_selected_unsupported,outcome_alt_abstract,outcome_alt_fulltext,exposure_alt_abstract,exposure_alt_fulltext,resolved_by_paper
+Lt003_1,random,yes,no,yes,ok,ok,3,1,3,True,True,True,1,1,1,0,True,True,3,3,0,3.0,1.0,1.0,1.0,"outcome,exposure"
+Lt005_2,random,yes,no,yes,ok,ok,3,1,3,True,True,True,1,1,1,0,True,True,2,2,0,3.0,1.0,1.0,1.0,outcome
+Lt005_3,random,yes,no,yes,ok,ok,3,1,3,True,True,True,1,1,1,0,True,True,2,2,0,3.0,1.0,1.0,1.0,outcome
+Lt041_2,random,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome,population"
+Lt071_3,random,yes,n/a (one testable reading),yes,untypable,untypable,0,0,1,False,False,False,0,0,0,0,False,False,0,0,0,,,,,
+Lt076_2,random,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lt076_3,random,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"population,outcome"
+Lt119_2,random,yes,no,yes,ok,ok,3,2,3,False,False,False,0,0,0,0,True,True,3,3,0,3.0,1.0,1.0,2.0,"exposure,outcome"
+Lt143_2,random,yes,yes,no,ok,ok,3,3,6,False,True,True,3,3,1,2,True,True,3,1,2,3.0,3.0,1.0,1.0,"population,exposure"
+Lt166_1,random,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lt175_1,random,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,
+Lt175_2,random,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,
+Le002_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome,population"
+Le035_1,enriched,yes,no,yes,ok,ok,6,1,6,False,True,True,1,1,1,0,False,False,0,0,0,3.0,1.0,2.0,1.0,"outcome,exposure"
+Le035_2,enriched,yes,yes,no,ok,ok,3,1,3,True,True,True,1,1,0,1,True,True,3,1,2,3.0,1.0,1.0,1.0,outcome
+Le035_3,enriched,yes,yes,no,ok,ok,3,1,3,False,False,False,0,0,0,0,True,True,3,1,2,3.0,1.0,1.0,1.0,"outcome,exposure,adjustment"
+Le041_3,enriched,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure"
+Le048_1,enriched,yes,no,no,ok,ok,1,1,8,False,False,False,0,0,0,0,False,False,0,0,0,1.0,1.0,1.0,1.0,
+Le070_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure"
+Le073_1,enriched,yes,no,yes,ok,ok,3,1,3,True,True,True,1,1,1,0,True,True,3,3,0,3.0,1.0,1.0,1.0,"outcome,exposure"
+Le105_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,exposure
+Le120_1,enriched,no,,,ok,ok,1,2,1,False,False,False,0,0,0,0,True,True,0,0,0,1.0,1.0,1.0,2.0,"exposure,outcome,population"
+Le137_3,enriched,no,,,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,
+Le137_4,enriched,no,,,ok,ok,5,1,3,False,False,False,0,0,0,0,True,False,0,0,0,1.0,1.0,5.0,1.0,exposure
+Le137_5,enriched,no,,,ok,ok,3,1,3,True,True,True,1,0,0,0,True,True,0,0,0,3.0,1.0,1.0,1.0,"outcome,exposure"
+Le148_4,enriched,yes,no,yes,ok,ok,3,1,21,False,False,False,0,0,0,0,True,True,2,2,0,3.0,1.0,1.0,1.0,"exposure,outcome,adjustment"
+Le229_1,enriched,no,,,untypable,ok,0,5,6,False,True,True,5,0,0,0,False,False,0,0,0,,1.0,,5.0,"outcome,exposure,population"
+Le229_2,enriched,no,,,untypable,ok,0,2,3,False,True,True,2,0,0,0,False,False,0,0,0,,1.0,,2.0,"exposure,outcome,population"
+Le229_3,enriched,no,,,untypable,ok,0,1,1,False,True,True,1,0,0,0,False,False,0,0,0,,1.0,,1.0,"outcome,exposure,population"
+Le240_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,1,1,0,1.0,1.0,1.0,1.0,adjustment
+Le245_1,enriched,yes,no,no,ok,ok,3,3,6,False,True,True,3,3,0,3,True,True,3,0,3,3.0,3.0,1.0,1.0,exposure
+Le245_2,enriched,yes,yes,no,ok,ok,2,1,4,False,True,True,1,1,0,1,True,True,2,1,1,2.0,1.0,1.0,1.0,"exposure,outcome,population"
+Le245_3,enriched,yes,no,no,ok,ok,1,1,2,False,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"exposure,outcome"
+Le245_4,enriched,yes,yes,no,ok,ok,3,3,8,False,True,True,3,3,1,2,True,True,3,1,2,3.0,3.0,1.0,1.0,"exposure,population"
+Le247_3,enriched,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure,population,adjustment,comparison"
+Le249_4,enriched,yes,no,yes,ok,ok,1,1,2,False,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome,population"
+Le277_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome,population"
+Le278_2,enriched,yes,no,yes,ok,ok,6,4,3,True,False,False,0,0,0,0,False,False,0,0,0,3.0,2.0,2.0,2.0,"exposure,outcome"
+Le278_3,enriched,yes,no,yes,ok,ok,2,2,2,True,True,True,2,2,2,0,True,True,2,2,0,2.0,2.0,1.0,1.0,"exposure,outcome"
+Le278_4,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Le278_5,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,exposure
+Le290_1,enriched,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"population,exposure,outcome"
+Le290_4,enriched,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"population,exposure,outcome"
+Le290_5,enriched,yes,no,no,ok,ok,1,1,2,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,outcome
+Le310_3,enriched,yes,no,yes,ok,ok,3,3,3,False,True,True,3,2,2,0,False,False,0,0,0,3.0,3.0,1.0,1.0,exposure
+Le322_3,enriched,yes,no,yes,ok,ok,3,3,21,False,True,True,3,3,3,0,True,True,3,3,0,3.0,1.0,1.0,3.0,"exposure,outcome,population"
+Le322_4,enriched,yes,no,yes,ok,ok,3,1,3,True,True,True,1,0,0,0,True,True,0,0,0,3.0,1.0,1.0,1.0,outcome
+Le330_3,enriched,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,population"
+Le330_4,enriched,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure"
+Le361_4,enriched,yes,no,yes,untypable,ok,0,3,3,False,True,True,3,3,3,0,False,False,0,0,0,,1.0,,3.0,population
+Le361_5,enriched,yes,yes,no,untypable,ok,0,3,3,False,True,True,3,0,0,0,False,False,0,0,0,,3.0,,1.0,
+Le377_5,enriched,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,exposure
+Le413_3,enriched,yes,no,yes,ok,ok,1,1,2,False,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure"
+Le413_4,enriched,yes,no,yes,ok,ok,2,1,4,False,True,True,1,1,1,0,False,False,0,0,0,2.0,1.0,1.0,1.0,"outcome,exposure"
+Le418_2,enriched,yes,no,yes,untypable,ok,0,2,9,False,True,True,2,2,2,0,False,False,0,0,0,,2.0,,1.0,"exposure,outcome"
+Le418_3,enriched,yes,yes,no,ok,ok,3,2,3,True,True,True,2,0,0,0,True,True,0,0,0,3.0,2.0,1.0,1.0,outcome
+Le422_4,enriched,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Le430_4,enriched,yes,no,yes,ok,ok,3,1,3,True,True,True,1,1,1,0,True,True,2,2,0,3.0,1.0,1.0,1.0,outcome
+Le430_5,enriched,yes,no,yes,ok,ok,3,1,3,True,True,True,1,1,1,0,True,True,2,2,0,3.0,1.0,1.0,1.0,outcome
+Le435_2,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Le465_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,exposure
+Le465_3,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,exposure
+Le465_5,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Le490_1,enriched,yes,no,yes,untypable,ok,0,1,2,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,comparison
+Le490_3,enriched,yes,no,yes,untypable,ok,0,1,2,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"exposure,comparison"
+Le490_5,enriched,yes,no,yes,ok,ok,1,1,2,False,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,comparison
+Le512_2,enriched,yes,yes,no,ok,ok,1,1,2,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Le514_1,enriched,yes,yes,no,untypable,ok,0,2,3,False,True,True,2,2,2,0,False,False,0,0,0,,2.0,,1.0,"outcome,exposure"
+Le514_2,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,population"
+Le517_1,enriched,yes,no,yes,ok,untypable,3,0,3,False,False,False,0,0,0,0,True,True,0,0,0,3.0,,1.0,,
+Le539_1,enriched,yes,no,no,ok,ok,1,3,3,False,True,True,3,0,0,0,False,False,0,0,0,1.0,3.0,1.0,1.0,"outcome,exposure"
+Le551_1,enriched,yes,no,yes,ok,untypable,3,0,32,False,False,False,0,0,0,0,True,False,2,2,0,1.0,,3.0,,
+Le597_1,enriched,yes,no,yes,ok,ok,1,1,2,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure,adjustment"
+Le615_1,enriched,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"outcome,exposure"
+Le615_2,enriched,yes,no,yes,untypable,ok,0,3,4,False,True,True,3,3,3,0,False,False,0,0,0,,3.0,,1.0,exposure
+Le618_3,enriched,yes,no,yes,ok,ok,9,12,18,False,True,True,12,12,12,0,True,True,6,6,0,3.0,2.0,3.0,6.0,outcome
+Le618_5,enriched,yes,yes,no,ok,ok,3,2,3,False,False,False,0,0,0,0,True,True,2,1,1,3.0,2.0,1.0,1.0,"outcome,population"
+Le622_1,enriched,yes,no,no,ok,ok,3,3,3,True,True,True,3,3,0,3,True,True,3,0,3,3.0,3.0,1.0,1.0,"population,exposure"
+Le629_2,enriched,yes,n/a (one testable reading),no,untypable,ok,0,1,1,False,True,True,1,1,0,1,False,False,0,0,0,,1.0,,1.0,"exposure,outcome,population"
+Le647_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,comparison"
+Le663_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,population"
+Le663_2,enriched,yes,n/a (one testable reading),no,ok,ok,1,4,1,False,False,False,0,0,0,0,True,True,1,0,1,1.0,1.0,1.0,4.0,"exposure,outcome,population,adjustment"
+Le663_3,enriched,yes,no,yes,ok,ok,2,1,2,False,False,False,0,0,0,0,True,True,2,2,0,1.0,1.0,2.0,1.0,"exposure,population,outcome"
+Le663_5,enriched,yes,n/a (one testable reading),no,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,1,0,1,1.0,1.0,1.0,1.0,"exposure,outcome,population,adjustment"
+Le675_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,2,1,False,False,False,0,0,0,0,True,True,1,1,0,1.0,1.0,1.0,2.0,adjustment
+Le675_2,enriched,yes,no,yes,ok,ok,6,6,6,True,True,True,6,6,6,0,True,True,6,6,0,1.0,1.0,6.0,6.0,exposure
+Le675_3,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Le700_1,enriched,yes,yes,no,ok,ok,12,6,18,True,True,True,6,6,1,5,True,True,12,1,11,3.0,3.0,4.0,2.0,"exposure,population"
+Le700_2,enriched,yes,no,no,ok,ok,6,3,6,True,True,True,3,3,0,3,True,True,6,0,6,3.0,3.0,2.0,1.0,exposure
+Le748_1,enriched,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,population
+Le751_1,enriched,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Le756_2,enriched,yes,no,yes,ok,untypable,3,0,3,False,False,False,0,0,0,0,True,True,2,2,0,3.0,,1.0,,outcome
+Lf0771_2,fresh,yes,n/a (one testable reading),yes,untypable,untypable,0,0,1,False,False,False,0,0,0,0,False,False,0,0,0,,,,,
+Lf0809_1,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,1,0,1,1.0,1.0,1.0,1.0,"population,exposure,outcome"
+Lf0809_2,fresh,yes,no,yes,ok,ok,3,1,3,False,False,False,0,0,0,0,True,True,3,3,0,3.0,1.0,1.0,1.0,"outcome,population,exposure"
+Lf0809_3,fresh,yes,no,yes,untypable,ok,0,1,14,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"exposure,comparison"
+Lf0809_5,fresh,yes,no,no,ok,ok,6,7,7,False,True,True,7,7,0,7,True,True,6,0,6,1.0,1.0,6.0,7.0,"exposure,outcome,population"
+Lf0843_2,fresh,yes,no,yes,ok,ok,1,1,2,False,True,True,1,1,1,0,False,False,0,0,0,1.0,1.0,1.0,1.0,exposure
+Lf0853_2,fresh,yes,no,yes,ok,untypable,6,0,6,False,False,False,0,0,0,0,True,True,6,6,0,1.0,,6.0,,
+Lf0857_2,fresh,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"outcome,comparison"
+Lf0857_3,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome"
+Lf0878_5,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"population,exposure,outcome"
+Lf0903_3,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,exposure
+Lf0903_5,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,exposure
+Lf0914_2,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,population"
+Lf0935_1,fresh,yes,no,yes,ok,ok,1,1,3,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome"
+Lf0935_2,fresh,yes,no,yes,ok,ok,3,1,3,False,False,False,0,0,0,0,True,True,2,2,0,3.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf0937_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lf0949_4,fresh,yes,no,yes,ok,ok,1,1,3,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,exposure
+Lf0974_1,fresh,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,outcome
+Lf0974_5,fresh,yes,yes,no,ok,ok,3,3,3,True,True,True,3,3,1,2,True,True,3,1,2,3.0,3.0,1.0,1.0,outcome
+Lf0976_3,fresh,yes,yes,no,ok,ok,3,3,3,True,True,True,3,3,2,1,True,True,3,2,1,3.0,3.0,1.0,1.0,outcome
+Lf0976_4,fresh,yes,no,yes,ok,ok,3,2,3,True,True,True,2,2,2,0,True,True,3,3,0,3.0,2.0,1.0,1.0,outcome
+Lf0982_2,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf0982_4,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf0996_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,outcome
+Lf0996_2,fresh,yes,no,yes,untypable,ok,0,1,2,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"outcome,exposure"
+Lf1002_1,fresh,yes,yes,no,ok,untypable,3,0,3,False,False,False,0,0,0,0,True,True,3,1,2,3.0,,1.0,,outcome
+Lf1002_2,fresh,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"exposure,outcome"
+Lf1008_3,fresh,yes,no,yes,ok,ok,1,1,2,False,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome,population"
+Lf1046_1,fresh,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,outcome
+Lf1049_2,fresh,yes,no,yes,ok,ok,6,3,6,False,True,True,3,3,3,0,False,False,0,0,0,3.0,3.0,2.0,1.0,exposure
+Lf1057_4,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf1058_1,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,outcome
+Lf1058_2,fresh,no,,,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lf1058_3,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,outcome
+Lf1058_4,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure"
+Lf1058_5,fresh,yes,no,no,ok,ok,1,1,2,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,outcome
+Lf1082_1,fresh,yes,n/a (one testable reading),no,ok,untypable,2,0,1,False,False,False,0,0,0,0,False,False,0,0,0,2.0,,1.0,,
+Lf1099_1,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lf1099_2,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lf1099_3,fresh,yes,yes,no,ok,ok,1,1,7,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lf1117_2,fresh,yes,no,yes,ok,ok,5,2,6,True,True,True,2,2,2,0,True,True,5,5,0,1.0,1.0,5.0,2.0,
+Lf1117_3,fresh,yes,no,yes,ok,ok,5,2,6,True,True,True,2,2,2,0,True,True,5,5,0,1.0,1.0,5.0,2.0,"exposure,outcome"
+Lf1120_1,fresh,yes,no,yes,ok,ok,1,1,3,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,comparison"
+Lf1120_3,fresh,yes,no,yes,ok,ok,3,3,3,True,True,True,3,3,3,0,True,True,3,3,0,3.0,3.0,1.0,1.0,outcome
+Lf1120_4,fresh,yes,no,yes,ok,ok,3,3,3,True,True,True,3,3,3,0,True,True,3,3,0,3.0,3.0,1.0,1.0,"outcome,exposure"
+Lf1125_1,fresh,no,,,ok,ok,3,1,3,True,True,True,1,0,0,0,True,True,0,0,0,3.0,1.0,1.0,1.0,"outcome,exposure"
+Lf1125_2,fresh,no,,,ok,ok,3,1,3,True,True,True,1,0,0,0,True,True,0,0,0,3.0,1.0,1.0,1.0,"exposure,outcome"
+Lf1145_3,fresh,yes,no,yes,ok,ok,3,2,3,False,False,False,0,0,0,0,True,True,2,2,0,3.0,1.0,1.0,2.0,"outcome,exposure,adjustment"
+Lf1157_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure,adjustment"
+Lf1157_2,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,outcome
+Lf1157_3,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,outcome"
+Lf1176_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Lf1192_1,fresh,yes,no,yes,ok,ok,6,2,6,False,False,False,0,0,0,0,True,True,6,6,0,3.0,1.0,2.0,2.0,"outcome,exposure"
+Lf1198_2,fresh,yes,n/a (one testable reading),no,untypable,untypable,0,0,1,False,False,False,0,0,0,0,False,False,0,0,0,,,,,
+Lf1226_1,fresh,yes,yes,no,ok,ok,3,3,3,True,True,True,3,3,1,2,True,True,3,1,2,3.0,3.0,1.0,1.0,"exposure,population"
+Lf1266_1,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"exposure,outcome"
+Lf1266_2,fresh,yes,yes,no,ok,ok,1,1,2,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"exposure,outcome,population"
+Lf1266_4,fresh,yes,yes,no,ok,ok,1,1,2,False,False,False,0,0,0,0,False,False,0,0,0,1.0,1.0,1.0,1.0,"exposure,outcome"
+Lf1266_5,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"exposure,outcome,adjustment"
+Lf1271_1,fresh,yes,n/a (one testable reading),no,untypable,ok,0,1,1,False,True,True,1,1,0,1,False,False,0,0,0,,1.0,,1.0,exposure
+Lf1303_1,fresh,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,population"
+Lf1359_4,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,population"
+Lf1359_5,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"exposure,population"
+Lf1387_2,fresh,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"exposure,comparison"
+Lf1387_4,fresh,yes,n/a (one testable reading),yes,ok,ok,2,2,1,True,True,False,1,1,1,0,True,False,1,1,0,1.0,1.0,2.0,2.0,exposure
+Lf1387_5,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"exposure,comparison"
+Lf1389_2,fresh,yes,yes,no,ok,ok,5,2,6,True,True,True,2,2,1,1,True,True,5,3,2,1.0,1.0,5.0,2.0,"outcome,exposure,population"
+Lf1389_3,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,1,0,1,True,True,1,0,1,1.0,1.0,1.0,1.0,"outcome,population"
+Lf1389_4,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Lf1389_5,fresh,yes,n/a (one testable reading),no,ok,invalid,1,0,1,False,False,False,0,0,0,0,True,True,1,0,1,1.0,,1.0,,
+Lf1407_1,fresh,no,,,ok,ok,3,3,18,True,True,True,3,0,0,0,True,True,0,0,0,3.0,3.0,1.0,1.0,exposure
+Lf1414_5,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,False,False,False,0,0,0,0,True,True,1,1,0,1.0,1.0,1.0,1.0,adjustment
+Lf1427_1,fresh,yes,no,yes,ok,ok,6,1,6,True,True,True,1,1,1,0,True,True,6,6,0,3.0,1.0,2.0,1.0,"outcome,exposure"
+Lf1431_1,fresh,yes,no,yes,ok,ok,5,6,12,False,True,True,6,6,6,0,False,False,0,0,0,5.0,1.0,1.0,6.0,comparison
+Lf1431_2,fresh,yes,yes,no,ok,ok,1,1,2,False,True,True,1,1,1,0,False,False,0,0,0,1.0,1.0,1.0,1.0,"exposure,comparison"
+Lf1512_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf1515_3,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"exposure,comparison"
+Lf1571_1,fresh,no,,,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf1574_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,
+Lf1574_2,fresh,yes,no,yes,ok,ok,1,1,2,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,exposure
+Lf1592_3,fresh,yes,no,no,ok,ok,3,3,3,True,True,True,3,0,0,0,True,True,0,0,0,3.0,3.0,1.0,1.0,population
+Lf1593_2,fresh,yes,no,yes,ok,untypable,2,0,6,False,False,False,0,0,0,0,False,False,0,0,0,2.0,,1.0,,
+Lf1593_4,fresh,yes,no,yes,ok,untypable,3,0,3,False,False,False,0,0,0,0,True,True,3,3,0,3.0,,1.0,,
+Lf1594_1,fresh,yes,no,yes,ok,ok,6,4,12,False,True,True,4,4,4,0,True,True,6,6,0,1.0,1.0,6.0,4.0,"exposure,outcome"
+Lf1594_2,fresh,yes,no,yes,ok,ok,2,2,4,False,True,True,2,2,2,0,True,True,2,2,0,1.0,1.0,2.0,2.0,"exposure,outcome"
+Lf1626_3,fresh,yes,no,yes,ok,ok,3,1,3,False,False,False,0,0,0,0,True,True,3,3,0,3.0,1.0,1.0,1.0,"outcome,exposure"
+Lf1628_2,fresh,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,True,True,1,1,1,0,False,False,0,0,0,,1.0,,1.0,"exposure,outcome,population"
+Lf1635_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,outcome
+Lf1635_2,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,exposure
+Lf1659_1,fresh,yes,yes,no,ok,ok,1,8,2,False,False,False,0,0,0,0,True,True,1,1,0,1.0,2.0,1.0,4.0,"exposure,outcome,population"
+Lf1659_3,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,1,1,0,True,True,1,1,0,1.0,1.0,1.0,1.0,"outcome,exposure,population"
+Lf1659_4,fresh,yes,n/a (one testable reading),yes,untypable,ok,0,1,1,False,False,False,0,0,0,0,False,False,0,0,0,,1.0,,1.0,"exposure,outcome"
+Lf1659_5,fresh,yes,yes,no,ok,ok,12,8,14,True,True,True,8,8,4,4,True,True,12,6,6,6.0,4.0,2.0,2.0,"exposure,outcome"
+Lf1678_1,fresh,yes,no,no,untypable,ok,0,1,4,False,True,True,1,1,0,1,False,False,0,0,0,,1.0,,1.0,outcome
+Lf1679_1,fresh,yes,n/a (one testable reading),yes,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure,comparison"
+Lf1679_4,fresh,yes,n/a (one testable reading),no,ok,ok,1,1,1,True,True,True,1,0,0,0,True,True,0,0,0,1.0,1.0,1.0,1.0,"outcome,exposure"
+Lf1700_1,fresh,yes,no,no,untypable,ok,0,6,63,False,False,False,0,0,0,0,False,False,0,0,0,,1.0,,6.0,outcome
+Lf1724_1,fresh,yes,no,yes,ok,ok,3,2,3,True,True,True,2,2,2,0,True,True,2,2,0,3.0,2.0,1.0,1.0,"exposure,outcome"
+Lf1724_2,fresh,yes,no,yes,ok,ok,6,2,3,False,True,True,2,2,2,0,False,False,0,0,0,3.0,2.0,2.0,1.0,"exposure,outcome"
+Lf1732_1,fresh,yes,no,yes,untypable,ok,0,2,3,False,True,True,2,1,1,0,False,False,0,0,0,,2.0,,1.0,outcome
+Lf1732_3,fresh,yes,n/a (one testable reading),no,ok,untypable,1,0,1,False,False,False,0,0,0,0,True,True,0,0,0,1.0,,1.0,,"outcome,exposure,comparison"
+Lf1732_4,fresh,no,,,ok,untypable,1,0,1,False,False,False,0,0,0,0,True,True,0,0,0,1.0,,1.0,,

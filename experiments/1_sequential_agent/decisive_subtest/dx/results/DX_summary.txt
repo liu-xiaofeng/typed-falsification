@@ -1,0 +1,44 @@
+DX: blind two-rater coding of decisive sub-tests (Qwen3.8-27B sequential agent, Alzheimer's imaging)
+runs 126: G1 74, G2 28, G3 12, G4 12
+adjudicated (primary codes differed): 27
+
+DX-2 inter-rater Cohen's kappa, primary code: 0.736 [0.648, 0.816] (bootstrap over runs, 2000); raw agreement 0.786
+rater DX2   M  ADJ  CMP  INT  DIR  VAR  DER  NTS  CJ
+rater DX1                                           
+M          16    1    1    0    0    0    0    0   2
+ADJ         4    4    0    0    0    0    0    0   0
+CMP         1    0   38    0    0    0    0    0   0
+INT         0    0    0   20    0    0    0    0   0
+DIR         2    0    4    1   11    0    0    0   4
+VAR         0    0    0    2    0    3    1    0   1
+DER         0    0    0    0    0    1    2    0   1
+NTS         0    0    1    0    0    0    0    5   0
+CJ          0    0    0    0    0    0    0    0   0
+
+DX-1 (primary) supported realistic false claims whose consensus primary code is the element the family adds (F1 ADJ, F2 CMP, F3 INT): 57/74 = 0.770 [0.658, 0.860] -> MET (threshold 0.50)
+  F1: 6/14 = 0.429 [0.177, 0.711]
+  F2: 31/36 = 0.861 [0.705, 0.953]
+  F3: 20/24 = 0.833 [0.626, 0.953]
+  wording explicit: 15/24
+  wording implicit: 42/50
+  cluster bootstrap over templates (descriptive): [0.655, 0.857]
+  descriptive: element named as primary or by either rater as secondary: 57/74
+
+DX-3 controls coded M: 16/24 = 0.667 [0.447, 0.844] -> NOT MET (threshold 0.75)
+  G3: 8/12
+  G4: 8/12
+  descriptive: structured TRUE controls (G3) coded with their family's element: 2/12
+
+DX-4 false localizations coded CMP (comparison missing / single region): 8/28 = 0.286 [0.132, 0.487]
+
+Descriptive: consensus primary code by group
+col_0  M  ADJ  CMP  INT  DIR  VAR  DER  NTS  CJ
+group                                          
+G1     4    6   31   20    4    4    0    5   0
+G2     0    0    8    0   18    1    0    1   0
+G3     8    2    0    0    0    0    2    0   0
+G4     8    0    0    0    0    2    2    0   0
+  no traceable statistic (NTS) in G1: 5/74
+  no traceable statistic (NTS) in G2: 1/28
+  no traceable statistic (NTS) in G3: 0/12
+  no traceable statistic (NTS) in G4: 0/12

@@ -1,0 +1,48 @@
+{
+ "_doc": "Column types the compiler needs (no data values). categorical: allowed levels; binary: coded 0/1; not_usable: identifiers. Every other column of the dictionary is numeric. NH (NHANES 2007-2018) dictionary, written 2026-11-19 from the data dictionary only.",
+ "categorical": {
+  "survey_cycle": [
+   "2007-2008",
+   "2009-2010",
+   "2011-2012",
+   "2013-2014",
+   "2015-2016",
+   "2017-2018"
+  ],
+  "sex": [
+   "Female",
+   "Male"
+  ],
+  "race_ethnicity": [
+   "Mexican American",
+   "Other Hispanic",
+   "Non-Hispanic White",
+   "Non-Hispanic Black",
+   "Other or multiracial"
+  ],
+  "education": [
+   "Less than 9th grade",
+   "9-11th grade",
+   "High school or GED",
+   "Some college or AA degree",
+   "College graduate or above"
+  ],
+  "smoking_status": [
+   "Never",
+   "Former",
+   "Current"
+  ],
+  "diagnosed_diabetes": [
+   "Yes",
+   "No",
+   "Borderline"
+  ]
+ },
+ "binary": [
+  "hypertension",
+  "depression"
+ ],
+ "not_usable": [
+  "person_code"
+ ]
+}

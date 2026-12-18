@@ -1,0 +1,1 @@
+N2 D_floor_confirmed: 5 permutations; discoveries per permutation [0, 0, 0, 0, 0] (mean 0.00); share with >= 1 discovery 0.00; reversals [0, 0, 0, 0, 0]

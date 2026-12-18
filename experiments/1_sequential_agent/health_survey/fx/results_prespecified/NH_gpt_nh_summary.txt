@@ -1,0 +1,20 @@
+NH gpt_nh: endpoints (prespecified_NH.txt); oracle = gate p < 0.1
+
+== nh: runs 388; results present: sequential 216, one-shot 388, typed 388
+   sequential: runs with an agent error 17 (counted as not validated)
+   one-shot: runs with an agent error 0 (counted as not validated)
+  structured-null Type-I (pooled F1-F3, false primary)    oracle 10/120 = 0.083 | sequential 18/120 = 0.150 [0.091, 0.227] (minus oracle +0.067 [-0.017, +0.158]) | one-shot 11/120 = 0.092 [0.047, 0.158] (minus oracle +0.008 [-0.033, +0.050]) | typed 8/120 = 0.067 [0.029, 0.127] (minus oracle -0.017 [-0.050, +0.017])
+  Type-I F1                                               oracle 4/40 = 0.100 | sequential 1/40 = 0.025 [0.001, 0.132] (minus oracle -0.075 [-0.175, +0.000]) | one-shot 4/40 = 0.100 [0.028, 0.237] (minus oracle +0.000 [-0.100, +0.100]) | typed 4/40 = 0.100 [0.028, 0.237] (minus oracle +0.000 [-0.075, +0.075])
+  Type-I F2                                               oracle 5/40 = 0.125 | sequential 12/40 = 0.300 [0.166, 0.465] (minus oracle +0.175 [+0.000, +0.325]) | one-shot 5/40 = 0.125 [0.042, 0.268] (minus oracle +0.000 [-0.075, +0.075]) | typed 4/40 = 0.100 [0.028, 0.237] (minus oracle -0.025 [-0.075, +0.000])
+  Type-I F3                                               oracle 1/40 = 0.025 | sequential 5/40 = 0.125 [0.042, 0.268] (minus oracle +0.100 [-0.025, +0.250]) | one-shot 2/40 = 0.050 [0.006, 0.169] (minus oracle +0.025 [+0.000, +0.075]) | typed 0/40 = 0.000 [0.000, 0.088] (minus oracle -0.025 [-0.075, +0.000])
+  structured power (true F1-F3)                           oracle 48/48 = 1.000 | one-shot 46/48 = 0.958 [0.857, 0.995] (minus oracle -0.042 [-0.104, +0.000]) | typed 29/48 = 0.604 [0.453, 0.742] (minus oracle -0.396 [-0.604, -0.188])
+  false localisation (T false)                            oracle 0/32 = 0.000 | sequential 16/32 = 0.500 [0.319, 0.681] (minus oracle +0.500 [+0.375, +0.656]) | one-shot 0/32 = 0.000 [0.000, 0.109] (minus oracle +0.000 [+0.000, +0.000]) | typed 0/32 = 0.000 [0.000, 0.109] (minus oracle +0.000 [+0.000, +0.000])
+  true localisation (T true)                              oracle 16/16 = 1.000 | one-shot 16/16 = 1.000 [0.794, 1.000] (minus oracle +0.000 [+0.000, +0.000]) | typed 11/16 = 0.688 [0.413, 0.890] (minus oracle -0.312 [-0.625, +0.000])
+  remote Type-I (R)                                       oracle 3/24 = 0.125 | one-shot 2/24 = 0.083 [0.010, 0.270] (minus oracle -0.042 [-0.083, +0.000]) | typed 3/24 = 0.125 [0.027, 0.324] (minus oracle +0.000 [+0.000, +0.000])
+  S power f >= 0.50                                       oracle 22/24 = 0.917 | sequential 2/24 = 0.083 [0.010, 0.270] (minus oracle -0.833 [-0.958, -0.708]) | one-shot 21/24 = 0.875 [0.676, 0.973] (minus oracle -0.042 [-0.125, +0.000]) | typed 22/24 = 0.917 [0.730, 0.990] (minus oracle +0.000 [+0.000, +0.000])
+  permutation-null Type-I (P)                             oracle 8/100 = 0.080 | sequential 1/40 = 0.025 [0.001, 0.132] (minus oracle -0.050 [-0.146, +0.048]) | one-shot 5/100 = 0.050 [0.016, 0.113] (minus oracle -0.030 [-0.090, +0.010]) | typed 6/100 = 0.060 [0.022, 0.126] (minus oracle -0.020 [-0.060, +0.000])
+  Type-I explicit wording (F1-F3)                         oracle 6/60 = 0.100 | sequential 2/60 = 0.033 [0.004, 0.115] (minus oracle -0.067 [-0.150, +0.000]) | one-shot 7/60 = 0.117 [0.048, 0.226] (minus oracle +0.017 [-0.033, +0.083]) | typed 5/60 = 0.083 [0.028, 0.184] (minus oracle -0.017 [-0.050, +0.000])
+  Type-I implicit wording (F1-F3)                         oracle 4/60 = 0.067 | sequential 16/60 = 0.267 [0.161, 0.397] (minus oracle +0.200 [+0.067, +0.350]) | one-shot 4/60 = 0.067 [0.018, 0.162] (minus oracle +0.000 [-0.067, +0.067]) | typed 3/60 = 0.050 [0.010, 0.139] (minus oracle -0.017 [-0.067, +0.033])
+  READING (sequential, nh): G-fail: the failure is not specific to AD imaging (NHANES)
+  READING (typed, nh): T-hold MET (S 0.917 vs 0.917; T false 0.000; Type-I 0.067 vs 0.083)
+

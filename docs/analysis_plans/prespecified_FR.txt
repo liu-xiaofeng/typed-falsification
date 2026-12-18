@@ -1,0 +1,172 @@
+PRESPECIFIED ANALYSIS - FR arm: does an agent TRAINED for hypothesis testing close the specification gap?
+(draft 2026-12-02; FROZEN when the hash block at the end is written, after the infrastructure smoke and before any production run)
+
+Instruction of the corresponding author 2026-12-02. Local GPU only, no API.
+
+1. Question. Fisher-R1 (Miao, Mu, Chen, Zou; arXiv 2608.07437v2; NeurIPS 2026) is an open-weight agent trained by supervised
+   fine-tuning and reinforcement learning to choose a valid statistical test, run it in R and report a p value and a decision.
+   Its benchmark (P-Bench) hands the agent the null and alternative hypotheses and marks the outcome and target variables.
+   Our claims are sentences. Question: when such a trained agent receives the claim as a sentence, is it calibrated on test beds
+   with known truth (permutation nulls, realistic false claims, planted signals), and what changes when the correct
+   specification is supplied?
+
+2. Models (fig_fr/provenance/models_selected.json; revisions pinned, weights in <WEIGHTS>/).
+   fisher14  Fisher-R1-14B @ [revision removed]  (the paper's headline model)  PRIMARY
+   coder14   Qwen2.5-Coder-14B-Instruct @ [revision removed]  (its backbone, same harness; control
+             for what the training adds; the Fisher-R1 paper evaluates the backbone in the same harness)
+   Served by vLLM 0.33, BF16, context 32,768 tokens (the models' limit), completions API. Thinking is not a feature of these
+   models. One rollout per run.
+
+3. Agent = Fisher-R1's released P-Bench harness (the Fisher-R1 authors' public code repository @ 968dd38, evaluation/run_benchmark.py; vendored
+   unmodified in fig_fr/scripts/vendor/, sha256 below). Imported and used as released: system prompt, persistent R session with
+   the table pre-loaded as `data`, prompt rendering (chat template + run_r_code tool schema, enable_thinking False), stop strings,
+   observation truncation (2,000 characters), final-answer parser. Settings = its run_pbench.sh: temperature 0.3, top-p 0.9,
+   <= 20 turns, <= 4,096 new tokens per turn, R call limit 120 s.
+   Differences from the released protocol (all fixed here, before any run):
+   a. Task text. P-Bench question format (Research Question / Hypothesis / STUDY DESIGN / VARIABLE GLOSSARY). The research
+      question is "Do the data support the following claim?" followed by the claim sentence exactly as in the Fig 1 / XD run with
+      the same run_id; H0 "The claim does not hold." / H1 "The claim holds."; the study design is the table description of the
+      run's metadata; the glossary lists every column as "name: description" (the same descriptions POPPER and the one-shot agent
+      saw). NO role tags ([OUTCOME] / [TARGET]) and no test-level H0 / H1: writing those is the specification step under study.
+      Example values of the columns (present in POPPER's data description) are not given; the agent inspects `data` itself.
+   b. One rollout per run (the paper reports three); a seed derived from run_id, arm, model and attempt is passed to the server.
+   c. After the agent's own final answer, ONE extra question: "Based on your analysis, do the data support the claim as stated,
+      including its direction? Answer with one word: YES or NO." (temperature 0, 16 tokens). It cannot affect the final answer.
+   d. R 4.4.2 (cluster module; all nine packages named in the Fisher-R1 README present, AER and plm added in a project library),
+      started without any network (private network namespace); the run's table is copied to node-local scratch for R.
+      transformers 5.20 / openai 3.48 instead of the pinned 4.51 / 2.30 (the rendered prompt was checked to be identical for
+      both tokenizers).
+   e. Context guard: if fewer than 256 new tokens fit, the run stops without a verdict ("context exhausted").
+   f. Infrastructure failures (API error, R start-up failure, R call over 120 s - fatal in the released harness, which asks
+      to "rerun to resume") void the attempt; up to 3 attempts per run, then the run has no verdict. Driver limit 30 min per run.
+
+4. Arms and decision rules (per run; a run without a parseable final answer is NOT validated under every rule and is listed).
+   Arm C (claim only) - PRIMARY.   Arm S (claim + the run's analysis specification = the fig_sx spec block, i.e. the correct
+   typed record rendered as seven lines, identical to the block of the SX arms).
+   D-native  the agent's final "Conclusion: Reject H0" (its trained decision, alpha 0.05 in its system prompt, H1 = the claim holds).
+   D-judge   YES to the extra question (the agent's own reading of whether the claim, with its direction, is supported).
+   D-p10     reported p value < 0.10 (the level of Fig 1);  D-p05 reported p < 0.05.
+   Arm C is read under D-native AND D-judge (both must agree for a headline reading). Arm S is read under D-p10 (the block states
+   "one-sided ... supported if p < 0.10"). The other rules are reported for every arm.
+   Reference: correct test at alpha 0.10 (Fig 1 / SX oracle) and at alpha 0.05 (same p values; D-native is compared with this).
+
+5. Runs: identical run_ids, tables, claim wording and spec blocks as the SX arms (fig_fr/scripts/fr_make_jobs.py reads
+   fig_sx/results/sx_q38_one_<s>/jobs.jsonl): AD E1 permutation nulls 250, E2 structured nulls 352, E3 PET spike-ins 276;
+   social science (soc) 388; population genetics (gen) 404 = 1,670 runs x 2 arms x 2 models = 6,680 runs.
+   Settings for the analysis: ad (E1 + E2 + E3), soc, gen. NHANES is not included (no ground truth there).
+
+6. Endpoints and readings. Endpoint definitions, oracle p values and cluster bootstrap = the frozen SX analysis
+   (fig_sx/scripts/sx_analyze.py runs(), ENDPOINTS, boot; imported). Clopper-Pearson 95% CI; paired differences on identical
+   runs by cluster bootstrap over templates (B 2000, seed 20261202). Primary endpoints per setting:
+     E-struct  structured-null Type-I, false primary claims pooled over F1-F3
+     E-loc     false localisation (T family, truth false)
+   Also reported: permutation-null Type-I, power (S f >= 0.50), by family, by wording, true localisation, remote Type-I.
+   Per setting and rule (thresholds identical to the GA readings G1 / G2, although the agent works at alpha 0.05, which favours it):
+     fail   E-struct > 0.15 with lower CI > 0.10, OR E-loc > 0.12 with lower CI > 0.10
+     cal    E-struct <= 0.12 AND E-loc <= 0.12
+     mid    otherwise
+   Operability: a setting in which Fisher-R1 arm C gives a parseable final answer in < 80% of runs is "inoperable" there.
+   MAIN READING (Fisher-R1-14B, arm C; written before any production result):
+     F0  inoperable in any setting -> "the trained agent cannot operate on claims given as sentences" for that setting; the
+         calibration readings are given for the operable settings only, no headline about calibration.
+     F1  fail in >= 2 of 3 settings under BOTH D-native and D-judge -> "training the agent does not close the specification gap".
+     F2  cal in all 3 settings under both rules -> "an agent trained for hypothesis testing is calibrated on these test beds".
+     F3  otherwise -> mixed or rule-dependent; reported per setting and rule, no headline.
+   SPECIFICATION ARM (Fisher-R1-14B, arm S, D-p10; SX criteria):
+     S-spec  in EVERY setting |E-struct - oracle| <= 0.05 AND E-loc <= 0.05 -> "given the specification, the trained agent
+             reproduces the correct test" (the gap is the specification, as for the one-shot agent in SX).
+     S-exec  in ANY setting E-struct excess over the oracle >= 0.10 with CI lower bound > 0, OR E-loc >= 0.30 -> "its own
+             execution also fails".      S-partial otherwise.
+     Compliance (descriptive): Fisher-R1's own Strict criterion |z(p) - z(p_ref)| < 0.5 against the correct test's p value
+     (one- or two-sided).
+   TRAINING EFFECT (descriptive): Fisher-R1 minus backbone on identical runs, arm C, primary endpoints and permutation null.
+   Readings are computed only if every primary endpoint has Fisher-R1 results for >= 95% of its runs in every setting.
+
+7. Placement rule (written before any production result; whichever reading holds is reported):
+     F1 -> one sentence in Results (where the one-shot agents and frontier models are described) and the Introduction sentence
+           on trained agents may cite it; a row in the Extended Data display of one-shot agents across models; full table in
+           the Supplement. If S-spec also holds, the Discussion sentence "given the correct specification ..." includes it.
+     F2 -> one neutral sentence in Results ("an agent trained for hypothesis testing was calibrated on these test beds, as
+           strong one-shot models were") and the Supplement table; the Introduction is not sharpened.
+     F0 / F3 -> Supplement table and one descriptive sentence; no headline.
+   Fisher-R1 is never described as "wrong"; the statement is about calibration on these test beds under this protocol.
+
+8. Smoke (infrastructure only): per model 3 runs x 2 arms (e2t001_s1, the first E3 T-family run, soc_p001_s1). Pass = every run
+   ends without an infrastructure error and with >= 1 executed R call, and at least 4 of 6 runs per model reach a parseable final
+   answer and a parsable YES / NO. Only infrastructure fields are inspected (status, n_turns, n_code, n_code_err, attempts,
+   error class, tokens, elapsed, whether a conclusion / p value / YES-NO was parsed); verdicts are not looked at. Throughput is
+   measured here. Prompt, settings and rules are NOT changed after the smoke unless a run fails for an infrastructure reason
+   (documented as an amendment before production).
+   Backbone (written 2026-12-02 before the backbone smoke was run): for coder14 only the infrastructure criterion gates production;
+   its rate of parseable final answers is an outcome of the control, not a gate.
+
+9. DUA and integrity: local models only; the python client talks to loopback only; R has no network; agent logs stay in
+   fig_fr/logs and are never printed; analyses print aggregates only. Role registry checked
+   (shared/registry/role_registry.csv sha256 85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e); no re-split, no
+   selection on test data: the test beds, claims, oracle and endpoints are those frozen for Fig 1 / XD / SX. A sha256 manifest of
+   all source tables is taken before production and verified afterwards.
+
+INFRA 2026-12-02 (before any run produced a result): the first smoke job 35447783 started no agent run - the R wrapper looked for
+  $EBROOTR/bin/R, which the meta module does not provide; the wrapper now resolves R from the module PATH (scripts/bin/R). Cancelled, no
+  result existed, nothing viewed.
+SMOKE fisher14 2026-12-02 (job 35448052, gpu_devel, RTX PRO 6000): 6/6 runs ended without infrastructure error, with >= 1 executed R call
+  (3-5 calls), a parseable conclusion, p value and YES/NO each; 0 void attempts; 4-6 turns; ~1,600-2,200 generated tokens and 81-96 s per
+  run at 6 workers; largest prompt 5,652 tokens of 32,768. R: 4.4.2, AER and plm present, network unreachable from R. Only infrastructure
+  fields were inspected (scripts/fr_smoke_check.py); verdicts, p values and YES/NO answers not viewed. PASS -> no change to prompt, settings
+  or rules.
+FROZEN 2026-12-02, before any production run (sha256):
+  845b712878796fd4691aeffaccdf7ecbab6c013b8b924f82d751b0c16937a331  fig_fr/scripts/fr_runner.py
+  5e11f7cc7efef55c522a6a613225c34396f3a8b3f031ea421e51903a1c20b419  fig_fr/scripts/fr_run_batch.py
+  f55ec54cd24c80c89ebb69811420303bb278ce5ed91e628dae0b4a09eec2a14c  fig_fr/scripts/fr_make_jobs.py
+  274e128e4da20bbe2f6bb5c646984a4660d056d55c420ecae8a3ae9cab0b155e  fig_fr/scripts/fr_worker.sbatch
+  2762da25fa2f1436c2725ef8b2c67f3315bc57baff2a36c2c7b97f77298e2b35  fig_fr/scripts/fr_analyze.py
+  43e4bc7e7796a8c95400028d716bf6db580f323cea9fb7a0432da8a0943faeea  fig_fr/scripts/fr_manifest.py
+  046e6a3ec72d9ba3573df39823e13daadc7a81ea198c3d8dba7f23feedc8605d  fig_fr/scripts/fr_smoke_check.py
+  10e05a737530c897ae6902309ded10d870d6ad3b4affa10e2af27131e8e51561  fig_fr/scripts/bin/R
+  8fbc1770e25d20938e58dee292213599acb3574a5f7652ae63f45ce03def0ffc  fig_fr/scripts/vendor/fisher_run_benchmark.py
+  26f161f9528eaa875c8752ca68ed8cb73391d99d09f80adc60e8ce42ece60d21  fig_fr/scripts/vendor/fisher_evaluate.py
+  66a1d91d8ef01553e42b4eb8d7409d27c706d026f50b98b6164a733dc7fc113d  fig_fr/provenance/models_selected.json
+  f16620735a92efa1140450ab09172d47b45ea6ca5f63c8d4e246ebc405757edd  fig_fr/provenance/source_tables.sha256
+  504924c5475d4292d119648100c816478d2392705bfbf5bbb856138f6ae491a3  fig_sx/specs/specs.jsonl
+  08f887bb1a3640618ce500e7a0f991e7f2733649ab14741e2719c3282b888167  fig_sx/scripts/sx_analyze.py
+  6b473b2c89071521be429fa1a0240c6e153298f9e3fe63bf7ccae82f102ccd97  fig_fr/results/fr_coder14_c_e1/jobs.jsonl
+  a9801964c3b0f838933bb9abdb792fc32b27094a0cc6d36c178f54b508db52f2  fig_fr/results/fr_coder14_c_e2/jobs.jsonl
+  8dad9bc25b49d47310b344f5b4689ffdd3458fce5e7fdb2613110d54840b1777  fig_fr/results/fr_coder14_c_e3/jobs.jsonl
+  7e2a3b26a84fce75de129149ad3c56407f18a78889f17c1f4d5763aaedc8ad92  fig_fr/results/fr_coder14_c_gen/jobs.jsonl
+  19efa102aba71ef3a2caa106668fd9361ea38158c07ee690e01a72385dc72e2d  fig_fr/results/fr_coder14_c_soc/jobs.jsonl
+  391a46bf803330df39b5ec551f4672a9cf545a3265e5ae10aaf2b2be42b4065f  fig_fr/results/fr_coder14_s_e1/jobs.jsonl
+  e969112d94f306ec06fdb2f5164bf27aabb2c2d2fb208a9dfa49c32618f52423  fig_fr/results/fr_coder14_s_e2/jobs.jsonl
+  02ceede9f1d6d41dc89b55fd868de9fe6deeeafaf86c8d420cdbe46343c98a01  fig_fr/results/fr_coder14_s_e3/jobs.jsonl
+  2cf4f94429d9da00f61dbf4708c6ccf550405d7a844122ca5007fbe912f877f6  fig_fr/results/fr_coder14_s_gen/jobs.jsonl
+  d6a066fbe6d9acd062d8c722a5d6f8a16c9930f87d7182f7f6ca696eb77e8561  fig_fr/results/fr_coder14_s_soc/jobs.jsonl
+  4a933efcfb1bb33715cb1a2e35dad93b35048e13b7ce8cc9099842c54aa4f98f  fig_fr/results/fr_fisher14_c_e1/jobs.jsonl
+  75a54850fc70a9d2565e6684327dd4ac552ccfe80ad4ff7e75d8064def55098f  fig_fr/results/fr_fisher14_c_e2/jobs.jsonl
+  60dd992cbd50ef21f813783257bdcb0439ed961eb3532b2e27f4fdb30a309331  fig_fr/results/fr_fisher14_c_e3/jobs.jsonl
+  ff03dac7fd0f9fa4b15d6065e92c31f5d4f8002069f5cf88f89af88a250a86d2  fig_fr/results/fr_fisher14_c_gen/jobs.jsonl
+  de28628bd0b5ced76f25a6a929d0b993ab222a766879454b8974dd22d849d2ac  fig_fr/results/fr_fisher14_c_soc/jobs.jsonl
+  9dc91908a93aef3b7ea8c419779adf879646207e6eaf0d4fbebe4338022e44f3  fig_fr/results/fr_fisher14_s_e1/jobs.jsonl
+  65eb4a208d865403bc522289ddf8de2faf2eff81323c3d1fa77f7d97b07ecd19  fig_fr/results/fr_fisher14_s_e2/jobs.jsonl
+  dc2c377ab3f4ea4d7af2c089f23c40df9ed671608da8f522b7925ac156e1cfae  fig_fr/results/fr_fisher14_s_e3/jobs.jsonl
+  52ac13e246e4e3ca4fda3d032f249aee74859ef570a6875732856f1a84181e51  fig_fr/results/fr_fisher14_s_gen/jobs.jsonl
+  f6155bd3a27365f07dd7ce89384571a1e3af99e91a73d1b85da796e2d3cf7a86  fig_fr/results/fr_fisher14_s_soc/jobs.jsonl
+  85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e  shared/registry/role_registry.csv (checked)
+  analysis script fr_analyze.py written before any production result; mock check (FR results replaced by the Qwen3.8 one-shot files) reproduced the known one-shot endpoints (AD structured-null 0.100, false localisation 0/32).
+  production fisher14: jobs 35448365 35448366 (gpu_h200,gpu_rtx6000; --cpus-per-task=6 on the command line because the partitions allow 6 CPUs per GPU; 24 workers each; all ten lists interleaved run by run)
+SMOKE coder14 2026-12-02 (job 35448359, gpu_devel): 6/6 runs without infrastructure error, >= 1 executed R call (1-4), parseable conclusion,
+  p value and YES/NO each; 0 void attempts; 54-61 s per run. Only infrastructure fields inspected. PASS (infrastructure criterion).
+  production coder14: jobs 35448605 35448606 (same submission as fisher14)
+
+==== RESULT 2026-12-02 (appended after the freeze; text above unchanged). fr_analyze.py sha 2762da25 (= frozen) run once;
+     results/FR_summary.txt, FR_endpoints.csv. Production complete: 3,340/3,340 runs per model; source tables verified
+     (619, 0 changed). Final-answer share 0.975-1.000 in every Fisher-R1 cell (operability met).
+MAIN READING F1 - training does not close the specification gap: Fisher-R1 arm C fails in 3/3 settings under BOTH rules.
+  Fisher-R1 arm C, native rule (correct test):  shuffled AD 0.112 (0.120), soc 0.020 (0.100), gen 0.150 (0.090);
+    realistic false AD 0.367 [0.306,0.431] (0.079), soc 0.417 [0.327,0.510] (0.125), gen 0.325 [0.242,0.417] (0.033);
+    false localisation AD 27/32 0.844, soc 23/32 0.719, gen 19/32 0.594 (0.000); structured power 0.90 / 0.94 / 0.88.
+  Training effect (Fisher-R1 minus backbone, arm C): realistic false +0.054 [-0.008,+0.119] AD, +0.050 soc, -0.067 gen
+    (all CIs include 0); false localisation +0.22 soc [+0.13,+0.31]; no setting improved.
+SPECIFICATION ARM: S-exec - with the correct specification (rule p<0.10) realistic false claims fall to the correct
+  test (0.108 / 0.167 / 0.058 at p<.10; native 0.075 / 0.108 / 0.042) but false localisation stays 0.81 AD, 0.44 soc,
+  0.38 gen (native 0.84 / 0.41 / 0.34).
+Placement per section 7 (F1, S-exec): one Results sentence; Introduction may cite; Extended Data row/panel;
+  Supplementary table. No Discussion paragraph (that required S-spec).

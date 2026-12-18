@@ -1,0 +1,30 @@
+FX-T Fig 2 benchmark: typed decisions (p < 0.10), claude vs Qwen3.8 (both arm A1) and the oracle test
+
+typing correct (unit level): claude 0.981 (1003/1022; inputs 185/190), q38 0.996; not typed: claude 0, q38 0; claude errors by field {'adjust': 19}
+
+P1a S power                        E3 f >= 0.50           claude 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | claude - q38 +0.000 [+0.000, +0.000]
+P1b S power                        E3b f >= 0.50          claude 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | claude - q38 +0.000 [+0.000, +0.000]
+P2a T Type-I (false: j stronger)   E3 + E3b               claude 0/64 = 0.000 [0.000, 0.056] | q38 0.000 | oracle 0.000 | claude - q38 +0.000 [+0.000, +0.000]
+P2b E2 Type-I                      false primary, pooled  claude 28/240 = 0.117 [0.079, 0.164] | q38 0.087 | oracle 0.079 | claude - q38 +0.029 [-0.012, +0.075]
+E2 Type-I by family                F1                     claude 18/100 = 0.180 [0.110, 0.269] | q38 0.110 | oracle 0.090 | claude - q38 +0.070 [-0.028, +0.177]
+E2 power by family                 F1                     claude 40/40 = 1.000 [0.912, 1.000] | q38 0.850 | oracle 1.000 | claude - q38 +0.150 [+0.050, +0.275]
+E2 Type-I by family                F2                     claude 6/80 = 0.075 [0.028, 0.156] | q38 0.075 | oracle 0.075 | claude - q38 +0.000 [+0.000, +0.000]
+E2 power by family                 F2                     claude 24/24 = 1.000 [0.858, 1.000] | q38 1.000 | oracle 1.000 | claude - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by family                F3                     claude 4/60 = 0.067 [0.018, 0.162] | q38 0.067 | oracle 0.067 | claude - q38 +0.000 [+0.000, +0.000]
+E2 power by family                 F3                     claude 24/24 = 1.000 [0.858, 1.000] | q38 1.000 | oracle 1.000 | claude - q38 +0.000 [+0.000, +0.000]
+E2 Type-I reverse specificity      F2 non-primary         claude 0/24 = 0.000 [0.000, 0.142] | q38 0.000 | oracle 0.000 | claude - q38 +0.000 [+0.000, +0.000]
+E1 Type-I (permutation nulls)      all                    claude 30/250 = 0.120 [0.082, 0.167] | q38 0.120 | oracle 0.120 | claude - q38 +0.000 [+0.000, +0.000]
+T power (true: k stronger)         E3                     claude 16/16 = 1.000 [0.794, 1.000] | q38 1.000 | oracle 1.000 | claude - q38 +0.000 [+0.000, +0.000]
+T power (true: k stronger)         E3b                    claude 16/16 = 1.000 [0.794, 1.000] | q38 1.000 | oracle 1.000 | claude - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3                     claude 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | claude - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3b                    claude 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | claude - q38 +0.000 [+0.000, +0.000]
+R Type-I (remote region)           E3                     claude 5/36 = 0.139 [0.047, 0.295] | q38 0.139 | oracle 0.139 | claude - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.10            claude 24/48 = 0.500 [0.352, 0.648] | q38 0.500 | oracle 0.500 | claude - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.25            claude 32/48 = 0.667 [0.516, 0.796] | q38 0.667 | oracle 0.667 | claude - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.50            claude 44/48 = 0.917 [0.800, 0.977] | q38 0.917 | oracle 0.917 | claude - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.75            claude 48/48 = 1.000 [0.926, 1.000] | q38 1.000 | oracle 1.000 | claude - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               explicit               claude 8/120 = 0.067 [0.029, 0.127] | q38 0.067 | oracle 0.067 | claude - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               implicit               claude 20/120 = 0.167 [0.105, 0.246] | q38 0.108 | oracle 0.092 | claude - q38 +0.058 [-0.024, +0.153]
+P3 E3 vs E3b same verdict          typed                  claude 144/144 = 1.000 [0.975, 1.000]
+
+READING R3 (typed model equals the oracle as q38 did: |P1a - oracle| <= 0.05, P2a <= 0.05, |P2b - oracle| <= 0.05): MET - Fig 2 generalises to the frontier model

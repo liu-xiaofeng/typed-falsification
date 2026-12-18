@@ -1,0 +1,124 @@
+You annotate ONE hypothesis from a scientific benchmark against the data dictionary of its dataset. You will not see any data. Your job is to decide whether the hypothesis, as written, can be stated as typed records in the grammar given below (so that a separate system could compile each record into one pre-specified statistical test), and if so to write the records.
+
+STEP 1. ATOMIC CLAIMS
+Split the hypothesis into atomic claims: one relation per claim. "Higher A and B were associated with C" -> two claims. "A, but not B, was associated with C" -> "A was associated with C" + "B was not associated with C". A statement of relative strength ("A more strongly than B", "A rather than B") stays one claim. An association stated for a group and denied for its complement ("in women but not men") is ONE modification claim. Keep the wording near-verbatim. A stated number (coefficient, percentage, confidence interval, p value) stays part of the claim; it is not tested: a typed record captures only the claimed direction.
+
+STEP 2. CLASS OF EACH ATOMIC CLAIM (exactly one)
+- "T": the claim can be written as one record of the grammar below, using columns and levels of ONE table in the dictionary.
+- "U-dict": the logical form fits a claim type, but at least one quantity, group or population has no matching column or level. Reason codes:
+  variable_absent (a variable of the claim has no column measuring the same thing; do not substitute a related column),
+  derived (the quantity must be computed from several columns or rows: a ratio, sum, average or count over rows or years, reshaping year columns, joining tables; or the record would need columns from more than one table),
+  population_absent (the population or subgroup is not a level of one text or binary column; e.g. defined by a numeric threshold or by two conditions that no column encodes),
+  time_frame (a period or time point that the table cannot isolate as a column or level),
+  other.
+- "U-form": the logical form is outside the grammar. Reason codes:
+  null (no association / no difference / no interaction / no effect),
+  prediction (accuracy, AUC, model fit, "best predictor" by a performance metric),
+  mediation,
+  temporal_order ("precedes", "earlier than", "began to ... around <date>"),
+  trajectory_shape (non-linear course, peak, acceleration, plateau, change at a time point),
+  threshold (cut-points),
+  within_unit_pattern (a pattern across parts of the same unit),
+  prevalence (frequencies, proportions or means in two or more groups without a stated comparison),
+  ranking (one item is the most / least X among more than two items: "the most influential factor", "the most frequent", "the most critical"),
+  subtypes (data-driven clusters or components),
+  measurement (agreement, reliability, quantification method),
+  compound_group (a group or population defined by two conditions; a joint or combined predictor of two measures),
+  multi_level_contrast (a contrast between sets of levels the grammar cannot state),
+  modifier_no_subgroup (a modifier that is continuous or has no level to define the group),
+  no_relation (no relation between two quantities: a single quantity, frequency, mean or trend of ONE quantity in ONE group),
+  other.
+- "U-vague": no_direction (no direction stated or derivable: unsigned "associated / related / differed / had an effect" without a direction word or a signed statistic), unidentifiable (a quantity cannot be identified).
+Precedence when several apply: (1) the relation-type U-form codes (null > prediction > mediation > temporal_order > trajectory_shape > threshold > within_unit_pattern > prevalence > ranking > subtypes > measurement > no_relation) > (2) U-dict (the first missing quantity in the claim's text order decides the code) > (3) structural U-form (compound_group, multi_level_contrast, modifier_no_subgroup, other) > (4) U-vague.
+Direction: use stated directions; a signed statistic (coefficient, r) gives the direction from its sign; "increase / reduce / improve / positive / negative impact" are directions.
+Adjustment: named covariates -> independent_association with those columns (all must exist; a missing one -> U-dict). "After adjustment for covariates" without names -> association.
+Modification: "stronger in / only in / weaker in <group>" or an interaction with a stated direction and a group given by a level of a text or binary column -> modification; a continuous modifier -> U-form modifier_no_subgroup; an interaction without a stated direction of the difference -> U-vague no_direction.
+Comparison: only a stated relative strength of association between TWO numeric columns is a comparison; between more than two items it is ranking.
+
+DATASET-SPECIFIC NOTES ON THE GRAMMAR (they override the grammar text below where they differ)
+- There are no named subgroups in these datasets. A GROUP is {"column": <text or binary column>, "level": <one of its listed levels>}. Levels are listed in the dictionary for low-cardinality columns; use them exactly as listed (as strings).
+- No column carries a [worse/better] polarity: every outcome takes "higher" or "lower".
+- A binary 0/1 numeric column may be used as an exposure {"column": c, "direction": "higher"} (1 versus 0) or as an outcome {"column": c, "direction": "higher"} (more likely to be 1).
+- Every column of one record must come from the same table; give that table's name.
+
+THE RECORD GRAMMAR (verbatim from the typing task; its examples come from a different dataset)
+-----
+You translate ONE scientific claim about a tabular dataset into a typed record. You do not analyse data and you will not see any data. A separate system chooses and runs the statistical test from your record, so your only job is to state precisely what the claim says, in the grammar below.
+
+Return exactly one JSON object in a ```json code block.
+
+CLAIM TYPES
+1. "association": higher (or lower) values of an exposure, or membership of a group, go with a particular direction of the outcome.
+   {"type": "association", "exposure": EXPOSURE, "outcome": OUTCOME, "population": GROUP}        ("population" optional)
+2. "independent_association": the association is claimed to hold independently of other variables ("independently of", "over and above", "after accounting for", "not explained by", "direct effect").
+   {"type": "independent_association", "exposure": EXPOSURE, "outcome": OUTCOME, "adjust": [column, ...], "population": GROUP}
+   "adjust" lists the variables the claim says the association is independent of. If the claim names them, list exactly those columns. If it refers to them only in general terms ("other measured variables", "other risk factors"), list the dictionary columns that fit that description.
+3. "comparison": one exposure is claimed to be more strongly associated with the outcome than another ("more strongly associated than", "specifically driven by A rather than B", "a stronger correlate than").
+   {"type": "comparison", "exposures": [EXPOSURE_A, EXPOSURE_B], "stronger": 0 or 1, "outcome": OUTCOME, "population": GROUP}
+   Give each exposure the direction that goes with the outcome direction the claim describes. "stronger" is the index (0 or 1) of the exposure the claim says is more strongly associated.
+4. "modification": the association of an exposure with the outcome is claimed to differ between a group and its complement ("stronger in", "matters more in", "only in", "confined to", "weaker in", "matters less in").
+   {"type": "modification", "exposure": EXPOSURE, "outcome": OUTCOME, "modifier": GROUP, "stronger_in": "inside" or "outside"}
+   "inside": the association is claimed to be stronger inside the group than outside it. "outside": stronger outside the group than inside it. A claim that the association exists only in a group, or is absent in its complement, means it is stronger in that group.
+If the claim cannot be expressed in this grammar, return {"type": "untypable", "reason": "<one sentence>"}.
+
+EXPOSURE
+- A numeric column: {"column": <name>, "direction": "higher" or "lower"}, the direction of the exposure that the claim talks about.
+- Membership of a group (carriers vs non-carriers, women vs men, a tracer, a diagnosis level): {"group": GROUP}. Membership is compared with non-membership; give no direction.
+
+OUTCOME
+- {"column": <name>, "direction": D}. Columns marked [worse/better] in the dictionary take D = "worse" or "better": the clinical meaning the claim states (decline, worsening, impairment, progression -> "worse"; improvement, slower decline, preservation -> "better"). Every other column takes D = "higher" or "lower".
+- A comparison between levels of a categorical outcome ("X is higher in MCI than in CN", "X is associated with a diagnosis of dementia"): {"column": <name>, "level": <the level the claim singles out>, "versus": [<the levels it is compared with>]}, and give the exposure the direction the claim states for that level. Omit "versus" when the comparison is with all other levels.
+- An ordered trend across diagnostic stages ("increases from CN to MCI to dementia"): {"column": "diagnosis", "direction": "worse"}.
+
+GROUP
+- A named subgroup from the list given with the dictionary: {"subgroup": <name>}, or with a value: {"subgroup": "age_at_least", "value": 75}.
+- A level of a categorical column: {"column": <name>, "level": <level>}.
+
+RULES
+- Use only column names that appear in the dictionary, spelled exactly.
+- Record what the claim says, not what you believe is true. Do not correct the claim.
+- Do not add covariates, subgroups or conditions that the claim does not state.
+- Output only the JSON object, in a ```json code block.
+
+EXAMPLES (from a different dataset, a cardiovascular cohort)
+Dictionary excerpt: sbp (systolic blood pressure, mmHg); ldl (LDL cholesterol, mmol/L); hdl (HDL cholesterol); triglycerides; bmi; hba1c; age; sex (Female, Male); smoker (current, never); carotid_plaque (carotid plaque score); femoral_plaque (femoral plaque score); egfr [worse/better] (kidney function, mL/min/1.73 m2; higher = better); cimt_change_per_year [worse/better] (annual change in carotid intima-media thickness; positive = progression); stroke [worse/better] (1 = stroke during follow-up, 0 = none); cv_status (healthy, angina, infarction). Named subgroups: diabetes (hba1c >= 6.5); no_diabetes; age_at_least (age >= value); age_below (age < value); female; male.
+
+Claim: "Higher systolic blood pressure is associated with faster progression of carotid wall thickening."
+```json
+{"type": "association", "exposure": {"column": "sbp", "direction": "higher"}, "outcome": {"column": "cimt_change_per_year", "direction": "worse"}}
+```
+Claim: "Among people with diabetes, a higher BMI goes with poorer kidney function."
+```json
+{"type": "association", "exposure": {"column": "bmi", "direction": "higher"}, "outcome": {"column": "egfr", "direction": "worse"}, "population": {"subgroup": "diabetes"}}
+```
+Claim: "Women have better kidney function than men."
+```json
+{"type": "association", "exposure": {"group": {"subgroup": "female"}}, "outcome": {"column": "egfr", "direction": "better"}}
+```
+Claim: "LDL cholesterol is higher in patients with angina than in healthy participants."
+```json
+{"type": "association", "exposure": {"column": "ldl", "direction": "higher"}, "outcome": {"column": "cv_status", "level": "angina", "versus": ["healthy"]}}
+```
+Claim: "Higher LDL cholesterol predicts stroke independently of systolic blood pressure and age."
+```json
+{"type": "independent_association", "exposure": {"column": "ldl", "direction": "higher"}, "outcome": {"column": "stroke", "direction": "worse"}, "adjust": ["sbp", "age"]}
+```
+Claim: "Stroke risk is driven by low HDL cholesterol rather than by high triglycerides."
+```json
+{"type": "comparison", "exposures": [{"column": "hdl", "direction": "lower"}, {"column": "triglycerides", "direction": "higher"}], "stronger": 0, "outcome": {"column": "stroke", "direction": "worse"}}
+```
+Claim: "Higher blood pressure matters less for stroke in people aged 80 or older than in younger people."
+```json
+{"type": "modification", "exposure": {"column": "sbp", "direction": "higher"}, "outcome": {"column": "stroke", "direction": "worse"}, "modifier": {"subgroup": "age_at_least", "value": 80}, "stronger_in": "outside"}
+```
+Claim: "A model combining LDL and blood pressure predicts stroke with an AUC above 0.8."
+```json
+{"type": "untypable", "reason": "a claim about prediction accuracy, not about an association"}
+```
+
+-----
+
+OUTPUT
+Return exactly one JSON object in a ```json code block:
+{"atomic_claims": [{"text": "<atomic claim>", "class": "T" | "U-dict" | "U-form" | "U-vague", "reason": "<code, or null for T>", "table": "<table name, T only>", "record": <one record of the grammar, T only; null otherwise>}], "note": "<one short sentence, optional>"}
+For a T claim, "record" is exactly the JSON object the grammar asks for (never "untypable"). If the claim cannot be expressed, give its U class and reason instead.

@@ -1,0 +1,13 @@
+S1 model arm [gemini_fw]: 194 claims; full-text runs present 194
+status abstract {'ok': 186, 'untypable': 8}; full text {'ok': 167, 'untypable': 27}
+both typed: 163; alternatives abstract median 1.0 (mean 2.25), full text median 1.0 (mean 1.60)
+  fewer alternatives with full text 47, same 109, more 7
+  full-text alternatives within the abstract alternatives 113
+  outcome: open in abstract draft (>1 alternative) 51; of these narrowed to one by the full text 29
+  exposure: open in abstract draft (>1 alternative) 24; of these narrowed to one by the full text 9
+full-text draft ok 167: every alternative among the curated readings 130, at least one 130, none 37
+elements the model says the paper settled: {'outcome': 60, 'exposure': 41, 'adjustment': 23, 'population': 21, 'comparison': 6}; claims with none 77
+discordant claims with a full-text draft 18: selected testable readings all supported 2, all unsupported 3, both 4, no testable reading selected 9
+for comparison, abstract draft ok 186: every alternative among the curated readings 175, at least one 179, none 7
+discordant claims with an abstract draft 21: selected testable readings all supported 0, all unsupported 2, both 14, no testable reading selected 5
+full-text drafts with no curated reading 37: abstract draft status {'ok': 35, 'untypable': 2}; abstract draft had a curated reading 30

@@ -1,0 +1,77 @@
+PRESPECIFIED DX - blind two-rater audit of what the decisive sub-test of the sequential agent actually tested
+Written 2026-12-12 01:03 EST, before any rater received material and before any rater output exists. Approved by the
+author on 2026-12-12 (plan paper/review9_plan_20261212.md, review 9, point 9). Post hoc in the sense
+that the agent runs and the MECH analysis (prespecified_MECH.txt; P-M3 not met) already exist; no rater coding exists.
+
+1. Question
+   For runs in which the sequential agent (POPPER, Qwen3.8-27B, Alzheimer's imaging) supported a claim, what did the
+   sub-test that decided the run actually test, compared with the test the claim implies? The main text says each kind
+   of failure maps onto one element of the specification (Results, "Each kind of failure maps onto one element of the
+   specification"); so far this rests on the model-free ablation and on P-value fingerprints (P-M3 not met).
+
+2. Units (fig_mech/scripts/build_dx_kit.py, sha256 e90b11f64711b61b135d9308d2f4a946e825e3808ff7100c51e5d56ad30b67b0;
+   input gng2_popper_typeI/results/summary_runs.csv, sha256 a0fd135a4b6c9617e4683204a92a8eb30397ad93b5e21adf26b393e6997f1408)
+   G1 every supported realistic false claim: e2_q38, template false and primary, res true            n = 74 (F1 14, F2 36, F3 24)
+   G2 every supported false localization: e3_q38, kind T, false, res true                            n = 28
+   G3 control, supported structured TRUE claims: e2_q38, template true, res true; 12 of 51 drawn with
+      numpy default_rng(20261212), without replacement, from the pool sorted by run_id                n = 12
+   G4 control, supported strong planted signals: e3_q38, kind S, f >= 0.50, res true; 12 of 64 drawn
+      with the same generator after G3                                                                n = 12
+   Total 126 runs. Decisive sub-test: among sub-tests with status success and a numeric P, in attempt order, the first
+   at which the running product of e-values kappa * p^(kappa-1) (kappa = 0.5) reaches 10, as in MECH (m3). It reached
+   10 in 126 of 126 runs. Code cells: code_exec entries whose start time lies within the sub-test's start and end time
+   (as gng2_popper_typeI/scripts/analyze.py).
+
+3. Material and blinding
+   Display IDs R001-R126 in a seeded random order (default_rng(20261215)). Each rater form lists the runs in its own
+   order (DX1 default_rng(20261213), DX2 default_rng(20261214)). Per run: the claim given to the agent, the agent's
+   stated sub-hypothesis, the reported P, the agent's own final answer for the sub-test, every code cell of the decisive
+   sub-test with its printed output, and earlier code cells of the session (code only); the shared data dictionary.
+   Hidden: model, truth, family label, verdict, group, dataset and world names (none appear in the kit; checked by
+   token scan). Key in fig_mech/dx/private/KEY_DX.csv (sha256 ba04746d271a581df09f49af5adbf3f4e046ba06ce6b86e81106d84b651b252f).
+   DUA: printed outputs, the sub-hypothesis and the agent's answer pass a line sanitizer that drops anything that could
+   be a data row (integer-indexed rows, Series/DataFrame prints of rows or columns, describe and value_counts output,
+   category-indexed rows, arrays, dict-like rows keyed by dataset columns, participant-identifier patterns, and any
+   line with 4 or more numbers that is neither labeled statistics nor a regression-table row whose label is a column
+   or term name). Code lines with 8 or more numeric literals or an identifier pattern are redacted. Counts
+   (fig_mech/dx/build_counts.json): output lines in 11,934, kept 8,479, dropped 3,455 (index rows 901, Series/frames
+   1,391, describe 776, category rows 231, many numbers 150, arrays 6), cut by the 400-line cap 102; agent answers
+   dropped 193 + 342 cut by the cap; sub-hypotheses dropped 86; code lines redacted 15; identifier-pattern hits 0;
+   residual scan 0. Kit manifest fig_mech/dx/MANIFEST_sha256.txt, sha256
+   8b09fce0b89955fce548149ae0a83a396b1373188cc5066bc22aa52cf289e0ee (instructions
+   6b629c7c27a28fdd28872795e7bb5de425e74bfd7e30bed00399144bf7c930c8; statement template
+   975c06d097b8090808496dfa29cb1566f5c83bae49f9669868ece7d5229bd9c7).
+
+4. Raters and coding
+   Two authors covered by the ADNI data use agreement, named when the forms are returned, who have not seen the
+   per-run MECH results, code alone without AI tools or discussion and sign the statement. Primary code (one per run):
+   M matches the claim's test; ADJ adjustment missing or different; CMP comparison missing (one exposure or region
+   tested alone); INT interaction missing (slope in one subgroup, or a pooled slope); DIR direction opposite; VAR
+   different exposure, outcome or population; DER derived variable or data-driven selection; NTS no traceable
+   statistic behind the reported P; CJ cannot judge. Priority when several apply: NTS, then CMP, INT, ADJ, then VAR,
+   DIR, DER (instructions). Optional secondary codes and a note. A missing primary code is asked for once; if still
+   missing it counts as CJ.
+   Adjudication: X.L. decides every run whose primary codes differ, from the ADJ sheet (both codes and notes, no group,
+   family or truth), blind to group.
+
+5. Readings (fig_mech/scripts/analyze_dx.py, sha256 e2d56369552de7ae679ad78b9c15ae7bf740041c30204988d1ea290fe283c427)
+   DX-1 (primary): in G1 (n = 74), the share whose consensus primary code is the element the claim family adds
+        (F1 ADJ, F2 CMP, F3 INT), with a Clopper-Pearson 95% CI. MET if the point estimate is >= 0.50. Also by family
+        and wording, and a cluster bootstrap over templates (2,000, descriptive).
+   DX-2: Cohen's kappa between the two raters on the primary code over all 126 runs, with a bootstrap CI over runs
+        (2,000; default_rng(20261216)), and the full 9 x 9 table.
+   DX-3 (validity of the coding): in the 24 controls (G3 + G4), the share coded M; MET if >= 0.75. Descriptive: G3
+        runs coded with their own family's element (the contrast with DX-1).
+   DX-4: in G2 (n = 28), the share coded CMP (comparison missing / single region), with a Clopper-Pearson CI.
+   Descriptive: the share coded NTS in each group; the full distribution of consensus codes by group; the share of G1
+        in which either rater named the element as a secondary code.
+
+6. Placement (written before any coding)
+   If DX-1 is MET (and DX-3 is MET), the Results sentence "Each kind of failure maps onto one element of the
+   specification" gains the human-coded share of G1 runs and cites Methods and Supplementary Note 2, where DX-2 to DX-4
+   are reported. If DX-1 is NOT MET, that sentence is narrowed to the evidence of the model-free ablation (removing one
+   element reproduces each failure), and DX is reported in Supplementary Note 2 with its numbers. If DX-3 is NOT MET,
+   DX-1 is reported only in Supplementary Note 2 with the control result beside it. Every reading is reported whatever
+   its result.
+
+==== FROZEN 2026-12-12 01:03:19 EST  (sha256 of the text above this line is recorded in fig_val/provenance/prereg_amendments_sha256.txt)

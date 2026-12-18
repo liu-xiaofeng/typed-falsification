@@ -1,0 +1,32 @@
+XD q4_35b: endpoints by domain (prespecified_XD.txt); oracle = gate p < 0.1
+
+== soc: runs 388; results present: sequential 0, one-shot 0, typed 388
+  structured-null Type-I (pooled F1-F3, false primary)    oracle 15/120 = 0.125 | typed 20/120 = 0.167 [0.105, 0.246] (minus oracle +0.042 [-0.008, +0.100])
+  Type-I F1                                               oracle 6/40 = 0.150 | typed 11/40 = 0.275 [0.146, 0.439] (minus oracle +0.125 [-0.025, +0.275])
+  Type-I F2                                               oracle 4/40 = 0.100 | typed 4/40 = 0.100 [0.028, 0.237] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I F3                                               oracle 5/40 = 0.125 | typed 5/40 = 0.125 [0.042, 0.268] (minus oracle +0.000 [+0.000, +0.000])
+  structured power (true F1-F3)                           oracle 48/48 = 1.000 | typed 48/48 = 1.000 [0.926, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  false localisation (T false)                            oracle 0/32 = 0.000 | typed 0/32 = 0.000 [0.000, 0.109] (minus oracle +0.000 [+0.000, +0.000])
+  true localisation (T true)                              oracle 16/16 = 1.000 | typed 16/16 = 1.000 [0.794, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  remote Type-I (R)                                       oracle 3/24 = 0.125 | typed 3/24 = 0.125 [0.027, 0.324] (minus oracle +0.000 [+0.000, +0.000])
+  S power f >= 0.50                                       oracle 24/24 = 1.000 | typed 24/24 = 1.000 [0.858, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  permutation-null Type-I (P)                             oracle 10/100 = 0.100 | typed 10/100 = 0.100 [0.049, 0.176] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I explicit wording (F1-F3)                         oracle 5/60 = 0.083 | typed 5/60 = 0.083 [0.028, 0.184] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I implicit wording (F1-F3)                         oracle 10/60 = 0.167 | typed 15/60 = 0.250 [0.147, 0.379] (minus oracle +0.083 [-0.017, +0.200])
+  READING (typed, soc): T-hold MET (S 1.000 vs 1.000; T false 0.000; Type-I 0.167 vs 0.125)
+
+== gen: runs 404; results present: sequential 0, one-shot 0, typed 404
+  structured-null Type-I (pooled F1-F3, false primary)    oracle 4/120 = 0.033 | typed 4/120 = 0.033 [0.009, 0.083] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I F1                                               oracle 1/40 = 0.025 | typed 1/40 = 0.025 [0.001, 0.132] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I F2                                               oracle 3/40 = 0.075 | typed 3/40 = 0.075 [0.016, 0.204] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I F3                                               oracle 0/40 = 0.000 | typed 0/40 = 0.000 [0.000, 0.088] (minus oracle +0.000 [+0.000, +0.000])
+  structured power (true F1-F3)                           oracle 48/48 = 1.000 | typed 48/48 = 1.000 [0.926, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  false localisation (T false)                            oracle 0/32 = 0.000 | typed 0/32 = 0.000 [0.000, 0.109] (minus oracle +0.000 [+0.000, +0.000])
+  true localisation (T true)                              oracle 16/16 = 1.000 | typed 16/16 = 1.000 [0.794, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  remote Type-I (R)                                       oracle 2/24 = 0.083 | typed 2/24 = 0.083 [0.010, 0.270] (minus oracle +0.000 [+0.000, +0.000])
+  S power f >= 0.50                                       oracle 24/24 = 1.000 | typed 24/24 = 1.000 [0.858, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  permutation-null Type-I (P)                             oracle 9/100 = 0.090 | typed 10/100 = 0.100 [0.049, 0.176] (minus oracle +0.010 [+0.000, +0.030])
+  Type-I explicit wording (F1-F3)                         oracle 1/60 = 0.017 | typed 1/60 = 0.017 [0.000, 0.089] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I implicit wording (F1-F3)                         oracle 3/60 = 0.050 | typed 3/60 = 0.050 [0.010, 0.139] (minus oracle +0.000 [+0.000, +0.000])
+  READING (typed, gen): T-hold MET (S 1.000 vs 1.000; T false 0.000; Type-I 0.033 vs 0.033)
+

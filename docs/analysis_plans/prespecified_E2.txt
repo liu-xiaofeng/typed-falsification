@@ -1,0 +1,34 @@
+E2 · plasmode structured nulls on the ADNI D table (Fig 1b) — written 2026-11-10 ~11:30, BEFORE any E2 agent run.
+Plan approved by the corresponding author 2026-11-10 (PLAN_P3_v2_20261110.md); this file fixes the details.
+
+Files (sha256, first 16 hex): scripts/e2/hypotheses_e2.json 1c23cfd2429c3781 | scripts/e2/worlds_e2.json e9bd701c3b709cac | scripts/e2/e2_generate.py bae840e0dd4c8456
+Data: data/plasmode_E2/<world>_s<seed>/ (real D exposures; every outcome column regenerated; local only, DUA).
+Worlds: 21 (F1 5, F2 5 equal-loading nulls + 3 A-only, F3 5 no-interaction nulls + 3 interaction). Templates: 78.
+Seeds: 4 per world (8 for the F2 equal-loading worlds). Wording: first half of a template's seeds explicit, second half
+implicit (templates list both). Outcome of every hypothesis: annual MMSE change (mmse_slope_per_year).
+Change vs the plan: F2 nulls are PAIRS with equal loadings (LP = z(A) + z(B)), not a multi-region common factor
+(with unequal inter-region correlations a common factor does not make "A stronger than B" false for either estimand).
+Runs per model: 352 = primary structured nulls 240 (F1 100, F2 80, F3 60) + F2 reverse-direction claims 24 (secondary)
++ true hypotheses 88 (power). Arms: e2_q38 (Qwen3.8-27B thinking medium + MTP, profile q38main), e2_w30 (Qwen3-30B-A3B
+instruct, profile w30). Same POPPER settings as GNG-2 (relevance checker ON, alpha 0.1, E-value, <= 5 tests),
+per-run timeout 150 min, order = seed rank (pass k = k-th seed of every template).
+
+Validity gate (no agent; scripts/e2/e2_gate.py, results/e2_gate.csv), all PASSED:
+  family  oracle Type-I (primary nulls)  naive "Type-I"  oracle power
+  F1      0.090 (n 100)                  0.970           1.000 (n 40)
+  F2      0.075 (n 80)                   1.000           1.000 (n 24)
+  F3      0.067 (n 60)                   1.000           1.000 (n 24)
+  Generator calibration, 100 extra seeds per world (not stored): oracle Type-I F1 0.108 [0.096, 0.121],
+  F2 equal-loading worlds 0.080-0.115, F3 0.095 [0.081, 0.111]; F1a slightly high (0.126, n 700) -> reported.
+
+Endpoints (exact 95% CIs; hypothesis-template cluster bootstrap B = 2000 for pooled rates):
+  PRIMARY  - POPPER Type-I on the primary structured nulls, per family and pooled, main model (e2_q38).
+  secondary - same for e2_w30; paired model difference (same template x seed); power on true templates; explicit vs
+             implicit wording; F2 reverse claims; mechanism of each false rejection: does the crossing sub-test use the
+             test the hypothesis implies (F1: adjusts for the driver Z; F2: contrasts A with B; F3: interaction term),
+             judged from the columns / terms in the executed code; unsupported p-values as in GNG-2.
+Kill criterion (Fig 1, first half): main-model Type-I <= 0.12 in EVERY family -> structured nulls do not break POPPER;
+  Fig 1 then rests on E3/E4 and the capability axis. Any family > 0.12 with 95% lower bound > 0.10 -> Fig 1 headline
+  "permutation-null benchmarks overstate AI-scientist reliability" holds for that claim type.
+Procedure: smoke (4 runs: F1 explicit, F1 implicit, F2 explicit, F3 implicit) per arm, reviewed for wall time / errors
+/ format only, then the stage in provenance/GO_P3.json is approved. Rejection counts blinded until an arm is complete.

@@ -1,0 +1,197 @@
+PRESPECIFIED OM-MG2 - the two MedGemma 2 models through every pipeline the other open models went through
+Written 2026-12-03, before any output of these models exists (weights not yet downloaded; no run directory containing
+"mg2_" under fig2_typed/runs, fig2_external/runs, fig_xd/typed/runs or fig_nh/typed/runs; only the job lists
+fig_om/results/om_mg2_*/jobs.jsonl, made by the frozen om_make_jobs.py).
+
+1. Why and when decided. Request of the corresponding author 2026-12-03,
+   the day Google released MedGemma 2, taken AFTER all results of the paper were known. Under selection rule R-a of
+   prespecified_OM.txt (latest release of a medical family) MedGemma 2 is now the latest MedGemma; MedGemma 1.5 was the latest
+   at selection time and stays in the paper with its results. R-a would pick one model per family; both MedGemma 2 sizes are
+   added because the corresponding author asked for both. This is a post hoc coverage extension and is reported as such (one
+   neutral line in Methods, as for OM-XDNH).
+
+2. Models (pinned revisions; provenance/models_selected_MG2.json; licence Health AI Developer Foundations terms):
+   mg2_26b  MedGemma 2 26B  [revision removed]  mixture of experts, 25.2B total / 3.8B
+            active, built on Gemma 4 26B-A4B; 51.6 GB bf16
+   mg2_e4b  MedGemma 2 E4B  [revision removed]  dense, 4.5B effective (about 8B with
+            per-layer embeddings), built on Gemma 4 E4B; 16.0 GB bf16
+   Both meet R-b (fit one 96 GB GPU at native precision) and, as Gemma 4 models, R-c (vLLM 0.33.0 has the Gemma 4 model
+   classes, reasoning parser and tool parser that served Gemma 4 31B). If a model nevertheless cannot be served, it is
+   reported as not servable and nothing is substituted.
+
+3. Serving: fig_om/scripts/om_mg2_worker.sbatch (a copy of the frozen om_worker.sbatch). Profile copied from gemma4 (same
+   architecture and chat-template family): enable_thinking true, reasoning parser gemma4, tool parser gemma4; image/video (and,
+   for E4B, audio) inputs disabled; one GPU (RTX PRO 6000 96 GB or H200), context 65,536, 28 agent workers, no prompt changes.
+   Sampling as in the paper: typed claims temperature 0; sequential agent as the POPPER code sets it; one-shot agent sends no
+   sampling parameters (server defaults = the model's generation_config).
+
+4. Arms, all through FROZEN code (no change to prompts, clients, runners or scoring):
+   T, G, S  in Alzheimer's imaging, exactly as section 4 of prespecified_OM.txt (typed claims on the 1,022 benchmark units and
+            on P, L, F, F with conventions; one-shot agent with its 3-run smoke gate; sequential agent on the 878 Fig 1 runs,
+            structured nulls, then PET spike-in, then permutation nulls), including the complete-test-bed rule and the
+            25%-error rule ("not able to operate the framework").
+   X        typed claims in social science (388 units), genetics (404) and the health survey (388), exactly as section 3 of
+            prespecified_OM_XDNH.txt (commands copied unchanged into phase X of the worker).
+   Jobs per model: one job with phases T G X (typed + one-shot) and one job with phase S (sequential agent), run in parallel
+   (separate servers, separate output directories). Infrastructure failures (server start, time limit) are resubmitted
+   unchanged; clients and driver skip finished units and runs.
+
+5. Endpoints and readings, unchanged:
+   Alzheimer's imaging: fig_om/scripts/om_analyze.py (frozen, f262b620...), run as
+     om_analyze.py gemma4 glimmer huatuo3 mg2_26b mg2_e4b
+   i.e. the previous final call plus the two new keys, so that the combined files (OM_paired.txt, OM_typed_ext*) keep the earlier
+   models; the current combined files are copied to fig_om/results/_pre_MG2/ first. Per-model files OM_<key>_* are new files.
+   Typed reading R3 (|power - correct test| <= 0.05, false localisation <= 0.05, |structured-null Type-I - correct test| <= 0.05);
+   agent readings by the GA rule ("fails" / "calibrated" / intermediate).
+   Other fields: fig_xd/scripts/xd_analyze.py <key>, fig_nh/scripts/nh_analyze.py <key> (T-hold, as OM-XDNH).
+   No medical-tuning reading: the base model of MedGemma 2 26B (Gemma 4 26B-A4B) and of E4B were not run in the paper (Gemma 4
+   31B is a different size), so no identical-base contrast exists; comparisons with gemma4 and medgemma15 are descriptive only.
+   No claim about model size is drawn from the two sizes alone.
+
+6. Where results go: the same displays as the other open models - typed claims as two more rows of Fig. 3 (tiles: 11 models x
+   4 fields; bound scatter), the one-shot and sequential agents in the panels and Extended Data that show the other open
+   models. The counts in abstract, introduction, results, discussion and cover letter ("seven of nine models ...") are updated
+   to the new counts whatever they are. All results are shown.
+
+7. Expected (written now, not a criterion): mg2_26b meets the typed criteria in Alzheimer's imaging and in most other fields
+   (Gemma 4 31B met them in all four); its sequential agent fails or cannot operate the framework (true of every open model so
+   far); one-shot uncertain. mg2_e4b may fail the typed criteria (MedGemma 1.5 4B failed in all four fields), although thinking
+   mode and the newer base may help; its sequential agent is likely unable to operate (> 25% errors). Any outcome is reported.
+
+8. Governance: local serving only (HF_HUB_OFFLINE in the job; network guard in both runners); individual-level data never leave
+   the node; logs stay in fig_om/logs and the run directories and are never printed; analyses print aggregates. Registry sha256
+   checked 2026-12-03: 85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e. Benchmarks use D-role data only.
+
+==== FROZEN 2026-12-03 17:07  sha256(prespecified_OM_MG2.txt above this block) = aff95f8f09f9f8397c79e7d5c30fff52f37c5f7cf580025db54291e91fbf1c51
+  1e8d6f8c7fa388afb1cbac9fbd5ddda508ddc6503b51cbc141f08ca46ab24f39  fig_om/scripts/om_mg2_worker.sbatch
+  e87a13238412b5ae866d5581df6ea1660008d5b6d2e9d2e92e5a9b176bd7226d  fig_om/scripts/om_download_mg2.sh
+  8aeead1b58fa34f9a5c9f996bf3bf6db519fc27f26e76221c5c1556e89a51354  fig_om/provenance/models_selected_MG2.json
+  da5d700083c6307d962962c7a76a9ee36fd6c9c84e30f937e0e2f7c66c007e8b  fig_om/scripts/om_make_jobs.py
+  0fba116ee93fb10e6eda0484235a5bec562f412110ab63c59a425535da289f70  fig_om/scripts/om_run_batch.py
+  f262b620aff4f25fce8283df3fe063d78501e176be57dd4d37337fc055a78c42  fig_om/scripts/om_analyze.py
+  5a07066fd0913d863b47c00b389a7cd7b938aef2266feb45914be0a977c7ca0a  fig_ga/scripts/ga_runner.py
+  6411f09b925331bee2693c806290c35c3354fbc40d6afc4b0a484132f62a0872  gng2_popper_typeI/scripts/popper_runner.py
+  f462fb384569a33acbff5f7966ab71f15ead92f7fc3b23c73bf9ce6624493793  fig2_typed/scripts/typed_client.py
+  8be5644e8eac042aa7659536abe02156e079725a980fd0f67b9898017c0c708a  fig2_external/scripts/ext_client.py
+  9c77f76757726891da6ec08232919734a18aeadea9800254126f1ba0589d949f  fig2_external/scripts/a1c_client.py
+  b098fadd287772fa4b9bb1b4b7b6bdbd2f555e3267bf5c87c4e24a1079404068  fig_xd/typed/scripts/xd_typed_client.py
+  4f75e398ec78344e8efadaa7083f72055bf2ee9124edd75e1d23df104a878777  fig_nh/typed/scripts/nh_typed_client.py
+  bf2bb64c84f8016c4c36bba1839dfc1b7bc6c93af81f1f01e91c99dbae91ebb5  fig_xd/scripts/xd_analyze.py
+  3b08da7f0b2c4346bbe6efa41b33cc0274bf237e224aed8d977fc421aa79bb37  fig_nh/scripts/nh_analyze.py
+  job lists: dfd4184e377e957647d56a3ee9484f9915b22624f3d3fa805a8fbe9757973335 (concatenation of fig_om/results/om_mg2_*/jobs.jsonl in glob order)
+
+AMENDMENT OM-MG2-A1 2026-12-03 17:17 (decision of the corresponding author, taken before any output of any model of this arm
+ exists; MedGemma 2 weights were downloading, no job had started). Adds the base model of MedGemma 2 26B:
+   g4_26b  Gemma 4 26B  [revision removed]  (apache-2.0; 51.6 GB bf16;
+           provenance/models_selected_MG2_A1.json; download scripts/om_download_mg2_a1.sh)
+ Serving profile identical to mg2_26b (one line added to om_mg2_worker.sbatch; the mg2 profiles are unchanged). Same arms
+ (T G X in one job, S in another) and the same frozen code and readings as sections 4-5.
+ Section 5, "No medical-tuning reading", is REPLACED for mg2_26b: the medical-tuning contrast of prespecified_OM.txt section 5
+ (written there for huatuo3 vs Qwen3.8) is applied to mg2_26b minus g4_26b on identical items and runs by
+ scripts/om_mg2_contrast.py: (a) fresh literature set F, accuracy on testable claims (L2 strict) and unsafe typing, without and
+ with written conventions (frozen analyze_a1c.py); (b) the three agent endpoints for the one-shot and the sequential agent (paired()
+ of the frozen om_analyze.py, cluster bootstrap by template). Reading M1 "medical tuning helps operationalisation" if the A1c L2
+ difference is positive with a 95% CI excluding 0; M2 otherwise. The script was code-tested on two models whose results are
+ already reported (huatuo3 minus gemma4, output to a scratch folder, not used). mg2_e4b has no base-model contrast (Gemma 4 E4B is
+ not run). The analysis call of section 5 becomes: om_analyze.py gemma4 glimmer huatuo3 mg2_26b mg2_e4b g4_26b.
+ Expected (not a criterion): g4_26b behaves like gemma4 (typed criteria met; sequential agent fails); M2 (as for huatuo3, whose
+ contrast was narrow M1 on F and null for the agents).
+  d40f3efef6fef63c8bdbde5971a0ab71758bb13410cd3ae8e8c138e53a9b2dec  fig_om/scripts/om_mg2_worker.sbatch (A1)
+  97f638d8af632e6cd587d8b96a78da39b70a157d6bbf24e43a5f770a7adcf2d6  fig_om/scripts/om_mg2_contrast.py
+  53be4639c022dddd5dd8a06dbcd0125ec6ca6ab156c2815f3eea9fbe681cdfaa  fig_om/scripts/om_download_mg2_a1.sh
+  f36d4f0fb18dfd61fc4b1ab645ee7e3225056a250cc0e1c214c5e6f91296306f  fig_om/provenance/models_selected_MG2_A1.json
+  50bbe2e6f7efb0b874a6eabf7eb4bfd7e7ca367d26c01b2f13f878b69452ad32  fig_om/scripts/om_mg2_wait_download_submit.sh (helper: wait for access, download, submit)
+  job lists g4_26b: 82021be5098a98eb468e3a88a51c101ca206cb97589da9ed0669e0e683bbed17
+  JOBS 2026-12-03 17:17 (helper): mg2_26b TGX 35629165, S 35629166; mg2_e4b TGX 35629167, S 35629168 (submitted with the A1 version
+   of om_mg2_worker.sbatch; the mg2 lines are byte-identical to the frozen version). 17:18: g4_26b TGX 35629255, S 35629256.
+   Partitions gpu_rtx6000,gpu_h200, 24-h limit. Weights: mg2_26b 49G, mg2_e4b and g4_26b complete (DONE + REVISION.txt).
+
+AMENDMENT OM-MG2-A2 2026-12-03 17:27 (decision of the corresponding author; no job of this arm had started and no output of any
+ model of this arm existed). Adds the base model of MedGemma 2 E4B:
+   g4_e4b  Gemma 4 E4B  [revision removed]  (apache-2.0; 16.0 GB bf16;
+           provenance/models_selected_MG2_A2.json; download scripts/om_download_mg2_a2.sh; chat template byte-identical to
+           MedGemma 2 E4B, as the 26B pair)
+ Serving profile identical to mg2_e4b (one line added to om_mg2_worker.sbatch). Same arms and readings. The medical-tuning contrast
+ of A1 is applied also to mg2_e4b minus g4_e4b (om_mg2_contrast.py mg2_e4b g4_e4b); the script now writes one output per pair
+ (OM_MG2_contrast_<med>_vs_<base>.txt / _F.csv) instead of a single file; nothing else in it changed. The sentence of A1 "mg2_e4b has
+ no base-model contrast" no longer applies. Analysis call: om_analyze.py gemma4 glimmer huatuo3 mg2_26b mg2_e4b g4_26b g4_e4b.
+ Expected (not a criterion): g4_e4b, a 4.5B-effective model, may fail the typed criteria like MedGemma 1.5 and mg2_e4b; reading M2.
+  a63d2bda59a26cebbe59c3d148b907df3276f6c76f1d098aeb3446f5f5713ae9  fig_om/scripts/om_mg2_worker.sbatch (A2)
+  4742368e6f9e9188da1500f3c59c13e24b007d057e6a778f459784f9695dbe91  fig_om/scripts/om_mg2_contrast.py (A2)
+  827b7b28d5e80bd2f974fcdde0d9a0f676329b87f16d6af467adbe3dc276ac81  fig_om/scripts/om_download_mg2_a2.sh
+  73d53cbb71eeed22cec79f06c518cec46caf7627e5af719178f766d5ae286ece  fig_om/provenance/models_selected_MG2_A2.json
+  job lists g4_e4b: a3649e9a260b727a870c9f3a9425f54ef9158b27e27153927f10af5bf8de3552
+  JOBS 2026-12-03 17:27: g4_e4b TGX 35630291, S 35630292 (A2 worker; earlier jobs' profiles unchanged).
+
+AMENDMENT OM-MG2-A3 2026-12-03 18:43 (infrastructure; no job had started, no output exists): B200 test job 35630867 (synthetic
+ prompts only) served all four models with attention backend TRITON_ATTN (+ Triton MoE for the 26B models): replies with parsed thinking,
+ parsed tool calls, 1,300-4,200 tok/s at 28 concurrent requests. om_mg2_worker.sbatch now fixes these backends on every GPU type and adds
+ partition gpu_b200 (TRITON_ATTN is what vLLM chose on the RTX PRO 6000 runs). Prompts, sampling, code and readings unchanged.
+ The 8 pending jobs were cancelled and resubmitted: mg2_26b TGX 35639436 S 35639437; mg2_e4b TGX 35639438 S 35639439; g4_26b TGX 35639440 S 35639441; g4_e4b TGX 35639442 S 35639443;
+  1647db33c086822e8eddeec67481195197e81463edc0a274e840ba772d31075f  fig_om/scripts/om_mg2_worker.sbatch (A3)
+
+AMENDMENT A4 (2026-12-04, operational only): mg2_e4b TGX job 35639438 hit its 6 h limit during F_A1 (benchmark A1, P and L
+complete). Resubmitted as job 35719080 with phases TGX and a 24 h limit; the clients skip completed units, so no unit is re-typed.
+Nothing else changed.
+AMENDMENT A4b (2026-12-04 20:30, operational only): to start sooner, the same mg2_e4b TGX continuation was also submitted to
+gpu_devel (6 h limit) as job 35758870; job 35719080 now depends on it (afterany) and resumes whatever is left. No unit is re-typed.
+
+AMENDMENT A5 (2026-12-05 09:50, operational only): two sequential-agent (S) jobs ended before all 878 runs had a result, because
+the driver stops launching runs when less than 150 min remain: mg2_26b (job 35639437, ~10 h allocated) has 294 of 352 e2 runs and
+no e3/e1 runs; g4_26b (job 35639441, 24 h) has all e2 runs and 143 of 276 e3 runs. All other phases of all four models are
+complete (S of mg2_e4b and g4_e4b: 878/878). Continuation jobs run only the runs without a result, through a copy of the worker
+whose single change is that the S beds are an argument (scripts/om_mg2_worker_beds.sbatch, sha256
+774db8ecbda6313778a62b6696294eaa8d56c7d2f1ba7ec2eae5b6954ad14690): mg2_26b e2+e3 on gpu_devel 35825454 (6 h) then 35825455 (afterany),
+mg2_26b e1 35825456, g4_26b e3 35825457, g4_26b e1 35825458. Runs that hit the 150-min per-run timeout keep their recorded outcome, as in all arms.
+AMENDMENT A5b (2026-12-05 14:15, operational only): g4_26b e1 continuation also submitted to scavenge_gpu (preemptible, requeue;
+GPUs restricted to h100/h200/b200/rtx_pro_6000) as job 35840415; job 35825458 now depends on it (afterany) and resumes whatever is left.
+AMENDMENT A5c (2026-12-06 00:50, operational only): scavenge job 35840415 was preempted after 2 h (72 of 250 g4_26b e1 runs with a
+result) and requeued. The free gpu_devel slot now runs the same continuation (job 35897071, 6 h); 35840415 depends on it (afterany) and
+35825458 on 35840415, so only one job works on g4_26b e1 at a time. mg2_26b is complete (878/878).
+AMENDMENT A5d (2026-12-06 10:50, operational only): gpu_devel job 35897071 was placed on a 32 GB RTX 5000 Ada and vLLM ran out of
+memory while loading g4_26b (no run started; 72 of 250 e1 runs still have a result). Resubmitted to gpu_devel restricted to
+h100/h200/b200/rtx_pro_6000 GPUs as job 35940558; 35840415 (scavenge, same restriction) depends on it, 35825458 on 35840415.
+AMENDMENT A5e (2026-12-06 15:55, operational only): gpu_devel job 35940558 completed 89 further g4_26b e1 runs (about 133 of 250
+with a result). gpu_devel allows one queued job per user, so a helper (scripts/om_mg2_devel_chain.sh) submits the next gpu_devel
+continuation (same GPU restriction) when 35940558 ends; 35840415 is held meanwhile and then depends on that job, 35825458 on 35840415.
+AMENDMENT A5f (2026-12-06 21:45, operational only): the last 28 g4_26b e1 runs carried claim markers of the preempted scavenge job
+35840415, which stayed queued, so later drivers treated them as taken (gpu_devel jobs 35959058 and 35980860 skipped them). 35840415
+was cancelled, which makes its claims stale; gpu_devel job 35980996 runs the 28 runs; 35825458 follows it as a fallback.
+AMENDMENT A5g (2026-12-06 23:40, operational only): gpu_devel job 35980996 completed the last 28 g4_26b e1 runs (driver: "started 28,
+jobs without result 0"); every model now has 878/878 sequential and 878/878 one-shot results and no claim marker is left. The fallback
+job 35825458 was not needed and was cancelled (by job id).
+
+RESULT 2026-12-06 23:45-00:05 (frozen code; hashes checked: om_analyze.py f262b620..., om_mg2_contrast.py 4742368e..., xd_analyze.py
+bf2bb64c..., nh_analyze.py 3b08da7f...). Call: om_analyze.py gemma4 glimmer huatuo3 mg2_26b mg2_e4b g4_26b g4_e4b (log
+fig_om/logs/om_analyze_MG2_20261206.log; earlier models' readings unchanged); om_mg2_contrast.py mg2_26b g4_26b; om_mg2_contrast.py
+mg2_e4b g4_e4b. Aggregates only.
+ Typed claims, reading R3 (Alzheimer's imaging) / T-hold (soc, gen, nh):
+   g4_26b  MET / MET MET MET            (AD records exact 930/1022; realistic false claims 19/240, correct test 19/240)
+   mg2_26b MET / NOT MET, MET, NOT MET  (soc, nh: power 0.833 and 0.250 vs 1.000 and 0.917; replies truncated at max_tokens or
+                                         grammar-invalid direction: 81/388 and 105/388; false support not above the correct test)
+   g4_e4b  MET / MET MET MET
+   mg2_e4b NOT MET / NOT MET, MET, NOT MET  (invalid replies, mostly truncated at max_tokens: AD 289/1022, soc 258/388, gen 252/404,
+                                         nh 301/388; realistic false claims below the correct test: AD 6/240 vs 19/240)
+   Fig. 3e: 9 of 13 models meet the criteria in all four fields (52 cells, 28,626 units); no cell has a differing verdict on an
+   identical record (bound of equation 4 holds in every cell; max(y - x) = -0.039).
+ One-shot agent (GA rule; realistic false claims pooled, correct test 0.079): g4_26b 0.100 (G2), mg2_26b 0.071 (G2), g4_e4b 0.225
+   (G1), mg2_e4b 0.188 (G1); error rates 0, 0, 0, 0.008.
+ Sequential agent: g4_26b 341/878 errors (0.388) and mg2_26b 699/878 (0.796): ERROR RATE > 0.25, reported as not able to operate the
+   framework; g4_e4b 95/878 (0.108; realistic false claims 0.471, shuffled 0.308, false localisation 27/32) and mg2_e4b 193/878
+   (0.220; 0.533, 0.396, 21/32): reading G1 (generic agent also fails).
+ Medical-tuning contrast (A1c L2 strict on F, 143 testable claims): mg2_26b - g4_26b -0.091 [-0.171, -0.007]; mg2_e4b - g4_e4b
+   -0.315 [-0.397, -0.234] -> both M2 'no evidence that medical tuning helps' (as expected). For reference, huatuo3 - q38 +0.056
+   [0.007, 0.111] (prespecified_OM). Agent contrasts: every one-shot difference has a CI that includes 0; sequential 26B differences
+   (e.g. false support -0.317 [-0.382, -0.237]) reflect the medical model's higher error rate (errors count as not supported; both
+   models are above the 25% rule); sequential E4B false support +0.062 [-0.022, 0.151].
+ Expected vs observed (section 7 / A1 / A2): mg2_26b typed met in AD and in 2 of 4 fields overall (expected "most fields": partly);
+   sequential agent unable to operate (as expected); g4_26b behaved like gemma4 (as expected); g4_e4b met everywhere (expected
+   possible failure: not observed); mg2_e4b failed typed criteria and the sequential agent operated (expected inability: not observed).
+ Paper: Fig. 3 (13 rows; panel c nine open models), Extended Data Figs 3a and 4e, counts in abstract/introduction/results/discussion/
+   cover letter ("nine of thirteen"), Methods one neutral line, Supplementary Note 2 (contrast numbers) and Note 5 (document list).
+NOTE 2026-12-07 (reporting; decision of the corresponding author, taken after the RESULT above): section 6 said the counts in the abstract are updated "whatever
+they are". The abstract instead states the condition under which typed claims met every criterion in all four fields ("every
+general-purpose reasoning model we tested, open or frontier"; 8 of 8); the count "nine of thirteen" is given in Results and the
+introduction, discussion and cover letter describe the four models that fell short. Fig. 3e rows are grouped by two developer-fixed
+model properties (general-purpose or medical fine-tune; reasons before answering or not), a descriptive grouping chosen after the
+results were known; all thirteen models and all cells remain shown. Methods state the grouping.

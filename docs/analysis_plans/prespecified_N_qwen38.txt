@@ -1,0 +1,54 @@
+Pre-specified sample-size rule for the Qwen3.8-27B (primary) arms -- written 2026-11-09 ~17:00, BEFORE any
+Qwen3.8-27B POPPER result existed (only smoke-test wall times will be used to fill in K).
+
+Design unchanged from the Qwen3-30B arms: same 50 hypotheses (scripts/hypotheses_adni.json), same null tables
+(perm 01-05, seeds 1001-1005), same rotation design (pass r: hypothesis n on perm[(n + r) mod 5]), same POPPER settings
+(alpha 0.1, E-value kappa 0.5, max 5 tests, max_retry 5, max_failed_tests 5, ReAct executor), same DiscoveryBench
+order (random.Random(1234) shuffle; first 40 permuted = nulls, first 20 unpermuted = true).
+
+Order of work (jobs files are executed in this order; a run is never re-run or dropped after its result is seen):
+  1. calib_db_rc1_q38: the 40 DiscoveryBench nulls, then the 20 true hypotheses (power).
+  2. adni_rc1_q38 and adni_rc0_q38 in parallel: pass 1 (50 runs each), then pass 2, ... up to pass 5.
+Stopping rule: let T = measured mean wall time per run (smoke tests) and W = concurrent workers; the analysis
+uses all runs of the first K COMPLETE passes per ADNI arm, K = the largest number of passes that both arms finish
+within the GPU time available; incomplete passes are reported separately as 'partial, not in the primary estimate'.
+Primary estimate for each arm = Type-I over complete passes, exact Clopper-Pearson 95% CI, plus a hypothesis-cluster
+bootstrap 95% CI (B = 2000).
+
+--- Addendum 2026-11-09 evening (GPU cluster), written BEFORE any Qwen3.8-27B POPPER run had started ---
+Confirmed with the corresponding author:
+  * primary model Qwen3.8-27B, BF16, [revision removed];
+    thinking ON with the model-default reasoning level, fixed server-side for every request
+    (--default-chat-template-kwargs); reasoning separated by vLLM's qwen3 reasoning parser (details: serving_qwen38.md).
+  * N is NOT reduced: target K = 5 complete passes per ADNI arm, i.e. calib_db_rc1_q38 60 runs (40 null + 20 true),
+    adni_rc1_q38 250 runs, adni_rc0_q38 250 runs. The K rule above still applies if GPU time runs out.
+  * execution: independent 1-GPU Slurm jobs (one vLLM replica + one driver each) share the job lists through claim
+    files; the order of work above is kept (calibration group first, then the two ADNI arms interleaved job by job).
+    A run killed by the scheduler (no result file) is re-run from scratch; a run with a result is never re-run.
+  * per-run timeout: 60 min as in the Qwen3-30B arms unless the smoke tests show it is too short; any change is
+    decided from smoke wall times only and appended here before the first production run starts.
+  * from smoke tests only wall time, LLM-call counts, errors and format problems are inspected, never decisions.
+  * rejection counts of the q38 arms are blinded in scripts/status.py until the arm is complete.
+
+--- Addendum 2, 2026-11-09 ~21:30 (GPU cluster), written BEFORE any production (non-smoke) Qwen3.8-27B run ---
+Smoke findings (only wall time, tokens, errors were inspected; never decisions):
+  * the model-default reasoning level: not one POPPER LLM call finished within 30 min (openai client 600 s x 3 attempts), job
+    32719710 -> infeasible.
+  * effort probe on 1x RTX PRO 6000, 4 concurrent smoke runs, 40-min cap (job 32721893): low 1/4 runs finished,
+    medium 2/4 (27, 37 min), thinking off 4/4 (18-27 min); ~23 tokens/s per request; 0 call errors, 0 truncations.
+  * low + MTP speculative decoding (job 32729629): 4/4 finished in 17-21 min, ~57 tokens/s per request,
+    mean acceptance length 3.0-3.7.
+Decisions (confirmed by the corresponding author on 2026-11-09), replacing the corresponding items of Addendum 1:
+  * thinking ON with a lower reasoning level than the model default, fixed server-side for all runs;
+  * MTP speculative decoding, --speculative-config '{"method":"mtp","num_speculative_tokens":3}' (rejection-sampling
+    speculative decoding leaves the sampling distribution unchanged; speed only);
+  * per-run timeout 150 min (instead of 60), from smoke wall times only;
+  * POPPER's openai client timeout 1800 s per attempt (retries unchanged): popper_patch 4/4, infrastructure only.
+Unchanged: design, hypotheses, null tables, seeds, POPPER settings, order of work, N (60 / 250 / 250), K rule.
+A final smoke of exactly this configuration (smoke_db_q38_medium_mtp, smoke_adni_q38_medium_mtp) runs before production.
+
+--- Note 3, 2026-11-10 00:45 (operational only; rejection counts still blinded) ---
+  * production started 2026-11-09 22:36 on gpu_devel (job 32737296, 2x RTX PRO 6000, one replica per GPU, 32 runs each).
+  * from the next 6-h segment on, 28 concurrent runs per replica (KV cache full at 32; requests were queueing).
+    Concurrency does not change any run's content. Launch rule unchanged (no run starts unless timeout + 10 min fit
+    before the job ends), so no run is cut by the scheduler.

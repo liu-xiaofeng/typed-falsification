@@ -1,0 +1,93 @@
+E3b · outcome-polarity intervention on the E3 benchmark (mechanism test for Fig 1c) — written 2026-11-14 ~11:20, BEFORE any
+E3b agent run. Approved by the corresponding author 2026-11-14 after the E3 report (report_E3.md), which proposed this experiment.
+
+Why: in E3 the main model (Qwen3.8-27B) missed 32 of 96 true claims at f >= 0.50 although the correct test rejects 92-100%;
+  28 of those 32 runs had most sub-test p > 0.9 (one-sided tests in the wrong direction). It also validated 28/32 false
+  "neighbour j is more strongly associated with decline than target k" claims, where j carries a significant suppressor
+  coefficient of the OPPOSITE sign in Y ~ j + k. The outcome was mmse_slope_per_year, where decline is NEGATIVE (the
+  metadata said so: "negative = decline"). These were inferred mechanisms; E3b tests them by intervention.
+
+The intervention (one change; everything else identical, paired with E3 on the same datasets):
+  data   : each E3 dataset used here, with mmse_slope_per_year replaced in place (same column position) by
+           mmse_decline_per_year = 0 - mmse_slope_per_year ("MMSE points lost per year; positive = decline").
+           All other columns and rows byte-identical (asserted in e3b_generate.py). 112 datasets.
+  claims : identical to E3 except the outcome parenthetical:
+           "cognitive decline (more negative annual change in MMSE)" -> "cognitive decline (larger annual decline in MMSE)".
+  scope  : S at f in {0.50, 0.75} (6 targets x 2 f x 8 seeds = 96 runs) and all of T (2 pairs x {false explicit, false
+           implicit, true} x 8 seeds = 48 runs). 144 runs per model. Same seeds, wordings, POPPER settings (relevance
+           checker ON, alpha 0.1, E-value, <= 5 tests), per-run timeout 150 min, profiles as E3.
+  arms   : e3b_q38 (main model, the arm of interest) then e3b_w30 (Qwen3-30B-A3B instruct, NEGATIVE CONTROL: in E3 it made
+           no wrong-direction misses, 0/22, so polarity should not change its S power).
+
+Files (sha256, first 16 hex): scripts/e3b/hypotheses_e3b.json ee295d2f67652e52 | e3b_spec.py e8f1ac2c6d6fe37a |
+  e3b_generate.py 031bc6c80a4c6d8d | e3b_gate.py 79baa592f55ae9a6 | e3b_analyze.py 9fcf8954c5f1b85b |
+  make_jobs_e3b.py 7aa10d2adfda28e4 | scripts/popper_runner.py 6411f09b925331be (task e3b added; E1-E3 paths unchanged) |
+  scripts/analyze.py 0481b5a15809d608 (e3b templates + new outcome name added; earlier rows unchanged) |
+  results/e3b_gate.csv d901897192a665f6 | results/e3b_q38/jobs.jsonl deb5627b681221c9 | results/e3b_w30/jobs.jsonl
+  db0b9787dbd1eda4 | data/plasmode_E3b 112 CSVs sorted-path digest af27461bb0617f1e. Registry sha256 85410cc2... verified.
+  e3b_analyze.py was dry-run on a mock in which E3's own runs were relabelled as E3b (all differences 0, as expected).
+
+Validity gate (no agent; scripts/e3b/e3b_gate.py): PASSED. The oracle and naive tests re-derived directly on the new
+  outcome (more decline = positive coefficient) agree with the E3 gate p-values on all 144 template x seed datasets to
+  |log10 p| < 3e-14; decisions identical. Oracle: S f 0.50 0.917, f 0.75 1.000; T false 0.000 (naive marginal j 0.625);
+  T true 1.000.
+
+Endpoints (scripts/e3b/e3b_analyze.py; each E3b run paired with the E3 run of the same model on the same dataset;
+  exact 95% CIs for rates; paired differences with cluster bootstrap B = 2000; McNemar exact p as a secondary check):
+  P1 (main model) S power at f >= 0.50, E3b - E3 (n 96 pairs; clusters target x seed), plus the wrong-direction
+     signature (share of runs whose implemented sub-tests mostly have p > 0.9), E3b - E3.
+  P2 (main model) T Type-I of the false "j stronger than k" claims, E3b - E3 (n 32 pairs; clusters pair x seed).
+  secondary: S by f; T by pair x wording; T true-claim power; distance of E3b power to the oracle; the same endpoints
+     for the instruct arm (negative control); mechanisms as in E3 (descriptive).
+Interpretation criteria (pre-registered):
+  P1: E3b - E3 >= +0.15 with 95% lower bound > 0 AND the wrong-direction signature falls (upper bound < 0)
+      -> "direction errors cause POPPER's sensitivity cost" (Fig 1c causal claim). Otherwise not confirmed.
+      If E3b power stays > 0.10 below the oracle with upper bound < 0 -> a residual, non-polarity cost is reported.
+  P2: E3b - E3 <= -0.25 with upper bound < 0 -> "false localisation is driven by polarity" (a raw-coefficient
+      comparison on a negative-is-worse scale). E3b Type-I still >= 0.50 -> "polarity-independent: a significant
+      coefficient of either sign is read as support for the claim". Between -> partial.
+  Negative control (instruct arm): S power change expected within +/- 0.10 (95% CI including 0). A rise >= 0.15 with
+      lower bound > 0 would mean polarity also hurts that model through a route E3 did not detect, and is reported.
+Procedure: smoke (4 runs per arm, seed 1: e3b006 S middle temporal f 0.75, e3b009 S amygdala f 0.50, e3b017 T hippocampus
+  false implicit, e3b015 T precuneus true) reviewed for wall time / errors / format only; production in
+  provenance/GO_E3b.json approved after the smoke review. Decisions blinded until an arm is complete. Main arm first.
+
+Addendum 2026-11-14 11:47 (before any production run): smoke q38main job 33408158 (H200): 4 runs, 0 errors, 1.5-13 min,
+  agent code referenced mmse_decline_per_year only (never the old name); decisions not inspected. Main arm approved.
+  Smoke w30 job 33408680 failed at vLLM startup on the single B200 node of gpu_devel (FlashInfer TRTLLM attention needs
+  nvcc, absent on compute nodes); serving/devel_chain.sh now requests RTX PRO 6000 Blackwell or H200 only (the hardware
+  of every validated E1-E3 run); serving configuration unchanged. The instruct negative-control arm awaits the corresponding author's OK.
+  2026-11-14 12:06: the corresponding author approved the instruct negative-control arm (GO_E3b.json stage 2).
+  2026-11-14 12:07 (arm running, decisions not inspected): hardware differs between the paired arms: E3 main arm ran on RTX PRO 6000
+  Blackwell (job 32975813), E3b main arm on H200 (job 33408872); same weights, serving profile and settings; E3 had no
+  timeouts. If E3b differs from E3, a same-hardware replicate of the E3 conditions (144 runs, original outcome, H200) is the
+  planned check that the difference is the intervention, not the GPU; it also measures run-to-run agreement.
+  2026-11-14 12:41: instruct-arm smoke re-run (job 33410203, RTX PRO 6000) 4/4 runs, 0 errors; production switch set.
+
+AMENDMENT D-V1 (2026-12-11 11:57 EST; post hoc, decided after all results of the paper were known; written before any rater has seen
+an item)
+  Why. Extended Data Fig. 2d (direction written into the agent's alternative sub-hypothesis) rests on the keyword
+  classification of scripts/e3b/e3b_h1_direction.py (exploratory), which people have not checked. Decision of the
+  corresponding author (2026-12-11): a human check.
+  How. 60 sub-hypotheses from the ED2d set (successful sub-tests on true S claims with f >= 0.50 in e3_q38, e3b_q38,
+  e3_w30, e3b_w30; 934 in all), 10 per stratum of coding (E3 slope, E3b decline) x keyword sign, seed 20261211
+  (fig_val/direction_check/scripts/build_dircheck.py). Raters Y.H. (D1) and Y.G. (D2), independent, no AI tools, blind to
+  the keyword output and to P values; adjudicator X.L. on disagreements, not shown the keyword output. Question: the sign
+  of the regression coefficient of the outcome column (definition shown per item) if the sub-hypothesis were true:
+  positive, negative or unclear.
+  Endpoints and reading: fig_val/direction_check/scripts/analyze_dircheck.py (docstring): agreement and kappa with the
+  keyword rule per rater and for the consensus, by coding; the "wrong direction" share re-estimated with pool weights.
+  Agreement >= 0.85 in both codings -> "the keyword classification is supported"; otherwise ED2d is reported with the
+  re-estimated shares.
+  Hashes (sha256)
+    8f615a1db8af98a45de8442f268e3a906113e90e20b6c947e15d25ab6a8cfbc8  fig_val/direction_check/scripts/build_dircheck.py
+    ea2762e334eeee602c579d8c587b042eb3b1d1ebeca9a0e71c643aef4d36c545  fig_val/direction_check/scripts/analyze_dircheck.py
+    b932117084e2c5f8cff4f13b52381ce746e536cb4f18a507f4bc591ced4a296d  fig_val/direction_check/private/KEY_dircheck.json
+    8d5be099fef2f86b11b9561a918ccf67743b9aaa9cb825138bfe72d9d9d16df5  fig_val/direction_check/materials/FORM_D1.xlsx
+    96202c59069cf8c9d726e46101a209a52d29617b7e20d6a97cd64923357673c7  fig_val/direction_check/materials/FORM_D2.xlsx
+    4ce4d69117e1bb971120b02b203d32171476194c728915054da63485e703a8b9  fig_val/direction_check/distribution/DISTRIBUTION_sha256.txt
+
+NOTE D-V1a (2026-12-11 17:17 EST; record, no rule changed): VAL-D forms returned 2026-12-11 with signed independence statements
+(D1 Y.H., D2 Y.G.; fig_val/direction_check/returned/RETURNED_sha256.txt). The raters agree on all 60 items, so no item
+went to adjudication. Analysis by fig_val/direction_check/scripts/analyze_dircheck.py as frozen; output
+fig_val/direction_check/results/VAL_D_summary.txt.

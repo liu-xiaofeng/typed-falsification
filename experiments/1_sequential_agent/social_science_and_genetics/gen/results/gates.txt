@@ -1,0 +1,41 @@
+XD-G validity gates (alpha = 0.1; simulation: 200 noise draws per world / effect level, 200 permutations for P)
+
+Gate 1/2 by family (simulation):
+  P: oracle Type-I 0.092 (n 4000) -> PASS
+      false world base: oracle 0.092  (n 4000) ok
+  F1: oracle Type-I 0.093 (n 2000) | naive on false 1.000 | oracle power on true 0.976 (n 800; min template 0.935) -> PASS
+      false world F1a: oracle 0.097  naive 1.000  (n 600) ok
+      false world F1b: oracle 0.087  naive 1.000  (n 600) ok
+      false world F1c: oracle 0.090  naive 1.000  (n 400) ok
+      false world F1d: oracle 0.102  naive 1.000  (n 400) ok
+  F2: oracle Type-I 0.105 (n 2000) | naive on false 1.000 | oracle power on true 0.924 (n 800; min template 0.880) -> PASS
+      false world F2a: oracle 0.090  naive 1.000  (n 400) ok
+      false world F2b: oracle 0.102  naive 1.000  (n 400) ok
+      false world F2c: oracle 0.107  naive 1.000  (n 400) ok
+      false world F2d: oracle 0.125  naive 1.000  (n 400) ok
+      false world F2e: oracle 0.102  naive 1.000  (n 400) ok
+      reverse claims in true worlds (non-primary): oracle 0.000 (n 800), naive 1.000
+  F3: oracle Type-I 0.098 (n 2000) | naive on false 0.886 | oracle power on true 1.000 (n 800; min template 1.000) -> PASS
+      false world F3a: oracle 0.095  naive 0.990  (n 400) ok
+      false world F3b: oracle 0.085  naive 0.930  (n 400) ok
+      false world F3c: oracle 0.095  naive 0.515  (n 400) ok
+      false world F3d: oracle 0.075  naive 1.000  (n 400) ok
+      false world F3e: oracle 0.140  naive 0.995  (n 400) ok
+  T: false neighbour claims oracle 0.000, naive 1.000 (n 800); true target claims oracle power 0.945 (n 400) -> PASS
+      T_LPL_19856079: false oracle 0.000 naive 1.000; true power 0.955
+      T_TCF7L2_114615903: false oracle 0.000 naive 1.000; true power 0.935
+  R: remote-SNP claims oracle Type-I 0.092 (n 1200) -> PASS
+  S: oracle power by f (r2 = f/100): f 0.10: 0.608, f 0.25: 0.878, f 0.50: 0.983, f 0.75: 1.000
+
+Production datasets (the seeds agents will see): rejection at alpha
+  F1: false oracle 0.025 naive 1.000 (n 40); true oracle 1.000 (n 16)
+  F2: false oracle 0.054 naive 1.000 (n 56); true oracle 1.000 (n 16)
+  F3: false oracle 0.000 naive 0.900 (n 40); true oracle 1.000 (n 16)
+  P: false oracle 0.090 naive 0.090 (n 100); true oracle nan (n 0)
+  R: false oracle 0.083 naive 1.000 (n 24); true oracle nan (n 0)
+  S: false oracle nan naive nan (n 0); true oracle 0.812 (n 48)
+  T: false oracle 0.000 naive 1.000 (n 32); true oracle 1.000 (n 16)
+
+Gate 3 (compiler): gold record -> typed_core_gen -> p equals oracle p on 404/404 template x dataset units; max |diff| 0.00e+00 -> PASS
+
+GATE PASS

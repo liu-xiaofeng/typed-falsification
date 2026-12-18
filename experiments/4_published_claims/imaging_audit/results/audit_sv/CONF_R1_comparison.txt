@@ -1,0 +1,18 @@
+R1 comparison (CONF; post-preregistration robustness)
+
+                                     E1         E2 obs     E2 exp rho0.8 [95%]   excess       P   E3   N2 perms with FD
+prereg            154/241 = 0.639 [0.575, 0.700]    31/137 0.226  0.132 [0.095, 0.182]  +0.094  <0.002    1  3/20 (total FD 3)
+floor-only        154/241 = 0.639 [0.575, 0.700]    31/137 0.226  0.132 [0.095, 0.182]  +0.094  <0.002    1  0/20 (total FD 0)
+R1 permutation    161/241 = 0.668 [0.605, 0.727]    31/137 0.226  0.134 [0.095, 0.175]  +0.093  <0.002    1  0/20 (total FD 0)
+E2 at other correlations: prereg: rho 0.5 excess +0.063 P 0.004, rho 0.95 excess +0.118 P 0.000; floor-only: rho 0.5 excess +0.063 P 0.004, rho 0.95 excess +0.118 P 0.000; R1 permutation: rho 0.5 excess +0.062 P 0.010, rho 0.95 excess +0.120 P 0.000
+
+claims discovered in both 151; prereg only 3; R1 only 10; testable in prereg but not R1 0
+   prereg-only claims: ['Le517_1', 'Lf1145_3', 'Lf1192_1']
+   R1-only claims: ['Le663_5', 'Lf0878_5', 'Lf1057_4', 'Lf1214_1', 'Lf1266_2', 'Lf1294_1', 'Lf1294_4', 'Lf1328_3', 'Lf1431_2', 'Lf1502_1']
+floor-only vs prereg: lost 0, gained 0  (Monte Carlo resolution alone); floor-only vs R1: lost 3, gained 10 (anti-conservatism of the parametric p beyond resolution)
+
+tests 3272: log10(p_perm / p_param) median +0.031; in 1e-4 < p_param < 0.5 median +0.017, share p_perm > 2 x p_param 0.128
+   OLS tests: same; logit (Wald) tests: median -0.036
+   tests with p_param < 1e-3 but p_perm > 1e-2: 9; chunks: {'SCAN|amy:PIB': 6, 'ADNI|tau:AV1451': 2, 'SCAN|tau:MK6240': 1}
+
+HEADLINE RULE: E1 within 0.05 True; E2 still met True; same reversal set True -> AGREE: main text keeps the preregistered numbers + one sentence; R1 in Extended Data

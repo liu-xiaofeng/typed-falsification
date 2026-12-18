@@ -1,0 +1,11 @@
+pmid,cohort,decision (used / overlap / no)
+29036824,SCAN,overlap
+30775991,SCAN,overlap
+34049062,SCAN,overlap
+39698592,AIBL,overlap
+40670684,A4LEARN,used
+40670684,ADNI,used
+40670684,AIBL,used
+40670684,HABS,used
+40670684,MCSA,used
+40670684,OASIS,used

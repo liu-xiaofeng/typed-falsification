@@ -1,0 +1,8 @@
+{
+ "G1": true,
+ "G3": true,
+ "T_keep": {
+  "T_hippocampus": true,
+  "T_precuneus": true
+ }
+}

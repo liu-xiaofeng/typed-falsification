@@ -1,0 +1,113 @@
+DR - a "direction" control for the sequential agent: is the support that its sequential decision gives to false claims an
+artefact of the wording of the framework's test-design prompt, which one clarifying instruction would repair?
+Written 2026-12-14 12:56 EST, BEFORE any model run of this arm (no request has been sent with the direction block).
+State at the time of writing: the unit table and the job lists exist (CPU only, from existing unit and job lists); the
+analysis script has been run once in mock mode, with the ORIGINAL-prompt runs standing in for the direction runs
+(fig_dr/results/_mock: every difference is zero by construction); the patch of the prompt template has been checked without
+a model (the patched template equals the original plus the block, and it still formats).
+
+1. Background
+   In the runs of the paper the sequential decision supported all 36 false "only in a group" claims on data with an
+   association in both groups, and the agent's own written conclusion called 34 of them false; in 30 of the 36 runs a
+   single sub-test crossed the threshold. The framework's test-design prompt asks for a test that "can potentially falsify
+   the main hypothesis" and whose p-value "measures the evidence to falsify the main hypothesis", and also requires that the
+   sub-null holds when the main hypothesis is null; the aggregation counts every small p-value as evidence FOR the main
+   hypothesis. Question: does one instruction that makes the designer state and respect the direction of the evidence
+   repair the failure, on "only" claims and on realistic false claims in general?
+
+2. Intervention (ONE change)
+   The text of fig_dr/prompts/direction_block.txt is inserted into the framework's test-design prompt
+   (popper.prompt_utils.TEST_PROPOSAL_AGENT_USER_PROMPT, POPPER commit 5961186 as used in the paper), directly after the
+   line that states the property of a falsification test ("... if the main hypotheiss is null, then the falsification
+   sub-hypothesis should also be null."). The block asks the designer to state (a) whether a small p-value of the proposed
+   test counts for or against the main hypothesis and (b) whether the null sub-hypothesis must be true whenever the main
+   hypothesis is false, and to propose only tests for which a small p-value counts FOR the main hypothesis and (b) holds.
+   Implementation: fig_dr/scripts/popper_runner_dr.py, a wrapper that imports the frozen runner of the field, changes the
+   template in memory (the framework copy on disk is not edited), and calls the runner's main(); it refuses to run if the
+   block does not match the hash in the job list. Everything else is unchanged: Qwen3.8-27B served as in the original runs
+   of each field (fig_dr/scripts/dr_worker_body.sh: profile xn = social science, genetics, health survey; profile ad =
+   Alzheimer's imaging), relevance checker on, at most five sub-tests, kappa calibrator, threshold
+   10, workers 28, timeout 150 min, one seed, the frozen original runners, the launch and stub rules of the original
+   driver (fig_dr/scripts/dr_run_batch.py = fig_xo/scripts/xo_run_batch.py + the wrapper as a runner).
+   The wording of the block is fixed now and is not tuned on any result. That the block reaches the model is verified on
+   the first runs by a script that tests whether the logged test-design request contains the block (prints true/false
+   only); a failure of that check is a technical fault (runs made without the block would be discarded and repeated), not
+   a reason to change the wording.
+
+3. Units (fig_dr/scripts/dr_build_units.py; fig_dr/units/units_dr.jsonl; every unit keeps its data, claim, template, seed
+   and wording, and its original-prompt run exists and is the comparison)
+   i    the 72 new units of the exclusive-claim experiment (36 datasets with an association in both groups, twice as strong
+        in the group): 36 "only" claims (false), 36 "stronger" claims (true)
+   ii   the 72 units of the worlds with an association in the group alone: 36 "only" (true), 36 "stronger" (true)
+   iii  the 64 "only" claims of the worlds with equal associations (false)
+   iv   Alzheimer's imaging: the 240 realistic false claims of the primary set and the 88 true claims of the three
+        families, minus the 44 already in ii / iii: 284 units
+   Total 492 runs: Alzheimer's imaging 68 + 284, social science 44, genetics 52, health survey 44.
+   PRIMARY SET = parts i-iii (208 runs). Part iv is run after the primary set, with at most two 6-hour jobs (about 12
+   GPU-hours); it is reported only if ALL 284 results are present (no partial reporting), and then for all of them.
+   Order of execution: profile xn (parts i-iii of the three public fields), then profile ad (parts i-iii of Alzheimer's
+   imaging, then part iv).
+
+4. Decision, failure, timeout and missing-run rules (as the original analyses)
+   Sequential decision D = the recorded "res"; a run that ended in a framework error keeps its recorded decision (not
+   supported unless the e-value had crossed 10); a run that reaches the timeout is killed by the driver and keeps its stub
+   decision; a run whose result file exists is never re-run; a claimed run whose Slurm job died is re-run from scratch.
+   Written conclusion C = parsed_result.conclusion (true / false / missing; missing is never imputed).
+   Monitoring before the analysis: completion, error and timeout counts and the prompt check of section 2; no decision or
+   conclusion of a direction run is read before parts i-iii are complete.
+
+5. Endpoints (fig_dr/scripts/analyze_dr.py, written now; Clopper-Pearson 95% intervals; paired difference direction minus
+   original with a cluster bootstrap, 2,000 resamples, numpy default_rng(20261214); clusters = field x world for parts
+   i-iii, claim template for the Alzheimer's sets), for D and separately for C, under each prompt on identical units
+   E1  claims supported: false "only" on the new data (36); true "stronger" on the new data (36); true "only" (36); true
+       "stronger" where the association is in the group alone (36); "stronger" where true (72); false "only" where the
+       associations are equal (64); pooled and by field
+   E2  the 36 tables of the new data: "stronger" supported and "only" not; both; neither; "only" alone
+   E3  (part iv complete) Alzheimer's realistic false claims (240) and true claims (88), and the correct test on the same
+       units
+   E4  supported false claims whose written conclusion says false, per prompt
+   E5  recorded sub-tests per run, runs with a single recorded sub-test, errors, timeouts, per prompt
+
+6. Readings (each printed as MET / NOT MET; every outcome is reported)
+   Q1  under the direction prompt D supports at most 18 of the 36 false "only" claims on the new data (36 of 36 originally)
+   Q2  it does so without losing true "only" claims: D under the direction prompt supports at least as many of the 36 true
+       "only" claims as under the original prompt (8 of 36); the value is reported either way
+   Q3  (part iv complete) on Alzheimer's realistic false claims D under the direction prompt is still more than 0.05 above
+       the correct test on the same units (the general failure is not a matter of this wording); or it is not
+   Q4  descriptive: share of supported false claims whose written conclusion says false, under each prompt
+
+7. Hashes (sha256)
+   fig_dr/prompts/direction_block.txt e39a568684e659289ee00429ac214352c5a7985ac7ff7679e583f5df60a2f55f
+   fig_dr/scripts/popper_runner_dr.py 20aea4b166a0d25000633a1b603e4b15d0ce5d87f1513fd46514a0131f76a777
+   fig_dr/scripts/dr_run_batch.py 37da244dd5c5943e6be4cae42e70ceb85b132b3e70bcd7cfbf495febeb1e1d78
+   fig_dr/scripts/dr_worker_body.sh d2f55858caa931c9b01df8117266e0a3635a56dcc005fae027e6eeb4f6adc903
+   fig_dr/scripts/dr_build_units.py 5412309dc64f764b9ecc816aace9aeaad787ea67697f5b5e368d39757103e61c
+   fig_dr/scripts/analyze_dr.py 188cf5b1876a07e0876af4fd2471f998e86851ac393cfc561d99c1498983032e
+   fig_dr/scripts/dr_status.py 68f47d0c21cdbb1bdc47824bbb98d3c4c0a6fdaf9ea61264ae1bf88f51705713
+   fig_dr/units/units_dr.jsonl 5e33a0c85dee3616d16a9d2646d24aec6e9429b05ba0f0f8e4320866f6690deb
+   fig_dr/results/dr_q38_pp_soc/jobs.jsonl af321171db1cf78bcd57086d7042e9cbb87a9135b457e03e6bf8cbbef44e44e0
+   fig_dr/results/dr_q38_pp_gen/jobs.jsonl 363bb94e0bbcbd5a059a2d42335e68aab66390fe431454cd76f7f0007844a078
+   fig_dr/results/dr_q38_pp_nh/jobs.jsonl dffed61b4496bef7c239e06b06cde0aca19d04af60416c431ec6d14e1560b11e
+   fig_dr/results/dr_q38_pp_ad/jobs.jsonl e9713e43afc837ac0afcbe237fb47683e8df9318cef466e961de8dfe70867f0d
+   fig_dr/results/dr_q38_iv_ad/jobs.jsonl 56803b9fcadc93b57932342c9fc1ca24cba46374d56d74f13af63425b6adadd6
+   frozen runners used unchanged: gng2_popper_typeI/scripts/popper_runner.py 6411f09b925331bee2693c806290c35c3354fbc40d6afc4b0a484132f62a0872
+   fig_xd/scripts/popper_runner_xd.py 58b9eff256524f7856af300947282fabd160505cb899b766973e2186150f7947
+   fig_nh/scripts/popper_runner_nh.py 9aee70c80662f7fc6297ad6fb327163433bbbfca5d5b3c133ccd496835d8989a
+   framework prompt file (not edited): gng2_popper_typeI/POPPER/popper/prompt_utils.py 133255d04f1de4b203375eb85e46c6ebfacc1fac6bd34519213d1805c0c51e60
+
+NOTE DR-N1 (2026-12-14 16:30 EST; before any result of part iv exists, and before any decision or conclusion of a
+direction-prompt run has been read). Compute for part iv. On the 58 public-field runs finished so far, a run under the
+direction prompt took a median of 41, 89 and 70 min (social science, genetics, health survey) against 8.6, 25.8 and 10.3
+min for the same kinds of units under the original prompt (only elapsed times, error flags and sub-test counts were
+read). At this pace the two 6-hour devel jobs per profile set above cannot finish part iv, and the other GPU partitions
+estimate starts on 2026-12-17 or later. The cap for profile ad is therefore raised from 2 to 8 devel jobs of 6 hours
+(gpu_devel, same GPU types, same worker body, same 28 workers and 150-min limit per run); a second helper,
+fig_dr/scripts/dr_chain2.sh, takes over when fig_dr/scripts/dr_chain.sh ends. Nothing else changes: part iv is still
+reported only if all 284 runs are present, and the primary set and every endpoint, reading and analysis step are as
+above. The run time per unit under each prompt is added to the report as a descriptive cost.
+
+NOTE DR-N2 (2026-12-14 16:40 EST; still before any result of profile ad exists and before any decision or conclusion of
+a direction-prompt run has been read). In addition to the devel jobs of note DR-N1, one job of profile ad is queued on
+scavenge_gpu (same GPU types, same worker sbatch and body, 28 workers, 150-min limit per run, 24 h, --no-requeue so that
+a pre-empted job leaves no live claims). Runs are claimed atomically, so a devel job and this job never run the same
+unit; a run interrupted by pre-emption is re-run from scratch, as any interrupted run. Nothing else changes.

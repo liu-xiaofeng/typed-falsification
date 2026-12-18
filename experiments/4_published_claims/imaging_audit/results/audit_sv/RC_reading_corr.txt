@@ -1,0 +1,10 @@
+RC (CONF_confirmed with VAL-S source pairs (corrected)); claims with >= 2 testable readings 137; observed discordant 31/137 = 0.226
+  (claim, chunk) groups with >= 2 tested readings 699; reading pairs 16051; bootstrap B 200
+  pairs with < 100 joint resamples (set to 0) 67
+  pairwise correlation of z: median 0.675, IQR [0.471, 0.836], 5-95% [0.026, 0.945]; share < 0.5 0.279; share < 0.25 0.108
+  expected under homogeneity (empirical R): 0.152 [0.109, 0.197]; excess +0.074; sims >= obs 3/2000; P 0.0020
+  expected under homogeneity (rho 0.8): 0.133 [0.095, 0.175]; excess +0.094; sims >= obs 0/2000; P 0.0005
+  expected under homogeneity (rho 0.5): 0.165 [0.117, 0.212]; excess +0.062; sims >= obs 5/2000; P 0.0030
+  expected under homogeneity (rho 0.25): 0.184 [0.139, 0.226]; excess +0.042; sims >= obs 76/2000; P 0.0385
+  expected under homogeneity (rho 0.0): 0.199 [0.161, 0.241]; excess +0.027; sims >= obs 259/2000; P 0.1299
+  rows 4052; unique person_code 4052; duplicated codes within a cohort 0; codes in > 1 cohort 0

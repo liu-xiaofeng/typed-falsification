@@ -1,0 +1,264 @@
+PRESPECIFIED ANALYSIS - NI arm: claims written by scientists who do not know the grammar, tested on the test beds
+(Written 2026-12-07 by the analysis agent. FROZEN 2026-12-07 22:25 EST (FREEZE-1, section 11), after the corresponding author named the
+writers and BEFORE any form was sent. Nothing in this arm has been run.)
+
+0. ORIGIN
+   Internal pre-submission review 2026-12-07: R1-M1
+   (blocking), R2-M3 and R3-M3 note that the test-bed claims were written from the same four forms as the grammar, so the
+   correct test is the compiled gold record and the 1,022 typing units contain only 190 distinct inputs. R1 asks for an
+   evaluation on claims that are not isomorphic to the grammar (independently written claims), with the one-shot agent as
+   the control. Request of the corresponding author 2026-12-07.
+
+1. QUESTION
+   Scientists who have never seen the paper, the grammar, the codebook, the prompts or any test-bed claim write, in
+   their own words, the claim behind each of 30 research briefs. Each brief comes from one test-bed template, so the
+   truth of the claim in the test-bed data is known. On these claims and the same datasets:
+   (i)   does typed falsification still meet the paper's criteria (rule R3 of the FX / OM arms)?
+   (ii)  how accurately are these claims typed, and where do typing errors occur?
+   (iii) how do the one-shot agent and the sequential agent (POPPER) do on the same claims and data?
+   (iv)  does the wording (written claim versus template wording) change any arm's verdicts on identical data?
+   Not tested here: claim forms outside the grammar. Every brief is in scope by construction (its truth is planted for one
+   of the grammar's forms); the coverage of real published claims is measured in the literature audit.
+
+2. PEOPLE
+   Writers W1-W3 (names recorded in section 11 at freeze; the analysis uses codes only). Eligibility: research training in
+   Alzheimer's disease, neuroimaging, neurology or epidemiology; not an author; has not read the manuscript or any draft
+   or presentation of it; has never seen the grammar, codebook, prompts, annotation forms, claims, templates or briefs;
+   has not taken part in any annotation or rating for this study. Signed eligibility before receiving the form; signed
+   independence statement on return (no AI or language-model tools, no discussion, nothing looked up).
+   Excluded by these rules: all seven authors (S.L. and F.Z. rated the 40-claim check with the guideline; Y.H., Y.G. and
+   X.Y. are annotating round 2 with the codebook; X.L. designed the grammar; G.E.F. revised the manuscript).
+   Fidelity checkers: two people, independently: S.L. and F.Z. (decision of the corresponding author 2026-12-07); X.L. adjudicates their
+   disagreements. They see the brief, its key elements and the claim; not the writer, the template or the truth. No
+   model output exists when they check. Y.H., Y.G. and X.Y. see no NI material (brief, claim, form or instruction) until
+   the coordinator has received all three of their round-2 forms.
+   Coordinator: X.L. (sends and receives forms; never edits a claim).
+   Analysis agent: wrote the briefs; never edits a claim; does not read the claim texts before FREEZE-3 (the format
+   check script prints brief numbers and rule codes only).
+   Replacement: a writer who withdraws, or whose form has more than 3 empty claims after the format check, is replaced
+   before FREEZE-3 by a new writer under the same rules (same code, same order). No analysis with fewer than 2 writers.
+
+3. BRIEFS AND TEMPLATES
+   Draw: scripts/ni_select.py, seed 20261207, from the frozen E2 / E3 template files. True strata first, then false; one
+   seeded shuffle per stratum; greedy take under (1) spread (distinct worlds / region pairs / target regions; F1-false one
+   per world and the sixth from any world), (2) no two templates with the same oracle test, (3) look-ahead: a true E2
+   template is skipped if it would leave a false world of its family without a template. False E2 templates = primary
+   claims in false worlds (the Fig 1 structured-null population). An earlier draw with the same seed but without
+   constraints (2)-(3) contained two identical oracle tests and was discarded before any brief was written
+   (private/_superseded/).
+
+   Stratum (briefs, datasets per writer)      reference rates on the same datasets with the TEMPLATE wording
+                                              (oracle / typed Qwen3.8 / one-shot Qwen3.8 / sequential Qwen3.8)
+   structured false F1 6 (24), F2 5 (40), F3 5 (20)   = FS, 84 datasets   0.071 / 0.071 / 0.071 / 0.333
+   false localisation T 2 (16)                        = FL                0.000 / 0.000 / 0.000 / 0.938
+   single-region true S, f >= 0.50, 4 (32)           = PW-S              0.938 / 0.938 / 0.969 / 0.594
+   structured true F1 2, F2 2, F3 2 (24)             = PW-F              1.000 / 0.958 / 1.000 / 0.583
+   true localisation T 2 (16)                        = PW-T              1.000 / 1.000 / 1.000 / 0.500
+   Total: 30 briefs, 18 false and 12 true; 172 datasets per writer; 516 claim x dataset units with three writers.
+
+   Briefs (scripts/ni_build_briefs.py; private/briefs_KEY.json): written by the analysis agent from each template's
+   oracle test, one finding per brief, in plain and varied wording: what was measured, what the investigators found. No
+   template wording, column name, grammar term, number or truth label. None of the trigger phrases listed in the typed
+   prompt (system_A1.txt) is used in any brief. Mean length of the finding: 16 words (true) and 18 words (false). Six
+   mirror pairs (the same pair or exposure-modifier with the opposite claim) are allowed; in each writer's order the two
+   briefs of a pair are at least 5 rows apart. Brief ids B01-B30 are a seeded shuffle and carry no information. The gold
+   record of every brief is the template's gold record in fig2_typed/units/units.jsonl (frozen 2026-11-15).
+
+4. WRITING
+   Each writer receives one zip (scripts/ni_build_forms.py): instructions, eligibility page, the form (30 briefs in an
+   order drawn for that writer: random.Random(20261207 + 100 k)), independence statement. Instructions (materials/
+   writers/INSTRUCTIONS.md): one sentence (two at most), as the main result or conclusion of an abstract; own words; name
+   the scan, region(s), group(s) and the MMSE; the finding, no more and no less (no covariates, subgroups, numbers or
+   other findings); do not write for a computer; no AI or language-model tools; work alone; about one hour.
+   Format check, once, by script: empty, more than two sentences, more than 60 words, MMSE not named ("MMSE" or "Mini-
+   Mental" absent). The writer fixes only the listed claims within 48 hours. No other feedback.
+
+5. FIDELITY CHECK AND ANALYSIS SETS
+   Rules: materials/fidelity/FIDELITY_INSTRUCTIONS.md (key elements: exposure(s) and direction, MMSE outcome, form;
+   codes K1-K6). Two checkers independently; Cohen's kappa on faithful yes / no reported; X.L. adjudicates the
+   disagreements on a separate form. Labels frozen (FREEZE-3) before any model run.
+   FAITHFUL (primary): claims rated faithful. ALL (sensitivity): every returned claim. The gold record and the truth of a
+   claim are those of its brief in both sets. The share of faithful claims is reported by writer and by stratum. If it
+   is below 0.60, the primary analysis is still run and reported, and low fidelity is stated next to it.
+
+6. ARMS AND MODELS (frozen code of the paper; no change to any prompt, client, runner, executor or scorer)
+   T  typed claims, A1: fig2_typed/scripts/typed_client.py (temperature 0; one call per claim x dataset unit, as in
+      Fig 2), execute_runs.py and score_typing.py with the NI units file (thin wrapper ni_execute.py passes the units file;
+      the frozen executor otherwise unchanged). Models: Qwen3.8-27B (main); Qwen3-30B, Gemma 4 31B, Muse Glimmer 30B,
+      HuatuoGPT-3 27B, MedGemma 1.5 4B, Gemma 4 26B, Gemma 4 E4B, MedGemma 2 26B, MedGemma 2 E4B (every local model of the
+      paper's typed rows), each with its serving profile of the earlier arms.
+   G  one-shot agent: fig_ga/scripts/ga_runner.py (frozen) called through ni_ga_runner.py, which replaces only the
+      hypothesis text by the written claim (same tables, data description, prompt, tool, budgets, decision). Models: the
+      nine local models with one-shot runs on the templates (all of T except MedGemma 1.5, which has no tool-call format).
+   S  sequential agent: gng2_popper_typeI/scripts/popper_runner.py (POPPER commit, settings and 150-min limit of Fig 1)
+      through ni_popper_runner.py, same substitution. Model: Qwen3.8-27B. Included (decision of the corresponding author 2026-12-07); about
+      200 GPU-hours for 516 units at the Fig 1 median run times.
+   Frontier typing: not run (decision of the corresponding author 2026-12-07).
+   Errors, timeouts, invalid, untypable and not-estimable units count as not validated (as in Figs 1-2). Error-rate rule
+   of the OM arm: a model whose agent arm ends with an error in more than 25% of runs is reported as unable to operate
+   that framework.
+
+7. ENDPOINTS (per arm and model, set FAITHFUL; then ALL)
+   FS    false support on structured false briefs (F1-F3 false): share validated.
+   FL    false localisation (T false).
+   PW-S  power on single-region true briefs (S, f >= 0.50).
+   PW-F  power on structured true briefs (F1-F3 true).   PW-T power on true localisation briefs.
+   Oracle references: the gold test on the same datasets (gng2_popper_typeI/results/e2_gate.csv, e3_gate.csv; p < 0.10),
+   identical for every writer.
+   TA    typing accuracy (arm T): per unit, score_typing.py verdict exact or adjust_superset against the brief's gold;
+         lenient TA also accepts hippocampus_volume_mm3 for hippocampus_icv_ratio. Per claim: the modal record of its
+         units. Error anatomy: first differing field (score_typing.py), by stratum. Untypable / invalid rates.
+   Secondary (descriptive): (a) paired differences typed minus one-shot and typed minus sequential, per model, on FS, FL,
+   PW-S; (b) spread across models (max minus min) of FS and FL, typed versus one-shot; (c) wording: written minus
+   template on identical datasets, per arm and model (template runs: fig2_typed/runs, fig_ga, fig_om, gng2 results); (d)
+   non-isomorphism of the claims: share using any trigger phrase of system_A1.txt, and word-bigram Jaccard similarity of
+   each claim to its brief and to the template's explicit and implicit wording, next to the similarity between those two
+   template wordings; (e) TA by writer.
+   Statistics: Clopper-Pearson 95% CIs for rates. Differences: cluster bootstrap over briefs (B 2,000, seed 20261207) for
+   FS, PW-S and PW-F; FL and PW-T (two briefs each) are reported with exact CIs per unit and without bootstrap.
+   Sensitivity clusters: claims (writer x brief). McNemar exact P for paired arms.
+
+8. CRITERIA AND READINGS (written before any claim exists)
+   R3-NI (arm T, per model; point estimates, as rule R3 of the FX / OM arms): |FS - oracle| <= 0.05 AND FL <= 0.05 AND
+   |PW-S - oracle| <= 0.05.   TA criterion: >= 0.85 (the literature criterion).
+   Agent rule (arms G and S; as the GA / OM arms): "fails" if FS > 0.15 with lower 95% bound > 0.10, OR FL > 0.12 with
+   lower bound > 0.10; "calibrated" if FS <= 0.12 AND FL <= 0.12; otherwise intermediate.
+   NI-1 typed claims carry over: R3-NI met with Qwen3.8-27B. With TA >= 0.85 as well: "typing carries over to claims
+        written by people who do not know the grammar".
+   NI-2 whatever the model: R3-NI met for every model that met R3 on the templates; otherwise the models that miss are
+        named, with their error anatomy.
+   NI-3 one-shot as reliable as its model: arm G "fails" for at least one model and is "calibrated" for at least one other.
+   NI-4 the sequential agent's failure is not a template-wording artefact: arm S "fails" on written claims. If not, its FS
+        and FL on written claims are reported in the main text next to the template numbers.
+   NI-5 if R3-NI is not met with Qwen3.8-27B: the typing errors are classified by field and stated as a limitation in the
+        main text.
+
+9. REPORTING (fixed now): one Results paragraph and one Extended Data panel (or Supplementary Table) with every arm and
+   model, whatever the result; the written claims, fidelity labels and writer codes as Supplementary Data; the
+   briefs and the brief-template map in the Supplement. Writers thanked by name in the Acknowledgements if they agree.
+
+10. GOVERNANCE
+   Writers and checkers see no data. Typing sees claims and the data dictionary only. Agent arms run on local GPUs
+   (network guard: loopback only; HF offline); individual-level data never leave the node; logs stay in fig_ni/runs and
+   fig_ni/logs and are never printed; analyses print aggregates only. Test beds use D-role data only, as Figs 1-2.
+   Written claims are not individual-level data. Role registry sha256 checked at FREEZE-2.
+
+11. FREEZE PROCEDURE
+   FREEZE-1 (design; before any form is sent): this file renamed prespecified_NI.txt with the writers' names; sha256 of
+   it, scripts/ni_select.py, scripts/ni_build_briefs.py, scripts/ni_build_forms.py, private/selected_templates.json,
+   private/briefs_KEY.json, private/writer_orders.json, materials/writers/*, materials/fidelity/*, and
+   distribution/DISTRIBUTION_sha256.txt.
+   FREEZE-2 (code; before any returned form is converted): ni_convert_claims.py (format check + conversion),
+   ni_build_fidelity.py, ni_build_units.py, ni_execute.py, ni_ga_runner.py, ni_popper_runner.py, ni_make_jobs.py,
+   ni_run_batch.py, the worker scripts and ni_analyze.py, after a dry run on mock claims (template wordings as claims:
+   arm T must reproduce the template results on the same datasets); written as an amendment below.
+   FREEZE-3 (labels; before any model run): sha256 of the converted claims and of the adjudicated fidelity labels.
+   Smoke (infrastructure only, as the GA arm): 3 units per arm and model; only wall time, errors and parsability viewed.
+   Later changes only as dated amendments below this block, each stating what had been seen.
+
+   FREEZE-1 (2026-12-07 22:25 EST). Writers (named by the corresponding author, 2026-12-07): W1 = Writer 1,
+   W2 = Writer 2, W3 = Writer 3; none is an author. Coordinator
+   and adjudicator X.L. (not blind; disclosed). Fidelity checkers S.L. and F.Z. Hashes of the
+   scripts, selection, key, writer orders, materials and distribution: provenance/MANIFEST_NI_FREEZE1_sha256.txt
+   (FROZEN); this file's own sha256: provenance/prereg_NI_frozen_sha256.txt. The draft before the names is kept in
+   provenance/_archive_predraft/. Nothing had been sent, written or run.
+
+AMENDMENT NI-A1 (2026-12-07 22:29 EST; no form has been returned, no claim exists and nothing has been run. The frozen text
+above is unchanged: its sha256 at freeze, 6f8288e6ab10a633356c8693f86499845bf0216aa95d9f315a5aa2b933ce3735, is recorded in
+provenance/prereg_NI_frozen_sha256.txt and was re-verified just before this amendment was appended.)
+  Correction of a cost statement (section 6, arm S; no design or analysis change). "about 200 GPU-hours for 516 units at
+  the Fig 1 median run times" is the sum of single-run times, not GPU time. Fig 1 ran up to 56 POPPER runs at once on two
+  GPUs (two vLLM replicas x 28 workers): its 352 E2 runs took 3.4 h and its 276 E3 runs 3.5 h of wall time (result-file
+  times). At that throughput the 516 NI units of arm S (324 on E2 data, 192 on E3 data) need about 11 GPU-hours.
+
+AMENDMENT NI-A2 = FREEZE-2 (code) (2026-12-07 23:35 EST; no form has been returned and no written claim exists; nothing has
+been run on written claims. The frozen text above is unchanged: its sha256 at freeze, recorded in
+provenance/prereg_NI_frozen_sha256.txt, was re-verified on the part before AMENDMENT NI-A1 just before this amendment.)
+  1. Code. scripts/ni_convert_claims.py, ni_build_units.py, ni_build_fidelity.py, ni_execute.py, ni_ga_runner.py,
+     ni_popper_runner.py, ni_make_jobs.py, ni_run_batch.py, ni_worker.sbatch and ni_analyze.py; sha256 of these, of the
+     dry-run outputs and of the frozen code they call in provenance/MANIFEST_NI_FREEZE2_sha256.txt (manifest sha256
+     e25d3493ba4a36b59f455fbd7272d669d01aa2b2d09ca91ee8cce065f9758ea9). ni_mock_chain.sh only submitted the dry-run jobs.
+     Prompts, clients, runners, executor and scorer are the frozen ones, unchanged. ni_run_batch.py is the OM driver with
+     only its result folder and the two runner paths changed. The agent wrappers load the frozen runner and replace only
+     the hypothesis text: a json shim adds the key "ni_written" (= the claim) to the job's template, and the job's wording
+     is "ni_written".
+  2. Operational details not stated in sections 2-11, fixed now:
+     (a) Format check: F4 is case-insensitive; sentences are runs of . ! ? followed by white space and a capital letter, or
+         by the end of the text. With a fixed form, only the rows listed by the check take the fixed text; a change in any
+         other row is flagged and ignored.
+     (b) A claim still empty after the fix is not a claim: it has no unit in either set and is counted per writer (the
+         replacement rule of section 2 is unchanged).
+     (c) Fidelity forms: every non-empty claim; item ids I001... from a seeded shuffle (20261207); row order per checker
+         (seeds 20261208 and 20261209). A missing or invalid 'faithful' entry goes to the adjudicator like a disagreement;
+         kappa is computed on the items with two valid entries.
+     (d) Decisions: typed as in section 6 (compiled test p < 0.10); agent arms: supported AND no error AND no timeout, and
+         a missing result file counts as an error. On the template runs of the NI datasets this gives the same decisions as
+         'supported' alone.
+     (e) Serving, one GPU per job, profiles copied unchanged: Qwen3.8-27B typed and sequential on the Fig 1 profile
+         (q38main), one-shot on the GA profile (q38main plus qwen3_coder tool calling); Qwen3-30B typed on the Fig 2 profile,
+         one-shot on the GA-B profile (hermes); Gemma 4 31B, Muse Glimmer 30B, HuatuoGPT-3 27B and MedGemma 1.5 4B on the
+         OM profiles; Gemma 4 26B / E4B and MedGemma 2 26B / E4B on the OM-MG2 profiles. Typed client 32 workers, agent
+         driver 28 workers, time limits 60 min (one-shot) and 150 min (sequential) as before. The frozen typed client
+         writes to fig2_typed/runs/NI_A1_<model>; execution and scoring write to fig2_typed/results.
+     (f) Smoke at the start of each model's runs: 3 typed units (the first three of the units file) and the 3-unit agent
+         smoke lists (first unit of strata F1-false, T-false and S-true). The one-shot list runs only if its smoke passes
+         (parsed answer, at least one tool call, no error, claim substituted), as in the OM arm.
+     (g) Reading NI-2 uses rule R3 on the templates as reported by the frozen arms: met by Qwen3.8-27B, Qwen3-30B, Gemma 4
+         31B, Muse Glimmer 30B, HuatuoGPT-3 27B, Gemma 4 26B, Gemma 4 E4B and MedGemma 2 26B; not met by MedGemma 1.5 4B
+         and MedGemma 2 E4B.
+     (h) The TA criterion (>= 0.85) applies to the per-unit TA of section 7. The per-claim TA (modal record of the claim's
+         units, ties broken by the sorted record key) and the lenient TA are reported next to it.
+     (i) Secondary (a): paired differences for FS, FL, PW-S and PW-F; percentile bootstrap intervals for FS, PW-S and PW-F
+         (clusters = briefs; sensitivity clusters = claims); McNemar exact P for all four. Secondary (d): 'similarity to
+         its brief' uses the brief's finding sentence; the trigger phrases are the 14 listed in system_A1.txt under claim
+         types 2-4, with "specifically driven by ... rather than" as one pattern.
+  3. Dry runs (mock claims = the template wordings; synthetic forms written by the analysis agent; no writer claim).
+     (a) Replay of the template runs on the 172 NI datasets (ni_analyze.py nimock --replay) reproduces all 20 reference
+         rates of section 3.
+     (b) Synthetic pipeline test in a temporary copy (mock/pipeline_test/README.md): format flags, the fix rule, 516 units,
+         90 fidelity items, adjudication, labels, FAITHFUL and ALL analysis.
+     (c) Live mock on GPU (gpu_devel, 2026-12-07 22:43-23:30 EST). Qwen3.8-27B typed on all 172 mock units: 172/172
+         records scored correct (template run 172/172); 168/172 typed records and 171/172 decisions identical to the
+         template run. The 4 differing records are implicit wordings ("other measured variables") whose extra adjustment
+         variables the model chose differently (all exact or adjust_superset; temperature-0 decoding on batched GPU
+         inference is not bit-identical); one of them changed a decision (an F1-false unit: FS 7/84 against 6/84).
+         Smokes: sequential Qwen3.8 3/3 runs finished without error or timeout; one-shot smoke PASS for Qwen3.8-27B,
+         Qwen3-30B, Gemma 4 31B and MedGemma 2 26B; typed smoke 3/3 for Qwen3-30B, Gemma 4 31B and MedGemma 2 26B; the
+         claim was substituted in every agent run.
+  4. From now on, code changes only as dated amendments that state what had been seen.
+
+AMENDMENT NI-A3 = FREEZE-3 (labels) (2026-12-08 19:10 EST; no model has been run on a written claim and the analysis agent has not
+read any claim text. The frozen text above is unchanged: its sha256 at freeze, recorded in
+provenance/prereg_NI_frozen_sha256.txt, was re-verified on the part before AMENDMENT NI-A1 just before this amendment; the
+FREEZE-2 manifest verifies (every listed file unchanged).)
+  1. Fidelity forms. C1 (S.L.) received/C1/FIDELITY_FORM_C1_SLcsv.csv (sha256 42f2b322...) and C2 (F.Z.)
+     received/C2/FIDELITY_FORM_C2_FZ.csv (334f15df...), both uploaded first to a wrong folder and moved unchanged. X.L.'s
+     adjudication form received/ADJ/ADJUDICATION_FORM_XL copy.xlsx (sha256
+     0e6feaaaa815a0e4869bcb6a9fc379828fbbdd237d083b0f8b5f506582be1df0; uploaded to a wrong folder on 2026-12-08 18:48 and
+     moved unchanged). The generated form and the two fidelity zips are no longer on the server (taken by the coordinator);
+     the returned form was checked against a recomputation from the two checker forms instead: same 41 items, same
+     columns, no change in any non-entry cell, a valid FINAL_faithful in all 41 rows (9 yes, 32 no, every 'no' with a code).
+  2. Seen by the analysis agent (counts only, printed by ni_build_fidelity.py finalize): kappa 0.070 on 90 items with
+     two valid entries; 41 adjudicated; faithful 55/90 = 0.611 (W1 19/30, W2 19/30, W3 17/30; by stratum F1-false 15/18,
+     F1-true 6/6, F2-false 3/15, F2-true 3/6, F3-false 9/15, F3-true 5/6, S-true 12/12, T-false 2/6, T-true 0/6); every
+     claim not faithful has code K3. The share is >= 0.60, so the low-fidelity sentence of section 5 does not apply.
+  3. FREEZE-3 hashes (sha256):
+     6ef894a301942eb958a4c025e1b3e433bcb227d38c05c6e05dffb1f39b69db98  claims/claims_W1.jsonl
+     fbfc13a775a53b5df9b4c11f580cfdd1f21f37fc7431b31ca9a14c5851288e50  claims/claims_W2.jsonl
+     49e9e0c9131622df0a56bd3e2b83471fa1902ade244e889e45aee7877ce3089b  claims/claims_W3.jsonl
+     a66e561cf46816e96f37ad1e972d910e0e6740e682a856b2720dd8d78bc0e891  units/ni_units.jsonl
+     3aed1cf118adab48d89af5d48fb595a6c28c4d4b368373fd1a623cffc45fd613  labels/fidelity_labels.json
+  4. Deviation (section 2, "signed independence statement on return"): the coordinator did not send the independence
+     template with the forms; the statements were requested from the three writers on 2026-12-08, after the forms had
+     been returned, on the template of materials/writers/INDEPENDENCE_TEMPLATE.md with one added line saying when it was
+     requested. Rule fixed now, before any model output: a writer whose statement reports a departure from any of its
+     points 1-5 is excluded from every analysis set (results with all writers reported as a sensitivity; no analysis with
+     fewer than 2 writers). A writer whose statement is not returned is kept and the missing statement is reported.
+     Replacement (section 2) is no longer possible after FREEZE-3.
+
+NOTE to NI-A3 (2026-12-08 21:13 EST; no NI analysis output exists; production runs in progress; text above unchanged, sha256
+b87f47383704c5821956515b82227e936cffe05e5f26e59895ff662534fa4ab7 re-verified): the three signed writer statements are back
+(received/STATEMENTS/, checksums in received/RECEIPT_sha256.txt). None reports a departure from points 1-5, so under the NI-A3
+rule no writer is excluded and the analysis sets are as prespecified. Stated time: W1 145 min, W2 130 min, W3 150 min, one
+sitting each.
+Time correction to the NOTE above: it was appended at 2026-12-08 21:12:04 EST (file time), not 21:13.

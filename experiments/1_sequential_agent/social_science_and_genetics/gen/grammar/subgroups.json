@@ -1,0 +1,8 @@
+{
+ "_doc": "Named subgroups defined by the system (data-steward definitions). The agent sees name + definition; the compiler computes the indicator. Pairs are complements of each other.",
+ "subgroups": {
+  "female": "sex == Female",
+  "male": "sex == Male"
+ },
+ "level_groups": "Any level of a categorical column can also be used as a group: {\"column\": \"super_population\", \"level\": \"EUR\"} (levels AFR, AMR, EAS, EUR, SAS; the complement is everyone else); sex (Female, Male)."
+}

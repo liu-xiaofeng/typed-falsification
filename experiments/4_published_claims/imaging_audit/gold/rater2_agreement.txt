@@ -1,0 +1,8 @@
+Second rater (claims 40, paraphrases 20)
+rater 2 vs gold:    4-class 36/40, kappa 0.854; T-vs-U kappa 0.894; reason code (same U class) 20/22; records among both-T {'match': 14}
+rater 2 vs rater 1: 4-class 38/40, kappa 0.927; T-vs-U kappa 0.894; reason code (same U class) 22/24; records among both-T {'match': 14}
+rater 1 vs gold:    4-class 38/40, kappa 0.926; T-vs-U kappa 1.000
+T calls: gold 16, rater 1 16, rater 2 14
+independence: note token-Jaccard rater1 vs rater2 median 0.07; notes with Jaccard >= 0.5: 0/40
+paraphrases: rater 2 same meaning 20/20; rater 1 20/20; raters agree 20/20
+paraphrases rater 2 judged NOT same meaning: []

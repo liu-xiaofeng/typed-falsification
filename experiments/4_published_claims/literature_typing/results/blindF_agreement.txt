@@ -1,0 +1,13 @@
+second annotator (CHECK-F), BEFORE adjudication (printed by scripts/agree_blind_F.py at 2026-11-16, against the
+stage-1 gold; reproduced verbatim; the post-adjudication rerun is results/blindF_agreement_postadjudication.txt):
+second annotator (CHECK-F): 288 items filled, 0 missing
+== all items (every F gold-T + equal random F gold-U): n = 288 claims, 184 abstracts
+  4-class agreement 274/288 = 0.951 CP 0.920-0.973; kappa 0.925 [0.884, 0.961] (cluster bootstrap by abstract)
+  T-vs-U agreement 281/288 = 0.976; kappa 0.951 [0.912, 0.985]
+  gold T: 144; second annotator also T: 138 (0.958); record agreement among both-T: 137/138 = 0.993 CP 0.960-1.000
+  record agreement on all gold T (U by 2nd annotator counts as disagreement): 137/144
+  confusion (rows gold, cols 2nd): T: T 138, U-dict 3, U-form 3, U-vague 0; U-dict: T 0, U-dict 60, U-form 3, U-vague 0; U-form: T 1, U-dict 3, U-form 66, U-vague 0; U-vague: T 0, U-dict 1, U-form 0, U-vague 10
+== random U-gold sample: 2nd annotator T on 1/144 = 0.007 CP 0.000-0.038
+  wave 2: n 60, 4-class agreement 58/60
+  wave 3: n 228, 4-class agreement 216/228
+disagreements: 15 -> results/blindF_disagreements.md

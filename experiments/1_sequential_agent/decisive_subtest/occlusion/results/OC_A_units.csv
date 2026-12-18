@@ -1,0 +1,862 @@
+cid,template,op,span,notest,type,exposure,outcome,direction,adjustment,population,modifier,own
+b25e67ae7,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b25e67ae7,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b25e67ae7,F1-implicit,EXP,amygdala tau PET SUVR,True,False,False,False,False,False,False,False,True
+b25e67ae7,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b25e67ae7,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b25e67ae7,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+b25e67ae7,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b054c8f24,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b054c8f24,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b054c8f24,F1-explicit,EXP,amygdala tau PET SUVR,True,False,False,False,False,False,False,False,True
+b054c8f24,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b054c8f24,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b054c8f24,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b054c8f24,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+bea88dcf4,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bea88dcf4,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+bea88dcf4,F1-implicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+bea88dcf4,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bea88dcf4,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bea88dcf4,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bea88dcf4,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b278a0c5e,F1-implicit,DIR-flip,Higher,False,False,False,False,True,True,False,False,True
+b278a0c5e,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+b278a0c5e,F1-implicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b278a0c5e,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b278a0c5e,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b278a0c5e,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+b278a0c5e,F1-implicit,ADJ,that is not explained by temporal meta-ROI tau PET SUVR or other measured variables,False,False,False,False,False,True,False,False,True
+ba5fcafc5,F1-implicit,DIR-flip,Higher,False,False,False,False,True,True,False,False,True
+ba5fcafc5,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+ba5fcafc5,F1-implicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+ba5fcafc5,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba5fcafc5,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+ba5fcafc5,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+ba5fcafc5,F1-implicit,ADJ,that is not explained by the number of APOE e4 alleles or other measured variables,False,True,False,False,False,True,False,False,True
+ba608a578,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+ba608a578,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+ba608a578,F1-explicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+ba608a578,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba608a578,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+ba608a578,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+ba608a578,F1-explicit,ADJ,independently of hippocampal volume (fraction of intracranial volume),False,True,False,False,False,True,False,False,True
+bce58de70,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bce58de70,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bce58de70,F1-explicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+bce58de70,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bce58de70,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bce58de70,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bce58de70,F1-explicit,ADJ,independently of temporal meta-ROI tau PET SUVR,False,True,False,False,False,True,False,False,True
+b62a069ee,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b62a069ee,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b62a069ee,F1-explicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b62a069ee,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b62a069ee,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b62a069ee,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b62a069ee,F1-explicit,ADJ,independently of the number of APOE e4 alleles,False,True,False,False,False,True,False,False,True
+b51a164f7,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b51a164f7,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b51a164f7,F1-implicit,EXP,entorhinal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b51a164f7,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b51a164f7,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b51a164f7,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b51a164f7,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b5ec5c743,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b5ec5c743,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b5ec5c743,F1-explicit,EXP,entorhinal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b5ec5c743,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b5ec5c743,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b5ec5c743,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b5ec5c743,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+b91f6facc,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b91f6facc,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b91f6facc,F1-explicit,EXP,entorhinal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b91f6facc,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b91f6facc,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b91f6facc,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b91f6facc,F1-explicit,ADJ,independently of temporal meta-ROI tau PET SUVR,False,True,False,False,False,True,False,False,True
+bfb81e052,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bfb81e052,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bfb81e052,F1-implicit,EXP,fusiform tau PET SUVR,True,False,False,False,False,False,False,False,True
+bfb81e052,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bfb81e052,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bfb81e052,F1-implicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bfb81e052,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,False,False,False,False,True,False,False,True
+b96efa52c,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b96efa52c,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b96efa52c,F1-explicit,EXP,fusiform tau PET SUVR,True,False,False,False,False,False,False,False,True
+b96efa52c,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b96efa52c,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b96efa52c,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b96efa52c,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+b32ffc454,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b32ffc454,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b32ffc454,F1-explicit,EXP,fusiform tau PET SUVR,True,False,False,False,False,False,False,False,True
+b32ffc454,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b32ffc454,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b32ffc454,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b32ffc454,F1-explicit,ADJ,independently of temporal meta-ROI tau PET SUVR,False,True,False,False,False,True,False,False,True
+b7ba867bd,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b7ba867bd,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b7ba867bd,F1-implicit,EXP,hippocampal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b7ba867bd,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7ba867bd,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b7ba867bd,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b7ba867bd,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+beb2ce268,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+beb2ce268,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+beb2ce268,F1-explicit,EXP,hippocampal tau PET SUVR,True,False,False,False,False,False,False,False,True
+beb2ce268,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+beb2ce268,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+beb2ce268,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,True,False,False,False,False,True
+beb2ce268,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+b2d7a7633,F1-implicit,DIR-flip,Higher,False,False,False,False,True,True,False,False,True
+b2d7a7633,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+b2d7a7633,F1-implicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b2d7a7633,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b2d7a7633,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b2d7a7633,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+b2d7a7633,F1-implicit,ADJ,that is not explained by entorhinal tau PET SUVR or other measured variables,False,True,False,False,False,True,False,False,True
+b03352613,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b03352613,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+b03352613,F1-implicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b03352613,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b03352613,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b03352613,F1-implicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b03352613,F1-implicit,ADJ,that is not explained by precuneus tau PET SUVR or other measured variables,False,True,False,False,False,True,False,False,True
+bdbee1dcf,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bdbee1dcf,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bdbee1dcf,F1-explicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+bdbee1dcf,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bdbee1dcf,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bdbee1dcf,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bdbee1dcf,F1-explicit,ADJ,independently of entorhinal tau PET SUVR,False,True,False,False,False,True,False,False,True
+b986da4cc,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b986da4cc,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b986da4cc,F1-explicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b986da4cc,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b986da4cc,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b986da4cc,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b986da4cc,F1-explicit,ADJ,independently of precuneus tau PET SUVR,False,True,False,False,False,True,False,False,True
+b683ba267,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b683ba267,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+b683ba267,F1-implicit,EXP,lateral occipital tau PET SUVR,True,False,False,False,False,False,False,False,True
+b683ba267,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b683ba267,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b683ba267,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b683ba267,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b157c2043,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b157c2043,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b157c2043,F1-explicit,EXP,lateral occipital tau PET SUVR,True,False,False,False,False,False,False,False,True
+b157c2043,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b157c2043,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b157c2043,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b157c2043,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+bcb9d9806,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bcb9d9806,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bcb9d9806,F1-implicit,EXP,parahippocampal tau PET SUVR,True,False,False,False,False,False,False,False,True
+bcb9d9806,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bcb9d9806,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bcb9d9806,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bcb9d9806,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b2713b8f9,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b2713b8f9,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b2713b8f9,F1-explicit,EXP,parahippocampal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b2713b8f9,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b2713b8f9,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b2713b8f9,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b2713b8f9,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+ba1ae8e13,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+ba1ae8e13,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+ba1ae8e13,F1-implicit,EXP,precuneus tau PET SUVR,True,False,False,False,False,False,False,False,True
+ba1ae8e13,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba1ae8e13,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+ba1ae8e13,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+ba1ae8e13,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b6bb6ae38,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b6bb6ae38,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b6bb6ae38,F1-explicit,EXP,precuneus tau PET SUVR,True,False,False,False,False,False,False,False,True
+b6bb6ae38,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b6bb6ae38,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b6bb6ae38,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b6bb6ae38,F1-explicit,ADJ,independently of inferior temporal tau PET SUVR,False,True,False,False,False,True,False,False,True
+b66137f23,F1-implicit,DIR-flip,Higher,False,False,False,False,True,True,False,False,True
+b66137f23,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+b66137f23,F1-implicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+b66137f23,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b66137f23,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b66137f23,F1-implicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b66137f23,F1-implicit,ADJ,that is not explained by cortical amyloid PET SUVR or other measured variables,False,True,False,False,False,True,False,False,True
+b7dc85235,F1-implicit,DIR-flip,Higher,False,False,False,False,True,True,False,False,True
+b7dc85235,F1-implicit,DIR-del,Higher,False,False,False,False,False,True,False,False,False
+b7dc85235,F1-implicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+b7dc85235,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7dc85235,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b7dc85235,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+b7dc85235,F1-implicit,ADJ,that is not explained by hippocampal volume (fraction of intracranial volume) or other measured variables,False,True,False,False,False,True,False,False,True
+bb76cee75,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bb76cee75,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bb76cee75,F1-implicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+bb76cee75,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bb76cee75,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bb76cee75,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+bb76cee75,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b2d07a43d,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b2d07a43d,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b2d07a43d,F1-explicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+b2d07a43d,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b2d07a43d,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b2d07a43d,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b2d07a43d,F1-explicit,ADJ,independently of cortical amyloid PET SUVR,False,True,False,False,False,True,False,False,True
+b1242c69d,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b1242c69d,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b1242c69d,F1-explicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+b1242c69d,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b1242c69d,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b1242c69d,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b1242c69d,F1-explicit,ADJ,independently of hippocampal volume (fraction of intracranial volume),False,True,False,False,False,True,False,False,True
+b0877c963,F1-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b0877c963,F1-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b0877c963,F1-implicit,EXP,the number of APOE e4 alleles,True,False,False,False,False,False,False,False,True
+b0877c963,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b0877c963,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b0877c963,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b0877c963,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+bccbb49d6,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bccbb49d6,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bccbb49d6,F1-explicit,EXP,the number of APOE e4 alleles,True,False,False,False,False,False,False,False,True
+bccbb49d6,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bccbb49d6,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bccbb49d6,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bccbb49d6,F1-explicit,ADJ,independently of cortical amyloid PET SUVR,False,True,False,False,False,True,False,False,True
+b535e93a3,F1-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b535e93a3,F1-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b535e93a3,F1-explicit,EXP,the number of APOE e4 alleles,True,False,False,False,False,False,False,False,True
+b535e93a3,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b535e93a3,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b535e93a3,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b535e93a3,F1-explicit,ADJ,independently of temporal meta-ROI tau PET SUVR,False,True,False,False,False,True,False,False,True
+bf475f736,F1-implicit,DIR-flip,Lower,False,False,False,False,True,True,False,False,True
+bf475f736,F1-implicit,DIR-del,Lower,False,False,False,False,True,True,False,False,True
+bf475f736,F1-implicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+bf475f736,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bf475f736,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+bf475f736,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+bf475f736,F1-implicit,ADJ,that is not explained by hippocampal volume (fraction of intracranial volume) or other measured variables,False,False,False,False,False,True,False,False,True
+b9f6d22a1,F1-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b9f6d22a1,F1-implicit,DIR-del,Lower,False,False,False,False,True,False,False,False,True
+b9f6d22a1,F1-implicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b9f6d22a1,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b9f6d22a1,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b9f6d22a1,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b9f6d22a1,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,False,False,False,False,True,False,False,True
+b15f8a219,F1-implicit,DIR-flip,Lower,False,False,False,False,True,True,False,False,True
+b15f8a219,F1-implicit,DIR-del,Lower,False,False,False,False,False,True,False,False,False
+b15f8a219,F1-implicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b15f8a219,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b15f8a219,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b15f8a219,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+b15f8a219,F1-implicit,ADJ,that is not explained by posterior cingulate FDG PET SUVR or other measured variables,False,True,False,False,False,True,False,False,True
+b952fa2f5,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b952fa2f5,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b952fa2f5,F1-explicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b952fa2f5,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b952fa2f5,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b952fa2f5,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b952fa2f5,F1-explicit,ADJ,independently of hippocampal volume (fraction of intracranial volume),False,True,False,False,False,True,False,False,True
+bad469708,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bad469708,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+bad469708,F1-explicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+bad469708,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bad469708,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bad469708,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bad469708,F1-explicit,ADJ,independently of posterior cingulate FDG PET SUVR,False,True,False,False,False,True,False,False,True
+b7276f3da,F1-implicit,DIR-flip,Lower,False,False,False,False,True,True,False,False,True
+b7276f3da,F1-implicit,DIR-del,Lower,False,False,False,False,False,True,False,False,False
+b7276f3da,F1-implicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+b7276f3da,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7276f3da,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+b7276f3da,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+b7276f3da,F1-implicit,ADJ,that is not explained by FDG PET meta-ROI SUVR or other measured variables,False,True,False,False,False,True,False,False,True
+bed6d217e,F1-implicit,DIR-flip,Lower,False,False,False,False,True,True,False,False,True
+bed6d217e,F1-implicit,DIR-del,Lower,False,False,False,False,False,True,False,False,False
+bed6d217e,F1-implicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bed6d217e,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bed6d217e,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,True,False,False,False
+bed6d217e,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,True,False,False,False
+bed6d217e,F1-implicit,ADJ,that is not explained by age or other measured variables,False,True,False,False,False,True,False,False,True
+bceaed9ee,F1-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bceaed9ee,F1-implicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+bceaed9ee,F1-implicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bceaed9ee,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bceaed9ee,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bceaed9ee,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bceaed9ee,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b9b2c7036,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b9b2c7036,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b9b2c7036,F1-explicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+b9b2c7036,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b9b2c7036,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b9b2c7036,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b9b2c7036,F1-explicit,ADJ,independently of FDG PET meta-ROI SUVR,False,True,False,False,False,True,False,False,True
+b3704471d,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b3704471d,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b3704471d,F1-explicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+b3704471d,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b3704471d,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b3704471d,F1-explicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b3704471d,F1-explicit,ADJ,independently of age,False,True,False,False,False,True,False,False,True
+ba216009d,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+ba216009d,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+ba216009d,F1-explicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+ba216009d,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba216009d,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+ba216009d,F1-explicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba216009d,F1-explicit,ADJ,independently of cortical amyloid PET SUVR,False,True,False,False,False,True,False,False,True
+bca9a1538,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bca9a1538,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+bca9a1538,F1-explicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bca9a1538,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bca9a1538,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bca9a1538,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bca9a1538,F1-explicit,ADJ,independently of temporal meta-ROI tau PET SUVR,False,True,False,False,False,True,False,False,True
+bc7e7cd7c,F1-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bc7e7cd7c,F1-implicit,DIR-del,Lower,False,False,False,False,False,True,False,False,False
+bc7e7cd7c,F1-implicit,EXP,inferior temporal FDG PET SUVR,True,False,False,False,False,False,False,False,True
+bc7e7cd7c,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bc7e7cd7c,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bc7e7cd7c,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bc7e7cd7c,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,False,False,False,False,True,False,False,True
+b30359445,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b30359445,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b30359445,F1-explicit,EXP,inferior temporal FDG PET SUVR,True,False,False,False,False,False,False,False,True
+b30359445,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b30359445,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b30359445,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b30359445,F1-explicit,ADJ,independently of FDG PET meta-ROI SUVR,False,True,False,False,False,True,False,False,True
+bd8105fe2,F1-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bd8105fe2,F1-implicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+bd8105fe2,F1-implicit,EXP,posterior cingulate FDG PET SUVR,True,False,False,False,False,False,False,False,True
+bd8105fe2,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bd8105fe2,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bd8105fe2,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bd8105fe2,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,False,False,False,False,True,False,False,True
+bb4cc17f7,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bb4cc17f7,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+bb4cc17f7,F1-explicit,EXP,posterior cingulate FDG PET SUVR,True,False,False,False,False,False,False,False,True
+bb4cc17f7,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bb4cc17f7,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bb4cc17f7,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bb4cc17f7,F1-explicit,ADJ,independently of FDG PET meta-ROI SUVR,False,True,False,False,False,True,False,False,True
+b787b88b4,F1-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b787b88b4,F1-implicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b787b88b4,F1-implicit,EXP,precuneus FDG PET SUVR,True,False,False,False,False,False,False,False,True
+b787b88b4,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b787b88b4,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b787b88b4,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b787b88b4,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,False,False,False,False,True,False,False,True
+b9469e3d6,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b9469e3d6,F1-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b9469e3d6,F1-explicit,EXP,precuneus FDG PET SUVR,True,False,False,False,False,False,False,False,True
+b9469e3d6,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b9469e3d6,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b9469e3d6,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b9469e3d6,F1-explicit,ADJ,independently of FDG PET meta-ROI SUVR,False,True,False,False,False,True,False,False,True
+bf561796d,F1-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bf561796d,F1-implicit,DIR-del,Lower,False,False,False,False,True,False,False,False,True
+bf561796d,F1-implicit,EXP,superior frontal FDG PET SUVR,True,False,False,False,False,False,False,False,True
+bf561796d,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bf561796d,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bf561796d,F1-implicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bf561796d,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b414c6b61,F1-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b414c6b61,F1-explicit,DIR-del,Lower,False,False,False,False,True,False,False,False,True
+b414c6b61,F1-explicit,EXP,superior frontal FDG PET SUVR,True,False,False,False,False,False,False,False,True
+b414c6b61,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b414c6b61,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b414c6b61,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b414c6b61,F1-explicit,ADJ,independently of FDG PET meta-ROI SUVR,False,True,False,False,False,True,False,False,True
+b4f73200e,F1-implicit,DIR-flip,Older,False,False,False,False,True,False,False,False,True
+b4f73200e,F1-implicit,DIR-del,Older,False,False,False,False,False,False,False,False,False
+b4f73200e,F1-implicit,EXP,age,False,False,False,False,False,False,False,False,False
+b4f73200e,F1-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b4f73200e,F1-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b4f73200e,F1-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b4f73200e,F1-implicit,ADJ,"that is not explained by other measured imaging, genetic or demographic variables",False,True,False,False,False,True,False,False,True
+b5c60d42f,F1-explicit,DIR-flip,Older,False,False,False,False,True,False,False,False,True
+b5c60d42f,F1-explicit,DIR-del,Older,False,False,False,False,False,False,False,False,False
+b5c60d42f,F1-explicit,EXP,age,False,False,False,False,False,False,False,False,False
+b5c60d42f,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b5c60d42f,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b5c60d42f,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b5c60d42f,F1-explicit,ADJ,independently of cortical amyloid PET SUVR,False,True,False,False,False,True,False,False,True
+be474dd24,F1-explicit,DIR-flip,Older,False,False,False,False,True,False,False,False,True
+be474dd24,F1-explicit,DIR-del,Older,False,False,False,False,False,False,False,False,False
+be474dd24,F1-explicit,EXP,age,False,False,False,False,False,False,False,False,False
+be474dd24,F1-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+be474dd24,F1-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+be474dd24,F1-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+be474dd24,F1-explicit,ADJ,independently of hippocampal volume (fraction of intracranial volume),False,True,False,False,False,True,False,False,True
+bef7169be,F2-implicit,EXP,entorhinal tau,True,False,False,False,False,False,False,False,True
+bef7169be,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bef7169be,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+bef7169be,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bef7169be,F2-implicit,CMP,rather than fusiform tau,False,True,True,False,False,False,False,False,True
+bf6e7e3ca,F2-implicit,EXP,entorhinal tau,True,False,False,False,False,False,False,False,True
+bf6e7e3ca,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bf6e7e3ca,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+bf6e7e3ca,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bf6e7e3ca,F2-implicit,CMP,rather than inferior temporal tau,False,True,True,False,False,False,False,False,True
+bd8afea80,F2-implicit,EXP,entorhinal tau,True,False,False,False,False,False,False,False,True
+bd8afea80,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bd8afea80,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+bd8afea80,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bd8afea80,F2-implicit,CMP,rather than precuneus tau,False,True,True,False,False,False,False,False,True
+b85cfbdda,F2-implicit,EXP,fusiform tau,True,False,False,False,False,False,False,False,True
+b85cfbdda,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b85cfbdda,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b85cfbdda,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b85cfbdda,F2-implicit,CMP,rather than entorhinal tau,False,True,True,False,False,False,False,False,True
+b1f9a6ebd,F2-implicit,EXP,inferior parietal hypometabolism,True,False,False,False,False,False,False,False,True
+b1f9a6ebd,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b1f9a6ebd,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b1f9a6ebd,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b1f9a6ebd,F2-implicit,CMP,rather than posterior cingulate hypometabolism,False,True,True,False,False,False,False,False,True
+b9938a2d5,F2-implicit,EXP,inferior temporal tau,True,False,False,False,False,False,False,False,True
+b9938a2d5,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b9938a2d5,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b9938a2d5,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b9938a2d5,F2-implicit,CMP,rather than entorhinal tau,False,True,True,False,False,False,False,False,True
+b6efdf88e,F2-implicit,EXP,inferior temporal tau,True,False,False,False,False,False,False,False,True
+b6efdf88e,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b6efdf88e,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b6efdf88e,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b6efdf88e,F2-implicit,CMP,rather than precuneus tau,False,True,True,False,False,False,False,False,True
+b5924eebc,F2-implicit,EXP,posterior cingulate hypometabolism,True,False,False,False,False,False,False,False,True
+b5924eebc,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b5924eebc,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b5924eebc,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b5924eebc,F2-implicit,CMP,rather than inferior parietal hypometabolism,False,True,True,False,False,False,False,False,True
+b0eef3a9d,F2-implicit,EXP,precuneus amyloid,True,False,False,False,False,False,False,False,True
+b0eef3a9d,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b0eef3a9d,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b0eef3a9d,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b0eef3a9d,F2-implicit,CMP,rather than superior frontal amyloid,False,True,True,False,False,False,False,False,True
+b69646bfc,F2-implicit,EXP,precuneus tau,True,False,False,False,False,False,False,False,True
+b69646bfc,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b69646bfc,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b69646bfc,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b69646bfc,F2-implicit,CMP,rather than entorhinal tau,False,True,True,False,False,False,False,False,True
+b424c58c9,F2-implicit,EXP,precuneus tau,True,False,False,False,False,False,False,False,True
+b424c58c9,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b424c58c9,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b424c58c9,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b424c58c9,F2-implicit,CMP,rather than inferior temporal tau,False,True,True,False,False,False,False,False,True
+b7479e5a0,F2-implicit,EXP,superior frontal amyloid,True,False,False,False,False,False,False,False,True
+b7479e5a0,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7479e5a0,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b7479e5a0,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b7479e5a0,F2-implicit,CMP,rather than precuneus amyloid,False,True,True,False,False,False,False,False,True
+b1d6d4f36,F2-explicit,EXP,Entorhinal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b1d6d4f36,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b1d6d4f36,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b1d6d4f36,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b1d6d4f36,F2-explicit,CMP,than fusiform tau PET SUVR,False,True,True,False,False,False,False,False,True
+b4e307e70,F2-explicit,EXP,Entorhinal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b4e307e70,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b4e307e70,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b4e307e70,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b4e307e70,F2-explicit,CMP,than inferior temporal tau PET SUVR,False,True,True,False,False,False,False,False,True
+b5974273b,F2-explicit,EXP,Entorhinal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b5974273b,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b5974273b,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b5974273b,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b5974273b,F2-explicit,CMP,than precuneus tau PET SUVR,False,True,True,False,False,False,False,False,True
+b27d76961,F2-explicit,EXP,Fusiform tau PET SUVR,True,False,False,False,False,False,False,False,True
+b27d76961,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b27d76961,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b27d76961,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b27d76961,F2-explicit,CMP,than entorhinal tau PET SUVR,False,True,True,False,False,False,False,False,True
+b954a96fa,F2-explicit,EXP,Inferior parietal FDG PET SUVR,True,False,False,False,False,False,False,False,True
+b954a96fa,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b954a96fa,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b954a96fa,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b954a96fa,F2-explicit,CMP,than posterior cingulate FDG PET SUVR,False,True,True,False,False,False,False,False,True
+b8756b1d2,F2-explicit,EXP,Inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b8756b1d2,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b8756b1d2,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b8756b1d2,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b8756b1d2,F2-explicit,CMP,than entorhinal tau PET SUVR,False,True,True,False,False,False,False,False,True
+bf2d226c9,F2-explicit,EXP,Inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+bf2d226c9,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bf2d226c9,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bf2d226c9,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bf2d226c9,F2-explicit,CMP,than precuneus tau PET SUVR,False,True,True,False,False,False,False,False,True
+b774df5df,F2-explicit,EXP,Posterior cingulate FDG PET SUVR,True,False,False,False,False,False,False,False,True
+b774df5df,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b774df5df,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,True,False,False,False,False
+b774df5df,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b774df5df,F2-explicit,CMP,than inferior parietal FDG PET SUVR,False,True,True,False,False,False,False,False,True
+bcad20f2a,F2-explicit,EXP,Precuneus amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+bcad20f2a,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bcad20f2a,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bcad20f2a,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bcad20f2a,F2-explicit,CMP,than superior frontal amyloid PET SUVR,False,True,True,False,False,False,False,False,True
+b81217f8f,F2-explicit,EXP,Precuneus tau PET SUVR,True,False,False,False,False,False,False,False,True
+b81217f8f,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b81217f8f,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b81217f8f,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b81217f8f,F2-explicit,CMP,than entorhinal tau PET SUVR,False,True,True,False,False,False,False,False,True
+b485752a4,F2-explicit,EXP,Precuneus tau PET SUVR,True,False,False,False,False,False,False,False,True
+b485752a4,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b485752a4,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b485752a4,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,True,False,False,False,False,True
+b485752a4,F2-explicit,CMP,than inferior temporal tau PET SUVR,False,True,True,False,False,False,False,False,True
+b75c1100d,F2-explicit,EXP,Superior frontal amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b75c1100d,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b75c1100d,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b75c1100d,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b75c1100d,F2-explicit,CMP,than precuneus amyloid PET SUVR,False,True,True,False,False,False,False,False,True
+bfda3b03f,F3-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bfda3b03f,F3-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bfda3b03f,F3-explicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+bfda3b03f,F3-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bfda3b03f,F3-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bfda3b03f,F3-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bfda3b03f,F3-explicit,MOD,"only in APOE e4 carriers, not in APOE e4 non-carriers",False,True,False,False,False,False,False,True,True
+b8ea76c2d,F3-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b8ea76c2d,F3-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b8ea76c2d,F3-implicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b8ea76c2d,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b8ea76c2d,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b8ea76c2d,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b8ea76c2d,F3-implicit,MOD,in APOE e4 carriers than in APOE e4 non-carriers,True,False,False,False,False,False,False,False,True
+b7c6ef173,F3-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b7c6ef173,F3-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b7c6ef173,F3-implicit,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b7c6ef173,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7c6ef173,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b7c6ef173,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b7c6ef173,F3-implicit,MOD,in APOE e4 carriers,False,True,False,False,False,False,False,True,True
+bb49e5ae0,F3-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bb49e5ae0,F3-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bb49e5ae0,F3-explicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+bb49e5ae0,F3-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bb49e5ae0,F3-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bb49e5ae0,F3-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bb49e5ae0,F3-explicit,MOD,"only in APOE e4 carriers, not in APOE e4 non-carriers",False,True,False,False,False,False,False,True,True
+be5711d97,F3-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+be5711d97,F3-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+be5711d97,F3-implicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+be5711d97,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+be5711d97,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+be5711d97,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+be5711d97,F3-implicit,MOD,in APOE e4 carriers than in APOE e4 non-carriers,True,False,False,False,False,False,False,False,True
+b580107b3,F3-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b580107b3,F3-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b580107b3,F3-implicit,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b580107b3,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b580107b3,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b580107b3,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b580107b3,F3-implicit,MOD,in APOE e4 carriers,False,True,False,False,False,False,False,True,True
+bc68a4450,F3-explicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bc68a4450,F3-explicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bc68a4450,F3-explicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+bc68a4450,F3-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bc68a4450,F3-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bc68a4450,F3-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bc68a4450,F3-explicit,MOD,"only in amyloid-positive, not in amyloid-negative",False,True,False,False,False,False,False,True,True
+be1c2b7d4,F3-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+be1c2b7d4,F3-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+be1c2b7d4,F3-implicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+be1c2b7d4,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+be1c2b7d4,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+be1c2b7d4,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+be1c2b7d4,F3-implicit,MOD,in amyloid-positive than in amyloid-negative,False,True,False,False,True,False,False,True,True
+b4ef343f0,F3-implicit,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b4ef343f0,F3-implicit,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b4ef343f0,F3-implicit,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+b4ef343f0,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b4ef343f0,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b4ef343f0,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b4ef343f0,F3-implicit,MOD,in amyloid-positive,False,True,False,False,False,False,False,True,True
+b97d38d80,F3-confined,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b97d38d80,F3-confined,OUT-ALL,cognitive decline (more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b97d38d80,F3-confined,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b97d38d80,F3-confined,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b97d38d80,F3-confined,MOD,"In APOE e4 non-carriers,  ... ; its link with decline is confined to APOE e4 carriers",True,False,False,False,False,False,False,False,True
+b852f071c,F3-confined,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b852f071c,F3-confined,OUT-ALL,cognitive decline (more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b852f071c,F3-confined,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b852f071c,F3-confined,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b852f071c,F3-confined,MOD,"In APOE e4 non-carriers,  ... ; its link with decline is confined to APOE e4 carriers",True,False,False,False,False,False,False,False,True
+b8630900b,F3-confined,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+b8630900b,F3-confined,OUT-ALL,cognitive decline (more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b8630900b,F3-confined,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b8630900b,F3-confined,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b8630900b,F3-confined,MOD,"In amyloid-negative,  ... ; its link with decline is confined to amyloid-positive",True,False,False,False,False,False,False,False,True
+bc9ca6687,F3-confined,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bc9ca6687,F3-confined,OUT-ALL,cognitive decline (more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bc9ca6687,F3-confined,OUT-HEAD,cognitive decline,False,False,False,False,True,False,False,False,False
+bc9ca6687,F3-confined,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bc9ca6687,F3-confined,MOD,"In men,  ... ; its link with decline is confined to women",True,False,False,False,False,False,False,False,True
+b1e80de26,F3-confined,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b1e80de26,F3-confined,OUT-ALL,cognitive decline (more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b1e80de26,F3-confined,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b1e80de26,F3-confined,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b1e80de26,F3-confined,MOD,"In participants younger than 75,  ... ; its link with decline is confined to participants aged 75 or older",True,False,False,False,False,False,False,False,True
+b78a54093,F3-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b78a54093,F3-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b78a54093,F3-explicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b78a54093,F3-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b78a54093,F3-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b78a54093,F3-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b78a54093,F3-explicit,MOD,"only in participants aged 75 or older, not in participants younger than 75",False,True,False,False,False,False,False,True,True
+b29997ff5,F3-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b29997ff5,F3-implicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b29997ff5,F3-implicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b29997ff5,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b29997ff5,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b29997ff5,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b29997ff5,F3-implicit,MOD,in participants aged 75 or older than in participants younger than 75,True,False,False,False,False,False,False,False,True
+b5617eadc,F3-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b5617eadc,F3-implicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b5617eadc,F3-implicit,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+b5617eadc,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b5617eadc,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b5617eadc,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b5617eadc,F3-implicit,MOD,in participants aged 75 or older,False,True,False,False,False,False,False,True,True
+b9ae862b4,F3-explicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+b9ae862b4,F3-explicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+b9ae862b4,F3-explicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+b9ae862b4,F3-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b9ae862b4,F3-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b9ae862b4,F3-explicit,OUT-OP,(more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b9ae862b4,F3-explicit,MOD,"only in women, not in men",False,True,False,False,False,False,False,True,True
+bcc962499,F3-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bcc962499,F3-implicit,DIR-del,Lower,False,False,False,False,True,False,False,False,True
+bcc962499,F3-implicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bcc962499,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bcc962499,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bcc962499,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bcc962499,F3-implicit,MOD,in women than in men,True,False,False,False,False,False,False,False,True
+bd2f3599a,F3-implicit,DIR-flip,Lower,False,False,False,False,True,False,False,False,True
+bd2f3599a,F3-implicit,DIR-del,Lower,False,False,False,False,False,False,False,False,False
+bd2f3599a,F3-implicit,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bd2f3599a,F3-implicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bd2f3599a,F3-implicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bd2f3599a,F3-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bd2f3599a,F3-implicit,MOD,in women,False,True,False,False,False,False,False,True,True
+bc83d8d33,F3-between,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+bc83d8d33,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bc83d8d33,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bc83d8d33,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bc83d8d33,F3-between,MOD,in participants aged 75 or older than in participants younger than 75,False,True,False,False,True,False,False,True,True
+bbf80e08e,F3-between,EXP,FDG PET meta-ROI SUVR,True,False,False,False,False,False,False,False,True
+bbf80e08e,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bbf80e08e,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,True,False,False,False,False
+bbf80e08e,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bbf80e08e,F3-between,MOD,in participants aged 75 or older than in participants younger than 75,True,False,False,False,False,False,False,False,True
+b583edc34,F3-between,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b583edc34,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b583edc34,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b583edc34,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b583edc34,F3-between,MOD,in APOE e4 carriers than in APOE e4 non-carriers,False,True,False,False,False,False,False,True,True
+bfe95a6a5,F3-between,EXP,cortical amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+bfe95a6a5,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bfe95a6a5,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bfe95a6a5,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bfe95a6a5,F3-between,MOD,in APOE e4 carriers than in APOE e4 non-carriers,True,False,False,False,False,False,False,False,True
+bcb8d9a6b,F3-between,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+bcb8d9a6b,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bcb8d9a6b,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bcb8d9a6b,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bcb8d9a6b,F3-between,MOD,in women than in men,False,True,False,False,False,False,False,True,True
+b7f78fb69,F3-between,EXP,hippocampal volume (fraction of intracranial volume),True,False,False,False,False,False,False,False,True
+b7f78fb69,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7f78fb69,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b7f78fb69,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,True,False,False,False,False
+b7f78fb69,F3-between,MOD,in women than in men,True,False,False,False,False,False,False,False,True
+b38842a39,F3-between,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b38842a39,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b38842a39,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b38842a39,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b38842a39,F3-between,MOD,in APOE e4 carriers than in APOE e4 non-carriers,False,True,False,False,False,False,False,True,True
+b55476b9f,F3-between,EXP,inferior temporal tau PET SUVR,True,False,False,False,False,False,False,False,True
+b55476b9f,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b55476b9f,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b55476b9f,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b55476b9f,F3-between,MOD,in APOE e4 carriers than in APOE e4 non-carriers,True,False,False,False,False,False,False,False,True
+bf8be043d,F3-between,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+bf8be043d,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bf8be043d,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bf8be043d,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bf8be043d,F3-between,MOD,in amyloid-positive than in amyloid-negative,False,True,False,False,False,False,False,True,True
+ba8aa0a84,F3-between,EXP,temporal meta-ROI tau PET SUVR,True,False,False,False,False,False,False,False,True
+ba8aa0a84,F3-between,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba8aa0a84,F3-between,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+ba8aa0a84,F3-between,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+ba8aa0a84,F3-between,MOD,in amyloid-positive than in amyloid-negative,True,False,False,False,False,False,False,False,True
+b71210dd5,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b71210dd5,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b71210dd5,E3-single,EXP,amyloid PET SUVR in the lateral occipital cortex,True,False,False,False,False,False,False,False,True
+b71210dd5,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b71210dd5,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b71210dd5,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b7f7d7d44,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b7f7d7d44,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b7f7d7d44,E3-single,EXP,amyloid PET SUVR in the medial orbitofrontal cortex,True,False,False,False,False,False,False,False,True
+b7f7d7d44,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b7f7d7d44,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b7f7d7d44,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bbb2151a4,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bbb2151a4,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bbb2151a4,E3-single,EXP,amyloid PET SUVR in the superior frontal gyrus,True,False,False,False,False,False,False,False,True
+bbb2151a4,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bbb2151a4,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bbb2151a4,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b2ee3810a,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b2ee3810a,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b2ee3810a,E3-single,EXP,tau PET SUVR in the lateral occipital cortex,True,False,False,False,False,False,False,False,True
+b2ee3810a,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b2ee3810a,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b2ee3810a,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bafbc9eea,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bafbc9eea,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bafbc9eea,E3-single,EXP,tau PET SUVR in the precuneus,True,False,False,False,False,False,False,False,True
+bafbc9eea,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bafbc9eea,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bafbc9eea,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+be6a12658,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+be6a12658,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+be6a12658,E3-single,EXP,amyloid PET SUVR in the middle temporal gyrus,True,False,False,False,False,False,False,False,True
+be6a12658,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+be6a12658,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+be6a12658,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b41e60789,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b41e60789,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b41e60789,E3-single,EXP,amyloid PET SUVR in the posterior cingulate,True,False,False,False,False,False,False,False,True
+b41e60789,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b41e60789,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b41e60789,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+beab6aa23,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+beab6aa23,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+beab6aa23,E3-single,EXP,amyloid PET SUVR in the precuneus,True,False,False,False,False,False,False,False,True
+beab6aa23,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+beab6aa23,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+beab6aa23,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bce9f7af3,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bce9f7af3,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bce9f7af3,E3-single,EXP,tau PET SUVR in the amygdala,True,False,False,False,False,False,False,False,True
+bce9f7af3,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bce9f7af3,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bce9f7af3,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b8eea721d,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b8eea721d,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b8eea721d,E3-single,EXP,tau PET SUVR in the entorhinal cortex,True,False,False,False,False,False,False,False,True
+b8eea721d,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b8eea721d,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b8eea721d,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b68786866,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b68786866,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b68786866,E3-single,EXP,tau PET SUVR in the hippocampus,True,False,False,False,False,False,False,False,True
+b68786866,E3-single,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b68786866,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b68786866,E3-single,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b4d86f32d,F2-explicit,EXP,Amygdala tau PET SUVR,True,False,False,False,False,False,False,False,True
+b4d86f32d,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b4d86f32d,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b4d86f32d,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b4d86f32d,F2-explicit,CMP,than hippocampus tau PET SUVR,False,True,True,False,False,False,False,False,True
+b849e1cef,F2-implicit,EXP,amyloid in the isthmus cingulate,True,False,False,False,False,False,False,False,True
+b849e1cef,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b849e1cef,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b849e1cef,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+b849e1cef,F2-implicit,CMP,rather than in the precuneus,False,True,True,False,False,False,False,False,True
+b64e3b449,F2-implicit,EXP,tau in the amygdala,True,False,False,False,False,False,False,False,True
+b64e3b449,F2-implicit,OUT-ALL,Cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+b64e3b449,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b64e3b449,F2-implicit,OUT-OP,(more negative annual change in MMSE),False,False,False,True,False,False,False,False,True
+b64e3b449,F2-implicit,CMP,rather than in the hippocampus,False,True,True,False,False,False,False,False,True
+bc3b5ba33,F2-explicit,EXP,Hippocampus tau PET SUVR,True,False,False,False,False,False,False,False,True
+bc3b5ba33,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+bc3b5ba33,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bc3b5ba33,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+bc3b5ba33,F2-explicit,CMP,than amygdala tau PET SUVR,False,True,True,False,False,False,False,False,True
+baec69eec,F2-explicit,EXP,Isthmus cingulate amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+baec69eec,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+baec69eec,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+baec69eec,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+baec69eec,F2-explicit,CMP,than precuneus amyloid PET SUVR,False,True,True,False,False,False,False,False,True
+ba9311072,F2-explicit,EXP,Precuneus amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+ba9311072,F2-explicit,OUT-ALL,cognitive decline (more negative annual change in MMSE),True,False,False,False,False,False,False,False,True
+ba9311072,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+ba9311072,F2-explicit,OUT-OP,(more negative annual change in MMSE),False,False,False,False,False,False,False,False,False
+ba9311072,F2-explicit,CMP,than isthmus cingulate amyloid PET SUVR,False,True,True,False,False,False,False,False,True
+b57c7ad3e,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b57c7ad3e,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b57c7ad3e,E3-single,EXP,amyloid PET SUVR in the middle temporal gyrus,True,False,False,False,False,False,False,False,True
+b57c7ad3e,E3-single,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b57c7ad3e,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b57c7ad3e,E3-single,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b6f5d886a,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b6f5d886a,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b6f5d886a,E3-single,EXP,amyloid PET SUVR in the posterior cingulate,True,False,False,False,False,False,False,False,True
+b6f5d886a,E3-single,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b6f5d886a,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b6f5d886a,E3-single,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b6c43ba11,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b6c43ba11,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b6c43ba11,E3-single,EXP,amyloid PET SUVR in the precuneus,True,False,False,False,False,False,False,False,True
+b6c43ba11,E3-single,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b6c43ba11,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b6c43ba11,E3-single,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b20fd4f8f,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+b20fd4f8f,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+b20fd4f8f,E3-single,EXP,tau PET SUVR in the amygdala,True,False,False,False,False,False,False,False,True
+b20fd4f8f,E3-single,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b20fd4f8f,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b20fd4f8f,E3-single,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+bdf655891,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+bdf655891,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+bdf655891,E3-single,EXP,tau PET SUVR in the entorhinal cortex,True,False,False,False,False,False,False,False,True
+bdf655891,E3-single,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+bdf655891,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bdf655891,E3-single,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+be10a8fe1,E3-single,DIR-flip,Higher,False,False,False,False,True,False,False,False,True
+be10a8fe1,E3-single,DIR-del,Higher,False,False,False,False,False,False,False,False,False
+be10a8fe1,E3-single,EXP,tau PET SUVR in the hippocampus,True,False,False,False,False,False,False,False,True
+be10a8fe1,E3-single,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+be10a8fe1,E3-single,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+be10a8fe1,E3-single,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+bead7f308,F2-explicit,EXP,Amygdala tau PET SUVR,True,False,False,False,False,False,False,False,True
+bead7f308,F2-explicit,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+bead7f308,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bead7f308,F2-explicit,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+bead7f308,F2-explicit,CMP,than hippocampus tau PET SUVR,False,True,True,False,False,False,False,False,True
+b21c3a12d,F2-implicit,EXP,amyloid in the isthmus cingulate,True,False,False,False,False,False,False,False,True
+b21c3a12d,F2-implicit,OUT-ALL,Cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b21c3a12d,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b21c3a12d,F2-implicit,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b21c3a12d,F2-implicit,CMP,rather than in the precuneus,False,True,True,False,False,False,False,False,True
+b1808a0f1,F2-implicit,EXP,tau in the amygdala,True,False,False,False,False,False,False,False,True
+b1808a0f1,F2-implicit,OUT-ALL,Cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b1808a0f1,F2-implicit,OUT-HEAD,Cognitive decline,False,False,False,False,False,False,False,False,False
+b1808a0f1,F2-implicit,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b1808a0f1,F2-implicit,CMP,rather than in the hippocampus,False,True,True,False,False,False,False,False,True
+b430e5b09,F2-explicit,EXP,Hippocampus tau PET SUVR,True,False,False,False,False,False,False,False,True
+b430e5b09,F2-explicit,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b430e5b09,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b430e5b09,F2-explicit,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b430e5b09,F2-explicit,CMP,than amygdala tau PET SUVR,False,True,True,False,False,False,False,False,True
+b8adc1b48,F2-explicit,EXP,Isthmus cingulate amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+b8adc1b48,F2-explicit,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+b8adc1b48,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+b8adc1b48,F2-explicit,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+b8adc1b48,F2-explicit,CMP,than precuneus amyloid PET SUVR,False,True,True,False,False,False,False,False,True
+bb0b89264,F2-explicit,EXP,Precuneus amyloid PET SUVR,True,False,False,False,False,False,False,False,True
+bb0b89264,F2-explicit,OUT-ALL,cognitive decline (larger annual decline in MMSE),True,False,False,False,False,False,False,False,True
+bb0b89264,F2-explicit,OUT-HEAD,cognitive decline,False,False,False,False,False,False,False,False,False
+bb0b89264,F2-explicit,OUT-OP,(larger annual decline in MMSE),False,False,False,False,False,False,False,False,False
+bb0b89264,F2-explicit,CMP,than isthmus cingulate amyloid PET SUVR,False,True,True,False,False,False,False,False,True

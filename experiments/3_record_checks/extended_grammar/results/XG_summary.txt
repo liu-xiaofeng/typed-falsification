@@ -1,0 +1,59 @@
+XG endpoints (PLAN_XG.md; split sha256 in provenance; primary typer q38, second gemma4)
+
+===== HELDOUT (69 units, 6 datasets)
+missing runs: {'original_q38': 0, 'original_gemma4': 0, 'extended_q38': 0, 'extended_gemma4': 0}
+[XG-1] q38: strict T original 7/69 = 0.101 [0.042, 0.198] | extended 27/69 = 0.391 [0.276, 0.516]
+        difference +0.290; cluster bootstrap over datasets [+0.024, +0.443]; unit bootstrap [+0.188, +0.406]; units gained 21, lost 1
+        lenient: original 8/69 = 0.116 [0.051, 0.216] | extended 35/69 = 0.507 [0.384, 0.630]
+        replies truncated at max_tokens: original 0, extended 0; units with a T record invalid after retry: original 0, extended 0
+        record types in extended strict-T units: {'level': 30, 'ranking': 2, 'association': 5, 'modification': 2}
+        reason codes (original): U-form:prevalence 17, U-form:no_relation 13, U-form:within_unit_pattern 10, U-form:ranking 8, U-dict:derived 3, U-dict:variable_absent 3, U-form:null 2, U-form:compound_group 2, U-form:trajectory_shape 1, U-vague:unidentifiable 1, U-vague:no_direction 1, U-form:multi_level_contrast 1
+        reason codes (extended): U-vague:no_direction 10, U-dict:derived 6, U-dict:variable_absent 5, U-form:compound_group 4, U-form:prevalence 4, U-form:no_relation 3, U-form:multi_level_contrast 3, U-form:ranking 3, U-form:other 2, U-vague:unidentifiable 1, U-dict:population_absent 1
+        ceiling: units that stay U for reasons the grammar cannot fix (U-dict codes) 12/69 = 0.174 [0.093, 0.284]
+[secondary] gemma4: strict T original 5/69 = 0.072 [0.024, 0.161] | extended 21/69 = 0.304 [0.199, 0.427]
+        difference +0.232; cluster bootstrap over datasets [+0.024, +0.368]; unit bootstrap [+0.130, +0.333]; units gained 17, lost 1
+        lenient: original 8/69 = 0.116 [0.051, 0.216] | extended 33/69 = 0.478 [0.356, 0.602]
+        replies truncated at max_tokens: original 0, extended 0; units with a T record invalid after retry: original 0, extended 2
+        record types in extended strict-T units: {'level': 36, 'ranking': 2, 'association': 3, 'modification': 2}
+        reason codes (original): U-form:no_relation 19, U-form:within_unit_pattern 10, U-form:prevalence 10, U-form:ranking 9, U-dict:derived 4, U-dict:variable_absent 4, U-form:compound_group 4, U-form:null 3, U-vague:unidentifiable 1
+        reason codes (extended): U-form:prevalence 9, U-dict:derived 7, U-vague:no_direction 6, U-form:no_relation 6, U-dict:variable_absent 5, U-dict:population_absent 3, U-form:compound_group 3, U-vague:unidentifiable 2, U-form:ranking 2, U-form:T_invalid 2, U-form:null 2, U-form:trajectory_shape 1
+        ceiling: units that stay U for reasons the grammar cannot fix (U-dict codes) 15/69 = 0.217 [0.127, 0.333]
+[XG-4] extended grammar, q38 vs gemma4 (69 units): T-vs-U kappa 0.620 [0.459, 1.000]; both T 18/69 = 0.261 [0.163, 0.381]; identical compiled tests 12/69 = 0.174 [0.093, 0.284] (of both-T: 12/18)
+[XG-3] null-calibrated rejection of compiled tests (extended, q38), by record type (criterion <= 0.15):
+        association              records   5  mean null rejection 0.094  (records with > 0.15: 0)
+        level                    records  30  mean null rejection 0.062  (records with > 0.15: 1)
+        modification             records   2  mean null rejection 0.100  (records with > 0.15: 0)
+        ranking                  records   2  mean null rejection 0.060  (records with > 0.15: 0)
+        not executable: 0 records ({})
+        support on DiscoveryBench gold (all claims p < 0.10; every gold hypothesis is supported): 17/27 = 0.630 [0.424, 0.806] of executable strict-T units
+
+===== DEV (89 units, 8 datasets)
+missing runs: {'original_q38': 0, 'original_gemma4': 0, 'extended_q38': 0, 'extended_gemma4': 0}
+[secondary] q38: strict T original 10/89 = 0.112 [0.055, 0.197] | extended 29/89 = 0.326 [0.230, 0.433]
+        difference +0.213; cluster bootstrap over datasets [+0.077, +0.274]; unit bootstrap [+0.124, +0.315]; units gained 21, lost 2
+        lenient: original 11/89 = 0.124 [0.063, 0.210] | extended 38/89 = 0.427 [0.323, 0.536]
+        replies truncated at max_tokens: original 0, extended 0; units with a T record invalid after retry: original 0, extended 0
+        record types in extended strict-T units: {'ranking': 7, 'trend': 15, 'association': 16, 'equivalence': 2}
+        reason codes (original): U-form:trajectory_shape 23, U-form:ranking 11, U-dict:derived 10, U-dict:variable_absent 9, U-form:mediation 5, U-form:no_relation 4, U-dict:population_absent 4, U-dict:time_frame 4, U-form:null 3, U-form:modifier_no_subgroup 2, U-form:multi_level_contrast 2, U-form:temporal_order 1, U-form:subtypes 1
+        reason codes (extended): U-dict:variable_absent 17, U-dict:derived 13, U-form:temporal_order 7, U-form:trajectory_shape 4, U-vague:no_direction 4, U-form:mediation 4, U-form:modifier_no_subgroup 3, U-dict:time_frame 2, U-dict:population_absent 2, U-vague:unidentifiable 2, U-form:ranking 1, U-form:multi_level_contrast 1
+        ceiling: units that stay U for reasons the grammar cannot fix (U-dict codes) 34/89 = 0.382 [0.281, 0.491]
+[secondary] gemma4: strict T original 9/89 = 0.101 [0.047, 0.183] | extended 31/89 = 0.348 [0.250, 0.457]
+        difference +0.247; cluster bootstrap over datasets [+0.071, +0.333]; unit bootstrap [+0.157, +0.348]; units gained 23, lost 1
+        lenient: original 13/89 = 0.146 [0.080, 0.237] | extended 41/89 = 0.461 [0.354, 0.570]
+        replies truncated at max_tokens: original 0, extended 0; units with a T record invalid after retry: original 0, extended 0
+        record types in extended strict-T units: {'ranking': 7, 'trend': 21, 'association': 14, 'equivalence': 2, 'modification': 1}
+        reason codes (original): U-form:trajectory_shape 16, U-form:ranking 12, U-dict:variable_absent 10, U-form:no_relation 8, U-dict:derived 8, U-dict:population_absent 5, U-form:mediation 5, U-vague:no_direction 4, U-form:null 3, U-form:temporal_order 2, U-dict:time_frame 2, U-vague:unidentifiable 2, U-form:subtypes 1, U-form:other 1, U-form:modifier_no_subgroup 1
+        reason codes (extended): U-dict:derived 16, U-dict:variable_absent 15, U-form:temporal_order 6, U-vague:no_direction 5, U-form:mediation 5, U-form:trajectory_shape 2, U-form:no_relation 2, U-vague:unidentifiable 2, U-form:subtypes 1, U-form:other 1, U-form:ranking 1, U-dict:population_absent 1, U-form:modifier_no_subgroup 1
+        ceiling: units that stay U for reasons the grammar cannot fix (U-dict codes) 32/89 = 0.360 [0.261, 0.468]
+[secondary] extended grammar, q38 vs gemma4 (89 units): T-vs-U kappa 0.799 [0.745, 0.900]; both T 26/89 = 0.292 [0.201, 0.398]; identical compiled tests 20/89 = 0.225 [0.143, 0.326] (of both-T: 20/26)
+[secondary] null-calibrated rejection of compiled tests (extended, q38), by record type (criterion <= 0.15):
+        association              records  16  mean null rejection 0.087  (records with > 0.15: 0)
+        equivalence              records   2  mean null rejection 0.120  (records with > 0.15: 0)
+        ranking                  records   6  mean null rejection 0.165  (records with > 0.15: 1)
+        trend                    records   6  mean null rejection 0.140  (records with > 0.15: 2)
+        not executable: 10 records ({'NotEstimable': 10})
+        support on DiscoveryBench gold (all claims p < 0.10; every gold hypothesis is supported): 12/23 = 0.522 [0.306, 0.732] of executable strict-T units
+
+[XG-2] validity gates (every Type-I world, derive arithmetic, compiler gate; amended before freeze): PASS (21 Type-I worlds, 11 compiler examples)
+        power gates (descriptive): 19/20 >= 0.80; below 0.80: ['FAIL  power  0.798  ranking columns in a time window (HAC), focal +0.3 SD']
+READING (pre-written): gain +0.290 (cluster CI lower +0.024); gates pass; worst XG-3 0.100 -> X-partial: descriptive

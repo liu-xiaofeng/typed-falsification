@@ -1,0 +1,10 @@
+RC (CONF_confirmed (frozen)); claims with >= 2 testable readings 137; observed discordant 31/137 = 0.226
+  (claim, chunk) groups with >= 2 tested readings 705; reading pairs 16062; bootstrap B 200
+  pairs with < 100 joint resamples (set to 0) 67
+  pairwise correlation of z: median 0.675, IQR [0.471, 0.836], 5-95% [0.026, 0.945]; share < 0.5 0.279; share < 0.25 0.108
+  expected under homogeneity (empirical R): 0.151 [0.109, 0.197]; excess +0.075; sims >= obs 0/2000; P 0.0005
+  expected under homogeneity (rho 0.8): 0.133 [0.095, 0.175]; excess +0.094; sims >= obs 0/2000; P 0.0005
+  expected under homogeneity (rho 0.5): 0.164 [0.124, 0.204]; excess +0.063; sims >= obs 13/2000; P 0.0070
+  expected under homogeneity (rho 0.25): 0.183 [0.139, 0.226]; excess +0.043; sims >= obs 65/2000; P 0.0330
+  expected under homogeneity (rho 0.0): 0.199 [0.161, 0.241]; excess +0.028; sims >= obs 259/2000; P 0.1299
+  rows 4052; unique person_code 4052; duplicated codes within a cohort 0; codes in > 1 cohort 0

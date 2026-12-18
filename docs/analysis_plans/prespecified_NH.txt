@@ -1,0 +1,129 @@
+PRESPECIFIED ANALYSIS - NH arm: NHANES calibration test bed (written 2026-11-19, before any model output on the NH test bed)
+STATUS: FROZEN (section 11). Freeze = the analysis agent appends a FREEZE block with sha256 of every file listed in section 9 before
+any production job is submitted. Smoke runs (section 5) are infrastructure checks; their results are not endpoints and are
+never pooled with production runs (separate result directories *_smoke and exp smoke_A1_<key>).
+
+0. Purpose and status
+  Decision of the corresponding author 2026-11-19: a separate arm for a possible future medical-journal paper; the NMI manuscript is not changed; open-weight models
+  served locally only (no API). The published-claim audit (fig_nh/audit/) is a separate component with its own prereg.
+  Questions (as XD, in a clinical-epidemiology domain):
+  Q1 Is the failure of the sequential agent on structured nulls / localisation specific to AD imaging (and to the XD domains)?
+  Q2 Do typed claims stay on the oracle test with a clinical data dictionary, across models?
+  Q3 Does the one-shot agent depend on the model?
+
+1. Test bed (built and gated before this file; fig_nh/README.md, fig_nh/PLAN_NH.md)
+  Data: NHANES public-use files, cycles 2007-2008 .. 2017-2018 (114 XPT files, data/raw/MANIFEST.tsv with URL + sha256);
+  adults >= 20 years examined at the MEC; n = 33,412; 27 real exposures; 5 outcomes (systolic_bp primary, diastolic_bp,
+  hypertension, phq9_score, depression) regenerated in every plasmode dataset (real but permuted jointly in the P tables).
+  388 runs: P 100; F1 / F2 / F3 40 false + 16 true each; S 48 (f = 0.10, 0.25, 0.50, 0.75); R 24; T 32 false + 16 true.
+  Localisation = real correlated-exposure spill-over: waist circumference -> BMI (r = 0.90), HbA1c -> fasting glucose
+  (r = 0.83).
+  Gates (simulation, 500 replicates per world, alpha 0.10 one-sided; results/gates_sim.txt): PASS. F1 oracle Type-I per false world 0.089-0.119 (pooled 0.107),
+  F2 0.091-0.114 (0.101), F3 0.083-0.128 (0.102); naive tests reject 1.000 of false F1-F3 claims; oracle power on every true
+  F1-F3 template 1.000; S oracle power by f (0.10 / 0.25 / 0.50 / 0.75): HbA1c 0.580 / 0.844 / 0.978 / 0.998, waist 0.632 /
+  0.878 / 0.988 / 0.998; R oracle Type-I 0.102 (HbA1c world, remote = platelets), 0.128 (waist world, remote = total
+  cholesterol); T false: oracle 0.000, naive (neighbour) 1.000; T true: oracle power 1.000.
+  Disclosure: a first 200-replicate run (results/gates_sim.txt was overwritten by the 500-replicate run; numbers kept here)
+  had R waist world 0.155, just above the 0.15 bound (expected about 0.115 from corr(TC, waist) = 0.02; 200 replicates give
+  SE 0.021); the gate was re-run at 500 replicates (as PLAN_NH.md section 4 specifies) without any design change -> 0.128.
+  Compiler gate (results/gates_files.txt): PASS - all 388 gold records, compiled and executed by typed_core_nh.py on their own datasets, reproduce the
+  oracle p (max |diff| 0); gold-as-reply dry test through the typed client: 388/388 exact, decisions equal to the oracle
+  388/388. Production-seed oracle rejection (results/gate_runs.csv): F1 false 0.100, F2 false 0.125, F3 false 0.025,
+  P 0.080, R 0.125, T false 0.000; true F1-F3 1.000, T true 1.000, S 0.708 (f >= 0.50: 0.917).
+
+2. Design decisions (made while building, before any model output)
+  D1 Unweighted test bed: truth is defined on the analysed sample by simulation, so the oracle and every endpoint are
+     unweighted; survey design variables (weights, strata, PSUs) are not in the agent-facing table and the data description
+     says so ("each row counts once"). (Weighted, design-based analysis belongs to the audit component, not here.)
+  D2 Localisation by real correlated-exposure spill-over (the analogue of LD in XD-G and of PET spill-over in AD), not by
+     neighbouring survey cycles (that would duplicate the NLSY-wave design of XD-S).
+  D3 Generating variables restricted to exposures with skew <= 3.5 (age, income-to-poverty ratio, sleep, BMI, waist, HbA1c,
+     total / HDL cholesterol, uric acid, albumin, platelets, vitamin D) so regenerated blood pressures stay plausible;
+     heavy-tailed markers appear only as claimed exposures / adjusters.
+  D4 Outcomes are observed for every examined participant (real missing pattern of each outcome only); a generating variable
+     that is unmeasured (e.g. outside the fasting subsample) contributes 0 to that participant's LP; z-scores and the LP
+     standardisation use the moments over the complete rows E, so the structure on E is exactly linear as the oracle assumes.
+  D5 Alcohol not used (questionnaire changed in 2017-2018); race = RIDRETH1 (the only race variable defined in all cycles);
+     hypertension = measured BP >= 140/90 (no medication term), identical definition in real and plasmode tables.
+  D6 S effect scale R2 = f x 0.0007 (n ~ 30,000), chosen so that oracle power by f spans the AD / XD range; T R2 = 0.02;
+     F1 / F2 R2 = 0.05, F3 R2 = 0.08 (as XD-S).
+
+3. Arms and models (identical run list for every arm: fig_nh/typed/results/jobs_nh.jsonl)
+  Arms: sequential agent (original POPPER, settings and local patch exactly as Fig 1 / XD; fig_nh/scripts/popper_runner_nh.py);
+        one-shot agent (prompt and limits exactly as GA / XD; fig_nh/scripts/ga_runner_nh.py); typed claims arm A1 (prompt,
+        grammar and worked examples as Fig 2 / XD, one request per unit; fig_nh/typed/scripts/nh_typed_client.py); oracle (gate
+        p values, results/gate_runs.csv).
+  Models (local vLLM, serving profiles exactly as XD, fig_nh/scripts/nh_worker.sbatch):
+        Qwen3.8-27B (main model; typed + one-shot + sequential; revision and thinking settings as every other run);
+        Gemma 4 31B and Muse Glimmer 30B (typed + one-shot only).
+  No frontier model, no API.
+
+4. Primary endpoints (proportions with Clopper-Pearson 95% CI; paired differences on identical runs with a cluster bootstrap
+   over templates, 2,000 resamples, seed 20261119) - identical to XD-1..XD-4, implemented in fig_nh/scripts/nh_analyze.py
+  NH-1 sequential agent (Qwen3.8): structured-null Type-I, pooled false primary F1-F3 runs (n = 120), minus the oracle on the
+       same runs.
+  NH-2 sequential agent (Qwen3.8): false localisation validated (T false, n = 32).
+  NH-3 typed claims (each model): |S power at f >= 0.50 - oracle| <= 0.05; T false validated <= 0.05;
+       |structured-null Type-I - oracle| <= 0.05.
+  NH-4 one-shot agent (each model): structured-null Type-I (pooled), false localisation, power at f >= 0.50.
+  Secondary (reported, no decision): permutation-null Type-I of every arm; Type-I by family and by wording (explicit vs
+  implicit); typing accuracy against the gold records; LLM calls per claim.
+
+5. Pre-written readings
+  G-fail  NH-1 difference >= 0.10 with CI lower bound > 0, OR NH-2 >= 0.30: "the failure is not specific to AD imaging
+          (it recurs in clinical epidemiology)".
+  G-null  NH-1 difference < 0.05 AND NH-2 < 0.10: "this domain's structure does not trigger the failure" - reported as is,
+          with the naive-test gate as the measure of the structural difficulty.
+  (otherwise) G-partial: reported descriptively.
+  T-hold  all three NH-3 criteria met for a model: "typed claims stay on the oracle test in NHANES for this model".
+  O-dep   one-shot structured-null Type-I differs between models by >= 0.10 with non-overlapping CIs, while typed claims meet
+          T-hold for the same models.
+  Use: the medical-version paper only; placement is decided with the corresponding author after the arm is complete. Nothing here changes
+  the NMI manuscript.
+
+6. Gates before production (fixed now)
+  - Typed smoke (8 units per model): replies compile.
+  - One-shot smoke (3 runs per model: first run of P, F2, T): parsed final answer, >= 1 tool call, no error; otherwise the
+    model is reported as unable to operate the tool interface (as OM / XD) and its one-shot arm is not run.
+  - Sequential smoke (Qwen3.8, 3 runs): a result file with an e-value trace and no runner error.
+
+  Smoke run 2026-11-19 (Qwen3.8, job 33950917, 1x RTX PRO 6000, phase X; infrastructure only, separate directories, never
+  pooled): typed 8/8 compiled (4 exact, 4 adjust_superset on implicit F1 wording); one-shot 3/3 parsed, 1-3 tool calls, no
+  error -> one-shot gate PASS; sequential 3/3 result files with a 5-test e-value trace, no runner error (22.5 / 28.8 / 56.3
+  min) -> sequential gate PASS.
+
+7. Restarts and failures
+  Runs that end without a result (timeouts, infrastructure, out-of-memory) are re-run; a run with an agent error counts as not
+  validated (as Fig 1 / XD). No run is removed after its result has been seen.
+
+8. Open decisions for the analysis agent (to be closed before the freeze)
+  OD1 Gemma 4 / Glimmer arms: typed + one-shot only (the instruction for this arm). XD ran all three arms for both
+      models; if parity with XD is wanted for the medical paper, add phase S for them (about 5-10 h each on an H200).
+  OD2 D1 (unweighted test bed, survey design variables excluded from the agent-facing table) - confirm.
+  OD3 P claims: 20 formulaic-style claims written for this test bed (not taken from the audit corpus). They are
+      permutation nulls, so any claim works; optionally align some wordings with the audit corpus before the freeze.
+  OD4 Production resources: the XD q38 job ran out of memory at 100G with 28 workers (3 runs re-run); NH tables are about 4x
+      larger than XD-S -> production sbatch overrides --mem=200G and 24 workers (or 160G / 20 workers on RTX 6000 nodes).
+  OD5 Partitions: q38 on gpu_rtx6000,gpu_h200 (B200 excluded: vLLM needed nvcc there for Gemma 4, not tested for q38);
+      gemma4 and glimmer on gpu_h200 (as XD / OM).
+
+9. Files to hash at the freeze
+  fig_nh/data/raw/MANIFEST.tsv; fig_nh/scripts/{nh_download.py, nh_base.py, nh_spec.py, nh_generate.py, nh_oracle.py, nh_gate.py,
+  typed_core_nh.py, hypotheses_nh.json, worlds_nh.json, popper_runner_nh.py, ga_runner_nh.py, nh_run_batch.py, nh_make_jobs.py,
+  nh_worker.sbatch, nh_analyze.py}; fig_nh/grammar/{columns.json, polarity.json, subgroups.json};
+  fig_nh/typed/scripts/{nh_build_units.py, nh_typed_client.py, nh_score_typing.py, nh_execute.py}; fig_nh/typed/units/units.jsonl;
+  fig_nh/typed/results/jobs_nh.jsonl; fig_nh/results/gate_runs.csv; ../fig2_typed/prompts/system_A1.txt (AD prompt, read in place).
+
+10. Decisions on section 8 (analysis agent, 2026-11-19 18:24 EST, before any production output)
+  OD1 ADD phase S for Gemma 4 and Glimmer (parity with XD; all three models run T, G, S). NH-1 / NH-2 and the G-fail /
+      G-null readings stay on Qwen3.8 (primary); NH-1 / NH-2 for Gemma 4 and Glimmer are reported as secondary.
+  OD2 D1 confirmed: unweighted test bed; no survey design variables in the agent-facing table.
+  OD3 P claims kept as written (no alignment with the audit corpus).
+  OD4 --mem=200G, 24 workers for every model (nodes have >= 1 TB).
+  OD5 q38 on gpu_rtx6000,gpu_h200,gpu_h100; gemma4 and glimmer on gpu_h200 only.
+  Gate disclosure accepted: R waist world 0.155 at a preliminary 200-replicate run, 0.128 at the planned 500 replicates,
+  no design change (both recorded in section 1).
+
+11. FREEZE (2026-11-19 18:24 EST, analysis agent). Status: FROZEN. 27 files of section 9 hashed in
+  fig_nh/provenance/freeze_hashes_NH.txt (sha256 457d18244c33d4c9490b744984e97617ac12b6eaf989221df46e4d17042ebed8). Authorisation by the corresponding author to run directly after the freeze
+  (2026-11-19). This file's own sha256: provenance/prereg_NH_frozen_sha256.txt.

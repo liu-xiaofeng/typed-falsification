@@ -1,0 +1,9 @@
+item,k
+pairs,60
+evaluable pairs,60
+same people: both supported,42
+same people: neither,5
+same people: CDR-SB only,10
+same people: MMSE only,3
+people-tests kept,73736
+"people-tests on the kept blocks, main analysis",78486

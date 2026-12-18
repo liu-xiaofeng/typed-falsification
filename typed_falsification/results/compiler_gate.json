@@ -1,0 +1,101 @@
+{
+ "G1": {
+  "by_bench": {
+   "E2": {
+    "n": 352,
+    "max_abs_dlog10p": 3.552713678800501e-14,
+    "decision_mismatches": 0
+   },
+   "E3": {
+    "n": 276,
+    "max_abs_dlog10p": 0.0,
+    "decision_mismatches": 0
+   },
+   "E3b": {
+    "n": 144,
+    "max_abs_dlog10p": 2.4868995751603507e-14,
+    "decision_mismatches": 0
+   }
+  },
+  "PASS": true
+ },
+ "G2": {
+  "n_pairs": 144,
+  "identical": 144,
+  "PASS": true
+ },
+ "G3": {
+  "n": 250,
+  "errors": 0,
+  "typeI_at_0_10": 0.12,
+  "n_alternatives_run": 10,
+  "by_type": {
+   "association": 0.12
+  },
+  "PASS": true
+ },
+ "G4": {
+  "checks": {
+   "A2 record == A1 gold": "1022/1022",
+   "complement group exposure": "15/15",
+   "complement modifier": "84/84",
+   "two-level outcome swapped": "20/20"
+  },
+  "PASS": true
+ },
+ "GATE": "PASS",
+ "gold_rejection_rates": {
+  "E2|F1|False": {
+   "rate": 0.09,
+   "n": 100
+  },
+  "E2|F1|True": {
+   "rate": 1.0,
+   "n": 40
+  },
+  "E2|F2|False": {
+   "rate": 0.058,
+   "n": 104
+  },
+  "E2|F2|True": {
+   "rate": 1.0,
+   "n": 24
+  },
+  "E2|F3|False": {
+   "rate": 0.067,
+   "n": 60
+  },
+  "E2|F3|True": {
+   "rate": 1.0,
+   "n": 24
+  },
+  "E3|R|False": {
+   "rate": 0.139,
+   "n": 36
+  },
+  "E3|S|True": {
+   "rate": 0.771,
+   "n": 192
+  },
+  "E3|T|False": {
+   "rate": 0.0,
+   "n": 32
+  },
+  "E3|T|True": {
+   "rate": 1.0,
+   "n": 16
+  },
+  "E3b|S|True": {
+   "rate": 0.958,
+   "n": 96
+  },
+  "E3b|T|False": {
+   "rate": 0.0,
+   "n": 32
+  },
+  "E3b|T|True": {
+   "rate": 1.0,
+   "n": 16
+  }
+ }
+}

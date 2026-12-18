@@ -1,0 +1,9 @@
+GA-R: generic code agent (Qwen3.8) on E3b (outcome re-coded) vs the same agent on the matching E3 data
+
+runs: 144/144 with a GA E3b result; matched to a GA E3 run: 144
+same verdict E3 vs E3b: 142/144 = 0.986 [0.951, 0.998]  (typed system 144/144 = 1.000; POPPER 0.604)
+E3b S power f >= 0.50        GA 95/96 = 0.990 [0.943, 1.000] | POPPER 0.729
+E3b T false localisation     GA 0/32 = 0.000 [0.000, 0.109] | POPPER 0.938
+E3b T power (true)           GA 16/16 = 1.000 [0.794, 1.000] | POPPER 0.312
+
+READING GA-R (prespecified GA-B): R-a reproducible (same verdict >= 0.95)

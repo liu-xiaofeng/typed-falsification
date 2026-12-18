@@ -1,0 +1,5 @@
+P-V2 (secondary): 320 paraphrases with a Claude call; Gemini 320, GPT 320 valid judgments
+  Gemini agrees with the Claude call on 319/320; Gemini judged the same hypothesis 319/320
+  GPT agrees with the Claude call on 294/320; GPT judged the same hypothesis 294/320
+  three-family majority: judged the same hypothesis 319/320 = 0.997; unanimous same 294
+  paraphrases judged different by the majority, by operator: {'O8': 1}

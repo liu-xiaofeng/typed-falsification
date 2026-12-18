@@ -1,0 +1,64 @@
+CB common-block sensitivity of reading discordance (exploratory, 2026-12-14). Aggregates only.
+== parametric P values (CONF_confirmed)
+1 reproduction: claims supported 154/241; readings supported 475/744; tests 3272; discordant claims 31/137 = 0.226
+2 block structure of the claims with >= 2 testable readings, main design (expected = homogeneity simulation, 500 simulations; P = share of simulations >= observed):
+   identical blocks             discordant 12/ 49 = 0.245; rho 0.8: expected 0.111 [0.041, 0.184] P 0.002; rho 0.5: expected 0.167 [0.102, 0.245] P 0.050; rho 0.95: expected 0.060 [0.000, 0.122] P 0.000
+   some block shared by all     discordant 16/ 83 = 0.193; rho 0.8: expected 0.146 [0.096, 0.193] P 0.062; rho 0.5: expected 0.161 [0.108, 0.217] P 0.168; rho 0.95: expected 0.134 [0.084, 0.181] P 0.020
+   no shared block              discordant  3/  5 = 0.600; rho 0.8: expected 0.136 [0.000, 0.400] P 0.012; rho 0.5: expected 0.147 [0.000, 0.400] P 0.012; rho 0.95: expected 0.140 [0.000, 0.400] P 0.006
+   all                          discordant 31/137 = 0.226; rho 0.8: expected 0.133 [0.088, 0.175] P 0.000; rho 0.5: expected 0.163 [0.117, 0.204] P 0.006; rho 0.95: expected 0.108 [0.073, 0.146] P 0.000
+   shared (identical or some)   discordant 28/132 = 0.212; rho 0.8: expected 0.133 [0.091, 0.174] P 0.002; rho 0.5: expected 0.163 [0.121, 0.205] P 0.016; rho 0.95: expected 0.106 [0.068, 0.144] P 0.000
+   blocks per reading (median over claims): 5.0; shared blocks per claim, median: identical blocks 3; no shared block 0; some block shared by all 3
+3 restricted design: 132 claims with a shared block; their tests 2689 -> 1921; threshold of the main reading-level e-BH: e >= 15.66
+   main threshold held fixed: discordant 23/132 = 0.174 [CP 0.114, 0.250]; of the 28 discordant in the main analysis 19 stay and 9 stop; 4 new; readings supported 454/744
+   e-BH re-run on the restricted evidence: discordant 23/132 = 0.174 [CP 0.114, 0.250]; of the 28 discordant in the main analysis 19 stay and 9 stop; 4 new; readings supported 453/744
+   e-BH re-run, readings of the claims without a shared block set to e = 1: discordant 23/132 = 0.174 [CP 0.114, 0.250]; of the 28 discordant in the main analysis 19 stay and 9 stop; 4 new; readings supported 444/744
+4 homogeneity simulation in the restricted design (rate over the 132 claims; observed = e-BH re-run 0.174):
+   rho 0.8: expected 0.070 [0.038, 0.106]; excess +0.104; P(sim >= obs) 0.000 (0/500)
+   rho 0.5: expected 0.110 [0.068, 0.159]; excess +0.064; P(sim >= obs) 0.004 (2/500)
+   rho 0.95: expected 0.037 [0.015, 0.068]; excess +0.137; P(sim >= obs) 0.000 (0/500)
+   empirical correlation, main design, all 137: expected 0.152 [0.109, 0.197]; observed 0.226; sims >= obs 3/2000; P 0.0020
+   empirical correlation, restricted design: expected 0.096 [0.053, 0.136]; observed 0.174; sims >= obs 0/2000; P 0.0005
+   replay of analyze_audit (its own stream), rho 0.8: 0.132 [0.095, 0.182]; P(sim >= obs) 0.000
+   replay of analyze_audit (its own stream), rho 0.5: 0.163 [0.117, 0.212]; P(sim >= obs) 0.004
+   replay of analyze_audit (its own stream), rho 0.95: 0.108 [0.073, 0.146]; P(sim >= obs) 0.000
+5 CDR-SB versus MMSE slope (parametric): pairs 60 in 37 claims; pairs with identical block sets 2; pairs with a shared block 60; pairs whose two tests have the same n in every shared block 0
+   all blocks of each reading (main analysis): both supported 44, neither 4, CDR-SB only 11, MMSE only 1 (agree 48/60)
+   blocks shared by the two readings, main threshold: both supported 44, neither 4, CDR-SB only 11, MMSE only 1 (agree 48/60)
+   blocks shared by the two readings, e-BH re-run: both supported 44, neither 4, CDR-SB only 11, MMSE only 1 (agree 48/60)
+6a discordance by the fidelity of the tested readings (consensus of two raters), claims with >= 2 testable readings:
+   all tested readings keep the claim: 2/5
+   some keep it, some change it: 11/37
+   all tested readings change the claim: 18/90
+   other (a reading that cannot be judged): 0/5
+   among the readings that keep the claim only (main analysis): claims with >= 2 such tested readings 15; discordant among them 4
+   among the readings that keep the claim only (shared blocks, e-BH re-run): claims with >= 2 such tested readings 15; discordant among them 3
+6b discordance by the record element that varies across the testable readings of a claim (a claim can vary in several):
+   direction                    main  6/ 28; shared blocks, e-BH re-run  4/ 28
+   exposure measure or group    main 11/ 65; shared blocks, e-BH re-run 12/ 64
+   outcome level or contrast    main  1/ 10; shared blocks, e-BH re-run  1/ 10
+   outcome measure              main 25/ 88; shared blocks, e-BH re-run 17/ 84
+   population                   main  0/  2; shared blocks, e-BH re-run  0/  2
+   claims whose readings vary in exactly one element: exposure measure or group 2/17; outcome level or contrast 1/6; outcome measure 19/64; population 0/2
+   most frequent combinations: outcome measure 19/64; direction + exposure measure or group 3/20; exposure measure or group 2/17; exposure measure or group + outcome measure 3/16; direction + exposure measure or group + outcome measure 3/8; outcome level or contrast 1/6
+
+== permutation P values (CONF_pperm_confirmed)
+1 reproduction: claims supported 161/241; readings supported 488/744; tests 3272; discordant claims 31/137 = 0.226
+2 block structure of the claims with >= 2 testable readings, main design (expected = homogeneity simulation, 500 simulations; P = share of simulations >= observed):
+   identical blocks             discordant 10/ 49 = 0.204; rho 0.8: expected 0.111 [0.041, 0.184] P 0.016; rho 0.5: expected 0.167 [0.102, 0.245] P 0.258; rho 0.95: expected 0.060 [0.000, 0.122] P 0.000
+   some block shared by all     discordant 18/ 83 = 0.217; rho 0.8: expected 0.146 [0.096, 0.193] P 0.008; rho 0.5: expected 0.161 [0.108, 0.217] P 0.028; rho 0.95: expected 0.134 [0.084, 0.181] P 0.002
+   no shared block              discordant  3/  5 = 0.600; rho 0.8: expected 0.136 [0.000, 0.400] P 0.012; rho 0.5: expected 0.147 [0.000, 0.400] P 0.012; rho 0.95: expected 0.140 [0.000, 0.400] P 0.006
+   all                          discordant 31/137 = 0.226; rho 0.8: expected 0.133 [0.088, 0.175] P 0.000; rho 0.5: expected 0.163 [0.117, 0.204] P 0.006; rho 0.95: expected 0.108 [0.073, 0.146] P 0.000
+   shared (identical or some)   discordant 28/132 = 0.212; rho 0.8: expected 0.133 [0.091, 0.174] P 0.002; rho 0.5: expected 0.163 [0.121, 0.205] P 0.016; rho 0.95: expected 0.106 [0.068, 0.144] P 0.000
+   blocks per reading (median over claims): 5.0; shared blocks per claim, median: identical blocks 3; no shared block 0; some block shared by all 3
+3 restricted design: 132 claims with a shared block; their tests 2689 -> 1921; threshold of the main reading-level e-BH: e >= 15.25
+   main threshold held fixed: discordant 23/132 = 0.174 [CP 0.114, 0.250]; of the 28 discordant in the main analysis 17 stay and 11 stop; 6 new; readings supported 465/744
+   e-BH re-run on the restricted evidence: discordant 23/132 = 0.174 [CP 0.114, 0.250]; of the 28 discordant in the main analysis 16 stay and 12 stop; 7 new; readings supported 463/744
+   e-BH re-run, readings of the claims without a shared block set to e = 1: discordant 23/132 = 0.174 [CP 0.114, 0.250]; of the 28 discordant in the main analysis 16 stay and 12 stop; 7 new; readings supported 454/744
+4 homogeneity simulation in the restricted design (rate over the 132 claims; observed = e-BH re-run 0.174):
+   rho 0.8: expected 0.070 [0.038, 0.106]; excess +0.104; P(sim >= obs) 0.000 (0/500)
+   rho 0.5: expected 0.110 [0.068, 0.159]; excess +0.064; P(sim >= obs) 0.004 (2/500)
+   rho 0.95: expected 0.037 [0.015, 0.068]; excess +0.137; P(sim >= obs) 0.000 (0/500)
+5 CDR-SB versus MMSE slope (permutation): pairs 60 in 37 claims; pairs with identical block sets 2; pairs with a shared block 60; pairs whose two tests have the same n in every shared block 0
+   all blocks of each reading (main analysis): both supported 44, neither 4, CDR-SB only 11, MMSE only 1 (agree 48/60)
+   blocks shared by the two readings, main threshold: both supported 42, neither 4, CDR-SB only 11, MMSE only 3 (agree 46/60)
+   blocks shared by the two readings, e-BH re-run: both supported 42, neither 4, CDR-SB only 11, MMSE only 3 (agree 46/60)

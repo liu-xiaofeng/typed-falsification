@@ -1,0 +1,7 @@
+VAL-S: 164 of 164 papers judged; A vs B agree on 1802/1804 paper-cohort pairs; C needed for 0
+MISSED pairs (judges used/overlap, not in the source set): 9 in 4 papers
+EXTRA pairs (in the source set, judges no): 39 in 39 papers
+  abstract + full-text methods (reviewed): papers 114, MISSED 9, EXTRA 2
+  no full text -> abstract-named cohorts: papers 14, MISSED 0, EXTRA 2
+  no full text, unnamed -> ADNI: papers 36, MISSED 0, EXTRA 35
+confirmed MISSED pairs after adjudication: 10 in 5 papers (the E1 sensitivity is computed from these with the audit outputs)

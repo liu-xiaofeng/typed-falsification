@@ -1,0 +1,8 @@
+NH-AUDIT RESULT NOTE 2026-11-20 02:07 (analysis-agent). Frozen nh_analyze.py (job 33994043) -> results/NH_audit_summary.txt.
+Pre-written readings: R1 MET, R2 MET, R3 MET (extended grammar primary, XG-2 met).
+  A-COV frame 50/335 = 0.149 (original 0.110); exec set 37/175 = 0.211. Executed 32 papers.
+  (b) reproduced as written 23/32 = 0.719; (c) M0 + BH 12/32 = 0.375; diff 0.344 [0.188, 0.500], McNemar p 0.001.
+  (d) POPPER supported 19/32; supports & typed C not 11/32 = 0.344 [0.186, 0.532]; kappa vs C 0.104.
+  (e) n within +-10% 11/27 = 0.41 -> our tables often differ from the papers' samples (exclusions not stated in abstracts).
+POST HOC (descriptive, scratchpad nh_r1_decomp.py, not prespecified): of the 23 -> 12 drop, M0 adjustment without BH gives 14/32
+  (10 lost, 1 gained); BH then removes 2 more -> the drop is mainly confounding adjustment, not multiplicity.

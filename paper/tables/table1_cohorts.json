@@ -1,0 +1,359 @@
+{
+ "cohorts": [
+  {
+   "cohort": "A4/LEARN",
+   "file": "A4LEARN",
+   "role": "internal",
+   "people": 199,
+   "pet_people": {
+    "amyloid": 197,
+    "tau": 32,
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "amyloid",
+    "tau"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "AV45": 197
+    },
+    "tau_tracer": {
+     "AV1451": 32
+    }
+   },
+   "age_mean": 72.0,
+   "age_sd": 5.4,
+   "women_pct": 65.8,
+   "diagnosis": {
+    "CN": 198,
+    "nan": "<10"
+   }
+  },
+  {
+   "cohort": "ADNI",
+   "file": "ADNI",
+   "role": "internal",
+   "people": 480,
+   "pet_people": {
+    "amyloid": 425,
+    "tau": 277,
+    "FDG": 306
+   },
+   "pet_families": [
+    "amyloid",
+    "tau",
+    "FDG"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "AV45": 294,
+     "FBB": 97,
+     "NAV4694": 18,
+     "PIB": 16
+    },
+    "tau_tracer": {
+     "AV1451": 239,
+     "MK6240": 26,
+     "PI2620": 12
+    }
+   },
+   "age_mean": 72.6,
+   "age_sd": 7.7,
+   "women_pct": 52.3,
+   "diagnosis": {
+    "CN": 215,
+    "MCI": 197,
+    "Dementia": 68
+   }
+  },
+  {
+   "cohort": "ADNI-DoD",
+   "file": "ADNI_DOD",
+   "role": "internal",
+   "people": 44,
+   "pet_people": {
+    "amyloid": 44,
+    "tau": 19,
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "amyloid",
+    "tau"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "AV45": 44
+    },
+    "tau_tracer": {
+     "AV1451": 19
+    }
+   },
+   "age_mean": 68.9,
+   "age_sd": 4.4,
+   "women_pct": null,
+   "diagnosis": {
+    "CN": 40,
+    "MCI": "<10"
+   }
+  },
+  {
+   "cohort": "HABS",
+   "file": "HABS",
+   "role": "internal",
+   "people": 67,
+   "pet_people": {
+    "amyloid": 67,
+    "tau": 51,
+    "FDG": 62
+   },
+   "pet_families": [
+    "amyloid",
+    "tau",
+    "FDG"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "PIB": 67
+    },
+    "tau_tracer": {
+     "AV1451": 51
+    }
+   },
+   "age_mean": 71.2,
+   "age_sd": 7.3,
+   "women_pct": 64.2,
+   "diagnosis": {
+    "CN": 65,
+    "nan": "<10"
+   }
+  },
+  {
+   "cohort": "HABS-HD",
+   "file": "HABS_HD",
+   "role": "internal",
+   "people": 647,
+   "pet_people": {
+    "amyloid": 624,
+    "tau": 379,
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "amyloid",
+    "tau"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "FBB": 624
+    },
+    "tau_tracer": {
+     "PI2620": 379
+    }
+   },
+   "age_mean": 61.5,
+   "age_sd": 12.4,
+   "women_pct": 64.8,
+   "diagnosis": {
+    "CN": 485,
+    "MCI": 133,
+    "Dementia": 19,
+    "nan": 10
+   }
+  },
+  {
+   "cohort": "MCSA",
+   "file": "MCSA",
+   "role": "internal",
+   "people": 414,
+   "pet_people": {
+    "amyloid": 414,
+    "tau": "<10",
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "amyloid"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "PIB": 414
+    },
+    "tau_tracer": {}
+   },
+   "age_mean": 69.7,
+   "age_sd": 12.1,
+   "women_pct": 45.4,
+   "diagnosis": {
+    "CN": 360,
+    "MCI": 49,
+    "Dementia": "<10",
+    "nan": "<10"
+   }
+  },
+  {
+   "cohort": "U.S. POINTER",
+   "file": "POINTER",
+   "role": "internal",
+   "people": 176,
+   "pet_people": {
+    "amyloid": 173,
+    "tau": 171,
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "amyloid",
+    "tau"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "FBB": 173
+    },
+    "tau_tracer": {
+     "MK6240": 171
+    }
+   },
+   "age_mean": 69.3,
+   "age_sd": 5.4,
+   "women_pct": 62.5,
+   "diagnosis": {
+    "CN": 147,
+    "nan": 29
+   }
+  },
+  {
+   "cohort": "SCAN",
+   "file": "SCAN",
+   "role": "internal",
+   "people": 535,
+   "pet_people": {
+    "amyloid": 397,
+    "tau": 336,
+    "FDG": 68
+   },
+   "pet_families": [
+    "amyloid",
+    "tau",
+    "FDG"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "PIB": 171,
+     "FBB": 146,
+     "AV45": 54,
+     "NAV4694": 19
+    },
+    "tau_tracer": {
+     "AV1451": 210,
+     "MK6240": 92,
+     "PI2620": 34
+    }
+   },
+   "age_mean": 71.7,
+   "age_sd": 7.9,
+   "women_pct": 55.1,
+   "diagnosis": {
+    "CN": 295,
+    "MCI": 116,
+    "nan": 77,
+    "Dementia": 47
+   }
+  },
+  {
+   "cohort": "AIBL",
+   "file": "AIBL",
+   "role": "external",
+   "people": 673,
+   "pet_people": {
+    "amyloid": 673,
+    "tau": "<10",
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "amyloid"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "PIB": 343,
+     "FMM": 210,
+     "AV45": 120
+    },
+    "tau_tracer": {}
+   },
+   "age_mean": 73.3,
+   "age_sd": 6.6,
+   "women_pct": 55.1,
+   "diagnosis": {
+    "CN": 466,
+    "MCI": 106,
+    "Dementia": 78,
+    "nan": 23
+   }
+  },
+  {
+   "cohort": "HABS MK-6240 sub-study",
+   "file": "HABS_MK",
+   "role": "external",
+   "people": 79,
+   "pet_people": {
+    "amyloid": "<10",
+    "tau": 79,
+    "FDG": "<10"
+   },
+   "pet_families": [
+    "tau"
+   ],
+   "tracers": {
+    "amyloid_tracer": {},
+    "tau_tracer": {
+     "MK6240": 79
+    }
+   },
+   "age_mean": 67.8,
+   "age_sd": 10.8,
+   "women_pct": 46.8,
+   "diagnosis": {
+    "CN": 67,
+    "MCI": "<10",
+    "Dementia": "<10"
+   }
+  },
+  {
+   "cohort": "OASIS-3",
+   "file": "OASIS",
+   "role": "external",
+   "people": 738,
+   "pet_people": {
+    "amyloid": 629,
+    "tau": 463,
+    "FDG": 106
+   },
+   "pet_families": [
+    "amyloid",
+    "tau",
+    "FDG"
+   ],
+   "tracers": {
+    "amyloid_tracer": {
+     "AV45": 629
+    },
+    "tau_tracer": {
+     "AV1451": 463
+    }
+   },
+   "age_mean": 71.0,
+   "age_sd": 8.6,
+   "women_pct": 55.4,
+   "diagnosis": {
+    "CN": 574,
+    "Dementia": 92,
+    "nan": 45,
+    "MCI": 27
+   }
+  }
+ ],
+ "totals": {
+  "internal": 2562,
+  "external": 1490,
+  "all": 4052,
+  "datasets": 11
+ }
+}

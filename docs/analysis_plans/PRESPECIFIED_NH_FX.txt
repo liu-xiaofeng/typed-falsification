@@ -1,0 +1,212 @@
+PRESPECIFIED ANALYSIS - NH-FX: frontier models on the NHANES arm (test bed + audit)
+STATUS: FROZEN 2026-11-21 12:59 EST (written 2026-11-21 before any frontier output on NHANES; no API call had been made for this arm).
+Decisions of the corresponding author of 2026-11-21 recorded in section 9 (all models, reasoning levels, prices and caps
+fixed; [model-access detail removed]). This file is frozen (FREEZE BLOCK at the end) and the jobs are then submitted.
+
+0. Purpose and status
+  Decisions of the corresponding author 2026-11-21: route A (one paper; the NHANES arm moves into the NMI manuscript) and
+  approval of this arm. Question: do three frontier model families reproduce, on REAL public NHANES data, (i) the sequential agent's failure
+  on structured nulls / localisation, (ii) the typed-claims guarantee, (iii) the one-shot agent's behaviour, and (iv) on the 32
+  executed published NHANES claims, POPPER support for claims that the typed test with minimal adjustment does not reproduce?
+  Rationale: the FX arm ran the sequential agent on SYNTHETIC replicas of AD data (DUA); its F2 bridge failed (FX section 7).
+  NHANES is public, so the frontier models run on the real tables and no bridge is needed.
+  Planned use (placement decided with the corresponding author and recorded before any figure): Fig 4 NHANES panel (audit, section 5e),
+  Fig 1 frontier panel and/or Extended Data (bed). Every outcome is reported; none is dropped.
+  Labels: manuscript "Gemini 4", "Claude 5.5", "GPT 6"; [model-access detail removed]; internal keys
+  gemini_nh, claude_nh, gpt_nh.
+
+1. Data (unchanged, public, no DUA)
+  Bed: the frozen NH-BED test bed (fig_nh/provenance/prespecified_NH.txt, sha256 ec24d93d...): 388 runs on 161 datasets built
+  from NHANES 2007-2018 (33,412 adults; real exposures and covariates, simulated outcomes); oracle = gate p < 0.10.
+  Audit: the 32 executed papers of the frozen NH-AUDIT analysis (fig_nh/audit/prespecified_NH_audit.txt, sha256 fb0541af...;
+  executed set = papers with spec C in results/NH_audit_supplement.tsv); per-paper tables fig_nh/audit/popper_data/<paper_id>
+  exactly as used by the Qwen3.8 POPPER run (nh_pp_q38).
+  File hashes: fx/data_hashes_bed.tsv (323 files under fig_nh/data except raw/), fx/data_hashes_audit.tsv (64 files).
+  Guards: the NH-FX logging layer refuses any request containing an AD path fragment (XD list + gng2_popper_typeI/data, fig3_audit/,
+  fig2_typed/runs); the runner copies accept only tasks 'nh' / 'nh_audit' with data under fig_nh/data or
+  fig_nh/audit/popper_data, refuse model names that would bypass the logging layer, and allow network connections only to the
+  logging layer's loopback port. Prompts carry public NHANES-derived text only (claims, data dictionaries, agent code output).
+
+2. Models (decisions of the corresponding author 2026-11-21; reasoning / thinking at MEDIUM for every model; fixed at freeze in
+   the model table of [model-access script, not released] - a production key cannot be run with another backend, model or cap)
+  key        model              reasoning                         cap
+  gemini_nh  Gemini 4           thinkingLevel MEDIUM              [amount removed]
+  claude_nh  Claude 5.5         thinking  [amount removed]
+  gpt_nh      GPT 6           [amount removed]
+             ([model-access detail removed]; GPT: final decision of the corresponding author 2026-11-21, section 9).
+  Logging layer [model-access script, not released] = [model-access script, not released] (sha256 6858da7d) with only: own ledger
+  (fig_nh/fx/ledger), three extra deny fragments, ledger prices for the NH-FX models (section 4), an --effort setting passed
+  to every backend (the jobs pass 'medium' for every model, so requests carry exactly the XD / FX reasoning settings), a
+  [model-access detail removed], an offline 'mock' backend for dry tests,
+  labels. Max output 32,768 tokens. The sequential agent (POPPER) sends plain chat requests without tools
+  (stop sequence '\nObservation:' on ReAct steps): the same text path as FX; the one-shot agent uses native tool calling exactly
+  as XD; typed claims are plain chat (temperature sent, not forwarded to the frontier APIs, as FX / XD). POPPER routes model
+  names starting with 'claude-' / 'gpt-' / 'o1' to its own SDK clients; the job model names avoid this (FX convention),
+  and the runner copies refuse such names.
+
+3. Arms and runs (identical run lists for every model; job lists by fig_nh/fx/scripts/nh_fx_make_jobs.py). CORE ONLY.
+  T  typed claims A1: all 388 units, one request per unit, frozen prompt / dictionary / parsing / retry logic
+     (fig_nh/fx/scripts/nh_typed_client_fx.py = frozen nh_typed_client.py + path pin + port guard); results in
+     fig_nh/typed/runs/A1_<key>, then the FROZEN nh_score_typing.py and nh_execute.py.
+  G  one-shot agent: all 388 runs, frozen GA prompt / tool / limits (ga_runner_nhfx.py = frozen ga_runner_nh.py + guards).
+  S  sequential agent (original POPPER, settings as Fig 1: alpha 0.1, E-value, kappa 0.5, 5 tests, relevance checker on,
+     150-min limit; popper_runner_nhfx.py = frozen popper_runner_nh.py + the audit branch + guards) on the CORE subset:
+       false primary F1-F3 (120) + T false (32) + 40 of the 100 P runs (fixed list fx/core_P_subset.txt, numpy
+       default_rng(20261121), written 2026-11-21) + S at f >= 0.50 (24) = 216 runs; executed in a seeded random order
+       (seed 20261121) so that the first 20 runs (cost projection) are a random mix of the CORE families.
+     The other 172 runs (true F1-F3, T true, R, S f < 0.50, the other 60 P) are NOT run (decision of the corresponding author: CORE only; phase R
+     is disabled in the sbatch). Consequently structured power on true claims, T true and remote Type-I are not reported for
+     the frontier sequential agent; permutation-null Type-I uses n = 40.
+  A  audit: sequential POPPER, 1 seed, on the 32 executed NH-AUDIT papers; job fields copied from the frozen q38 list
+     (same data directory, same hypothesis text, relevance on); only model / out_json / logdir change.
+  Smoke and gate (per model, before production): typed 8 units (fixed list fx/smoke_units.txt = the first 8 unit ids, as the
+  frozen '--limit 8'), one-shot 3 runs (first P, F2, T run), sequential 3 runs (same), audit 1 run. Gate: 8 typed unit files;
+  3/3 one-shot parsed with >= 1 tool call and no error; 3/3 sequential and 1/1 audit runs without error. A failed gate is
+  reported (model "not able to operate" that arm [model-access detail removed]); no production for that model.
+  Result locations: bed fig_nh/results/nh_<key>_{os,pp} (new key directories only; nothing existing is touched) so the
+  FROZEN fig_nh/scripts/nh_analyze.py reads them unchanged; audit fig_nh/fx/results/audit_pp_<key>.
+
+4. Order, budget and stopping ([model-access script, not released]; CPU partition 'day', restartable)
+  Per model: smoke -> T -> G -> first 20 CORE sequential runs -> COST PROJECTION -> A (32) -> rest of CORE.
+  Projection (computed once, stored in fx/ledger/<key>.projection.json and reused on restart):
+     per = spend of the 20 runs / runs completed;  projected = spent so far + per x (CORE runs left) + per x 2.36 x (audit runs
+     left), 2.36 = audit / bed tokens per POPPER run of Qwen3.8 on the same tasks (3.3 / 1.4, measured 2026-11-20).
+     projected <= cap -> continue; projected > cap -> HOLD file fx/ledger/<key>.HOLD, the job exits, the corresponding author decides (raise the
+     cap or report the measured part as a descriptive partial arm). No subset is chosen by outcome.
+  Logging layer: per-model cap on its ledger (fx/ledger/<backend>.jsonl, tag nhfx_<key>); at the cap, or [model-access detail removed],
+  the logging layer writes <backend>.STOP and holds; the job's watchdog ends the run cleanly. STOP / HOLD files are
+  archived by renaming, never deleted.
+  Ledger prices (list, per 1M tokens, conservative; decision of the corresponding author 2026-11-21): Claude 5.5 [amount removed] input /
+  [amount removed] cached / [amount removed] output (cache writes 1.25 x input); GPT 6 [amount removed] / [amount removed] / [amount removed]; Gemini 4 PLACEHOLDER [amount removed] / [amount removed] / [amount removed] (the
+  ledger overstates spend, so the cap triggers early).
+  Caps (decision of the corresponding author 2026-11-21): Claude [amount removed] GPT [amount removed] Gemini [amount removed].
+  Cost estimate (ESTIMATES from the FX / XD ledgers):
+                                     Claude 5.5          GPT 6         Gemini 4
+     smoke (8 + 3 + 3 + 1)                [amount removed]               [amount removed]            [amount removed]
+     typed + one-shot, 388 each           [amount removed]              [amount removed]           [amount removed]
+     sequential CORE, 216                 [amount removed]             [amount removed]          [amount removed]
+     audit POPPER, 32                     [amount removed]             [amount removed]           [amount removed]
+     TOTAL                                [amount removed]             [amount removed]          [amount removed]      (all three [amount removed]; caps allow [amount removed])
+     cap / estimate                       1.22              1.31           1.56
+  Gemini 4's estimate assumes the token use per run of Gemini 4 in FX / XD; at the token use of Claude 5.5 in FX / XD the
+  first-20 projection would HOLD.
+
+5. Endpoints and readings (pre-written; per model; proportions with Clopper-Pearson 95% CI; paired differences on identical
+   runs with the cluster bootstrap over templates, 2,000 resamples, seed 20261119, exactly as the frozen NH analysis)
+  5a Frozen NH-BED readings, by running the FROZEN fig_nh/scripts/nh_analyze.py unchanged with the frontier keys
+     (G-fail / G-null / G-partial on sequential structured-null Type-I and false localisation; T-hold for typed claims).
+     G-fail for a frontier model reads: "the failure on structured data is reproduced by <model> on real NHANES data".
+  5b FX readings per model on the sequential agent (FX section 8, as operationalised in the FX code): R1 = Type-I > 0.12 with 95%
+     lower bound > 0.10 in F2 or F3, OR false localisation > 0.12 with lower bound > 0.10 -> "the failure generalises to this
+     frontier model: it comes from letting the agent translate the claim into a test"; R2 = F1, F2, F3 Type-I and false
+     localisation all <= 0.12 -> "this frontier model fails less"; otherwise 'between R1 and R2' ("fails less, not calibrated").
+     The FX text variant (T clause without the lower bound) is printed alongside; the code operationalisation is primary.
+  5c O-dep (frozen NH / XD rule) over ALL models with NHANES results (Qwen3.8, Gemma 4, Muse Glimmer + the three frontier models):
+     one-shot structured-null Type-I differs by >= 0.10 between two models with non-overlapping 95% CIs while both meet T-hold.
+  5d Mechanism (exploratory, FX definition): validated sequential runs whose log directory has no code_exec.jsonl (= a verdict
+     without any executed code), by run group, bed and audit.
+  5e Audit R2-FX (the frozen NH-AUDIT R2 rule, per model): P(POPPER supports AND typed specification C does not) >= 0.10 with
+     Clopper-Pearson lower bound > 0 on the 32 executed papers -> MET. Also: POPPER supported; POPPER - typed C (paired
+     bootstrap 10,000, seed 20261119); kappa vs B and C; McNemar vs C; paired vs the Qwen3.8 POPPER verdicts on the same papers.
+     Typed verdicts B / C are read from the frozen supplement, never recomputed. Wording stays "not reproduced under
+     specification C" (never "false").
+  Missing results are reported, never imputed; an agent error counts as not validated; a timed-out run keeps the driver's stub
+  decision (as Fig 1); runs without a result for infrastructure reasons are re-run; nothing is removed after its result is seen.
+
+6. Analysis scripts (written before any frontier output)
+  fig_nh/scripts/nh_analyze.py (FROZEN, unchanged): per-key summaries NH_<key>_summary.txt and NH_endpoints_<keys>.csv.
+  fig_nh/fx/scripts/nh_fx_analyze.py: 5b-5e; imports the frozen nh_analyze.py functions; audit statistics copied verbatim from
+  the frozen NH-AUDIT script. Output fig_nh/fx/results/NH_FX_summary.txt (+ _endpoints.csv).
+  Code check (2026-11-21, on the existing open-model outputs; fig_nh/fx/dry/NH_FX_CODECHECK.txt) reproduces the frozen numbers
+  exactly: q38 sequential structured-null 57/120 = 0.475 (+0.392 [+0.267, +0.517]), false localisation 28/32, T-hold MET,
+  G-fail; O-dep NOT met over q38 / gemma4 / glimmer; audit POPPER supported 19/32, supports-while-C-not 11/32 = 0.344
+  [0.186, 0.532], POPPER - C 0.219 [0.000, 0.438], kappa vs B -0.089 / vs C 0.104, McNemar 0.1185 (= NH_audit_summary.txt).
+
+7. Dry tests (2026-11-21; offline, no API call, no key read)
+  fig_nh/fx/scripts/nh_fx_dry_test.py: 35/35 PASS (log fig_nh/fx/dry/dry_test_final.log) - GPT 6 / Gemini 4 / Claude 5.5
+  ([model-access detail removed]) request-reply round trips with fake transports (reasoning settings, stop handling, tool
+  calls, usage); ledger prices; effort mechanism (a non-default level reaches all three request formats);
+  [model-access detail removed]; sbatch model table
+  (three keys resolve to the decided backend / model / POPPER-safe job name / cap / [model-access detail removed];
+  a different cap, an unknown key and phase R are refused); logging-layer start line reports the effort; logging-layer
+  server with the mock backend
+  (plain, streamed with stop, tool round trip, DUA refusal, ledger without prompt text); one-shot runner end to end on an NH
+  run; POPPER runner --dry on a bed and an audit job (table shapes only) and end to end (transport); typed client copy;
+  refusals (AD tasks, 'claude-' model name); network guard (external and other loopback ports blocked, logging-layer port allowed).
+  [model-access script, not released] with the mock key (artefacts in fig_nh/fx/dry/sbatch_mock, _run2, _run3; last run with the final script): job
+  lists 388 / 3 / 388 / 3 /
+  216 / 172 bed and 32 / 1 audit; smoke gate (8/8 typed units on the fixed list; fails correctly when the sequential mock runs
+  error and when no run can start); S phase on truncated mock lists: 20 runs -> projection 'continue' -> audit -> rest of CORE;
+  HOLD branch (job exits; restart refused while HOLD exists); logging-layer STOP at the cap -> watchdog ends the job.
+  Notes: the batch driver starts a run only if 150 + 10 min remain in the Slurm job, so jobs need >= 3 h ('day', 24 h).
+
+8. Things that stay unchanged
+  NMI manuscript; all frozen NH / NH-AUDIT preregs, scripts and results; FX / XD ledgers and results.
+
+9. Decisions of the corresponding author 2026-11-21 (quotations removed)
+  - Model families, CORE only and run counts: section 3; thinking at MEDIUM for every model: section 2.
+  - Gemini: [model-access detail removed]
+  - Claude: [model-access detail removed]
+  - GPT (interim status PENDING; [model-access detail removed]). FINAL decision of the corresponding author 2026-11-21 -> GPT 6 at reasoning effort
+    MEDIUM [model-access detail removed]; all three models are therefore MEDIUM. GPT cap [amount removed].
+  - Ledger prices (list, conservative): section 4.
+  - Caps and the first-20-run projection with the HOLD rule: section 4.
+  - Model-name prefixes that avoid POPPER's own SDK routing: section 2.
+  - Paper labels "Gemini 4", "Claude 5.5" and "GPT 6"; internal keys gemini_nh, claude_nh and gpt_nh: section 0.
+
+FREEZE CHECKLIST
+  [ ] registry sha256 85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e re-checked (not used by this arm, rule)
+  [ ] frozen NH preregs unchanged: prespecified_NH.txt ec24d93d..., prespecified_NH_audit.txt fb0541af...
+  [ ] re-verify the FREEZE BLOCK below (cd 03_POPPER_falsification; the 38 lines | sha256sum -c), date it, change STATUS to
+      FROZEN, rename this file to PRESPECIFIED_NH_FX.txt and record its own sha256 in fx/prereg_NH_FX_frozen_sha256.txt (run
+      record: job ids, infrastructure notes; the prereg itself stays byte-identical after the freeze)
+  [ ] [model-access detail removed]
+  [ ] submit (from 03_POPPER_falsification; the script header sets partition day, 8 CPUs, 96G, 24 h, i.e. >= 3 h):
+        sbatch -J nhfx_gemini_nh -p day -t 1-00:00:00 [model-access script, not released] gemini_nh
+        sbatch -J nhfx_claude_nh -p day -t 1-00:00:00 [model-access script, not released] claude_nh
+        sbatch -J nhfx_gpt_b     -p day -t 1-00:00:00 [model-access script, not released] gpt_nh
+      optional pre-check without any run: NHFX_RESOLVE_ONLY=1 bash [model-access script, not released] <key>
+      resubmit the same command until each model is complete (restartable); a HOLD or STOP file stops the model for a decision
+  [ ] after all models: python -B fig_nh/scripts/nh_analyze.py gemini_nh claude_nh gpt_nh (frozen) and
+      python -B fig_nh/fx/scripts/nh_fx_analyze.py --keys gemini_nh claude_nh gpt_nh --open q38 gemma4 glimmer
+
+FREEZE BLOCK (prepared 2026-11-21; re-verified 38/38 OK and FROZEN 2026-11-21 12:59 EST) - sha256, paths
+relative to 03_POPPER_falsification/:
+  56a324459b6146da72349b634a632312d68f087c12080b48fd1be52bf0df353c  [internal notes file, not released]
+  b6e82fd11fb2fe6b83ee38d3edff5dfa0967c9e25ae14571cf83f8d9afd1284b  fig_nh/fx/core_P_subset.txt
+  637dc1cef467d17bd65a8ebd55eff3be02ef5880666b88202782c4d9712a8402  fig_nh/fx/smoke_units.txt
+  2c9ab826b6abed68cd24ff73992ed5eeefbdca73133d22e2996e1632d9b54b1d  fig_nh/fx/data_hashes_bed.tsv
+  97f645f1ea7401e5978d6ea938655259bdc057f0fc41d8344285dc08d8f7a63c  fig_nh/fx/data_hashes_audit.tsv
+  52b810f1d40339a75076be46b28380bdb918a2d2d6bb5b464111db0aae458b24  [model-access script, not released]
+  ca9d70a8701b65263f127e56fb8a4ec9b3209a30163e3b128a2cabdc49884790  fig_nh/fx/scripts/popper_runner_nhfx.py
+  a57cd1029745967a3a5478c0ab7ce6cbbba7e6b36ce918c8b95cdc60806859f5  fig_nh/fx/scripts/ga_runner_nhfx.py
+  72849b15b0d5e8b4fd13d26195291d48ed795722242e9646ac8a70042d55bd09  fig_nh/fx/scripts/nh_typed_client_fx.py
+  d1d4a3d83e292790a09b3310b65c8b88eb0199c1a85c0b59e475c716730e9f3f  fig_nh/fx/scripts/nh_fx_run_batch.py
+  10c12eab958db54067d0b1b44e6a8321a11fbd55ba4266e10392c48f592a4662  fig_nh/fx/scripts/nh_fx_make_jobs.py
+  2fa95daea8b1b6ea30a9e9d9c059d19853170b775a23cd826107645424df5689  [model-access script, not released]
+  b601dfdb66fe03f41818308eab0a97c9a6efc6cf58b1b608297403fc1059920e  fig_nh/fx/scripts/nh_fx_analyze.py
+  92f876f44a784be782a38fb8c1c9119f4387970e5d56e71b4b5b628b372d5491  fig_nh/fx/scripts/nh_fx_dry_test.py
+  3b08da7f0b2c4346bbe6efa41b33cc0274bf237e224aed8d977fc421aa79bb37  fig_nh/scripts/nh_analyze.py
+  c8345e6ba67be0c2373a7253fc71b28666f41e966960d1ccbd770c03ea2db195  fig_nh/scripts/hypotheses_nh.json
+  8508db9b4cb41c9d36c894d00567b4bf9eab2d5483407c3f784f888c49de5c0b  fig_nh/scripts/typed_core_nh.py
+  b5493b84c5a17809a3f8dd9e8feefd374a620787bf58b93453756bb321352f9c  fig_nh/typed/units/units.jsonl
+  1d37ad3f17e6716372e52a1d98cc7b00d7813458e83fdb2cec5ccca36e7b99de  fig_nh/typed/results/jobs_nh.jsonl
+  715c91388dc06bf1c10506e65ecfddde234e08532d5afffa7d9cf109706e0ff3  fig_nh/typed/scripts/nh_score_typing.py
+  d07879bf46490117bef8da52edd33db4d637ffec4fef71da2b89cc1888179eec  fig_nh/typed/scripts/nh_execute.py
+  b46c04e6d8f62fb832923d2e8b135ae74b418b6577a2097e3684b0e279a36ca7  fig_nh/grammar/columns.json
+  def581a71d1cc9ecba4f9e5f18ce14d746463986ebe9a83ed10f671bd214a79b  fig_nh/grammar/polarity.json
+  d3b5b444d38e8c45388b31eafadd0e658fd9a7214b48e8664b927b7e7371f5a6  fig_nh/grammar/subgroups.json
+  7fe552b185adbdf5de40660ad0567476c10a2e8c0decb51fb29b913e58b2e53b  fig_nh/audit/results/NH_audit_supplement.tsv
+  9caec5634f025aa79a144b5a4f0e30b11c7f16e7612768f5f7413d3753dbe931  fig_nh/audit/results/nh_pp_q38/jobs.jsonl
+  38dd0089837432fe991ebe36d4e5e3bb8e8e4bdb08166403ec6563ec3cc8c4fe  fig2_typed/prompts/system_A1.txt
+  b88cabb62dda0a9a2406af0438ae42c251a42e5ca60f42f8f8bf3fb238da4a2c  gng2_popper_typeI/POPPER/popper/agent.py
+  282d7cee9798b4dd203abaf181a1ecad6249d848751e1de2c873c910866a4ec6  gng2_popper_typeI/POPPER/popper/utils.py
+  2dc49efb319988d960b177d611c7fa3a926bc7113d2c00b3503a53127ba601bc  gng2_popper_typeI/POPPER/popper/react_agent.py
+  5e5e9a908b458a155bc2e0330f574314b84f6333ee6e653ff982d345da57c01d  gng2_popper_typeI/POPPER/popper/llm/custom_model.py
+  37e050568f872786235de63e81ab7bd04bdb02bdd2e27b7bdaf582e9c3a575a7  ../shared/paths.py
+  6858da7d24aaf1b7ca5e77e475de7b094ba5c65d9015deac83c03d949d459de4  [model-access script, not released]
+  9aee70c80662f7fc6297ad6fb327163433bbbfca5d5b3c133ccd496835d8989a  fig_nh/scripts/popper_runner_nh.py
+  e48a39965285341c4b46d5b2503e6a30b7bd37f462e12cbf30086213f653eadd  fig_nh/scripts/ga_runner_nh.py
+  ce5cad1a25edb58a68266faa0b85f76ce096e773e9926c467e5667417cbb7fde  fig_nh/scripts/nh_run_batch.py
+  4f75e398ec78344e8efadaa7083f72055bf2ee9124edd75e1d23df104a878777  fig_nh/typed/scripts/nh_typed_client.py
+  fc32f852f0356cb368938557b2f9cc27081dc8063e2335d09821434e85df2393  fig_nh/audit/scripts/popper_runner_nh.py

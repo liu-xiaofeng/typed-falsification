@@ -1,0 +1,336 @@
+paper_id	pmid	year	testable_original	testable_extended	spec_B	spec_C	popper
+NH000	38944294	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH001	36462606	2023	not testable as written	not testable as written			
+NH002	35473506	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH003	38448487	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH004	39074463	2024	not testable as written	not testable as written			
+NH005	38713270	2024	not testable as written	not testable as written			
+NH006	39319256	2024	not testable as written	not testable as written			
+NH007	38057416	2023	not testable as written	not testable as written			
+NH008	37138241	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH009	39374238	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH010	37481659	2023	testable as written	testable as written			
+NH011	36008859	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH012	33096553	2020	not testable as written	not testable as written			
+NH013	36925955	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH014	39117413	2024	not testable as written	testable as written			
+NH015	35314476	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH017	26981311	2016	not testable as written	not testable as written			supported by sequential POPPER
+NH018	38579547	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH019	33641436	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH020	39377074	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH021	38840158	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH022	38965618	2024	not testable as written	not testable as written			
+NH023	39157012	2024	not testable as written	not testable as written			
+NH024	36535915	2023	not testable as written	not testable as written			
+NH025	38892550	2024	not testable as written	not testable as written			
+NH026	38457537	2024	not testable as written	not testable as written			
+NH027	39076553	2024	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH028	36153025	2022	not testable as written	not testable as written			
+NH029	38027194	2023	testable as written	testable as written	reproduced under specification B	reproduced under specification C	not supported by sequential POPPER
+NH030	38769875	2024	not testable as written	not testable as written			
+NH031	38974989	2024	testable as written	testable as written			
+NH032	38388407	2024	not testable as written	not testable as written			
+NH033	38166986	2024	not testable as written	not testable as written			
+NH034	38822299	2024	not testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH035	38297284	2024	not testable as written	not testable as written			
+NH036	38544757	2024	not testable as written	not testable as written			
+NH037	33690009	2021	not testable as written	not testable as written			
+NH038	36171904	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH039	39175030	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH040	39119183	2024	testable as written	testable as written			
+NH041	39256829	2024	not testable as written	not testable as written			
+NH042	38075227	2023	not testable as written	not testable as written			
+NH044	38706553	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH045	39277033	2025	testable as written	testable as written			supported by sequential POPPER
+NH046	37714034	2023	not testable as written	not testable as written			
+NH047	38771356	2024	not testable as written	not testable as written			
+NH048	36516525	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH049	39355374	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH050	38056398	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH051	38549750	2024	not testable as written	not testable as written			
+NH052	37325316	2023	not testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH053	39304710	2024	not testable as written	not testable as written			
+NH054	39171114	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH055	37324875	2023	not testable as written	not testable as written			
+NH056	38710330	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH057	37928909	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH058	38287280	2024	testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH059	39369037	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH060	39149555	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH061	37810924	2023	not testable as written	not testable as written			
+NH062	39267962	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH063	36397391	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH064	33014082	2020	not testable as written	testable as written			
+NH065	38829842	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH066	37125038	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH067	35064191	2022	not testable as written	not testable as written			
+NH068	38447328	2024	not testable as written	not testable as written			
+NH069	39040674	2024	not testable as written	not testable as written			
+NH070	39306925	2024	not testable as written	not testable as written			
+NH071	38457585	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH072	38789523	2024	not testable as written	not testable as written			
+NH073	39086898	2024	not testable as written	not testable as written			
+NH074	38831202	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH075	39077822	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH076	26452299	2016	not testable as written	not testable as written			
+NH077	36963713	2023	not testable as written	not testable as written			
+NH078	36265728	2023	not testable as written	not testable as written			
+NH079	30782897	2019	not testable as written	not testable as written			
+NH080	31364316	2019	not testable as written	not testable as written			not supported by sequential POPPER
+NH081	37251930	2023	not testable as written	not testable as written			
+NH082	38742154	2024	not testable as written	not testable as written			
+NH083	36522692	2023	not testable as written	not testable as written			
+NH084	38748368	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH085	38751375	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH086	38435294	2024	not testable as written	not testable as written			
+NH087	39077156	2024	not testable as written	not testable as written			
+NH088	38384872	2024	testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH089	39217765	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH090	39280001	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH091	36970731	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH092	38873301	2024	not testable as written	not testable as written			
+NH093	37515615	2023	not testable as written	not testable as written			
+NH094	38983459	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH095	35836938	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH096	37657022	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH097	39052624	2024	testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH098	36860686	2023	not testable as written	not testable as written			
+NH099	37537679	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH100	36611212	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH102	38468235	2024	not testable as written	not testable as written			
+NH103	39237899	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH104	37745711	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH105	38910137	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH106	36638969	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH107	38046017	2023	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH108	38435124	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH109	39386944	2024	not testable as written	not testable as written			
+NH110	26884134	2016	not testable as written	not testable as written			supported by sequential POPPER
+NH111	28395506	2017	not testable as written	not testable as written			not supported by sequential POPPER
+NH112	38911563	2024	not testable as written	not testable as written			
+NH113	36858467	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH114	37747750	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH115	38907289	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH116	38400938	2024	not testable as written	not testable as written			
+NH117	33911888	2021	not testable as written	not testable as written			supported by sequential POPPER
+NH118	37626084	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH119	38489954	2024	not testable as written	not testable as written			
+NH120	37449005	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH121	38154580	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH122	38865817	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH123	38965560	2024	not testable as written	not testable as written			
+NH124	39044344	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH125	37236270	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH126	38564407	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH127	38129668	2024	not testable as written	not testable as written			
+NH128	39091685	2024	not testable as written	not testable as written			
+NH129	38192644	2023	not testable as written	not testable as written			
+NH130	35799583	2022	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH131	39132580	2024	not testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH132	39019627	2024	not testable as written	not testable as written			
+NH133	36249016	2022	not testable as written	not testable as written			
+NH134	32860400	2020	not testable as written	not testable as written			supported by sequential POPPER
+NH135	35778619	2022	not testable as written	not testable as written			
+NH136	31052485	2019	not testable as written	not testable as written			
+NH137	36432594	2022	not testable as written	not testable as written			
+NH139		2023	not testable as written	not testable as written			
+NH140	34953489	2021	not testable as written	not testable as written			
+NH141	39180053	2024	not testable as written	not testable as written			
+NH142	37138572	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH143	36615757	2022	not testable as written	not testable as written			
+NH144	39296908	2024	not testable as written	testable as written			not supported by sequential POPPER
+NH145	39192146	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH146	39235086	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH147	37474898	2023	not testable as written	not testable as written			
+NH148	38423496	2024	not testable as written	not testable as written			
+NH149	36523597	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH150	38378872	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH151	37264353	2023	not testable as written	not testable as written			
+NH152	37069682	2023	testable as written	testable as written			
+NH153	38420444	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH154	38051322	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH155	37454096	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH156	38200420	2024	not testable as written	not testable as written			
+NH157	38655984	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH158	39149583	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH159	37291468	2023	not testable as written	not testable as written			
+NH160	38745032	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH161	39114877	2026	not testable as written	not testable as written			not supported by sequential POPPER
+NH162	39048613	2024	not testable as written	not testable as written			
+NH163	39312354	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH164	38812938	2024	not testable as written	not testable as written			
+NH165	37913762	2024	not testable as written	not testable as written			
+NH166	39306354	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH167	37274346	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH168	38273385	2024	not testable as written	not testable as written			
+NH169	39035189	2024	not testable as written	not testable as written			
+NH170	38016891	2024	not testable as written	not testable as written			
+NH171	39014407	2024	not testable as written	not testable as written			
+NH172	38150411	2023	not testable as written	not testable as written			
+NH173	39290022	2024	not testable as written	not testable as written			
+NH174	37883981	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH175	37282368	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH176	39334070	2024	not testable as written	not testable as written			
+NH177	37276787	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH178	38215605	2024	not testable as written	not testable as written			
+NH179		2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH180	36397333	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH181	39167317	2024	not testable as written	not testable as written			
+NH182	37528365	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH183	38862546	2024	not testable as written	not testable as written			
+NH184	39318876	2024	not testable as written	not testable as written			
+NH185	38220117	2024	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH186	29966877	2018	not testable as written	not testable as written			not supported by sequential POPPER
+NH187	38622031	2024	not testable as written	not testable as written			
+NH188	33292309	2020	not testable as written	not testable as written			not supported by sequential POPPER
+NH189	38869164	2024	not testable as written	not testable as written			
+NH190	37340352	2023	testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH191	34851334	2021	not testable as written	not testable as written			
+NH193	37303058	2023	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH194	39287290	2024	not testable as written	not testable as written			
+NH195	36333688	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH196	36882222	2023	not testable as written	testable as written	reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH197	35701051	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH198	38988356	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH199	37336621	2023	not testable as written	not testable as written			
+NH200	38533017	2024	not testable as written	not testable as written			
+NH201	38287539	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH202	38905423	2024	not testable as written	not testable as written			
+NH203	38970091	2024	not testable as written	not testable as written			
+NH204	37481511	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH205		2023	not testable as written	not testable as written			supported by sequential POPPER
+NH206	39247923	2024	not testable as written	not testable as written			
+NH207	39060994	2024	not testable as written	not testable as written			
+NH208	32996594	2021	not testable as written	not testable as written			not supported by sequential POPPER
+NH209	38115354	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH210	32173776	2020	not testable as written	not testable as written			supported by sequential POPPER
+NH211	39239395	2024	testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH212	36866101	2023	not testable as written	not testable as written			
+NH213	39014415	2024	not testable as written	not testable as written			
+NH214	38768465	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH215	38478086	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH216	36216750	2022	not testable as written	not testable as written			
+NH217	38177657	2024	not testable as written	testable as written	reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH218	39149121	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH219	38214779	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH220	38510052	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH221	37237348	2023	testable as written	testable as written			
+NH222	36895572	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH223	39080212	2024	testable as written	testable as written	reproduced under specification B	reproduced under specification C	not supported by sequential POPPER
+NH224	35685877	2022	not testable as written	not testable as written			
+NH225	36225869	2022	testable as written	testable as written			not supported by sequential POPPER
+NH226	37237298	2023	not testable as written	not testable as written			
+NH227	38975054	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH228	39008223	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH229	37957629	2023	not testable as written	not testable as written			
+NH230	38642902	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH231	38609543	2025	not testable as written	not testable as written			not supported by sequential POPPER
+NH232	37880723	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH233	36289107	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH234	39174993	2024	not testable as written	not testable as written			
+NH235	39304881	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH236	38472623	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH237	38670273	2024	testable as written	testable as written			supported by sequential POPPER
+NH238	38125790	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH239	36351541	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH240	37838268	2024	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH241	37996582	2023	not testable as written	not testable as written			
+NH242	39086546	2024	not testable as written	not testable as written			
+NH243	38549748	2024	not testable as written	not testable as written			
+NH244	33021623	2021	not testable as written	not testable as written			
+NH245	26991734	2016	not testable as written	not testable as written			supported by sequential POPPER
+NH246	33907283	2021	not testable as written	not testable as written			
+NH247	26586408	2016	not testable as written	not testable as written			
+NH248	39334497	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH249	32573312	2020	not testable as written	not testable as written			supported by sequential POPPER
+NH250	38638289	2024	not testable as written	not testable as written			
+NH251	34380582	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH252	26517287	2016	not testable as written	not testable as written			
+NH253	36017309	2022	not testable as written	not testable as written			supported by sequential POPPER
+NH254	38487631	2024	not testable as written	not testable as written			
+NH255	38987566	2024	not testable as written	not testable as written			
+NH256	38681980	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH257	38125791	2023	not testable as written	not testable as written			
+NH258	37971997	2023	not testable as written	testable as written	reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH259	38966221	2024	not testable as written	not testable as written			
+NH260	39253040	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH261	38027200	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH262	39181192	2024	not testable as written	not testable as written			
+NH263	39334174	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH264	39574255	2024	not testable as written	not testable as written			
+NH265	34104331	2021	not testable as written	not testable as written			supported by sequential POPPER
+NH266	39118100	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH267	34003332	2021	not testable as written	not testable as written			
+NH268	39358796	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH269	37644435	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH270	36181053	2022	testable as written	testable as written	reproduced under specification B	reproduced under specification C	not supported by sequential POPPER
+NH271	24636212	2014	not testable as written	not testable as written			
+NH273	37996718	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH274	36197243	2022	not testable as written	not testable as written			
+NH275	37795956	2024	not testable as written	not testable as written			
+NH276	38229065	2024	not testable as written	not testable as written			
+NH277	38759491	2024	not testable as written	not testable as written			
+NH278	37745067	2023	testable as written	testable as written	not reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH279	38962437	2024	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	not supported by sequential POPPER
+NH280	39379534	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH281	30364066	2018	not testable as written	not testable as written			
+NH282	39143473	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH283	35655296	2022	not testable as written	not testable as written			
+NH284	38586407	2024	not testable as written	not testable as written			
+NH285	33276516	2020	testable as written	testable as written			
+NH286	38355455	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH287	34420169	2022	testable as written	testable as written			
+NH288	36181112	2022	not testable as written	not testable as written			
+NH289	25043455	2014	not testable as written	not testable as written			not supported by sequential POPPER
+NH290	39296511	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH291	38714990	2024	testable as written	not testable as written			
+NH292	25856461	2015	not testable as written	not testable as written			
+NH293	38244933	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH294	39169311	2024	not testable as written	not testable as written			
+NH295	39224565	2024	not testable as written	not testable as written			
+NH296	38917153	2024	not testable as written	not testable as written			
+NH297	36570173	2022	not testable as written	not testable as written			not supported by sequential POPPER
+NH298	37882728	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH299	38982881	2024	not testable as written	testable as written			
+NH300	38076255	2023	not testable as written	not testable as written			not supported by sequential POPPER
+NH301	35956353	2022	not testable as written	not testable as written			
+NH302	38027115	2023	testable as written	testable as written	reproduced under specification B	not reproduced under specification C	supported by sequential POPPER
+NH303	38861229	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH304	38898434	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH305	36904176	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH306	38628050	2024	not testable as written	not testable as written			
+NH307	38823588	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH308	37769799	2024	not testable as written	not testable as written			
+NH309	38347492	2024	not testable as written	not testable as written			
+NH310	39121312	2024	not testable as written	testable as written	reproduced under specification B	reproduced under specification C	not supported by sequential POPPER
+NH311	35870612	2022	not testable as written	not testable as written			
+NH312	38484977	2024	not testable as written	not testable as written			
+NH313	38560700	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH314	39193560	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH315	38975279	2024	not testable as written	not testable as written			
+NH316	39329104	2024	not testable as written	not testable as written			supported by sequential POPPER
+NH317	39060352	2024	not testable as written	not testable as written			
+NH318	37760043	2023	not testable as written	not testable as written			
+NH319	37352062	2023	not testable as written	testable as written			
+NH320	38773498	2024	not testable as written	not testable as written			
+NH321	38183113	2024	not testable as written	not testable as written			not supported by sequential POPPER
+NH322	39154165	2024	not testable as written	not testable as written			
+NH323	39348367	2024	testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH324	37705039	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH325	36817605	2023	not testable as written	not testable as written			
+NH326	39296508	2024	not testable as written	not testable as written			
+NH327	37614028	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH328	39060338	2024	not testable as written	not testable as written			
+NH329	39079467	2024	not testable as written	not testable as written			
+NH330	38822015	2024	not testable as written	testable as written			not supported by sequential POPPER
+NH331	38500974	2024	not testable as written	not testable as written			
+NH332	39154181	2024	not testable as written	not testable as written			
+NH333	37926095	2023	testable as written	testable as written			
+NH334	27586241	2017	not testable as written	not testable as written			
+NH335	39008488	2024	not testable as written	not testable as written			
+NH336	33874932	2021	not testable as written	testable as written	reproduced under specification B	reproduced under specification C	supported by sequential POPPER
+NH337	37447273	2023	not testable as written	not testable as written			supported by sequential POPPER
+NH338	39029685	2024	not testable as written	testable as written			
+NH339	39069464	2024	testable as written	not testable as written			supported by sequential POPPER
+NH340	38874472	2024	not testable as written	not testable as written			

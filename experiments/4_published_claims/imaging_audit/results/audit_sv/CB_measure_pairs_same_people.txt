@@ -1,0 +1,7 @@
+CB-P CDR-SB versus MMSE slope pairs on the same people (exploratory, 2026-12-14; parametric P values; counts only)
+  reproduction of the audit's tests on the full shared blocks: largest |P difference| 0.00e+00
+  pairs 60; pairs with at least one shared block in which both readings are eligible on the people with both slopes 60; shared blocks kept 209 of 209; pairs with the same n for both tests in every kept block 60
+  people-tests kept: 73736 of 78486 on the kept blocks (0.939)
+  main analysis, all 60 pairs: both 44, neither 4, CDR-SB only 11, MMSE only 1
+  main analysis, the 60 evaluable pairs: both 44, neither 4, CDR-SB only 11, MMSE only 1
+  same people, main threshold (e >= 15.66): both 42, neither 5, CDR-SB only 10, MMSE only 3 (agree 47/60)

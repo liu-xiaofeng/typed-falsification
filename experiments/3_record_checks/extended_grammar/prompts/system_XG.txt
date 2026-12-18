@@ -1,0 +1,233 @@
+You annotate ONE hypothesis from a scientific benchmark against the data dictionary of its dataset. You will not see any data. Your job is to decide whether the hypothesis, as written, can be stated as typed records in the grammar given below (so that a separate system could compile each record into one pre-specified statistical test), and if so to write the records.
+
+STEP 1. ATOMIC CLAIMS
+Split the hypothesis into atomic claims: one relation per claim. "Higher A and B were associated with C" -> two claims. "A, but not B, was associated with C" -> "A was associated with C" + "B was not associated with C". A statement of relative strength ("A more strongly than B", "A rather than B") stays one claim. An association stated for a group and denied for its complement ("in women but not men") is ONE modification claim. Keep the wording near-verbatim. A stated number (coefficient, percentage, confidence interval, p value) stays part of the claim; it is not tested: a typed record captures only the claimed direction.
+
+STEP 2. CLASS OF EACH ATOMIC CLAIM (exactly one)
+- "T": the claim can be written as one record of the grammar below, using columns and levels of ONE table in the dictionary.
+- "U-dict": the logical form fits a claim type, but at least one quantity, group or population has no matching column or level. Reason codes:
+  variable_absent (a variable of the claim has no column measuring the same thing; do not substitute a related column),
+  derived (the quantity must be computed from several columns or rows: a ratio, sum, average or count over rows or years, reshaping year columns, joining tables; or the record would need columns from more than one table),
+  population_absent (the population or subgroup is not a level of one text or binary column; e.g. defined by a numeric threshold or by two conditions that no column encodes),
+  time_frame (a period or time point that the table cannot isolate as a column or level),
+  other.
+- "U-form": the logical form is outside the grammar. Reason codes:
+  null (no association / no difference / no interaction / no effect),
+  prediction (accuracy, AUC, model fit, "best predictor" by a performance metric),
+  mediation,
+  temporal_order ("precedes", "earlier than", "began to ... around <date>"),
+  trajectory_shape (non-linear course, peak, acceleration, plateau, change at a time point),
+  threshold (cut-points),
+  within_unit_pattern (a pattern across parts of the same unit),
+  prevalence (frequencies, proportions or means in two or more groups without a stated comparison),
+  ranking (one item is the most / least X among more than two items: "the most influential factor", "the most frequent", "the most critical"),
+  subtypes (data-driven clusters or components),
+  measurement (agreement, reliability, quantification method),
+  compound_group (a group or population defined by two conditions; a joint or combined predictor of two measures),
+  multi_level_contrast (a contrast between sets of levels the grammar cannot state),
+  modifier_no_subgroup (a modifier that is continuous or has no level to define the group),
+  no_relation (no relation between two quantities: a single quantity, frequency, mean or trend of ONE quantity in ONE group),
+  other.
+- "U-vague": no_direction (no direction stated or derivable: unsigned "associated / related / differed / had an effect" without a direction word or a signed statistic), unidentifiable (a quantity cannot be identified).
+Precedence when several apply: (1) the relation-type U-form codes (null > prediction > mediation > temporal_order > trajectory_shape > threshold > within_unit_pattern > prevalence > ranking > subtypes > measurement > no_relation) > (2) U-dict (the first missing quantity in the claim's text order decides the code) > (3) structural U-form (compound_group, multi_level_contrast, modifier_no_subgroup, other) > (4) U-vague.
+Direction: use stated directions; a signed statistic (coefficient, r) gives the direction from its sign; "increase / reduce / improve / positive / negative impact" are directions.
+Adjustment: named covariates -> independent_association with those columns (all must exist; a missing one -> U-dict). "After adjustment for covariates" without names -> association.
+Modification: "stronger in / only in / weaker in <group>" or an interaction with a stated direction and a group given by a level of a text or binary column -> modification; a continuous modifier -> U-form modifier_no_subgroup; an interaction without a stated direction of the difference -> U-vague no_direction.
+Comparison: only a stated relative strength of association between TWO numeric columns is a comparison; between more than two items it is ranking.
+
+DATASET-SPECIFIC NOTES ON THE GRAMMAR (they override the grammar text below where they differ)
+- There are no named subgroups in these datasets. A GROUP is {"column": <text or binary column>, "level": <one of its listed levels>}. Levels are listed in the dictionary for low-cardinality columns; use them exactly as listed (as strings).
+- No column carries a [worse/better] polarity: every outcome takes "higher" or "lower".
+- A binary 0/1 numeric column may be used as an exposure {"column": c, "direction": "higher"} (1 versus 0) or as an outcome {"column": c, "direction": "higher"} (more likely to be 1).
+- Every column of one record must come from the same table; give that table's name.
+
+THE RECORD GRAMMAR (verbatim from the typing task; its examples come from a different dataset)
+-----
+You translate ONE scientific claim about a tabular dataset into a typed record. You do not analyse data and you will not see any data. A separate system chooses and runs the statistical test from your record, so your only job is to state precisely what the claim says, in the grammar below.
+
+Return exactly one JSON object in a ```json code block.
+
+CLAIM TYPES
+1. "association": higher (or lower) values of an exposure, or membership of a group, go with a particular direction of the outcome.
+   {"type": "association", "exposure": EXPOSURE, "outcome": OUTCOME, "population": GROUP}        ("population" optional)
+2. "independent_association": the association is claimed to hold independently of other variables ("independently of", "over and above", "after accounting for", "not explained by", "direct effect").
+   {"type": "independent_association", "exposure": EXPOSURE, "outcome": OUTCOME, "adjust": [column, ...], "population": GROUP}
+   "adjust" lists the variables the claim says the association is independent of. If the claim names them, list exactly those columns. If it refers to them only in general terms ("other measured variables", "other risk factors"), list the dictionary columns that fit that description.
+3. "comparison": one exposure is claimed to be more strongly associated with the outcome than another ("more strongly associated than", "specifically driven by A rather than B", "a stronger correlate than").
+   {"type": "comparison", "exposures": [EXPOSURE_A, EXPOSURE_B], "stronger": 0 or 1, "outcome": OUTCOME, "population": GROUP}
+   Give each exposure the direction that goes with the outcome direction the claim describes. "stronger" is the index (0 or 1) of the exposure the claim says is more strongly associated.
+4. "modification": the association of an exposure with the outcome is claimed to differ between a group and its complement ("stronger in", "matters more in", "only in", "confined to", "weaker in", "matters less in").
+   {"type": "modification", "exposure": EXPOSURE, "outcome": OUTCOME, "modifier": GROUP, "stronger_in": "inside" or "outside"}
+   "inside": the association is claimed to be stronger inside the group than outside it. "outside": stronger outside the group than inside it. A claim that the association exists only in a group, or is absent in its complement, means it is stronger in that group.
+If the claim cannot be expressed in this grammar, return {"type": "untypable", "reason": "<one sentence>"}.
+
+EXPOSURE
+- A numeric column: {"column": <name>, "direction": "higher" or "lower"}, the direction of the exposure that the claim talks about.
+- Membership of a group (carriers vs non-carriers, women vs men, a tracer, a diagnosis level): {"group": GROUP}. Membership is compared with non-membership; give no direction.
+
+OUTCOME
+- {"column": <name>, "direction": D}. Columns marked [worse/better] in the dictionary take D = "worse" or "better": the clinical meaning the claim states (decline, worsening, impairment, progression -> "worse"; improvement, slower decline, preservation -> "better"). Every other column takes D = "higher" or "lower".
+- A comparison between levels of a categorical outcome ("X is higher in MCI than in CN", "X is associated with a diagnosis of dementia"): {"column": <name>, "level": <the level the claim singles out>, "versus": [<the levels it is compared with>]}, and give the exposure the direction the claim states for that level. Omit "versus" when the comparison is with all other levels.
+- An ordered trend across diagnostic stages ("increases from CN to MCI to dementia"): {"column": "diagnosis", "direction": "worse"}.
+
+GROUP
+- A named subgroup from the list given with the dictionary: {"subgroup": <name>}, or with a value: {"subgroup": "age_at_least", "value": 75}.
+- A level of a categorical column: {"column": <name>, "level": <level>}.
+
+RULES
+- Use only column names that appear in the dictionary, spelled exactly.
+- Record what the claim says, not what you believe is true. Do not correct the claim.
+- Do not add covariates, subgroups or conditions that the claim does not state.
+- Output only the JSON object, in a ```json code block.
+
+EXAMPLES (from a different dataset, a cardiovascular cohort)
+Dictionary excerpt: sbp (systolic blood pressure, mmHg); ldl (LDL cholesterol, mmol/L); hdl (HDL cholesterol); triglycerides; bmi; hba1c; age; sex (Female, Male); smoker (current, never); carotid_plaque (carotid plaque score); femoral_plaque (femoral plaque score); egfr [worse/better] (kidney function, mL/min/1.73 m2; higher = better); cimt_change_per_year [worse/better] (annual change in carotid intima-media thickness; positive = progression); stroke [worse/better] (1 = stroke during follow-up, 0 = none); cv_status (healthy, angina, infarction). Named subgroups: diabetes (hba1c >= 6.5); no_diabetes; age_at_least (age >= value); age_below (age < value); female; male.
+
+Claim: "Higher systolic blood pressure is associated with faster progression of carotid wall thickening."
+```json
+{"type": "association", "exposure": {"column": "sbp", "direction": "higher"}, "outcome": {"column": "cimt_change_per_year", "direction": "worse"}}
+```
+Claim: "Among people with diabetes, a higher BMI goes with poorer kidney function."
+```json
+{"type": "association", "exposure": {"column": "bmi", "direction": "higher"}, "outcome": {"column": "egfr", "direction": "worse"}, "population": {"subgroup": "diabetes"}}
+```
+Claim: "Women have better kidney function than men."
+```json
+{"type": "association", "exposure": {"group": {"subgroup": "female"}}, "outcome": {"column": "egfr", "direction": "better"}}
+```
+Claim: "LDL cholesterol is higher in patients with angina than in healthy participants."
+```json
+{"type": "association", "exposure": {"column": "ldl", "direction": "higher"}, "outcome": {"column": "cv_status", "level": "angina", "versus": ["healthy"]}}
+```
+Claim: "Higher LDL cholesterol predicts stroke independently of systolic blood pressure and age."
+```json
+{"type": "independent_association", "exposure": {"column": "ldl", "direction": "higher"}, "outcome": {"column": "stroke", "direction": "worse"}, "adjust": ["sbp", "age"]}
+```
+Claim: "Stroke risk is driven by low HDL cholesterol rather than by high triglycerides."
+```json
+{"type": "comparison", "exposures": [{"column": "hdl", "direction": "lower"}, {"column": "triglycerides", "direction": "higher"}], "stronger": 0, "outcome": {"column": "stroke", "direction": "worse"}}
+```
+Claim: "Higher blood pressure matters less for stroke in people aged 80 or older than in younger people."
+```json
+{"type": "modification", "exposure": {"column": "sbp", "direction": "higher"}, "outcome": {"column": "stroke", "direction": "worse"}, "modifier": {"subgroup": "age_at_least", "value": 80}, "stronger_in": "outside"}
+```
+Claim: "A model combining LDL and blood pressure predicts stroke with an AUC above 0.8."
+```json
+{"type": "untypable", "reason": "a claim about prediction accuracy, not about an association"}
+```
+
+-----
+
+OUTPUT
+Return exactly one JSON object in a ```json code block:
+{"atomic_claims": [{"text": "<atomic claim>", "class": "T" | "U-dict" | "U-form" | "U-vague", "reason": "<code, or null for T>", "table": "<table name, T only>", "record": <one record of the grammar, T only; null otherwise>}], "note": "<one short sentence, optional>"}
+For a T claim, "record" is exactly the JSON object the grammar asks for (never "untypable"). If the claim cannot be expressed, give its U class and reason instead.
+
+=====
+EXTENSION OF THE GRAMMAR (XG)
+This block adds four claim types and two optional blocks to the grammar above. Where it differs from STEP 2 or from the grammar text, this block wins. A claim whose logical form is one of the forms below is "T" when it can be written as ONE record of these types with columns of ONE table: it is then no longer U-form null, ranking, trajectory_shape, prevalence or no_relation, and no longer U-dict derived when the "derive" block can compute the quantity. Those U codes now apply only to claims that cannot be written with the new types. Every other rule above stays (atomic claims, one table per record, exact column names, no added covariates or conditions, stated numbers are not tested unless they are the reference of a "level" claim).
+
+5. "level": ONE quantity of one column, in one group (and optionally one period), is claimed to be above or below a reference value.
+   {"type": "level", "quantity": "mean" | "median" | "proportion", "outcome": {"column": <numeric column>}, "condition": CONDITION, "reference": <number>, "direction": "above" | "below", "population": GROUP, "window": WINDOW}
+   "outcome" is for mean and median; "condition" is for proportion (the share of rows that meet the condition). "population" and "window" are optional.
+   The reference comes from the claim: a stated value ("above 140 mmHg" -> 140), or these conventions:
+   - "most", "the majority", "more than half" -> proportion above 0.5; "few", "a minority", "less than half" -> proportion below 0.5;
+   - "all", "every", "nearly all", "almost all" -> proportion above 0.9; "none", "almost none", "rarely" -> proportion below 0.1;
+   - "positive values" -> mean above 0; "negative values" -> mean below 0.
+   "High", "large", "low", "many", "stable" without a stated value or one of these conventions -> U-vague no_direction (no reference).
+
+6. "ranking": one item is claimed to be the highest / lowest / strongest / most frequent among MORE than two items.
+   a) Over exposures ("X is the strongest / most influential / most important predictor of Y"):
+   {"type": "ranking", "over": "exposures", "focal": EXPOSURE or [EXPOSURE, ...], "competitors": [{"column": c}, ...], "outcome": OUTCOME, "adjust": [column, ...], "population": GROUP}
+   The focal exposure takes the direction the claim states (or the sign of its stated coefficient). Competitors take no direction: their strength is compared in absolute value. If the claim names the competitors, list exactly those; if not, list the dictionary columns of the same kind as the focal one (for example the other evolutionary rates, the other scores); if that set cannot be identified, the claim is U-vague unidentifiable. "A and B are the strongest predictors" -> "focal": [A, B]. Exposures here are numeric columns. "adjust" and "population" are optional.
+   b) Over groups ("group G has the highest / lowest mean, share or number of rows"):
+   {"type": "ranking", "over": "groups", "group_by": [<column>] or [<column 1>, <column 2>], "focal": [<level>] or [<level 1>, <level 2>], "quantity": "mean" | "median" | "proportion" | "count", "outcome": {"column": <numeric or binary column>}, "extreme": "highest" | "lowest", "population": GROUP}
+   group_by columns are text or binary columns; "focal" gives one level per group_by column, in the same order. Every other level (or combination of levels) is a competitor. "proportion" needs a binary 0/1 outcome; "count" ranks how many rows each group has ("the most frequent category") and takes no outcome.
+   c) Over columns ("of the measures A, B and C, A is the highest / most frequent"):
+   {"type": "ranking", "over": "columns", "focal": [<column>], "competitors": [<column>, ...], "extreme": "highest" | "lowest", "window": WINDOW}
+   The columns must measure comparable quantities in the same rows (for example counts of different artefact types per period). "window" is optional.
+
+7. "trend": an outcome is claimed to change in one direction, or to peak or dip, over an ordered time (or sequence) column.
+   {"type": "trend", "time": {"column": <numeric time column>}, "outcome": {"column": <numeric column>}, "shape": "increasing" | "decreasing" | "inverted_U" | "U", "window": WINDOW, "population": GROUP, "cluster": <column that identifies repeated units>}
+   "rises", "grows", "increases" -> increasing; "declines", "falls", "decreases" -> decreasing; "peaks / reaches its maximum around t" or "increases and then decreases" -> inverted_U in a window around t; "dips / reaches its minimum around t" -> U. "window", "population" and "cluster" are optional; give "cluster" only when the same unit appears in several rows.
+   A claim that something happened "for the first time", "began", "started" or "preceded" another event stays U-form temporal_order. A claim about a single time point, a change point, acceleration or a plateau stays U-form trajectory_shape.
+
+8. "equivalence": the claim says there is NO association, NO difference or NO effect.
+   {"type": "equivalence", "exposure": {"column": c} or {"group": GROUP}, "outcome": {"column": c} or {"column": c, "level": l, "versus": [...]}, "adjust": [column, ...], "population": GROUP}
+   No direction is given. The system tests whether the association is negligibly small (a pre-set margin). "Not significant", "no significant association", "no difference", "did not differ", "unrelated" all take this type. "adjust" (only covariates the claim names) and "population" are optional.
+
+WINDOW (optional in level, trend and ranking over columns): {"column": <numeric time column>, "from": a, "to": b} keeps the rows of a period, in the units of that column (a column of years CE: 1100 BCE = -1100). One bound may be omitted: "from 1700 BCE onwards" -> {"column": "CE", "from": -1700}. "Between a and b" -> from a to b. "Around t" -> from t - h to t + h, where h is twice the place value of the last non-zero digit of t (around 1100 -> h = 200; around 1985 -> h = 2), but at most 200 for calendar years.
+
+DERIVE (optional in every record type, including the four base types): "derive": [STEP, ...] computes new columns of ONE table before the test.
+   Row-wise steps: {"name": <new column name>, "op": "ratio" | "difference" | "sum" | "mean" | "log", "args": [<numeric columns>]}. "ratio" (a / b) and "difference" (a - b) take two columns in that order; "sum" and "mean" take two or more; "log" takes one.
+   At most one group aggregate, after the row-wise steps: {"name": <new column name>, "op": "group_mean" | "group_count" | "group_proportion", "by": [<1 or 2 columns>], "column": <numeric column> (group_mean only), "condition": CONDITION (group_proportion only)}. The table then has one row per group, and the record may use only the "by" columns and the new column.
+   Use "derive" only when the claim's quantity is such a computation (per-capita values, the change between two measurements, counts per year). Reshaping year columns into rows, joining tables, and other computations (Gini coefficients, percentiles, growth rates over many columns) stay U-dict derived.
+
+CONDITION: {"column": c, "level": l} (a listed level of a text column, or "1" / "0" of a binary column) or {"column": c, "above": <number>} or {"column": c, "below": <number>}.
+
+EXAMPLES OF THE EXTENSION (from other datasets; columns differ from your dictionary)
+Dictionary excerpt (evolution_freshwater_fish, table body-size-evolution-in-south-american-freshwater-fishes.csv): BEL_evol (rate of body elongation evolution); BAMM_speciation (speciation rate); ...
+Claim: "The rate of body elongation evolution has no significant association with speciation rates."
+```json
+{"type": "equivalence", "exposure": {"column": "BEL_evol"}, "outcome": {"column": "BAMM_speciation"}}
+```
+Dictionary excerpt (nls_ses, table nls_ses_processed.csv): SAMPLE_SEX (text; levels Female, Male); BA DEGREE COMPLETED (binary 0/1); ...
+Claim: "There is no significant difference in degree completion rates based on sex."
+```json
+{"type": "equivalence", "exposure": {"group": {"column": "SAMPLE_SEX", "level": "Female"}}, "outcome": {"column": "BA DEGREE COMPLETED"}}
+```
+Dictionary excerpt (nls_incarceration, table nls_incarceration_processed.csv): race (text; levels black, hipanic, white); sex (text; levels female, male); composite_wealth_1985, composite_wealth_1990 (numeric); ...
+Claim: "Black women had the lowest average wealth in 1985 of all race and sex groups."
+```json
+{"type": "ranking", "over": "groups", "group_by": ["race", "sex"], "focal": ["black", "female"], "quantity": "mean", "outcome": {"column": "composite_wealth_1985"}, "extreme": "lowest"}
+```
+Dictionary excerpt (nls_incarceration, table nls_incarceration_processed.csv): (as above)
+Claim: "Between 1985 and 1990, average wealth rose most among black women."
+```json
+{"type": "ranking", "over": "groups", "derive": [{"name": "wealth_change_85_90", "op": "difference", "args": ["composite_wealth_1990", "composite_wealth_1985"]}], "group_by": ["race", "sex"], "focal": ["black", "female"], "quantity": "mean", "outcome": {"column": "wealth_change_85_90"}, "extreme": "highest"}
+```
+Dictionary excerpt (nls_ses, table nls_ses_processed.csv): ABILITY: COMPOSITE OF ASVAB SCORE (numeric); SES (numeric); FAMILY SIZE OF SAMPLE (numeric); BA DEGREE COMPLETED (binary); ...
+Claim: "Academic ability is the strongest predictor of BA degree completion, ahead of SES and family size."
+```json
+{"type": "ranking", "over": "exposures", "focal": {"column": "ABILITY: COMPOSITE OF ASVAB SCORE", "direction": "higher"}, "competitors": [{"column": "SES"}, {"column": "FAMILY SIZE OF SAMPLE"}], "outcome": {"column": "BA DEGREE COMPLETED", "direction": "higher"}}
+```
+Dictionary excerpt (archaeology, table time_series_data.csv): CE (year, Common Era; BCE years are negative); Depot (number of depots per period); ...
+Claim: "Around 1100 BCE, the depots peaked."
+```json
+{"type": "trend", "time": {"column": "CE"}, "outcome": {"column": "Depot"}, "shape": "inverted_U", "window": {"column": "CE", "from": -1300, "to": -900}}
+```
+Dictionary excerpt (archaeology, table time_series_data.csv): (as above) HatchetSword (number of hatchets and swords per period); ...
+Claim: "From 1700 BCE onwards, hatchets and swords increase."
+```json
+{"type": "trend", "time": {"column": "CE"}, "outcome": {"column": "HatchetSword"}, "shape": "increasing", "window": {"column": "CE", "from": -1700}}
+```
+Dictionary excerpt (archaeology, table time_series_data.csv): (as above) AxesCelts, Dagger, HatchetSword, Sickle (numbers of each artefact type per period); ...
+Claim: "Between 3200 and 3000 BCE, axes are the most frequent artefact type."
+```json
+{"type": "ranking", "over": "columns", "focal": ["AxesCelts"], "competitors": ["Dagger", "HatchetSword", "Sickle"], "extreme": "highest", "window": {"column": "CE", "from": -3200, "to": -3000}}
+```
+Dictionary excerpt (nls_ses, table nls_ses_processed.csv): BA DEGREE COMPLETED (binary 0/1); ...
+Claim: "Most respondents did not complete a BA degree."
+```json
+{"type": "level", "quantity": "proportion", "condition": {"column": "BA DEGREE COMPLETED", "level": "0"}, "reference": 0.5, "direction": "above"}
+```
+Dictionary excerpt (an invented clinic table): sbp (systolic blood pressure, mmHg); year (calendar year of the visit; one row per visit); ...
+Claim: "Average systolic blood pressure in the cohort exceeds 140 mmHg."
+```json
+{"type": "level", "quantity": "mean", "outcome": {"column": "sbp"}, "reference": 140, "direction": "above"}
+```
+Dictionary excerpt (an invented clinic table): sbp (systolic blood pressure, mmHg); year (calendar year of the visit; one row per visit); ...
+Claim: "Clinic visits per year rose over the study period."
+```json
+{"type": "trend", "derive": [{"name": "n_visits", "op": "group_count", "by": ["year"]}], "time": {"column": "year"}, "outcome": {"column": "n_visits"}, "shape": "increasing"}
+```
+Claims that stay outside the grammar:
+- "Between 3400 and 3000 BCE there is a high number of amber finds." -> U-vague no_direction ('high' has no reference value or convention)
+- "Around 3400 BCE, the size of houses increases for the first time." -> U-form temporal_order ('for the first time' is a claim about timing)
+- "Wealth inequality (Gini coefficient) decreases over time among black respondents." -> U-dict derived (a Gini coefficient over wide year columns is not a derive operation)
+- "Academic ability mediates the effect of SES on degree completion." -> U-form mediation
+
+=====
+OUTPUT (unchanged)
+Return exactly one JSON object in a ```json code block:
+{"atomic_claims": [{"text": "<atomic claim>", "class": "T" | "U-dict" | "U-form" | "U-vague", "reason": "<code, or null for T>", "table": "<table name, T only>", "record": <one record of the base grammar or of the extension, T only; null otherwise>}], "note": "<one short sentence, optional>"}

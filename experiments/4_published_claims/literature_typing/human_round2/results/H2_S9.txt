@@ -1,0 +1,9 @@
+S9 (REAL; AMENDMENT H2-A1): audit discoveries by human confirmation of the curated record; 180 sampled audit claims testable outside their source cohorts
+
+  majority record = curated                  confirmed     82/129 = 0.636 [CP 0.546, 0.719]
+  majority record = curated                  not confirmed 30/51 = 0.588 [CP 0.442, 0.724]
+  majority record = curated                  difference confirmed - not confirmed +0.047 [-0.119, +0.209]
+  >= 2 of 3 annotators individually correct  confirmed     84/135 = 0.622 [CP 0.535, 0.704]
+  >= 2 of 3 annotators individually correct  not confirmed 28/45 = 0.622 [CP 0.465, 0.762]
+  >= 2 of 3 annotators individually correct  difference confirmed - not confirmed +0.000 [-0.164, +0.180]
+  Descriptive; enters no reading; the frozen audit is not re-run and no curated record changes.

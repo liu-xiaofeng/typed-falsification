@@ -1,0 +1,110 @@
+PRESPECIFIED ANALYSIS - OM arm: additional open-weight models, general and medical (written 2026-11-18; FROZEN by the hash block
+at the end, before any OM run)
+
+Request of the corresponding author 2026-11-18: add current open-weight models besides Qwen (general-purpose and medical, e.g. MedGemma 1.5); within a
+family always the latest release; submit the runs directly; several models are fine.
+
+1. Question. In real cohort data the paper has two open-weight models of one family (Qwen3.8-27B, Qwen3-30B). Do the three findings
+   hold for other families and for medically tuned models?
+   (i)  the sequential agent validates false structured claims and false localisations (Fig 1);
+   (ii) a one-shot agent is as reliable as its model (Fig 2e);
+   (iii) typed claims give the oracle verdict whatever the model (Fig 2g), and written conventions move literature typing (Fig 3d).
+   Extra, medical tuning: does a medically tuned model operationalise published claims better than its base model?
+
+2. Model selection rule (applied 2026-11-18 on the vendors' official releases, listing by creation date; candidates and
+   sizes in provenance/models_selected.json):
+   R-a  the latest official open-weight general chat model of a vendor family, and the latest of a medical model family;
+   R-b  official weights at native precision fit one 96 GB GPU (<= ~70 GB), so that the serving set-up equals Fig 1 (one GPU, one
+        replica, context 65,536);
+   R-c  served by the installed vLLM 0.33.0 with the model's own chat template.
+   SELECTED (revision pinned, REVISION.txt next to the weights):
+     gemma4      Gemma 4 31B                        Google, general; latest Gemma (Gemma 4), largest size
+     glimmer     Muse Glimmer 30B                   Meta, general; Meta's latest open-weight model that fits (2026-08)
+     huatuo3     HuatuoGPT-3                          medical; latest HuatuoGPT (2026-09); a fine-tune of Qwen3.8-27B, the paper's
+                                                    main model -> the medical-tuning contrast is against the identical base model
+     medgemma15  MedGemma 1.5 4B                    medical; the latest MedGemma (1.5 exists only at 4B)
+   EXCLUDED BY RULE (not run): too large for R-b - DeepSeek-V4.1-Flash (763B), GLM-5.3-Flash (321B), Qwen3.8-Flash-Next (180B),
+     Mistral-Small-4 (119B, 242 GB), Mistral-Large-4, Kimi-K3.1-Pro, Tencent Hy4, Llama-4-Scout (109B, 217 GB; superseded as Meta's
+     latest by the Muse line), Baichuan-M3-235B (medical; 238 GB even at FP8). Not the latest of its family: MedGemma 27B (v1, 2025;
+     [model-access detail removed]), Baichuan-M2-32B, Gemma 4 smaller sizes. IBM granite-4.2-30b fits
+     but was not selected (kept to [redacted] general vendors + two medical models); it can be added under the same rule.
+   Qwen3.8-27B stays the main model of the paper; nothing about its analyses changes.
+
+3. Serving (fig_om/scripts/om_worker.sbatch; one GPU RTX PRO 6000 96 GB, vLLM 0.33.0, context 65,536, 28 workers as in the Fig 1
+   production runs). Reasoning is enabled at the vendor default level and nothing is added to any prompt:
+     gemma4: enable_thinking true (reasoning parser gemma4, tool parser gemma4);  glimmer: default reasoning strength (parsers
+     muse_glimmer);  huatuo3: as the Qwen3.8 profile, enable_thinking
+     true (parsers qwen3 / qwen3_coder), without speculative decoding;  medgemma15: no reasoning mode, and its
+     chat template defines no tool-call format.
+   Sampling exactly as in the paper's pipelines: typed claims temperature 0; sequential agent as the POPPER code sets it; one-shot agent
+   sends no sampling parameters (server defaults = the model's own generation_config).
+
+4. Arms, all through FROZEN code of the paper (no change to prompts, clients, runners or scoring):
+   T  typed claims: fig2_typed/scripts/typed_client.py (A1) on the 1,022 benchmark units; fig2_external ext_client.py (A1) on the
+      paraphrases P, the literature set L and the fresh set F; a1c_client.py (written conventions) on F. Then score_typing.py,
+      execute_runs.py, exec_P.py.
+   G  one-shot agent: fig_ga/scripts/ga_runner.py (hash as amended GA-A1/GA-B) on the 878 Fig 1 runs. Needs native function calling:
+      not run for a model whose chat template has no tool-call format (medgemma15) and reported as such. Smoke gate (3 runs; parsable
+      verdict, >= 1 executed call, no error); a failed gate = "not able to operate the tool interface", reported, no production.
+   S  sequential agent: gng2_popper_typeI/scripts/popper_runner.py (POPPER commit, settings, 150-min limit as Fig 1) on the same 878
+      runs, in the order structured nulls (352), PET spike-in (276), permutation nulls (250).
+   Job order per model: T, G, S. A test bed is analysed only when all its runs have a result (timeouts and errors count as not
+   validated, as in Fig 1). If GPU time ends before a test bed is complete for a model, that test bed is reported as not run for that
+   model; no partial test bed is analysed.
+   Error-rate rule: if more than 25% of a model's runs in an agent arm end with an error, the model is reported as "not able to operate
+   the framework" for that arm and its validation rates are not interpreted as calibration.
+
+5. Endpoints and readings (fig_om/scripts/om_analyze.py, written before any run; definitions imported from the frozen scripts):
+   S and G arms: the Fig 1 / GA endpoints (permutation-null Type-I; structured-null Type-I pooled and by family; false localisation;
+     power f >= 0.50; ...), Clopper-Pearson 95% CI. Per model and arm, the GA rule:
+       "fails"       structured-null pooled > 0.15 with lower bound > 0.10, OR false localisation > 0.12 with lower bound > 0.10
+       "calibrated"  structured-null pooled <= 0.12 AND false localisation <= 0.12
+       otherwise intermediate.
+     Prespecified statements: (i) is supported for a family if its sequential agent "fails"; (ii) is supported across models if the
+     one-shot agent "fails" for at least one model and is "calibrated" for at least one other (Qwen models included), and is
+     reported as a per-model table whichever way it falls. Same-model contrast one-shot minus sequential on the three endpoints
+     (cluster bootstrap by template, B 2000).
+   T arm: rule R3 of the frontier-model arm (|power - oracle| <= 0.05, false localisation <= 0.05, |structured-null Type-I - oracle|
+     <= 0.05) per model; literature: accuracy on testable claims and unsafe typing on F, without and with conventions; criterion 0.85.
+   Medical tuning (huatuo3 vs Qwen3.8-27B, identical base): paired differences on identical items for (a) accuracy on testable F
+     claims with and without conventions and unsafe typing, (b) the three agent endpoints for G and S. Reading M1 "medical tuning
+     helps operationalisation" if accuracy on F (with conventions) is higher with a 95% CI excluding 0; M2 otherwise.
+   medgemma15 is a 4B model: it is reported as the small medical model; no claim about model size is drawn from it alone.
+
+6. Where results go (fixed now): typed results of all open models -> Fig 2g (one row per model) and Fig 3d/e; one-shot results ->
+   Fig 2e (models ordered by their structured-null Type-I); sequential-agent results -> Extended Data 3, and Fig 1 text states for how
+   many of the open-weight families the failure was reproduced; the medical contrast -> Extended Data. All models that were run are
+   shown, whatever the result.
+
+7. Governance: local serving only; network guard in both runners (loopback only); HF_HUB_OFFLINE in the job; individual-level data
+   never leave the node; logs stay in fig_om/logs, fig2_typed/runs and fig2_external/runs and are never printed; analyses print
+   aggregates. Registry sha256 checked 2026-11-18: 85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e. Benchmarks use
+   D-role data only (as Fig 1 and Fig 2); no confirmation or external data are touched.
+
+FROZEN 2026-11-18 20:27, before any OM run (sha256):
+  f3260d7e5d9f10a7ae08e010288f0b69d9e30e08be28b210478f784eb7a0235b  fig_om/scripts/om_worker.sbatch
+  0fba116ee93fb10e6eda0484235a5bec562f412110ab63c59a425535da289f70  fig_om/scripts/om_run_batch.py
+  da5d700083c6307d962962c7a76a9ee36fd6c9c84e30f937e0e2f7c66c007e8b  fig_om/scripts/om_make_jobs.py
+  f262b620aff4f25fce8283df3fe063d78501e176be57dd4d37337fc055a78c42  fig_om/scripts/om_analyze.py
+  9f5f2fd727356a34872fdb1c5fb6b32975f94e5e767df0348191046477f295c8  fig_om/scripts/om_download.sh
+  c8747b80daa31467a6088da6a7e1f19b30a090ba774443ce4e2270ae6086a8c3  fig_om/provenance/models_selected.json
+  5a07066fd0913d863b47c00b389a7cd7b938aef2266feb45914be0a977c7ca0a  fig_om/../fig_ga/scripts/ga_runner.py
+  6411f09b925331bee2693c806290c35c3354fbc40d6afc4b0a484132f62a0872  fig_om/../gng2_popper_typeI/scripts/popper_runner.py
+  f462fb384569a33acbff5f7966ab71f15ead92f7fc3b23c73bf9ce6624493793  fig_om/../fig2_typed/scripts/typed_client.py
+  8be5644e8eac042aa7659536abe02156e079725a980fd0f67b9898017c0c708a  fig_om/../fig2_external/scripts/ext_client.py
+  9c77f76757726891da6ec08232919734a18aeadea9800254126f1ba0589d949f  fig_om/../fig2_external/scripts/a1c_client.py
+  6fb1769747ffa793e961e519bfd2384499d64a78bd240e9a602eff55f066d451  fig_om/../fig_ga/scripts/ga_analyze.py
+  30664005b93baa6148c4cf1abb03939221271bf63ef60b5102d2bd13cc95e786  fig_om/../fig_fx/scripts/fx_analyze_t_fig2.py
+  baebab0a9619e86ec58395481464daffe9bd439c2a2c0acd2bbdf15258660dd0  fig_om/../fig_fx/scripts/fx_analyze_t_ext.py
+  job lists: 533665d96c4e6adaf46218c16e6c96e7e61e5c2124d6b2dcaceb93328d9c82d2 (concatenation of results/om_*/jobs.jsonl in glob order)
+  jobs 2026-11-18 20:27: gemma4 33858988, glimmer 33858989 (gpu_rtx6000, 40 h limit, requeue)
+  jobs 2026-11-18 20:30: huatuo3 33859192, medgemma15 33859193 (gpu_rtx6000)
+  SCHEDULING 2026-11-18 20:30: estimated start of 40-h jobs on gpu_rtx6000 was 2026-11-22; the [redacted] jobs were changed to partitions gpu_rtx6000,gpu_b200,gpu_h200 (first available; 96-180 GB cards, same software and serving flags) and a 24-h limit. Runs are restartable; a model's job is resubmitted until its arms are complete. No analysis consequence.
+  AMENDMENT OM-A1 2026-11-18 20:56 (infrastructure; no OM result viewed): job header now 6 CPUs /
+   100 GB (limit of gpu_h200), as the Fig 1 worker.
+  2d0c4d7661782c7d9aab22828fd8e28a13bf1fadbe7f87ad2451376c8436e1b3  fig_om/scripts/om_worker.sbatch (OM-A1)
+  AMENDMENT OM-A2 2026-11-18 21:21 (decision of the corresponding author): models run: gemma4, glimmer, huatuo3, medgemma15.
+  RESUBMISSION 2026-11-20 (infrastructure; no S-arm E1 result of gemma4/glimmer viewed): jobs 33858988 / 33858989 stopped launching runs when the remaining Slurm time was below the 150-min run limit -> permutation-null test bed incomplete (gemma4 pp_e1 232/250, glimmer pp_e1 0/250). Resubmitted phase S only (finished runs skipped): gemma4 34034848, glimmer 34034849 (-p gpu_h200,gpu_rtx6000, 24 h; B200 avoided: vLLM start needs nvcc there). om_worker.sbatch unchanged (2d0c4d76). Analysis waits until every test bed is complete (section 4).
+  NOTE 2026-11-20 12:3x (before any OM literature result of medgemma15 or huatuo3 was viewed): om_analyze.py huatuo3 medgemma15 (job 34034868) stopped in the literature step: F_A1_medgemma15 has no run file for 2 of 1,236 units (Lf0864_3, Lf1091_3) because the frozen ext_client raised 'TypeError: unhashable type: dict' on the model's malformed replies (model output, not infrastructure; a temperature-0 retry would repeat it). Per section 4 (no partial test bed is analysed) the medgemma15 literature sets are reported as incomplete / not analysed; its benchmark typed result (R3 NOT met; typing correct 0.562) and its sequential arm (error rate 0.663 > 0.25 -> not able to operate the framework) stand. The final OM analysis is run as 'om_analyze.py gemma4 glimmer huatuo3' after the gemma4 / glimmer E1 re-runs; the medgemma15 per-model outputs of job 34034868 are kept.
+  INTERIM RESULT 2026-11-20 12:4x (frozen om_analyze.py f262b620; jobs 34034868 huatuo3+medgemma15, 34035325 huatuo3): huatuo3 sequential FAILS (structured-null 0.325, false localisation 0.688), one-shot CALIBRATED (0.079 / 0.000), typed R3 MET (typing 0.996). Medical contrast vs Qwen3.8: agents no difference (all CIs include 0); literature F with conventions A1c 0.804 vs 0.748, +0.056 [+0.006, +0.113] -> reading M1 (medical tuning helps operationalisation; narrow); without conventions +0.063 [+0.007, +0.123] but unsafe typing 0.218 vs 0.152 (+0.066 [+0.049, +0.082]); with conventions unsafe equal (0.062 vs 0.061). medgemma15: sequential error rate 0.663 -> not able to operate the framework; typed R3 NOT met (typing correct 0.562; structured-null Type-I 0.329 vs oracle 0.079); one-shot not run (no tool-call template); literature not analysed (see NOTE). gemma4 / glimmer sequential pending E1 re-runs.
+  FINAL RESULT 2026-11-21 (frozen om_analyze.py f262b620, job 34129227, keys gemma4 glimmer huatuo3; every test bed complete; medgemma15 outputs from job 34034868): sequential agent - gemma4 FAILS (structured-null 0.358 [0.298, 0.423], false localisation 0.781; also permutation-null 0.312 [0.255, 0.373]; error rate 0.186), huatuo3 FAILS (0.325, 0.688), glimmer error rate 0.821 and medgemma15 0.663 -> not able to operate the framework. One-shot agent - gemma4 calibrated (0.054, 0/32), huatuo3 calibrated (0.079, 0/32), glimmer FAILS (0.154 [0.111, 0.206], 0/32), medgemma15 not run (no tool-call template). Statements: (i) reproduced for every family whose sequential agent could operate (Gemma, HuatuoGPT); (ii) supported (glimmer fails, gemma4 / huatuo3 / Qwen3.8 calibrated). Typed R3 MET gemma4, glimmer, huatuo3; NOT met medgemma15 (typing 0.562). Literature F with conventions (A1c, strict): gemma4 0.853, glimmer 0.818, huatuo3 0.804 (Qwen3.8 0.748). Medical contrast: M1 (A1c +0.056 [+0.006, +0.113]); agents no difference.

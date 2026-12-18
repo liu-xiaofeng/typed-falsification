@@ -1,0 +1,4 @@
+executable original analyses 32; testable in external cohorts 31; of these with an audit verdict 31
+audit verdict vs original-analysis verdict (e-BH q 0.10 with replacements): {False: {False: 11, True: 3}, True: {False: 2, True: 15}}
+agreement 26/31
+discordant claims re-tested 7: original analysis discovered 2; audit discovered 0

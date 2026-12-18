@@ -1,0 +1,19 @@
+CONF_pperm_confirmed: claims in the input 266; testable 242; testable readings 745 of 851; tests 3305
+E1 discovered 162/242 = 0.669 [CP 0.606, 0.728; cluster-bootstrap 0.602, 0.737]
+E3 reversals 1/242: ['Lf1271_1']
+E2 discordant 31/137 = 0.226 [CP 0.159, 0.306]
+   expected under homogeneity (rho 0.8): 0.132 [0.095, 0.175]; excess +0.094; P(sim >= obs) 0.000
+   expected under homogeneity (rho 0.5): 0.165 [0.124, 0.204]; excess +0.062; P(sim >= obs) 0.006
+   expected under homogeneity (rho 0.95): 0.104 [0.073, 0.146]; excess +0.122; P(sim >= obs) 0.000
+E4 discovery share by group (descriptive):
+   set: F 0.65 (n 132); L_enriched 0.69 (n 91); L_random 0.68 (n 19)
+   exposure_family: FDG 0.38 (n 24); MRI 0.90 (n 10); amyloid 0.70 (n 43); group 0.61 (n 18); other (demographic, genetic, clinical) 0.63 (n 59); tau 0.75 (n 88)
+   outcome_family: cognition 0.65 (n 91); diagnosis/progression 0.80 (n 84); imaging 0.54 (n 67)
+   pop: CN 0.55 (n 40); Dementia 0.00 (n 10); MCI 0.61 (n 28); none 0.79 (n 149); other 0.40 (n 15)
+   approx: False 0.78 (n 90); True 0.61 (n 152)
+   GEE (clustered by paper) log-odds: Intercept -6.76 [-8.99, -4.52]; C(outcome_family)[T.diagnosis/progression] +0.96 [-0.05, +1.98]; C(outcome_family)[T.imaging] -1.09 [-2.02, -0.15]; C(pop)[T.Dementia] -1042.81 [-1042.81, -1042.81]; C(pop)[T.MCI] +2.08 [+0.63, +3.53]; C(pop)[T.none] +0.84 [-0.07, +1.75]; C(pop)[T.other] +1.05 [-0.76, +2.86]; approx[T.True] -0.84 [-1.71, +0.03]; logn +1.23 [+0.86, +1.60]
+E1 by set F: 86/132 = 0.652 [CP 0.564, 0.732]
+E1 by set L_enriched: 63/91 = 0.692 [CP 0.587, 0.785]
+E1 by set L_random: 13/19 = 0.684 [CP 0.434, 0.874]
+readings dropped as untestable: 106; claims untestable: 24
+effects (testable readings): median d_RE +0.199; share with d_RE > 0 0.855; median I2 0.44

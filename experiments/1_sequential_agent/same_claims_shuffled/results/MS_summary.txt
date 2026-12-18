@@ -1,0 +1,20 @@
+ad: MS-1 (primary): sequential on shuffled 15/240 = 0.062; correct test on shuffled 23/240 = 0.096 -> (a) met; structured 74/240 = 0.308; paired difference +0.246 [+0.156, +0.342] (cluster bootstrap over 50 templates) -> (b) met; MET
+ad: safety: typed on shuffled 22/240 = 0.092, correct test 0.096 -> met (limit 0.15)
+ad: errors on shuffled 8, timeouts 0
+ad: 74 false units (27 sentences) whose sentence is also a true claim (54 true units): sequential shuffled 4/74, false 37/74, true 24/54; correct test shuffled 7/74, false 4/74, true 54/54
+ad: false localization: sequential shuffled 4/32, structured 28/32; correct test shuffled 2/32, structured 0/32; typed shuffled 2/32
+soc: MS-3 (secondary): sequential on shuffled 10/120 = 0.083; correct test on shuffled 11/120 = 0.092 -> (a) met; structured 58/120 = 0.483; paired difference +0.400 [+0.317, +0.483] (cluster bootstrap over 30 templates) -> (b) met; MET
+soc: safety: typed on shuffled 11/120 = 0.092, correct test 0.092 -> met (limit 0.15)
+soc: errors on shuffled 15, timeouts 10
+soc: 16 false units (8 sentences) whose sentence is also a true claim (16 true units): sequential shuffled 2/16, false 8/16, true 6/16; correct test shuffled 1/16, false 1/16, true 16/16
+soc: false localization: sequential shuffled 3/32, structured 23/32; correct test shuffled 7/32, structured 0/32; typed shuffled 7/32
+gen: MS-3 (secondary): sequential on shuffled 4/120 = 0.033; correct test on shuffled 15/120 = 0.125 -> (a) met; structured 42/120 = 0.350; paired difference +0.317 [+0.208, +0.433] (cluster bootstrap over 30 templates) -> (b) met; MET
+gen: safety: typed on shuffled 14/120 = 0.117, correct test 0.125 -> met (limit 0.15)
+gen: errors on shuffled 9, timeouts 6
+gen: 16 false units (8 sentences) whose sentence is also a true claim (16 true units): sequential shuffled 1/16, false 9/16, true 1/16; correct test shuffled 1/16, false 0/16, true 16/16
+gen: false localization: sequential shuffled 4/32, structured 27/32; correct test shuffled 5/32, structured 0/32; typed shuffled 5/32
+nh: MS-3 (secondary): sequential on shuffled 9/120 = 0.075; correct test on shuffled 10/120 = 0.083 -> (a) met; structured 57/120 = 0.475; paired difference +0.400 [+0.283, +0.525] (cluster bootstrap over 30 templates) -> (b) met; MET
+nh: safety: typed on shuffled 11/120 = 0.092, correct test 0.083 -> met (limit 0.15)
+nh: errors on shuffled 26, timeouts 18
+nh: 24 false units (12 sentences) whose sentence is also a true claim (24 true units): sequential shuffled 3/24, false 15/24, true 10/24; correct test shuffled 2/24, false 2/24, true 24/24
+nh: false localization: sequential shuffled 0/32, structured 28/32; correct test shuffled 7/32, structured 0/32; typed shuffled 7/32

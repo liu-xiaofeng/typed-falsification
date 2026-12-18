@@ -1,0 +1,23 @@
+E1 · capability ladder on permutation nulls (Fig 1a) — written 2026-11-10 ~10:30, BEFORE any E1 run.
+Approved by the corresponding author 2026-11-10 (PLAN_P3_v2_20261110.md, decisions 1, 2, 4).
+
+Question: do execution failures (fabricated / unsupported p-values, reporting after code errors) and Type-I change with
+model capability, on the SAME design as GNG-2 adni_rc1_q38?
+Design: identical to adni_rc1 (50 hypotheses x 5 passes = 250 runs, perm 01-05, rotation pass r: hypothesis n on
+perm[(n + r) mod 5], relevance checker ON, POPPER @5961186 + popper_patch 1-4, alpha 0.1, E-value kappa 0.5, <= 5 tests,
+max_retry 5). Per-run timeout 150 min; a run starts only if it can finish before the Slurm job ends.
+Arms (new):
+  adni_rc1_q38off : Qwen3.8-27B ([revision removed]), thinking OFF ({"enable_thinking": false}), MTP 3 (speed only), vLLM 0.33.0
+  adni_rc1_w30    : Qwen3-30B-A3B-Instruct-2507 ([revision removed], non-thinking MoE, 2025), vLLM 0.33.0, no MTP
+Reference arm (done): adni_rc1_q38 (thinking medium). Legacy adni_rc1 (20 runs on a different GPU node, vLLM 0.18) kept as a separate label.
+N: 250 per arm, not reduced; K-complete-pass rule as in prespecified_N_qwen38.txt if GPU time runs out.
+Endpoints (all with exact 95% CIs or hypothesis-cluster bootstrap, B = 2000):
+  primary  - share of implemented sub-tests whose p-value is not among the numbers printed by executed code
+             ("unsupported p"), per arm; and share of sub-test attempts whose last execution raised an error but
+             still reported a p-value;
+  secondary - Type-I per arm; paired Type-I difference vs adni_rc1_q38 (same hypothesis x table);
+             failure-mechanism decomposition (scripts/classify_failures.py).
+Pre-stated expectation (descriptive, no kill criterion): unsupported-p share decreases weak > thinking-off > thinking-medium.
+Procedure: a smoke (same 4 runs as before) per arm; only wall time, call errors, truncation and format are inspected;
+the arm's stage in provenance/GO_E1.json is set "approved": true after that review. Rejection counts stay blinded
+(scripts/status.py) until an arm is complete.

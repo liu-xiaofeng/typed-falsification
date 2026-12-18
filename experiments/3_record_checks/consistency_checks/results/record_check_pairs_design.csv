@@ -1,0 +1,7 @@
+stratum,wording,pairs,tables,fields,text_pairs
+localization (one true),explicit,64,64,4,8
+"regional specificity, equal-loading world (both false)",explicit,50,50,4,20
+"regional specificity, equal-loading world (both false)",implicit,50,50,4,20
+"regional specificity, one-sided world (one true)",explicit,20,10,2,9
+"regional specificity, one-sided world (one true)",implicit,20,10,2,9
+all,all,204,184,4,57

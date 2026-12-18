@@ -1,0 +1,21 @@
+approach,field,tables,true_only,false_only,both,neither
+sequential agent,alzheimers_imaging,16,1,6,7,2
+sequential agent,social_science,16,4,2,6,4
+sequential agent,genetics,16,0,10,1,5
+sequential agent,health_survey,16,4,3,9,0
+one-shot agent,alzheimers_imaging,16,16,0,0,0
+one-shot agent,social_science,16,15,0,0,1
+one-shot agent,genetics,16,14,0,0,2
+one-shot agent,health_survey,16,15,0,0,1
+typed falsification,alzheimers_imaging,16,16,0,0,0
+typed falsification,social_science,16,16,0,0,0
+typed falsification,genetics,16,16,0,0,0
+typed falsification,health_survey,16,16,0,0,0
+correct test,alzheimers_imaging,16,16,0,0,0
+correct test,social_science,16,16,0,0,0
+correct test,genetics,16,16,0,0,0
+correct test,health_survey,16,16,0,0,0
+sequential agent,all,64,9,21,23,11
+one-shot agent,all,64,60,0,0,4
+typed falsification,all,64,64,0,0,0
+correct test,all,64,64,0,0,0

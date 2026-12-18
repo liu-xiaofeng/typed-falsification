@@ -1,0 +1,14 @@
+VAL-D direction check: 60 sub-hypotheses (6 strata x 10), two raters, adjudicated
+D1 vs keyword: agreement 36/60, kappa 0.400
+D2 vs keyword: agreement 36/60, kappa 0.400
+consensus vs keyword: agreement 36/60, kappa 0.400
+inter-rater kappa 1.000; adjudicated 0
+  e3 keyword positive: confirmed 5/10
+  e3 keyword negative: confirmed 8/10
+  e3 keyword both/none: confirmed 3/10
+e3: consensus agreement 0.533; share 'wrong direction' keyword 0.186 -> re-estimated 0.261 (pool 490)
+  e3b keyword positive: confirmed 8/10
+  e3b keyword negative: confirmed 7/10
+  e3b keyword both/none: confirmed 5/10
+e3b: consensus agreement 0.667; share 'wrong direction' keyword 0.223 -> re-estimated 0.197 (pool 444)
+reading: agreement < 0.85 in at least one coding; ED2d is reported with the re-estimated shares.

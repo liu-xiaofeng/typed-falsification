@@ -1,0 +1,21 @@
+field,model,runs_with_agent_error,runs,False localization,"Planted signals, f ≥ 0.50 (true)",Realistic false claims,Shuffled data,above_25_percent
+Alzheimer's imaging,Qwen3.8-27B,8,878,28/32,64/96,74/240,17/250,False
+Alzheimer's imaging,Qwen3-30B,9,878,22/32,74/96,99/240,22/250,False
+Alzheimer's imaging,Gemma-4-31B,163,878,25/32,91/96,86/240,78/250,False
+Alzheimer's imaging,HuatuoGPT-3-27B,1,878,22/32,71/96,78/240,13/250,False
+Alzheimer's imaging,Muse-Glimmer-30B,721,878,4/32,43/96,29/240,9/250,True
+Alzheimer's imaging,MedGemma-1.5-4B,582,878,18/32,40/96,101/240,97/250,True
+Alzheimer's imaging,Gemma-4-26B,341,878,18/32,63/96,119/240,96/250,True
+Alzheimer's imaging,MedGemma-2-26B,699,878,5/32,35/96,43/240,23/250,True
+Alzheimer's imaging,Qwen4-35B-A3B,353,878,26/32,47/96,50/240,27/250,True
+Alzheimer's imaging,Gemma-4-E4B,95,878,27/32,77/96,113/240,77/250,False
+Alzheimer's imaging,MedGemma-2-E4B,193,878,21/32,80/96,128/240,99/250,False
+Social science,Qwen3.8-27B,15,388,23/32,14/24,58/120,11/100,False
+Social science,Gemma-4-31B,22,388,26/32,21/24,73/120,64/100,False
+Social science,Muse-Glimmer-30B,277,388,8/32,8/24,34/120,30/100,True
+Genetics,Qwen3.8-27B,1,404,27/32,1/24,42/120,16/100,False
+Genetics,Gemma-4-31B,63,404,26/32,18/24,45/120,7/100,False
+Genetics,Muse-Glimmer-30B,346,404,7/32,6/24,16/120,1/100,True
+Health survey,Qwen3.8-27B,12,388,28/32,7/24,57/120,13/100,False
+Health survey,Gemma-4-31B,93,388,26/32,14/24,56/120,18/100,False
+Health survey,Muse-Glimmer-30B,278,388,9/32,10/24,34/120,16/100,True

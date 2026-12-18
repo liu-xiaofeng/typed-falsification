@@ -1,0 +1,15 @@
+model,group,complete,flagged,wrongly_typed,wrongly_typed_flagged,wrongly_typed_unflagged
+Qwen3.8-27B,"general, reasoning",312,20,9,9,0
+Qwen4-35B-A3B,"general, reasoning",284,14,12,9,3
+Gemma 4 31B,"general, reasoning",312,13,5,5,0
+Gemma 4 26B,"general, reasoning",274,5,5,5,0
+Gemma 4 E4B,"general, reasoning",299,25,27,19,8
+Muse Glimmer,"general, reasoning",312,15,6,6,0
+Gemini 4,"general, reasoning",308,6,4,4,0
+Claude 5.5,"general, reasoning",304,4,5,2,3
+GPT 6,"general, reasoning",297,14,10,10,0
+HuatuoGPT-3,"medical, reasoning",308,13,7,7,0
+MedGemma 2 26B,"medical, reasoning",287,14,13,11,2
+MedGemma 2 E4B,"medical, reasoning",141,10,10,10,0
+Qwen3-30B,no reasoning,304,29,19,19,0
+MedGemma 1.5,no reasoning,182,75,74,57,17

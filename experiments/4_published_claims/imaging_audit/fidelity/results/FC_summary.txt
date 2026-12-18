@@ -1,0 +1,44 @@
+Plan FC: fidelity of the audit readings (raters S.L. = FC1, F.Z. = FC2; adjudication X.L.). 851 readings of 266 claims; adjudicated 156.
+FC-1 per reading
+  FC1 categories 1/2/3/4: 5 (0.006) / 98 (0.115) / 747 (0.878) / 1 (0.001)
+  FC2 categories 1/2/3/4: 42 (0.049) / 183 (0.215) / 611 (0.718) / 15 (0.018)
+  cross-table (rows FC1, columns FC2):
+    cat_2   1    2    3   4
+    cat_1                  
+    1       5    0    0   0
+    2      20   68   10   0
+    3      17  115  601  14
+    4       0    0    0   1
+  Cohen's kappa, 4 categories 0.400 [0.291, 0.515]; groups A/C/U 0.457 [0.339, 0.579] (cluster bootstrap over claims, 2000)
+  consensus A / C / U: 119 (0.140) / 720 (0.846) / 12 (0.014)
+  FC1 changes named: endpoint changed 254; other (describe in the note) 155; population changed 136; drops exclusivity or specificity (only, specifically) 65; drops a comparison 42; threshold or positivity read as continuous 41; causal claim read as association 31; drops an interaction or subgroup difference 20; temporal or predictive claim read as association 3
+  FC2 changes named: population changed 183; endpoint changed 157; other (describe in the note) 91; threshold or positivity read as continuous 60; drops a comparison 37; temporal or predictive claim read as association 32; causal claim read as association 27; drops an interaction or subgroup difference 20; drops exclusivity or specificity (only, specifically) 4
+  FC1 conventions named: region mapped to a table region 35; other (describe in the note) 22; diagnosis grouping 15; cut-off or stage defined by the table 9; event or conversion read as progression to a worse diagnosis 6; positivity read as the continuous measure 5; population approximation 5; roles of exposure and outcome swapped 1
+  FC2 conventions named: region mapped to a table region 107; diagnosis grouping 19; cut-off or stage defined by the table 18; population approximation 14; event or conversion read as progression to a worse diagnosis 12; other (describe in the note) 10; continuous modifier dichotomized 2; roles of exposure and outcome swapped 1
+FC-1 per claim (all readings, testable or not)
+  every reading consensus A 39/266; any reading consensus C 224/266; every reading consensus C 180/266
+  FC1 'Do the readings, taken together, represent the claim?' yes / partly / no: 72 / 188 / 6
+  FC2 'Do the readings, taken together, represent the claim?' yes / partly / no: 103 / 134 / 29
+  claim-level kappa 0.468 [0.383, 0.552]; cross-table (rows FC1):
+    ans_2   yes  partly  no
+    ans_1                  
+    yes      65       3   4
+    partly   38     125  25
+    no        0       6   0
+FC-2 PRIMARY (corrected audit, VAL-S pairs as source)
+  all audit-testable claims supported: 154/241 = 0.639 [CP 0.575, 0.700]
+  strict subset (all testable readings consensus A) supported: 23/37 = 0.622 [CP 0.448, 0.775]
+  claims with any consensus-C testable reading supported: 129/201 = 0.642 [CP 0.571, 0.708]
+  other claims (no C, some U) supported: 2/3 = 0.667 [CP 0.094, 0.992]
+  difference strict - all = -0.017 [paper-cluster bootstrap -0.168, +0.138]; |difference| <= 0.10: MET
+  sensitivity, 201 claims with a consensus-C testable reading removed and e-BH rerun: 25/40 = 0.625 [CP 0.458, 0.773; paper-cluster bootstrap 0.471, 0.786]
+FC-2 SECONDARY (frozen audit)
+  all audit-testable claims supported: 155/242 = 0.640 [CP 0.577, 0.701]
+  strict subset (all testable readings consensus A) supported: 23/37 = 0.622 [CP 0.448, 0.775]
+  claims with any consensus-C testable reading supported: 130/202 = 0.644 [CP 0.573, 0.710]
+  other claims (no C, some U) supported: 2/3 = 0.667 [CP 0.094, 0.992]
+  difference strict - all = -0.019 [paper-cluster bootstrap -0.165, +0.128]; |difference| <= 0.10: MET
+  sensitivity, 202 claims with a consensus-C testable reading removed and e-BH rerun: 25/40 = 0.625 [CP 0.458, 0.773; paper-cluster bootstrap 0.471, 0.786]
+FC-3 testable as written in the random sample (prespecified 20/637)
+  primary, 15 claims with any consensus-C reading moved out: 5/637 = 0.008 [CP 0.003, 0.018]
+  lenient, 13 claims with every reading consensus C moved out: 7/637 = 0.011 [CP 0.004, 0.023]

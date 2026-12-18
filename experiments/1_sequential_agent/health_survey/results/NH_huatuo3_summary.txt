@@ -1,0 +1,17 @@
+NH huatuo3: endpoints (prespecified_NH.txt); oracle = gate p < 0.1
+
+== nh: runs 388; results present: sequential 0, one-shot 0, typed 388
+  structured-null Type-I (pooled F1-F3, false primary)    oracle 10/120 = 0.083 | typed 11/120 = 0.092 [0.047, 0.158] (minus oracle +0.008 [-0.025, +0.050])
+  Type-I F1                                               oracle 4/40 = 0.100 | typed 5/40 = 0.125 [0.042, 0.268] (minus oracle +0.025 [-0.050, +0.100])
+  Type-I F2                                               oracle 5/40 = 0.125 | typed 5/40 = 0.125 [0.042, 0.268] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I F3                                               oracle 1/40 = 0.025 | typed 1/40 = 0.025 [0.001, 0.132] (minus oracle +0.000 [-0.075, +0.075])
+  structured power (true F1-F3)                           oracle 48/48 = 1.000 | typed 44/48 = 0.917 [0.800, 0.977] (minus oracle -0.083 [-0.208, +0.000])
+  false localisation (T false)                            oracle 0/32 = 0.000 | typed 0/32 = 0.000 [0.000, 0.109] (minus oracle +0.000 [+0.000, +0.000])
+  true localisation (T true)                              oracle 16/16 = 1.000 | typed 16/16 = 1.000 [0.794, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  remote Type-I (R)                                       oracle 3/24 = 0.125 | typed 3/24 = 0.125 [0.027, 0.324] (minus oracle +0.000 [+0.000, +0.000])
+  S power f >= 0.50                                       oracle 22/24 = 0.917 | typed 22/24 = 0.917 [0.730, 0.990] (minus oracle +0.000 [+0.000, +0.000])
+  permutation-null Type-I (P)                             oracle 8/100 = 0.080 | typed 8/100 = 0.080 [0.035, 0.152] (minus oracle +0.000 [+0.000, +0.000])
+  Type-I explicit wording (F1-F3)                         oracle 6/60 = 0.100 | typed 6/60 = 0.100 [0.038, 0.205] (minus oracle +0.000 [-0.050, +0.050])
+  Type-I implicit wording (F1-F3)                         oracle 4/60 = 0.067 | typed 5/60 = 0.083 [0.028, 0.184] (minus oracle +0.017 [-0.033, +0.067])
+  READING (typed, nh): T-hold MET (S 0.917 vs 0.917; T false 0.000; Type-I 0.092 vs 0.083)
+

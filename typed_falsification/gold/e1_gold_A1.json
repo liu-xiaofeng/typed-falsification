@@ -1,0 +1,719 @@
+{
+ "_doc": "E1 gold typed records (arm A1 form), written 2026-11-15 from the claim text and the data dictionary only, before any typing run. A list = acceptable alternatives (any match is correct). Spot-check by the authors suggested.",
+ "gold": {
+  "h01": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_temporal_metaroi_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h02": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_cortical_composite_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h03": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_metaroi_suvr",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "cdr_sb",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h04": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_icv_ratio",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h05": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_entorhinal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "MCI",
+     "versus": [
+      "CN"
+     ]
+    }
+   }
+  ],
+  "h06": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_posteriorcingulate",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "CN"
+     ]
+    }
+   }
+  ],
+  "h07": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_precuneus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h08": [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "subgroup": "apoe4_carrier"
+     }
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h09": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_inferiortemporal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h10": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_icv_ratio",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h11": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_temporal_metaroi_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    },
+    "population": {
+     "subgroup": "amyloid_positive"
+    }
+   }
+  ],
+  "h12": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_cortical_composite_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    },
+    "population": {
+     "column": "diagnosis",
+     "level": "CN"
+    }
+   }
+  ],
+  "h13": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_inferiorparietal",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h14": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_parahippocampal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h15": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_amygdala",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_global",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h16": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_precuneus",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "CN",
+      "MCI"
+     ]
+    }
+   },
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_precuneus",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "CN"
+     ]
+    }
+   }
+  ],
+  "h17": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_fusiform",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "MCI"
+     ]
+    }
+   }
+  ],
+  "h18": [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "subgroup": "apoe4_carrier"
+     }
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h19": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "age",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h20": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "education_years",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h21": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_hippocampus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h22": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_isthmuscingulate",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h23": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_metaroi_suvr",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "adas_cog13_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h24": [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "subgroup": "female"
+     }
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h25": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_medialorbitofrontal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h26": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_icv_ratio",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "better"
+    }
+   }
+  ],
+  "h27": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_temporal_metaroi_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h28": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_cortical_composite_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "MCI",
+     "versus": [
+      "CN"
+     ]
+    }
+   }
+  ],
+  "h29": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_isthmuscingulate",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h30": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_precuneus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h31": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_icv_ratio",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h32": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_inferiorparietal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h33": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_entorhinal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h34": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_metaroi_suvr",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "cdr_sb",
+     "direction": "worse"
+    },
+    "population": {
+     "subgroup": "apoe4_carrier"
+    }
+   }
+  ],
+  "h35": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_middletemporal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h36": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_lateraloccipital",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "better"
+    }
+   }
+  ],
+  "h37": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_superiorfrontal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h38": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "brain_mask_volume_mm3",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h39": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_lateraloccipital",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "followup_years",
+     "direction": "higher"
+    }
+   }
+  ],
+  "h40": [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "column": "amyloid_tracer",
+      "level": "FBB"
+     }
+    },
+    "outcome": {
+     "column": "cdr_sb",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h41": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_superiorfrontal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "better"
+    }
+   }
+  ],
+  "h42": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_inferiortemporal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "CN",
+      "MCI"
+     ]
+    }
+   },
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_inferiortemporal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "CN"
+     ]
+    }
+   }
+  ],
+  "h43": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_hippocampus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "better"
+    }
+   }
+  ],
+  "h44": [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "subgroup": "male"
+     }
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h45": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h46": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_posteriorcingulate",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_global",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h47": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_precuneus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h48": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_scan_years_from_anchor",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h49": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_volume_mm3",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_global",
+     "direction": "worse"
+    }
+   }
+  ],
+  "h50": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_lateraloccipital",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    }
+   }
+  ]
+ }
+}

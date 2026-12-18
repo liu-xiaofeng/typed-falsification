@@ -1,0 +1,9 @@
+D tables: 7787 people, cohorts {'HABS_HD': 1952, 'SCAN': 1641, 'ADNI': 1462, 'MCSA': 1246, 'A4LEARN': 598, 'POINTER': 533, 'HABS': 211, 'ADNI_DOD': 144}
+claims 266; readings 851
+claims with >= 1 reading testable in >= 1 eligible non-source chunk: 254
+claims with every reading testable: 243
+narrowing rule (< 60 claims with >= 1 eligible non-source chunk): not triggered
+eligible non-source chunks per testable reading (median, IQR): 5 (2-8)
+why not eligible (reading x chunk, non-source): [('n<30', 4972), ('y constant', 573), ('outcome class <10', 264), ('m constant', 7), ('x0 constant', 5), ('modifier group <10', 1)]
+claims testable by set: {'sum': {'F': 137, 'L_enriched': 97, 'L_random': 20}, 'size': {'F': 143, 'L_enriched': 103, 'L_random': 20}}
+eligible non-source (reading x chunk) by cohort: {'SCAN': 1503, 'ADNI': 1021, 'HABS_HD': 572, 'ADNI_DOD': 461, 'HABS': 374, 'A4LEARN': 188, 'MCSA': 103, 'POINTER': 62}

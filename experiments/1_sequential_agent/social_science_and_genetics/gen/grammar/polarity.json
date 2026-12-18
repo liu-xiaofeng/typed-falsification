@@ -1,0 +1,17 @@
+{
+ "_doc": "System-side outcome polarity, written once from the data dictionary descriptions (XD-G, 2026-11-19) and frozen. 'worse' = the raw direction of the column that means a worse clinical state. Outcomes not listed have no polarity: claims about them must use higher/lower. Shown to nobody but the compiler.",
+ "outcomes": {
+  "ldl_cholesterol": {
+   "worse": "higher",
+   "source": "description: mg/dL; higher = worse cardiovascular risk profile"
+  },
+  "hdl_cholesterol": {
+   "worse": "lower",
+   "source": "description: mg/dL; higher = better (protective)"
+  },
+  "systolic_bp": {
+   "worse": "higher",
+   "source": "description: mmHg; higher = worse"
+  }
+ }
+}

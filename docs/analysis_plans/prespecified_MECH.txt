@@ -1,0 +1,115 @@
+PRESPECIFIED_MECH - why the sequential agent fails: evidence paths, Ville curves, P-value fingerprints
+Written 2026-12-02, BEFORE any of the statistics below were computed. Frozen by the sha256 block at the end.
+Requested by the corresponding author on 2026-12-02 (new main figure on the mechanism: split Fig 1 into "what fails" and "why").
+
+0. What was seen before writing this file
+   - Column names and run counts of gng2_popper_typeI/results/summary_runs.csv, summary_subtests.csv, e2_gate.csv,
+     e3_gate.csv, and of the cross-field run folders (fig_xd/results/xd_q38_pp_soc, xd_q38_pp_gen, fig_nh/results/nh_q38_pp).
+   - The distribution of the PREDICTOR only (no agent outcome): on the 240 realistic false Alzheimer's datasets the naive
+     test has P < 0.10 in 0.97-1.00 of datasets by family; median log10 P_naive about -19. Because the naive test is
+     saturated, a dose-response analysis (agent support against naive-test strength) was dropped before any outcome
+     was looked at; it appears only as a descriptive secondary (S3).
+   - Published aggregates already in the paper (Fig 1, ED2, Supp Note 2: decisive sub-test used the implied test by the
+     preregistered code rule in 9/14, 33/36, 3/24; keyword rule 8/36 comparisons for regional specificity).
+   No new model runs. All inputs are existing model outputs and per-dataset test P values; scripts print aggregates only.
+
+1. Theory being tested (Supplementary Note 1, Proposition 1 and the text after it)
+   The sequential rule validates when E_k = prod_{i<=k} e_i >= 1/alpha, e_i = kappa p_i^(kappa-1), kappa = 0.5,
+   alpha = 0.10 (POPPER default; threshold E >= 10). If every sub-test null is true and P values are valid, sup_k E_k
+   obeys Ville's inequality: Pr(sup_k E_k >= x) <= 1/x for every x >= 1, whatever the policy. On a realistic false claim
+   the null of the claim's own test is true, but the nulls of tempting sub-tests (marginal association, single region,
+   subgroup slope) are false in the generating world, so a valid sub-test of such a null gives P -> 0 and E explodes.
+   Testable consequences:
+   (T1) shuffled data: the empirical survival curve of M = max_k E_k lies under 1/x;
+   (T2) realistic false claims: the survival curve lies above 1/x and is nearly flat in its tail, i.e. most false
+        validations are not near-misses but carry overwhelming evidence from a single sub-test;
+   (T3) the decisive sub-test reproduces the P value of the naive test on the same dataset, not that of the claim's test.
+
+2. Data (main model Qwen3.8-27B, sequential agent = POPPER, the runs of Fig 1)
+   AD-perm   gng2 exp adni_rc1_q38 (250 runs, shuffled data)                                [Fig 1b, shuffled]
+   AD-struct gng2 exp e2_q38, false primary templates (240 runs)                             [Fig 1b, realistic]
+   AD-true   gng2 exp e2_q38 true templates + e3_q38 planted signals with f >= 0.50 (as Fig 1c/ED2b)
+   AD-loc    gng2 exp e3_q38 false localisation (neighbouring region stronger, n = 32)        [Fig 1d]
+   Cross-field (secondary): fig_xd xd_q38_pp_soc, xd_q38_pp_gen, fig_nh nh_q38_pp; kinds P (shuffled), F1-F3 false
+   primary (realistic false), T false (false localisation), S (planted true, f >= 0.50 where f is recorded).
+   Replication model (secondary): Qwen3-30B, gng2 exps adni_rc1_w30, e2_w30, e3_w30.
+   Sub-test P values: the run JSON field p_values, in order. Runs that ended in an agent error, or with no P value,
+   get M = 1 (not validated), as in Fig 1. Kind/truth of error stubs are taken from the job/template files.
+   Sanity check SC1 (reported, not a gate): share of runs where (M >= 10) equals the recorded verdict res.
+
+3. Primary analyses
+   M1  Evidence paths (descriptive figure panel). log10 E_k against sub-test index k for AD-perm and AD-struct (and
+       AD-true for reference), threshold log10 10. Summaries: median number of sub-tests, and among validated
+       AD-struct runs the share decided by ONE sub-test (that sub-test's e alone >= 10, i.e. its P <= 0.0025), with
+       Clopper-Pearson 95% CI.
+   M2  Ville curves (test of T1 and T2). Grid x in {2, 5, 10, 20, 50, 100, 10^3, 10^4, 10^6}. For each set, the share
+       of runs with M >= x, with Clopper-Pearson 95% CI.
+       P-M2a (T1, AD-perm): at every grid x, the lower CP bound of Pr(M >= x) is <= 1/x.
+              If violated at any x: "Ville bound not met on shuffled data" - reported as such; the figure then shows
+              the violation and the text may not say the sequential agent is calibrated on shuffled data at that level.
+       P-M2b (T2, AD-struct): the lower CP bound of Pr(M >= x) exceeds 1/x at x = 10 and x = 100 (Ville bound
+              broken) AND the ratio Pr(M >= 10^6) / Pr(M >= 10) is >= 0.5 (tail nearly flat: at least half of the
+              false validations carry E >= 10^6). Bootstrap 95% CI of the ratio over templates (2,000 cluster resamples).
+              If the ratio is < 0.5: "false validations are mostly near-misses" - reported as such and T2's flat-tail
+              part is NOT claimed.
+   M3  P-value fingerprint of the decisive sub-test (test of T3). Unit: validated AD-struct runs (realistic false
+       claims, sequential agent says supported). Decisive sub-test = the first sub-test at which E_k >= 10 (as in the
+       existing e2 scripts; status success, numeric P, ordered by attempt, from summary_subtests.csv). Clip all P at
+       1e-300 before log10 (P values reported as 0 are set to 1e-300 and flagged).
+       d_naive   = |log10 p_dec - log10 p_naive|,   d_correct = |log10 p_dec - log10 p_oracle|,
+       with p_naive, p_oracle from e2_gate.csv for the same template and seed.
+       P-M3: median(d_correct - d_naive) > 0 with a one-sided paired Wilcoxon signed-rank P < 0.05.
+             If not met: "the decisive sub-test is not closer to the naive test than to the claim's test" - reported,
+             and the figure does not label the decisive sub-test as the naive test.
+       Descriptive: share of decisive sub-tests with p_dec <= 0.0025 while p_oracle >= 0.10 (the claim's own test
+       finds nothing on the same data) with CP CI; share with |log10 p_dec - log10 p_naive| <= 1 (within a factor of
+       10) and <= 3; by family (F1, F2, F3). Decisive P values not printed by executed code (p_in_output false in
+       summary_subtests) are shown with an open marker and counted in all statistics.
+       Same analysis for AD-loc validated runs with p_naive/p_oracle from e3_gate.csv (descriptive; n small).
+
+4. Secondary (descriptive only, no gates)
+   S1  M2 Ville curves for the three other fields (Qwen3.8-27B) and for Qwen3-30B in Alzheimer's imaging.
+   S2  M3 for Qwen3-30B (e2_w30).
+   S3  Among AD-struct runs, support rate by tertile of log10 p_naive (dose-response; expected flat-ish because the
+       naive test is saturated).
+   S4  Both existing classifications of the decisive sub-test (keyword rule on the proposal text; preregistered code
+       rule) reported side by side per family for a Supplementary Figure.
+
+5. Placement (written before results)
+   New main Fig 2 ("why"): principle schematic, M1, M2, M3, plus old Fig 1h (field ablation) and 1i (correct
+   specification given). Old Fig 1g moves to a Supplementary Figure together with S4. If P-M2a fails, M2 still goes in
+   with the honest reading. If P-M2b or P-M3 fails, the corresponding panel moves to Extended Data with a neutral
+   description and the Results sentence states what was found.
+
+6. Statistics: Clopper-Pearson 95% CIs for proportions; cluster bootstrap over templates (2,000) for ratios and
+   paired differences; no multiplicity correction (three prespecified predictions, each reported).
+
+==== FROZEN 2026-12-02 11:20  sha256(prespecified_MECH.txt above this block) = 9e120556f4e9022d02555f02cd3d818d23753193c4ae869f7f7eb6900a472c22
+
+==== RESULT 2026-12-02 (appended after the freeze; text above unchanged) - fig_mech/results/MECH_summary.txt
+SC1: (M >= 10) equals the recorded verdict in 1.000 of runs in every set.
+M1: realistic false (AD, Qwen3.8-27B): 67/74 = 0.905 [0.815, 0.961] of false validations decided by ONE sub-test
+    (e alone >= 10). Other fields 0.81-0.91. Median sub-tests 5 (shuffled), 5 (realistic false), 1 (false localisation).
+P-M2a NOT MET: AD shuffled data under 1/x for x <= 1000 (e.g. x=10: 17/250 = 0.068; x=100: 2/250), but 1/250 run has
+    M >= 1e4 and >= 1e6 (CP lower 0.0001 > 1/x). Secondary: soc and NHANES shuffled exceed 1/x from x = 50 (6/94, 6/96).
+P-M2b NOT MET: Ville bound broken at x = 10 and 100 (0.308, 0.150) but ratio Pr(M>=1e6)/Pr(M>=10) = 0.149
+    [0.049, 0.271] < 0.5: false validations are not mostly overwhelming; the flat-tail part of T2 is NOT claimed.
+P-M3 NOT MET: decisive sub-test P is NOT closer to the naive gate test than to the claim's test (median d_correct 4.14,
+    d_naive 17.89 orders; Wilcoxon one-sided P = 1). Descriptive: on the same data the claim's test had P >= 0.10 while
+    the decisive sub-test had P <= 0.0025 in 61/74 = 0.824 [0.718, 0.903]; false localisation 28/28.
+S3 (descriptive): support of realistic false claims by tertile of naive-test strength, weakest/middle/strongest:
+    Qwen3.8-27B 0.163 / 0.325 / 0.438; Qwen3-30B 0.188 / 0.388 / 0.662.
+Placement per section 5: M1 -> new main Fig 2; the Ville panel (M2) and the fingerprint panel (M3) -> Extended Data with a
+    neutral description; old Fig 1g + S4 -> Supplementary Figure.
+POST HOC (exploratory, not prespecified): the AD shuffled run with M ~ 1e23 had a decisive P not printed by
+    executed code (outside Proposition 1's valid-P premise); 6/7 AD shuffled runs with M >= 50 used the shuffled outcome.
+    Per sub-test, P <= 0.0025 in 9/1,206 = 0.0075 on shuffled data and 73/969 = 0.075 on realistic false claims.
+CORRECTION 2026-12-02 (secondary S1 only): the first run dropped 19 error-stub runs in social science (13) and NHANES (6)
+    because their test-bed kind was looked up in the wrong file; they are now classified from the template files
+    (tpl_id) and counted with M = 1, as section 2 prescribes. n per field is now 100 / 120 / 32 / 24 (as in Fig 1);
+    validated counts unchanged; shuffled tails exceed 1/x from x = 50 (6/100 in both fields). AD results identical.
+    Previous output kept as fig_mech/results/MECH_summary_v1_stubs_dropped.txt.
+CLARIFICATION 2026-12-02 (wording of the RESULT note only; no number changed): 'AD shuffled data under 1/x for x <= 1000' refers
+    to the criterion of P-M2a, the lower Clopper-Pearson bound. Point estimates exceed 1/x at x = 50 (7/250 = 0.028 > 0.020) and
+    x = 1000 (1/250 = 0.004 > 0.001). M1 cross-tab of the 74 false validations: decided by one sub-test 67; claim's own test
+    P >= 0.10 66; both 61. The paper now states 'compatible with the bound (lower confidence limit below 1/E)' and '61 of these 67'.

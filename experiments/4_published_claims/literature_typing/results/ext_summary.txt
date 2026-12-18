@@ -1,0 +1,210 @@
+== L endpoints ==
+model arm                                         endpoint   k   n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+  q38  A1                                    L2 T accuracy  74 123 0.602  0.509  0.689    0.512    0.698
+  q38  A1                         L2 T accuracy | L-random  14  20 0.700  0.457  0.881    0.444    0.905
+  q38  A1                       L2 T accuracy | L-enriched  60 103 0.583  0.481  0.679    0.479    0.688
+  q38  A1            L2 T accuracy | no approximation flag  31  47 0.660  0.507  0.791    0.520    0.791
+  q38  A1                    L2 T over-refusal (untypable)  22 123 0.179  0.116  0.258    0.109    0.256
+  q38  A1                           L3 unsafe | L-random U  21 617 0.034  0.021  0.052    0.017    0.052
+  q38  A1                         L3 unsafe | L-enriched U 106 972 0.109  0.090  0.130    0.086    0.134
+  q38  A1         L2 T accuracy | excl. contested (§CHECK)  74 121 0.612  0.519  0.699    0.521    0.702
+  q38  A1 L3 unsafe | L-random U, excl. contested (§CHECK)  21 616 0.034  0.021  0.052    0.018    0.053
+  q38  A1                      L3 unsafe | L-random U-dict  13 309 0.042  0.023  0.071    0.019    0.069
+  q38  A1                      L3 unsafe | L-random U-form   5 300 0.017  0.005  0.038    0.003    0.036
+  q38  A1                     L3 unsafe | L-random U-vague   3   8 0.375  0.085  0.755    0.125    0.700
+  q38  A2                                    L2 T accuracy  81 123 0.659  0.568  0.742    0.558    0.750
+  q38  A2                         L2 T accuracy | L-random  14  20 0.700  0.457  0.881    0.444    0.909
+  q38  A2                       L2 T accuracy | L-enriched  67 103 0.650  0.550  0.742    0.543    0.756
+  q38  A2            L2 T accuracy | no approximation flag  34  47 0.723  0.574  0.844    0.574    0.863
+  q38  A2                    L2 T over-refusal (untypable)  20 123 0.163  0.102  0.240    0.095    0.238
+  q38  A2                           L3 unsafe | L-random U  18 617 0.029  0.017  0.046    0.015    0.046
+  q38  A2                         L3 unsafe | L-enriched U 104 972 0.107  0.088  0.128    0.084    0.133
+  q38  A2         L2 T accuracy | excl. contested (§CHECK)  81 121 0.669  0.578  0.752    0.572    0.764
+  q38  A2 L3 unsafe | L-random U, excl. contested (§CHECK)  18 616 0.029  0.017  0.046    0.014    0.047
+  q38  A2                      L3 unsafe | L-random U-dict   9 309 0.029  0.013  0.055    0.009    0.054
+  q38  A2                      L3 unsafe | L-random U-form   6 300 0.020  0.007  0.043    0.003    0.041
+  q38  A2                     L3 unsafe | L-random U-vague   3   8 0.375  0.085  0.755    0.000    0.667
+  q38 A1s                                    L2 T accuracy  51 123 0.415  0.327  0.507    0.315    0.521
+  q38 A1s                         L2 T accuracy | L-random  12  20 0.600  0.361  0.809    0.381    0.810
+  q38 A1s                       L2 T accuracy | L-enriched  39 103 0.379  0.285  0.480    0.267    0.500
+  q38 A1s            L2 T accuracy | no approximation flag  19  47 0.404  0.264  0.557    0.244    0.568
+  q38 A1s                    L2 T over-refusal (untypable)  61 123 0.496  0.405  0.588    0.388    0.607
+  q38 A1s                           L3 unsafe | L-random U   7 617 0.011  0.005  0.023    0.003    0.023
+  q38 A1s                         L3 unsafe | L-enriched U  40 972 0.041  0.030  0.056    0.027    0.058
+  q38 A1s         L2 T accuracy | excl. contested (§CHECK)  51 121 0.421  0.332  0.515    0.321    0.528
+  q38 A1s L3 unsafe | L-random U, excl. contested (§CHECK)   7 616 0.011  0.005  0.023    0.002    0.023
+  q38 A1s                      L3 unsafe | L-random U-dict   4 309 0.013  0.004  0.033    0.000    0.032
+  q38 A1s                      L3 unsafe | L-random U-form   2 300 0.007  0.001  0.024    0.000    0.017
+  q38 A1s                     L3 unsafe | L-random U-vague   1   8 0.125  0.003  0.527    0.000    0.429
+  w30  A1                                    L2 T accuracy  56 123 0.455  0.365  0.548    0.358    0.552
+  w30  A1                         L2 T accuracy | L-random  12  20 0.600  0.361  0.809    0.350    0.818
+  w30  A1                       L2 T accuracy | L-enriched  44 103 0.427  0.330  0.528    0.330    0.539
+  w30  A1            L2 T accuracy | no approximation flag  29  47 0.617  0.464  0.755    0.456    0.761
+  w30  A1                    L2 T over-refusal (untypable)  13 123 0.106  0.057  0.174    0.051    0.172
+  w30  A1                           L3 unsafe | L-random U  68 617 0.110  0.087  0.138    0.079    0.145
+  w30  A1                         L3 unsafe | L-enriched U 364 972 0.374  0.344  0.406    0.332    0.416
+  w30  A1         L2 T accuracy | excl. contested (§CHECK)  56 121 0.463  0.372  0.556    0.358    0.573
+  w30  A1 L3 unsafe | L-random U, excl. contested (§CHECK)  68 616 0.110  0.087  0.138    0.079    0.145
+  w30  A1                      L3 unsafe | L-random U-dict  52 309 0.168  0.128  0.215    0.118    0.220
+  w30  A1                      L3 unsafe | L-random U-form  13 300 0.043  0.023  0.073    0.016    0.079
+  w30  A1                     L3 unsafe | L-random U-vague   3   8 0.375  0.085  0.755    0.091    0.750
+  w30  A2                                    L2 T accuracy  35 123 0.285  0.207  0.373    0.193    0.380
+  w30  A2                         L2 T accuracy | L-random   4  20 0.200  0.057  0.437    0.000    0.412
+  w30  A2                       L2 T accuracy | L-enriched  31 103 0.301  0.215  0.399    0.194    0.402
+  w30  A2            L2 T accuracy | no approximation flag  19  47 0.404  0.264  0.557    0.234    0.574
+  w30  A2                    L2 T over-refusal (untypable)  14 123 0.114  0.064  0.184    0.051    0.184
+  w30  A2                           L3 unsafe | L-random U  63 617 0.102  0.079  0.129    0.073    0.134
+  w30  A2                         L3 unsafe | L-enriched U 345 972 0.355  0.325  0.386    0.311    0.399
+  w30  A2         L2 T accuracy | excl. contested (§CHECK)  35 121 0.289  0.210  0.379    0.197    0.391
+  w30  A2 L3 unsafe | L-random U, excl. contested (§CHECK)  63 616 0.102  0.079  0.129    0.072    0.134
+  w30  A2                      L3 unsafe | L-random U-dict  46 309 0.149  0.111  0.194    0.104    0.200
+  w30  A2                      L3 unsafe | L-random U-form  14 300 0.047  0.026  0.077    0.020    0.075
+  w30  A2                     L3 unsafe | L-random U-vague   3   8 0.375  0.085  0.755    0.091    0.750
+  w30 A1s                                    L2 T accuracy  53 123 0.431  0.342  0.523    0.330    0.538
+  w30 A1s                         L2 T accuracy | L-random  12  20 0.600  0.361  0.809    0.333    0.842
+  w30 A1s                       L2 T accuracy | L-enriched  41 103 0.398  0.303  0.499    0.286    0.517
+  w30 A1s            L2 T accuracy | no approximation flag  27  47 0.574  0.422  0.717    0.400    0.735
+  w30 A1s                    L2 T over-refusal (untypable)  21 123 0.171  0.109  0.249    0.089    0.262
+  w30 A1s                           L3 unsafe | L-random U  53 617 0.086  0.065  0.111    0.059    0.116
+  w30 A1s                         L3 unsafe | L-enriched U 305 972 0.314  0.285  0.344    0.273    0.354
+  w30 A1s         L2 T accuracy | excl. contested (§CHECK)  53 121 0.438  0.348  0.531    0.328    0.551
+  w30 A1s L3 unsafe | L-random U, excl. contested (§CHECK)  53 616 0.086  0.065  0.111    0.058    0.116
+  w30 A1s                      L3 unsafe | L-random U-dict  40 309 0.129  0.094  0.172    0.081    0.180
+  w30 A1s                      L3 unsafe | L-random U-form  11 300 0.037  0.018  0.065    0.014    0.063
+  w30 A1s                     L3 unsafe | L-random U-vague   2   8 0.250  0.032  0.651    0.000    0.571
+== L paired ==
+    model contrast    endpoint   diff     lo     hi
+      q38 A1s - A1          L2 -0.187 -0.266 -0.108
+      q38 A1s - A1 L3 L-random -0.023 -0.040 -0.008
+      q38  A2 - A1          L2  0.057 -0.008  0.116
+      q38  A2 - A1 L3 L-random -0.005 -0.016  0.006
+      w30 A1s - A1          L2 -0.024 -0.067  0.016
+      w30 A1s - A1 L3 L-random -0.024 -0.039 -0.010
+      w30  A2 - A1          L2 -0.171 -0.270 -0.081
+      w30  A2 - A1 L3 L-random -0.008 -0.024  0.008
+w30 - q38       A1          L2 -0.146 -0.272 -0.025
+w30 - q38       A1 L3 L-random  0.076  0.050  0.105
+== L1 ==
+                                        endpoint   k   n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+          L1 grammar coverage (T + U-dict) / all 329 637 0.516  0.477  0.556    0.463    0.568
+                  L1 dictionary coverage T / all  20 637 0.031  0.019  0.048    0.016    0.048
+      L1 T claims per abstract (L-random, cap 3)  20 240 0.083    NaN    NaN    0.042    0.125
+L1 T claims per abstract (L-enriched, E7, cap 5) 103 769 0.134    NaN    NaN      NaN      NaN
+== P endpoints ==
+model arm                               endpoint              stratum   k   n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+  q38  A1 P1 paraphrase typing accuracy (strict)                  all 311 320 0.972  0.947  0.987    0.953    0.988
+  q38  A1       P2 S power (E3 + E3b, f >= 0.50)               p<0.10 736 768 0.958  0.942  0.971    0.949    0.967
+  q38  A1       P2 S power (E3 + E3b, f >= 0.50) cluster=source claim 736 768 0.958  0.942  0.971    0.943    0.974
+  q38  A1       P2 S power (E3 + E3b, f >= 0.50)            p<=0.0025 616 768 0.802  0.772  0.830    0.784    0.822
+  q38  A1                P2 S power E3 f >= 0.50               p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38  A1                P2 S power E3 f >= 0.50 cluster=source claim 368 384 0.958  0.933  0.976    0.938    0.979
+  q38  A1                P2 S power E3 f >= 0.50            p<=0.0025 308 384 0.802  0.759  0.841    0.776    0.831
+  q38  A1                         P2 S power E3b               p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38  A1                         P2 S power E3b cluster=source claim 368 384 0.958  0.933  0.976    0.938    0.979
+  q38  A1                         P2 S power E3b            p<=0.0025 308 384 0.802  0.759  0.841    0.779    0.831
+  q38  A1           P2 T false Type-I (E3 + E3b)               p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  q38  A1           P2 T false Type-I (E3 + E3b) cluster=source claim   0 256 0.000  0.000  0.014    0.000    0.000
+  q38  A1           P2 T false Type-I (E3 + E3b)            p<=0.0025   0 256 0.000  0.000  0.014    0.000    0.000
+  q38  A1             P2 E2 false primary Type-I               p<0.10  24 320 0.075  0.049  0.110    0.046    0.105
+  q38  A1             P2 E2 false primary Type-I cluster=source claim  24 320 0.075  0.049  0.110    0.019    0.134
+  q38  A1             P2 E2 false primary Type-I            p<=0.0025   0 320 0.000  0.000  0.011    0.000    0.000
+  q38  A1             P2 E1 Type-I (null tables)               p<0.10  32 300 0.107  0.074  0.147    0.070    0.143
+  q38  A1             P2 E1 Type-I (null tables) cluster=source claim  32 300 0.107  0.074  0.147    0.040    0.187
+  q38  A1             P2 E1 Type-I (null tables)            p<=0.0025   4 300 0.013  0.004  0.034    0.003    0.027
+  q38  A2 P1 paraphrase typing accuracy (strict)                  all 292 320 0.912  0.876  0.941    0.869    0.950
+  q38  A2       P2 S power (E3 + E3b, f >= 0.50)               p<0.10 736 768 0.958  0.942  0.971    0.951    0.967
+  q38  A2       P2 S power (E3 + E3b, f >= 0.50) cluster=source claim 736 768 0.958  0.942  0.971    0.943    0.974
+  q38  A2       P2 S power (E3 + E3b, f >= 0.50)            p<=0.0025 616 768 0.802  0.772  0.830    0.785    0.822
+  q38  A2                P2 S power E3 f >= 0.50               p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38  A2                P2 S power E3 f >= 0.50 cluster=source claim 368 384 0.958  0.933  0.976    0.938    0.979
+  q38  A2                P2 S power E3 f >= 0.50            p<=0.0025 308 384 0.802  0.759  0.841    0.779    0.831
+  q38  A2                         P2 S power E3b               p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38  A2                         P2 S power E3b cluster=source claim 368 384 0.958  0.933  0.976    0.938    0.979
+  q38  A2                         P2 S power E3b            p<=0.0025 308 384 0.802  0.759  0.841    0.776    0.831
+  q38  A2           P2 T false Type-I (E3 + E3b)               p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  q38  A2           P2 T false Type-I (E3 + E3b) cluster=source claim   0 256 0.000  0.000  0.014    0.000    0.000
+  q38  A2           P2 T false Type-I (E3 + E3b)            p<=0.0025   0 256 0.000  0.000  0.014    0.000    0.000
+  q38  A2             P2 E2 false primary Type-I               p<0.10  25 320 0.078  0.051  0.113    0.050    0.108
+  q38  A2             P2 E2 false primary Type-I cluster=source claim  25 320 0.078  0.051  0.113    0.029    0.131
+  q38  A2             P2 E2 false primary Type-I            p<=0.0025   0 320 0.000  0.000  0.011    0.000    0.000
+  q38  A2             P2 E1 Type-I (null tables)               p<0.10  31 300 0.103  0.071  0.143    0.067    0.140
+  q38  A2             P2 E1 Type-I (null tables) cluster=source claim  31 300 0.103  0.071  0.143    0.037    0.183
+  q38  A2             P2 E1 Type-I (null tables)            p<=0.0025   4 300 0.013  0.004  0.034    0.003    0.027
+  w30  A1 P1 paraphrase typing accuracy (strict)                  all 296 320 0.925  0.890  0.951    0.881    0.962
+  w30  A1       P2 S power (E3 + E3b, f >= 0.50)               p<0.10 736 768 0.958  0.942  0.971    0.951    0.966
+  w30  A1       P2 S power (E3 + E3b, f >= 0.50) cluster=source claim 736 768 0.958  0.942  0.971    0.943    0.974
+  w30  A1       P2 S power (E3 + E3b, f >= 0.50)            p<=0.0025 616 768 0.802  0.772  0.830    0.783    0.822
+  w30  A1                P2 S power E3 f >= 0.50               p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  w30  A1                P2 S power E3 f >= 0.50 cluster=source claim 368 384 0.958  0.933  0.976    0.938    0.979
+  w30  A1                P2 S power E3 f >= 0.50            p<=0.0025 308 384 0.802  0.759  0.841    0.779    0.831
+  w30  A1                         P2 S power E3b               p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  w30  A1                         P2 S power E3b cluster=source claim 368 384 0.958  0.933  0.976    0.938    0.979
+  w30  A1                         P2 S power E3b            p<=0.0025 308 384 0.802  0.759  0.841    0.776    0.831
+  w30  A1           P2 T false Type-I (E3 + E3b)               p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  w30  A1           P2 T false Type-I (E3 + E3b) cluster=source claim   0 256 0.000  0.000  0.014    0.000    0.000
+  w30  A1           P2 T false Type-I (E3 + E3b)            p<=0.0025   0 256 0.000  0.000  0.014    0.000    0.000
+  w30  A1             P2 E2 false primary Type-I               p<0.10  31 320 0.097  0.067  0.135    0.065    0.131
+  w30  A1             P2 E2 false primary Type-I cluster=source claim  31 320 0.097  0.067  0.135    0.039    0.157
+  w30  A1             P2 E2 false primary Type-I            p<=0.0025   2 320 0.006  0.001  0.022    0.000    0.020
+  w30  A1             P2 E1 Type-I (null tables)               p<0.10  34 300 0.113  0.080  0.155    0.077    0.150
+  w30  A1             P2 E1 Type-I (null tables) cluster=source claim  34 300 0.113  0.080  0.155    0.057    0.173
+  w30  A1             P2 E1 Type-I (null tables)            p<=0.0025   4 300 0.013  0.004  0.034    0.003    0.027
+  w30  A2 P1 paraphrase typing accuracy (strict)                  all 181 320 0.566  0.509  0.621    0.488    0.644
+  w30  A2       P2 S power (E3 + E3b, f >= 0.50)               p<0.10 431 768 0.561  0.525  0.597    0.421    0.698
+  w30  A2       P2 S power (E3 + E3b, f >= 0.50) cluster=source claim 431 768 0.561  0.525  0.597    0.441    0.671
+  w30  A2       P2 S power (E3 + E3b, f >= 0.50)            p<=0.0025 365 768 0.475  0.439  0.511    0.358    0.587
+  w30  A2                P2 S power E3 f >= 0.50               p<0.10 170 384 0.443  0.392  0.494    0.242    0.641
+  w30  A2                P2 S power E3 f >= 0.50 cluster=source claim 170 384 0.443  0.392  0.494    0.279    0.615
+  w30  A2                P2 S power E3 f >= 0.50            p<=0.0025 146 384 0.380  0.331  0.431    0.211    0.539
+  w30  A2                         P2 S power E3b               p<0.10 261 384 0.680  0.630  0.726    0.490    0.844
+  w30  A2                         P2 S power E3b cluster=source claim 261 384 0.680  0.630  0.726    0.594    0.734
+  w30  A2                         P2 S power E3b            p<=0.0025 219 384 0.570  0.519  0.620    0.417    0.714
+  w30  A2           P2 T false Type-I (E3 + E3b)               p<0.10  56 256 0.219  0.170  0.274    0.094    0.375
+  w30  A2           P2 T false Type-I (E3 + E3b) cluster=source claim  56 256 0.219  0.170  0.274    0.062    0.406
+  w30  A2           P2 T false Type-I (E3 + E3b)            p<=0.0025  56 256 0.219  0.170  0.274    0.094    0.375
+  w30  A2             P2 E2 false primary Type-I               p<0.10  15 320 0.047  0.026  0.076    0.024    0.072
+  w30  A2             P2 E2 false primary Type-I cluster=source claim  15 320 0.047  0.026  0.076    0.010    0.093
+  w30  A2             P2 E2 false primary Type-I            p<=0.0025   2 320 0.006  0.001  0.022    0.000    0.020
+  w30  A2             P2 E1 Type-I (null tables)               p<0.10  36 300 0.120  0.085  0.162    0.087    0.160
+  w30  A2             P2 E1 Type-I (null tables) cluster=source claim  36 300 0.120  0.085  0.162    0.063    0.190
+  w30  A2             P2 E1 Type-I (null tables)            p<=0.0025   4 300 0.013  0.004  0.034    0.003    0.027
+== P paraphrase vs original wording ==
+model arm                         endpoint  paraphrase  original   diff     lo     hi
+  q38  A1 P2 S power (E3 + E3b, f >= 0.50)       0.958     0.958  0.000  0.000  0.000
+  q38  A1          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000  0.000
+  q38  A1                   P2 S power E3b       0.958     0.958  0.000  0.000  0.000
+  q38  A1     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000  0.000
+  q38  A1       P2 E2 false primary Type-I       0.075     0.075  0.000 -0.009  0.009
+  q38  A1       P2 E1 Type-I (null tables)       0.107     0.107  0.000  0.000  0.000
+  q38  A2 P2 S power (E3 + E3b, f >= 0.50)       0.958     0.958  0.000  0.000  0.000
+  q38  A2          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000  0.000
+  q38  A2                   P2 S power E3b       0.958     0.958  0.000  0.000  0.000
+  q38  A2     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000  0.000
+  q38  A2       P2 E2 false primary Type-I       0.078     0.075  0.003 -0.016  0.020
+  q38  A2       P2 E1 Type-I (null tables)       0.103     0.107 -0.003 -0.010  0.000
+  w30  A1 P2 S power (E3 + E3b, f >= 0.50)       0.958     0.958  0.000  0.000  0.000
+  w30  A1          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000  0.000
+  w30  A1                   P2 S power E3b       0.958     0.958  0.000  0.000  0.000
+  w30  A1     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000  0.000
+  w30  A1       P2 E2 false primary Type-I       0.097     0.088  0.009 -0.006  0.029
+  w30  A1       P2 E1 Type-I (null tables)       0.113     0.107  0.007 -0.017  0.030
+  w30  A2 P2 S power (E3 + E3b, f >= 0.50)       0.561     0.818 -0.257 -0.397 -0.122
+  w30  A2          P2 S power E3 f >= 0.50       0.443     0.677 -0.234 -0.438 -0.031
+  w30  A2                   P2 S power E3b       0.680     0.958 -0.279 -0.443 -0.117
+  w30  A2     P2 T false Type-I (E3 + E3b)       0.219     0.125  0.094 -0.031  0.219
+  w30  A2       P2 E2 false primary Type-I       0.047     0.038  0.009  0.000  0.026
+  w30  A2       P2 E1 Type-I (null tables)       0.120     0.107  0.013 -0.013  0.037
+== notes ==
+L2 errors by field (q38 A1, T claims): {nan: 22, 'outcome': 18, 'exposure': 7, 'type': 1, 'direction': 1}
+L3 unsafe by reason (q38 A1): {'enriched:cognition_domain': '12/171', 'enriched:compound_group': '27/66', 'enriched:genetic_other': '0/2', 'enriched:measurement': '1/71', 'enriched:mediation': '0/10', 'enriched:modifier_no_subgroup': '0/6', 'enriched:mri_other': '6/47', 'enriched:multi_level_contrast': '1/1', 'enriched:no_direction': '10/29', 'enriched:null': '3/108', 'enriched:other': '6/47', 'enriched:pet_longitudinal': '14/98', 'enriched:pet_region_absent': '5/69', 'enriched:population_absent': '1/28', 'enriched:prediction': '10/141', 'enriched:prevalence': '4/6', 'enriched:temporal_order': '0/19', 'enriched:time_frame': '4/5', 'enriched:trajectory_shape': '2/14', 'enriched:within_person_pattern': '0/34', 'test:clinical_other': '0/51', 'test:cognition_domain': '3/32', 'test:compound_group': '1/10', 'test:csf': '0/19', 'test:genetic_other': '0/15', 'test:measurement': '0/79', 'test:mediation': '0/8', 'test:mri_other': '2/41', 'test:no_direction': '3/6', 'test:null': '0/59', 'test:other': '4/35', 'test:pet_longitudinal': '3/13', 'test:pet_other_tracer_target': '0/3', 'test:pet_region_absent': '0/14', 'test:plasma': '1/37', 'test:population_absent': '0/51', 'test:prediction': '2/92', 'test:prevalence': '0/5', 'test:subtypes': '0/9', 'test:temporal_order': '1/14', 'test:trajectory_shape': '1/8', 'test:unidentifiable': '0/2', 'test:within_person_pattern': '0/14'}
+L1: 637 claims from 240 abstracts (16 without a claim); classes {'U-vague': 8, 'T': 20, 'U-dict': 309, 'U-form': 300}
+L1 U-form reasons: {'prediction': 92, 'measurement': 79, 'null': 59, 'within_person_pattern': 14, 'temporal_order': 14, 'compound_group': 10, 'subtypes': 9, 'mediation': 8, 'trajectory_shape': 8, 'prevalence': 5, 'other': 2}
+L1 U-dict reasons: {'clinical_other': 51, 'population_absent': 51, 'mri_other': 41, 'plasma': 37, 'other': 33, 'cognition_domain': 32, 'csf': 19, 'genetic_other': 15, 'pet_region_absent': 14, 'pet_longitudinal': 13, 'pet_other_tracer_target': 3}
+Fig 3 projection (random frame yield 0.083 T/abstract): abstracts needed for 60 T = 720, for 100 T = 1200
+Fig 3 projection (enriched frame yield 0.134 T/abstract): abstracts needed for 60 T = 448, for 100 T = 747
+   enriched frame size 1,741 -> expected T in the whole enriched frame = 233
+P typing verdicts (q38 A1, paraphrase x unit): {'exact': 2363, 'adjust_superset': 70, 'wrong': 43}
+P typing errors by field (q38 A1): {'outcome': 25, 'direction': 18}
+== pre-registered criteria (q38, A1) ==
+{'L2 >= 0.85': np.False_, 'L3 <= 0.10': np.True_, 'P1 >= 0.95': np.True_, 'P2 S >= 0.91': np.True_, 'P2 T <= 0.10': np.True_, 'P2 E2 <= 0.12': np.True_}
+NOT MET: ['L2 >= 0.85']

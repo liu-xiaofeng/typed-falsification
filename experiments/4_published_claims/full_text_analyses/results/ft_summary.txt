@@ -1,0 +1,13 @@
+S1 model arm [q38]: 194 claims; full-text runs present 194
+status abstract {'ok': 167, 'untypable': 27}; full text {'ok': 180, 'untypable': 13, 'invalid': 1}
+both typed: 156; alternatives abstract median 1.0 (mean 2.13), full text median 1.0 (mean 1.66)
+  fewer alternatives with full text 39, same 109, more 8
+  full-text alternatives within the abstract alternatives 109
+  outcome: open in abstract draft (>1 alternative) 49; of these narrowed to one by the full text 25
+  exposure: open in abstract draft (>1 alternative) 20; of these narrowed to one by the full text 7
+full-text draft ok 180: every alternative among the curated readings 152, at least one 153, none 27
+elements the model says the paper settled: {'outcome': 124, 'exposure': 118, 'population': 53, 'adjustment': 12, 'comparison': 15}; claims with none 25
+discordant claims with a full-text draft 21: selected testable readings all supported 2, all unsupported 3, both 8, no testable reading selected 8
+for comparison, abstract draft ok 167: every alternative among the curated readings 150, at least one 153, none 14
+discordant claims with an abstract draft 20: selected testable readings all supported 1, all unsupported 1, both 13, no testable reading selected 5
+full-text drafts with no curated reading 27: abstract draft status {'ok': 25, 'untypable': 2}; abstract draft had a curated reading 22

@@ -1,0 +1,100 @@
+analysis,p_value_rule,item,k,n,value,lo,hi
+1 reproduction,parametric,claims supported,154.0,241,0.6390041493775933,,
+1 reproduction,parametric,readings supported (reading-level e-BH),475.0,744,0.6384408602150538,,
+1 reproduction,parametric,discordant claims among claims with >= 2 testable readings,31.0,137,0.22627737226277372,0.15921845653104005,0.30554313254630516
+"2 block structure, main design",parametric,identical blocks,12.0,49,0.24489795918367346,0.13342871084229377,0.38869591468843373
+"2 block structure, main design",parametric,"identical blocks: expected, rho 0.8",,49,0.11093877551020406,0.04081632653061224,0.1836734693877551
+"2 block structure, main design",parametric,"identical blocks: expected, rho 0.5",,49,0.16653061224489796,0.10204081632653061,0.24489795918367346
+"2 block structure, main design",parametric,"identical blocks: expected, rho 0.95",,49,0.0596734693877551,0.0,0.12244897959183673
+"2 block structure, main design",parametric,some block shared by all,16.0,83,0.1927710843373494,0.11439128625891702,0.29408598255302065
+"2 block structure, main design",parametric,"some block shared by all: expected, rho 0.8",,83,0.1456144578313253,0.0963855421686747,0.1927710843373494
+"2 block structure, main design",parametric,"some block shared by all: expected, rho 0.5",,83,0.16144578313253014,0.10843373493975904,0.21686746987951808
+"2 block structure, main design",parametric,"some block shared by all: expected, rho 0.95",,83,0.13392771084337352,0.08433734939759036,0.18072289156626506
+"2 block structure, main design",parametric,no shared block,3.0,5,0.6,0.14663279963467313,0.9472550494736831
+"2 block structure, main design",parametric,"no shared block: expected, rho 0.8",,5,0.1356,0.0,0.4
+"2 block structure, main design",parametric,"no shared block: expected, rho 0.5",,5,0.1468,0.0,0.4
+"2 block structure, main design",parametric,"no shared block: expected, rho 0.95",,5,0.14,0.0,0.4
+"2 block structure, main design",parametric,all,31.0,137,0.22627737226277372,0.15921845653104005,0.30554313254630516
+"2 block structure, main design",parametric,"all: expected, rho 0.8",,137,0.13284671532846715,0.08759124087591241,0.17518248175182483
+"2 block structure, main design",parametric,"all: expected, rho 0.5",,137,0.1627299270072993,0.11678832116788321,0.20437956204379562
+"2 block structure, main design",parametric,"all: expected, rho 0.95",,137,0.1075912408759124,0.072992700729927,0.145985401459854
+"2 block structure, main design",parametric,shared (identical or some),28.0,132,0.21212121212121213,0.1458206728043705,0.2917746988380562
+"2 block structure, main design",parametric,"shared (identical or some): expected, rho 0.8",,132,0.13274242424242425,0.09090909090909091,0.17424242424242425
+"2 block structure, main design",parametric,"shared (identical or some): expected, rho 0.5",,132,0.16333333333333333,0.12121212121212122,0.20454545454545456
+"2 block structure, main design",parametric,"shared (identical or some): expected, rho 0.95",,132,0.10636363636363634,0.06818181818181818,0.14393939393939395
+3 restricted to shared blocks,parametric,main threshold held fixed,23.0,132,0.17424242424242425,0.11377861327984869,0.24988837454501348
+3 restricted to shared blocks,parametric,e-BH re-run on the restricted evidence,23.0,132,0.17424242424242425,0.11377861327984869,0.24988837454501348
+3 restricted to shared blocks,parametric,"e-BH re-run, readings of the claims without a shared block set to e = 1",23.0,132,0.17424242424242425,0.11377861327984869,0.24988837454501348
+"4 restricted design, expected under homogeneity",parametric,rho 0.8,,132,0.07009090909090909,0.03787878787878788,0.10606060606060606
+"4 restricted design, expected under homogeneity",parametric,rho 0.5,,132,0.10977272727272726,0.06818181818181818,0.1590909090909091
+"4 restricted design, expected under homogeneity",parametric,rho 0.95,,132,0.037242424242424244,0.015151515151515152,0.06818181818181818
+"4 expected under homogeneity, empirical correlation",parametric,"main design, all 137",,137,0.15233941605839416,0.10948905109489052,0.19708029197080293
+"4 expected under homogeneity, empirical correlation",parametric,restricted design,,132,0.09605303030303028,0.05303030303030303,0.13636363636363635
+5 CDR-SB versus MMSE slope pairs,parametric,all blocks of each reading (main analysis): both supported,44.0,60,0.7333333333333333,,
+5 CDR-SB versus MMSE slope pairs,parametric,all blocks of each reading (main analysis): neither,4.0,60,0.06666666666666667,,
+5 CDR-SB versus MMSE slope pairs,parametric,all blocks of each reading (main analysis): CDR-SB only,11.0,60,0.18333333333333332,,
+5 CDR-SB versus MMSE slope pairs,parametric,all blocks of each reading (main analysis): MMSE only,1.0,60,0.016666666666666666,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, main threshold: both supported",44.0,60,0.7333333333333333,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, main threshold: neither",4.0,60,0.06666666666666667,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, main threshold: CDR-SB only",11.0,60,0.18333333333333332,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, main threshold: MMSE only",1.0,60,0.016666666666666666,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, e-BH re-run: both supported",44.0,60,0.7333333333333333,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, e-BH re-run: neither",4.0,60,0.06666666666666667,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, e-BH re-run: CDR-SB only",11.0,60,0.18333333333333332,,
+5 CDR-SB versus MMSE slope pairs,parametric,"blocks shared by the two readings, e-BH re-run: MMSE only",1.0,60,0.016666666666666666,,
+6a discordance by fidelity of the tested readings,parametric,all tested readings keep the claim,2.0,5,0.4,0.052744950526316906,0.8533672003653268
+6a discordance by fidelity of the tested readings,parametric,"some keep it, some change it",11.0,37,0.2972972972972973,0.15872543637962863,0.469799534994067
+6a discordance by fidelity of the tested readings,parametric,all tested readings change the claim,18.0,90,0.2,0.12305554601091438,0.2975424501327269
+6a discordance by fidelity of the tested readings,parametric,other (a reading that cannot be judged),0.0,5,0.0,0.0,0.5218237501049814
+6a discordance among meaning-preserving readings only,parametric,main analysis,4.0,15,0.26666666666666666,0.07787154629104358,0.5510032410369705
+6a discordance among meaning-preserving readings only,parametric,"shared blocks, e-BH re-run",3.0,15,0.2,0.0433120051058366,0.48089113380685305
+6b discordance by varying element,parametric,direction,6.0,28,0.21428571428571427,0.0829606123876385,0.4095310265058281
+6b discordance by varying element,parametric,exposure measure or group,11.0,65,0.16923076923076924,0.08762605488147428,0.28265615849594794
+6b discordance by varying element,parametric,outcome level or contrast,1.0,10,0.1,0.0025285785444617848,0.4450161170281954
+6b discordance by varying element,parametric,outcome measure,25.0,88,0.2840909090909091,0.19301787046091964,0.39020455497440276
+6b discordance by varying element,parametric,population,0.0,2,0.0,0.0,0.841886116991581
+6b claims varying in exactly one element,parametric,exposure measure or group,2.0,17,0.11764705882352941,0.014579316840302493,0.36440916210125024
+6b claims varying in exactly one element,parametric,outcome level or contrast,1.0,6,0.16666666666666666,0.00421074451448947,0.6412345789976748
+6b claims varying in exactly one element,parametric,outcome measure,19.0,64,0.296875,0.18911737023672606,0.42417079913545613
+6b claims varying in exactly one element,parametric,population,0.0,2,0.0,0.0,0.841886116991581
+1 reproduction,permutation,claims supported,161.0,241,0.6680497925311203,,
+1 reproduction,permutation,readings supported (reading-level e-BH),488.0,744,0.6559139784946236,,
+1 reproduction,permutation,discordant claims among claims with >= 2 testable readings,31.0,137,0.22627737226277372,0.15921845653104005,0.30554313254630516
+"2 block structure, main design",permutation,identical blocks,10.0,49,0.20408163265306123,0.10244938549524789,0.343429993046482
+"2 block structure, main design",permutation,"identical blocks: expected, rho 0.8",,49,0.11093877551020406,0.04081632653061224,0.1836734693877551
+"2 block structure, main design",permutation,"identical blocks: expected, rho 0.5",,49,0.16653061224489796,0.10204081632653061,0.24489795918367346
+"2 block structure, main design",permutation,"identical blocks: expected, rho 0.95",,49,0.0596734693877551,0.0,0.12244897959183673
+"2 block structure, main design",permutation,some block shared by all,18.0,83,0.21686746987951808,0.1338870584365455,0.32091498974083843
+"2 block structure, main design",permutation,"some block shared by all: expected, rho 0.8",,83,0.1456144578313253,0.0963855421686747,0.1927710843373494
+"2 block structure, main design",permutation,"some block shared by all: expected, rho 0.5",,83,0.16144578313253014,0.10843373493975904,0.21686746987951808
+"2 block structure, main design",permutation,"some block shared by all: expected, rho 0.95",,83,0.13392771084337352,0.08433734939759036,0.18072289156626506
+"2 block structure, main design",permutation,no shared block,3.0,5,0.6,0.14663279963467313,0.9472550494736831
+"2 block structure, main design",permutation,"no shared block: expected, rho 0.8",,5,0.1356,0.0,0.4
+"2 block structure, main design",permutation,"no shared block: expected, rho 0.5",,5,0.1468,0.0,0.4
+"2 block structure, main design",permutation,"no shared block: expected, rho 0.95",,5,0.14,0.0,0.4
+"2 block structure, main design",permutation,all,31.0,137,0.22627737226277372,0.15921845653104005,0.30554313254630516
+"2 block structure, main design",permutation,"all: expected, rho 0.8",,137,0.13284671532846715,0.08759124087591241,0.17518248175182483
+"2 block structure, main design",permutation,"all: expected, rho 0.5",,137,0.1627299270072993,0.11678832116788321,0.20437956204379562
+"2 block structure, main design",permutation,"all: expected, rho 0.95",,137,0.1075912408759124,0.072992700729927,0.145985401459854
+"2 block structure, main design",permutation,shared (identical or some),28.0,132,0.21212121212121213,0.1458206728043705,0.2917746988380562
+"2 block structure, main design",permutation,"shared (identical or some): expected, rho 0.8",,132,0.13274242424242425,0.09090909090909091,0.17424242424242425
+"2 block structure, main design",permutation,"shared (identical or some): expected, rho 0.5",,132,0.16333333333333333,0.12121212121212122,0.20454545454545456
+"2 block structure, main design",permutation,"shared (identical or some): expected, rho 0.95",,132,0.10636363636363634,0.06818181818181818,0.14393939393939395
+3 restricted to shared blocks,permutation,main threshold held fixed,23.0,132,0.17424242424242425,0.11377861327984869,0.24988837454501348
+3 restricted to shared blocks,permutation,e-BH re-run on the restricted evidence,23.0,132,0.17424242424242425,0.11377861327984869,0.24988837454501348
+3 restricted to shared blocks,permutation,"e-BH re-run, readings of the claims without a shared block set to e = 1",23.0,132,0.17424242424242425,0.11377861327984869,0.24988837454501348
+"4 restricted design, expected under homogeneity",permutation,rho 0.8,,132,0.07009090909090909,0.03787878787878788,0.10606060606060606
+"4 restricted design, expected under homogeneity",permutation,rho 0.5,,132,0.10977272727272726,0.06818181818181818,0.1590909090909091
+"4 restricted design, expected under homogeneity",permutation,rho 0.95,,132,0.037242424242424244,0.015151515151515152,0.06818181818181818
+5 CDR-SB versus MMSE slope pairs,permutation,all blocks of each reading (main analysis): both supported,44.0,60,0.7333333333333333,,
+5 CDR-SB versus MMSE slope pairs,permutation,all blocks of each reading (main analysis): neither,4.0,60,0.06666666666666667,,
+5 CDR-SB versus MMSE slope pairs,permutation,all blocks of each reading (main analysis): CDR-SB only,11.0,60,0.18333333333333332,,
+5 CDR-SB versus MMSE slope pairs,permutation,all blocks of each reading (main analysis): MMSE only,1.0,60,0.016666666666666666,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, main threshold: both supported",42.0,60,0.7,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, main threshold: neither",4.0,60,0.06666666666666667,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, main threshold: CDR-SB only",11.0,60,0.18333333333333332,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, main threshold: MMSE only",3.0,60,0.05,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, e-BH re-run: both supported",42.0,60,0.7,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, e-BH re-run: neither",4.0,60,0.06666666666666667,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, e-BH re-run: CDR-SB only",11.0,60,0.18333333333333332,,
+5 CDR-SB versus MMSE slope pairs,permutation,"blocks shared by the two readings, e-BH re-run: MMSE only",3.0,60,0.05,,

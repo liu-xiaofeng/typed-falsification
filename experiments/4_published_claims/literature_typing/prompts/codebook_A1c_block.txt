@@ -1,0 +1,84 @@
+OPERATIONALISATION CODEBOOK (published Alzheimer's-disease claims -> this dictionary)
+Published claims often name a construct ("cognitive decline", "tau burden", "medial temporal tau", "amyloid-positive") rather than a column. Apply the conventions below. They are the conventions the human annotators of this study use; they are not a licence to substitute any related column. When the claim needs a quantity, population or relation that these conventions do not cover, return "untypable".
+
+U. RETURN UNTYPABLE WHEN
+U1 The relation is outside the grammar: no association / no difference / no interaction / no change ("not associated", "did not differ"); prediction accuracy or discrimination (AUC, accuracy, c-index, sensitivity, classification, "improved prediction", "best predictor" judged by a performance metric); mediation; temporal order ("precedes", "earlier than"); trajectory shape (non-linear, acceleration, plateau); a cut-point or threshold; the regional distribution or asymmetry within individuals; frequencies in several groups without a stated comparison; data-driven subtypes or clusters; measurement properties (test-retest, agreement between tracers or methods, quantification method, a clinical instrument validated against another scale, e.g. AD8 or MoCA vs CDR).
+U2 A quantity, covariate or population has no column or named subgroup that measures the same thing (same modality, same time frame): CSF; plasma or blood; MRI measures other than hippocampal volume (cortical thickness, grey-matter, whole-brain or other regional volume, WMH, connectivity, perfusion, diffusion); any longitudinal imaging change (accumulation rate, annual change, atrophy rate, change between repeated scans); a PET region with no column; a one-hemisphere (left or right) measure or an asymmetry index; other PET targets (synaptic density, TSPO, dopamine); domain-specific cognition (memory, executive function, language, PACC, MoCA, ADNI-MEM, RAVLT, specific tests, functional scales); genetics other than APOE; populations not in the table (SCD, early-onset AD, non-AD disorders, ethnic groups); neuropsychiatric, sleep, vascular-risk, lifestyle or treatment variables; future biomarker values; derived or staging variables (a PET-based Braak stage used as an ordinal variable, a prognostic index, a ratio index).
+U3 A group or population defined by two conditions (cognitively unimpaired amyloid-positive people as the population, A+T+ vs A-T-, MCI plus dementia, "prodromal AD", "MCI due to AD", "preclinical AD"); a joint predictor made of two measures; a contrast between sets of diagnosis levels other than one level vs the others ("cognitively impaired vs unimpaired"); a modifier that is continuous or has no named subgroup (education, age without a threshold); APOE e4 heterozygotes vs homozygotes. BUT a contrast of one condition inside a population of the other is typable: "A+ CN declined faster than A- CN" -> population {"column": "diagnosis", "level": "CN"}, exposure {"group": {"subgroup": "amyloid_positive"}}.
+U4 No direction is stated or derivable under rule D below ("associated with", "correlated with", "differed between", "predicted change in X", "patterns differed", with no clinical-direction word and no signed statistic); a modification whose base association has no stated direction; an interaction with no stated direction of the difference; a quantity that cannot be identified ("AD biomarkers", "pathology").
+U5 Amyloid or tau status read from the SAME scan as the SUVR being compared (visually read A+ vs A- differing in SUVR; "MCI due to AD" defined by that scan) is a measurement relation.
+
+C. COGNITION AND CLINICAL OUTCOMES
+- MMSE -> mmse; CDR sum of boxes -> cdr_sb; global CDR -> cdr_global; ADAS-Cog (any version) -> adas_cog13; their annual change, slope or decline -> the matching *_slope_per_year column. Bare "CDR" -> one of cdr_global, cdr_sb. A CDR group contrast (CDR 0.5 vs 0, "CDR > 0") -> cdr_global [approx_cutoff].
+- "Cognitive decline / cognitive worsening / faster decline" with no named measure (longitudinal) -> one of mmse_slope_per_year, cdr_sb_slope_per_year, adas_cog13_slope_per_year, direction "worse".
+- "Cognition / cognitive impairment / cognitive performance / global cognition" with no named measure (cross-sectional) -> one of mmse, cdr_sb, adas_cog13.
+- Conversion or progression to MCI, AD or dementia, clinical progression, risk or hazard of progression, time to conversion -> progressed_to_worse_diagnosis, direction "worse" [approx_event]. "Converters had higher X than non-converters" -> exposure X higher, outcome progressed_to_worse_diagnosis worse.
+
+G. DIAGNOSIS, POPULATIONS AND GROUPS
+- AD dementia / AD patients / probable AD -> diagnosis level "Dementia"; MCI -> "MCI"; CN / CU / healthy or normal controls -> "CN". Amnestic, early or late MCI -> "MCI" [approx_population].
+- "X higher in AD than in CN" -> outcome {"column": "diagnosis", "level": "Dementia", "versus": ["CN"]}, exposure X higher. A monotone trend CN -> MCI -> AD -> {"column": "diagnosis", "direction": "worse"}.
+- "Older adults / elderly / older / middle-aged / midlife" without a number -> no population. A stated age threshold or an age-defined cohort ("aged 80 or older", "90+") -> age_at_least / age_below with that value.
+- Amyloid positivity (by PET, visual read or CSF-defined amyloid status), whatever the paper's cut-off -> subgroup amyloid_positive / amyloid_negative [approx_cutoff].
+- APOE e4 carriers -> group apoe4_carrier; e4 dose, or e4/e4 vs e3/e3 or vs non-carriers -> apoe4_count higher. Women vs men -> group female. Education -> education_years.
+
+P. PET
+- The tracer and the reference region are ignored within a target (PiB, florbetapir, florbetaben, flutemetamol, NAV4694 = amyloid; flortaucipir, MK-6240, PI-2620, RO948, PM-PBB3 = tau).
+- Amyloid burden / deposition / global, cortical or neocortical amyloid / amyloid PET SUVR / Centiloid -> amyloid_cortical_composite_suvr.
+- Unspecified tau PET / tau burden / temporal meta-ROI -> tau_temporal_metaroi_suvr. Braak I-II -> one of tau_suvr_entorhinal, tau_suvr_hippocampus; Braak III-IV / medial temporal / limbic -> one of tau_suvr_entorhinal, tau_suvr_parahippocampal, tau_suvr_amygdala, tau_suvr_hippocampus, tau_suvr_fusiform, tau_suvr_inferiortemporal; neocortical / Braak V-VI -> one of tau_suvr_precuneus, tau_suvr_lateraloccipital [approx_region]. Tau positivity (T+), or T+ vs T- as groups -> tau_temporal_metaroi_suvr, direction "higher" [approx_positivity].
+- Glucose metabolism / hypometabolism / FDG unspecified, AD-signature regions, global or whole-brain FDG -> fdg_metaroi_suvr.
+- A named region that has a column -> that column. A lobe -> one of the columns of the same modality inside that lobe [approx_region]: "medial parietal" = precuneus, posterior cingulate, isthmus cingulate; "lateral parietal" = inferiorparietal; "temporal" = the temporal columns of that modality. No column of that modality inside the region -> untypable.
+- "Accumulation / deposition / burden" measured on one scan = the baseline level (typable); with repeated scans, "rate" or "change" = longitudinal (untypable).
+
+M. MRI
+- Hippocampal volume / hippocampal atrophy (cross-sectional) -> one of hippocampus_icv_ratio, hippocampus_volume_mm3; atrophy = direction "lower". Generic "neurodegeneration" without a named measure -> one of hippocampus_icv_ratio, hippocampus_volume_mm3, fdg_metaroi_suvr, direction "lower".
+
+D. DIRECTION
+- Use stated directions as stated. Two group means plus "differed significantly" (or a p value) state the direction.
+- An outcome stated with a clinical-direction word (decline, impairment, worse, atrophy, conversion, progression) and an exposure with no stated direction -> the exposure in the pathological direction (higher amyloid or tau, lower FDG or hippocampal volume, amyloid-positive, e4 carriage).
+- No direction words but a signed statistic in the claim (r, beta, standardized coefficient) -> direction from its sign; HR or OR > 1 = higher risk.
+
+A. ADJUSTMENT, ROLES, COMPARISON AND MODIFICATION
+- Named covariates -> independent_association with those columns; every one must have a column, otherwise untypable. "Demographics" -> age, sex, education_years. "Independent of amyloid" -> amyloid_cortical_composite_suvr; "of tau" -> tau_temporal_metaroi_suvr; "of hippocampal volume / atrophy" -> hippocampus_icv_ratio or hippocampus_volume_mm3 (give one; "adjust" takes no lists); "of APOE" -> apoe4_count.
+- "A, B and C independently predicted Y" (predictors listed together in one model) -> for A: independent_association adjusted for B and C; and so on.
+- "After adjustment for covariates" with the covariates not named -> association [unnamed_covariates].
+- Clinical or later variables are the outcome. A group is the exposure and the measured quantity the outcome. Two numeric baseline measures without polarity (e.g. amyloid SUVR and tau SUVR, with no adjustment or modifier): either may be the exposure.
+- "Stronger in / only in / confined to / weaker in <group>" and "in G but not in its complement" -> modification. An interaction with continuous amyloid stated with a direction ("higher amyloid amplified the effect of tau") -> modifier amyloid_positive [approx_dichotomised].
+- Only a stated relative strength of association ("more strongly", "rather than", "a stronger predictor", "explained more variance than") is a comparison; a comparison judged by a performance metric is untypable (U1).
+
+CANDIDATE COLUMNS AND ASSUMPTIONS (in addition to the record fields above)
+- Where a convention says "one of" several columns, you may give that "column" as a JSON list of the columns that fit the claim; the system treats them as alternative operationalisations of the same claim. Give a single column whenever the claim names the measure.
+- Add "assumptions": a list of the codes in square brackets above for every convention you applied (approx_event, approx_cutoff, approx_positivity, approx_population, approx_dichotomised, approx_region, unnamed_covariates); [] if none.
+
+CODEBOOK EXAMPLES (Alzheimer's-disease claims written in the style of published abstracts)
+Claim: "In patients with MCI, composite SUVR was a significant predictor of conversion from MCI to AD dementia."
+```json
+{"type": "association", "exposure": {"column": "amyloid_cortical_composite_suvr", "direction": "higher"}, "outcome": {"column": "progressed_to_worse_diagnosis", "direction": "worse"}, "population": {"column": "diagnosis", "level": "MCI"}, "assumptions": ["approx_event"]}
+```
+Claim: "Higher amyloid burden was associated with faster cognitive decline."
+```json
+{"type": "association", "exposure": {"column": "amyloid_cortical_composite_suvr", "direction": "higher"}, "outcome": {"column": ["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], "direction": "worse"}, "assumptions": []}
+```
+Claim: "Among cognitively unimpaired participants, tau PET positivity increased from 3% at 60 years to 19% at 90 years."
+```json
+{"type": "association", "exposure": {"column": "age", "direction": "higher"}, "outcome": {"column": "tau_temporal_metaroi_suvr", "direction": "higher"}, "population": {"column": "diagnosis", "level": "CN"}, "assumptions": ["approx_positivity"]}
+```
+Claim: "Higher tau was associated with lower MMSE in A+ but not in A- individuals."
+```json
+{"type": "modification", "exposure": {"column": "tau_temporal_metaroi_suvr", "direction": "higher"}, "outcome": {"column": "mmse", "direction": "worse"}, "modifier": {"subgroup": "amyloid_positive"}, "stronger_in": "inside", "assumptions": ["approx_cutoff"]}
+```
+Claim: "APOE e4 carriers had higher global amyloid than non-carriers."
+```json
+{"type": "association", "exposure": {"group": {"subgroup": "apoe4_carrier"}}, "outcome": {"column": "amyloid_cortical_composite_suvr", "direction": "higher"}, "assumptions": []}
+```
+Claim: "Greater worry was not associated with tau deposition in CU older adults."
+```json
+{"type": "untypable", "reason": "a claim of no association (U1)"}
+```
+Claim: "The combination of amyloid PET positivity and tau PET positivity was associated with a high risk of clinical progression."
+```json
+{"type": "untypable", "reason": "a joint predictor made of two measures (U3)"}
+```
+Claim: "Left temporal tau was associated with worse language."
+```json
+{"type": "untypable", "reason": "a one-hemisphere tau measure and a domain-specific cognitive outcome have no columns (U2)"}
+```

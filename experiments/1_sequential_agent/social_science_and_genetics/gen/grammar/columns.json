@@ -1,0 +1,20 @@
+{
+ "_doc": "Column types the compiler needs (no data values). categorical: allowed levels; binary: coded 0/1; not_usable: identifiers. Every other column of the dictionary is numeric. (XD-G, written from the data dictionary 2026-11-19.)",
+ "categorical": {
+  "sex": [
+   "Female",
+   "Male"
+  ],
+  "super_population": [
+   "AFR",
+   "AMR",
+   "EAS",
+   "EUR",
+   "SAS"
+  ]
+ },
+ "binary": [],
+ "not_usable": [
+  "person_code"
+ ]
+}

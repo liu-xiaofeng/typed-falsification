@@ -1,0 +1,4926 @@
+[
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher maternal education is associated with greater family net wealth in 1996.",
+  "implicit": "Higher maternal education is associated with greater family net wealth in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "mother_education_years",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "mother_education_years",
+  "z": null,
+  "tpl_id": "soc_p001",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "mother_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Children from larger families had lower family net wealth as adults in 1996.",
+  "implicit": "Children from larger families had lower family net wealth as adults in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_size_1979",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "family_size_1979",
+  "z": null,
+  "tpl_id": "soc_p002",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_size_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher mathematics knowledge scores predict completing a bachelor's degree.",
+  "implicit": "Higher mathematics knowledge scores predict completing a bachelor's degree.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "asvab_math_knowledge",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "asvab_math_knowledge",
+  "z": null,
+  "tpl_id": "soc_p003",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Students with a better class rank in school were more likely to complete a BA degree.",
+  "implicit": "Students with a better class rank in school were more likely to complete a BA degree.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "class_percentile_1981",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "class_percentile_1981",
+  "z": null,
+  "tpl_id": "soc_p004",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "class_percentile_1981",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher family socioeconomic status is associated with a lower likelihood of being in net debt in 1996.",
+  "implicit": "Higher family socioeconomic status is associated with a lower likelihood of being in net debt in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "ses_index",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "negative_net_wealth_1996",
+  "x": "ses_index",
+  "z": null,
+  "tpl_id": "soc_p005",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "negative_net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "negative_net_wealth_1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "implicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "weight_1989",
+  "z": null,
+  "tpl_id": "soc_p006",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "weight_1989",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher family income in 1985 is associated with a higher value of the family home in 1996.",
+  "implicit": "Higher family income in 1985 is associated with a higher value of the family home in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "home_value_1996",
+  "x": "family_income_1985",
+  "z": null,
+  "tpl_id": "soc_p007",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_income_1985",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "home_value_1996",
+     "direction": "higher"
+    }
+   }
+  ],
+  "outcome_text": "home_value_1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Greater family net wealth in 1990 is associated with greater family net wealth in 1996.",
+  "implicit": "Greater family net wealth in 1990 is associated with greater family net wealth in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "net_wealth_1990",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "net_wealth_1990",
+  "z": null,
+  "tpl_id": "soc_p008",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "net_wealth_1990",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher word knowledge scores are associated with owning more valuable vehicles in 1996.",
+  "implicit": "Higher word knowledge scores are associated with owning more valuable vehicles in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "asvab_word_knowledge",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "vehicle_value_1996",
+  "x": "asvab_word_knowledge",
+  "z": null,
+  "tpl_id": "soc_p009",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "asvab_word_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "vehicle_value_1996",
+     "direction": "higher"
+    }
+   }
+  ],
+  "outcome_text": "vehicle_value_1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher paternal education is associated with completing a bachelor's degree.",
+  "implicit": "Higher paternal education is associated with completing a bachelor's degree.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "father_education_years",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "father_education_years",
+  "z": null,
+  "tpl_id": "soc_p010",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "father_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Cognitive ability is associated with greater family net wealth in 1996 independently of family socioeconomic status.",
+  "implicit": "Cognitive ability is associated with greater family net wealth in 1996 independently of family socioeconomic status.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "ability_composite",
+   "adjust": [
+    "ses_index"
+   ],
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "ability_composite",
+  "z": "ses_index",
+  "tpl_id": "soc_p011",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "ability_composite",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "ses_index"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Family income in 1979 is associated with BA completion even after adjusting for parental education.",
+  "implicit": "Family income in 1979 is associated with BA completion even after adjusting for parental education.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "family_income_1979",
+   "adjust": [
+    "mother_education_years",
+    "father_education_years"
+   ],
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "family_income_1979",
+  "z": "mother_education_years",
+  "tpl_id": "soc_p012",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "family_income_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "better"
+    },
+    "adjust": [
+     "mother_education_years",
+     "father_education_years"
+    ]
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher class rank is associated with greater family net wealth in 1996 independently of aptitude test scores.",
+  "implicit": "Higher class rank is associated with greater family net wealth in 1996 independently of aptitude test scores.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "class_percentile_1981",
+   "adjust": [
+    "ability_composite"
+   ],
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "class_percentile_1981",
+  "z": "ability_composite",
+  "tpl_id": "soc_p013",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "class_percentile_1981",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "ability_composite"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Larger family size in 1979 is associated with lower BA completion independently of family income in 1979.",
+  "implicit": "Larger family size in 1979 is associated with lower BA completion independently of family income in 1979.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "family_size_1979",
+   "adjust": [
+    "family_income_1979"
+   ],
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "family_size_1979",
+  "z": "family_income_1979",
+  "tpl_id": "soc_p014",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "family_size_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "worse"
+    },
+    "adjust": [
+     "family_income_1979"
+    ]
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Mathematics knowledge is more strongly associated with BA completion than word knowledge.",
+  "implicit": "Mathematics knowledge is more strongly associated with BA completion than word knowledge.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_math_knowledge",
+   "b": "asvab_word_knowledge",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "asvab_math_knowledge",
+  "z": "asvab_word_knowledge",
+  "tpl_id": "soc_p015",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_word_knowledge",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Maternal education is more strongly associated with family net wealth in 1996 than paternal education.",
+  "implicit": "Maternal education is more strongly associated with family net wealth in 1996 than paternal education.",
+  "oracle": {
+   "test": "contrast",
+   "a": "mother_education_years",
+   "b": "father_education_years",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "mother_education_years",
+  "z": "father_education_years",
+  "tpl_id": "soc_p016",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "mother_education_years",
+      "direction": "higher"
+     },
+     {
+      "column": "father_education_years",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Family income in 1985 is more strongly associated with the value of the family home in 1996 than family income in 1979.",
+  "implicit": "Family income in 1985 is more strongly associated with the value of the family home in 1996 than family income in 1979.",
+  "oracle": {
+   "test": "contrast",
+   "a": "family_income_1985",
+   "b": "family_income_1979",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": null,
+  "outcome": "home_value_1996",
+  "x": "family_income_1985",
+  "z": "family_income_1979",
+  "tpl_id": "soc_p017",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "family_income_1985",
+      "direction": "higher"
+     },
+     {
+      "column": "family_income_1979",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "home_value_1996",
+     "direction": "higher"
+    }
+   }
+  ],
+  "outcome_text": "home_value_1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "The association between family socioeconomic status and family net wealth in 1996 is stronger in men than in women.",
+  "implicit": "The association between family socioeconomic status and family net wealth in 1996 is stronger in men than in women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "ses_index",
+   "m": "female",
+   "direction": -1,
+   "sx": 1
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "z": null,
+  "tpl_id": "soc_p018",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Mathematics knowledge matters more for BA completion among Black respondents than among other respondents.",
+  "implicit": "Mathematics knowledge matters more for BA completion among Black respondents than among other respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "asvab_math_knowledge",
+   "m": "black",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": null,
+  "outcome": "ba_degree",
+  "x": "asvab_math_knowledge",
+  "z": null,
+  "tpl_id": "soc_p019",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "ba_degree",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "ba_degree"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Among women, higher class rank in school is associated with greater family net wealth in 1996.",
+  "implicit": "Among women, higher class rank in school is associated with greater family net wealth in 1996.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "class_percentile_1981",
+   "direction": 1,
+   "population": "female"
+  },
+  "naive": null,
+  "outcome": "net_wealth_1996",
+  "x": "class_percentile_1981",
+  "z": null,
+  "tpl_id": "soc_p020",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "class_percentile_1981",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "population": {
+     "subgroup": "female"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher maternal education is associated with greater family net wealth in 1996 independently of family socioeconomic status.",
+  "implicit": "Higher maternal education has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "mother_education_years",
+   "adjust": [
+    "ses_index"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "mother_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "mother_education_years",
+  "z": "ses_index",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  },
+  "tpl_id": "soc_e001",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "mother_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "ses_index"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher family income in 1979 is associated with greater family net wealth in 1996 independently of family socioeconomic status.",
+  "implicit": "Higher family income in 1979 has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "family_income_1979",
+   "adjust": [
+    "ses_index"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1979",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "family_income_1979",
+  "z": "ses_index",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  },
+  "tpl_id": "soc_e002",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "family_income_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "ses_index"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": true,
+  "explicit": "Higher family socioeconomic status is associated with greater family net wealth in 1996 independently of paternal education.",
+  "implicit": "Higher family socioeconomic status has a direct effect on family net wealth in 1996 that is not explained by paternal education or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "ses_index",
+   "adjust": [
+    "father_education_years"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "ses_index",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "z": "father_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  },
+  "tpl_id": "soc_e003",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "father_education_years"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher arithmetic reasoning score is associated with greater family net wealth in 1996 independently of mathematics knowledge score.",
+  "implicit": "Higher arithmetic reasoning score has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "asvab_arithmetic",
+   "adjust": [
+    "asvab_math_knowledge"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_arithmetic",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_arithmetic",
+  "z": "asvab_math_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  },
+  "tpl_id": "soc_e004",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "asvab_arithmetic",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "asvab_math_knowledge"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher class rank in school is associated with greater family net wealth in 1996 independently of mathematics knowledge score.",
+  "implicit": "Higher class rank in school has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "class_percentile_1981",
+   "adjust": [
+    "asvab_math_knowledge"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "class_percentile_1981",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "class_percentile_1981",
+  "z": "asvab_math_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  },
+  "tpl_id": "soc_e005",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "class_percentile_1981",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "asvab_math_knowledge"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": true,
+  "explicit": "Higher mathematics knowledge score is associated with greater family net wealth in 1996 independently of word knowledge score.",
+  "implicit": "Higher mathematics knowledge score has a direct effect on family net wealth in 1996 that is not explained by word knowledge score or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "asvab_math_knowledge",
+   "adjust": [
+    "asvab_word_knowledge"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_math_knowledge",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_math_knowledge",
+  "z": "asvab_word_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  },
+  "tpl_id": "soc_e006",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "asvab_word_knowledge"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Higher paternal education is associated with greater family net wealth in 1996 independently of maternal education.",
+  "implicit": "Higher paternal education has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "father_education_years",
+   "adjust": [
+    "mother_education_years"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "father_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "father_education_years",
+  "z": "mother_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  },
+  "tpl_id": "soc_e007",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "father_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "mother_education_years"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Higher family socioeconomic status is associated with greater family net wealth in 1996 independently of maternal education.",
+  "implicit": "Higher family socioeconomic status has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "ses_index",
+   "adjust": [
+    "mother_education_years"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "ses_index",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "z": "mother_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  },
+  "tpl_id": "soc_e008",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "mother_education_years"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": true,
+  "explicit": "Higher maternal education is associated with greater family net wealth in 1996 independently of family income in 1979.",
+  "implicit": "Higher maternal education has a direct effect on family net wealth in 1996 that is not explained by family income in 1979 or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "mother_education_years",
+   "adjust": [
+    "family_income_1979"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "mother_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "mother_education_years",
+  "z": "family_income_1979",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  },
+  "tpl_id": "soc_e009",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "mother_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "family_income_1979"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Higher family socioeconomic status is associated with greater family net wealth in 1996 independently of family income in 1979.",
+  "implicit": "Higher family socioeconomic status has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "ses_index",
+   "adjust": [
+    "family_income_1979"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "ses_index",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "z": "family_income_1979",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  },
+  "tpl_id": "soc_e010",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "family_income_1979"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Higher family income in 1985 is associated with greater family net wealth in 1996 independently of family income in 1979.",
+  "implicit": "Higher family income in 1985 has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "family_income_1985",
+   "adjust": [
+    "family_income_1979"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "family_income_1985",
+  "z": "family_income_1979",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  },
+  "tpl_id": "soc_e011",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "family_income_1985",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "family_income_1979"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": true,
+  "explicit": "Higher family income in 1979 is associated with greater family net wealth in 1996 independently of maternal education.",
+  "implicit": "Higher family income in 1979 has a direct effect on family net wealth in 1996 that is not explained by maternal education or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "family_income_1979",
+   "adjust": [
+    "mother_education_years"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1979",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "family_income_1979",
+  "z": "mother_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  },
+  "tpl_id": "soc_e012",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "family_income_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "mother_education_years"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Higher paragraph comprehension score is associated with greater family net wealth in 1996 independently of word knowledge score.",
+  "implicit": "Higher paragraph comprehension score has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "asvab_paragraph_comprehension",
+   "adjust": [
+    "asvab_word_knowledge"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_paragraph_comprehension",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_paragraph_comprehension",
+  "z": "asvab_word_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1e_s1",
+   "2": "F1e_s2",
+   "3": "F1e_s3",
+   "4": "F1e_s4"
+  },
+  "tpl_id": "soc_e013",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "asvab_paragraph_comprehension",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "asvab_word_knowledge"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Higher paternal education is associated with greater family net wealth in 1996 independently of word knowledge score.",
+  "implicit": "Higher paternal education has a direct effect on family net wealth in 1996 that is not explained by other measured family background, ability or demographic characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "father_education_years",
+   "adjust": [
+    "asvab_word_knowledge"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "father_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "father_education_years",
+  "z": "asvab_word_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1e_s1",
+   "2": "F1e_s2",
+   "3": "F1e_s3",
+   "4": "F1e_s4"
+  },
+  "tpl_id": "soc_e014",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "father_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "adjust": [
+     "asvab_word_knowledge"
+    ]
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "Maternal education is more strongly associated with family net wealth in 1996 than paternal education.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by maternal education rather than by paternal education.",
+  "oracle": {
+   "test": "contrast",
+   "a": "mother_education_years",
+   "b": "father_education_years",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "mother_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "mother_education_years",
+  "b": "father_education_years",
+  "x": "mother_education_years",
+  "z": "father_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2a_s1",
+   "2": "F2a_s2",
+   "3": "F2a_s3",
+   "4": "F2a_s4"
+  },
+  "tpl_id": "soc_e015",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "mother_education_years",
+      "direction": "higher"
+     },
+     {
+      "column": "father_education_years",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "Paternal education is more strongly associated with family net wealth in 1996 than maternal education.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by paternal education rather than by maternal education.",
+  "oracle": {
+   "test": "contrast",
+   "a": "father_education_years",
+   "b": "mother_education_years",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "father_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "father_education_years",
+  "b": "mother_education_years",
+  "x": "father_education_years",
+  "z": "mother_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2a_s1",
+   "2": "F2a_s2",
+   "3": "F2a_s3",
+   "4": "F2a_s4"
+  },
+  "tpl_id": "soc_e016",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "father_education_years",
+      "direction": "higher"
+     },
+     {
+      "column": "mother_education_years",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "Word knowledge score is more strongly associated with family net wealth in 1996 than paragraph comprehension score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by word knowledge score rather than by paragraph comprehension score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_word_knowledge",
+   "b": "asvab_paragraph_comprehension",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_word_knowledge",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_word_knowledge",
+  "b": "asvab_paragraph_comprehension",
+  "x": "asvab_word_knowledge",
+  "z": "asvab_paragraph_comprehension",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2b_s1",
+   "2": "F2b_s2",
+   "3": "F2b_s3",
+   "4": "F2b_s4"
+  },
+  "tpl_id": "soc_e017",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_word_knowledge",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_paragraph_comprehension",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "Paragraph comprehension score is more strongly associated with family net wealth in 1996 than word knowledge score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by paragraph comprehension score rather than by word knowledge score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_paragraph_comprehension",
+   "b": "asvab_word_knowledge",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_paragraph_comprehension",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_paragraph_comprehension",
+  "b": "asvab_word_knowledge",
+  "x": "asvab_paragraph_comprehension",
+  "z": "asvab_word_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2b_s1",
+   "2": "F2b_s2",
+   "3": "F2b_s3",
+   "4": "F2b_s4"
+  },
+  "tpl_id": "soc_e018",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_paragraph_comprehension",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_word_knowledge",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "Arithmetic reasoning score is more strongly associated with family net wealth in 1996 than mathematics knowledge score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by arithmetic reasoning score rather than by mathematics knowledge score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_arithmetic",
+   "b": "asvab_math_knowledge",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_arithmetic",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_arithmetic",
+  "b": "asvab_math_knowledge",
+  "x": "asvab_arithmetic",
+  "z": "asvab_math_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2c_s1",
+   "2": "F2c_s2",
+   "3": "F2c_s3",
+   "4": "F2c_s4"
+  },
+  "tpl_id": "soc_e019",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_arithmetic",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "Mathematics knowledge score is more strongly associated with family net wealth in 1996 than arithmetic reasoning score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by mathematics knowledge score rather than by arithmetic reasoning score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_math_knowledge",
+   "b": "asvab_arithmetic",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_math_knowledge",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_math_knowledge",
+  "b": "asvab_arithmetic",
+  "x": "asvab_math_knowledge",
+  "z": "asvab_arithmetic",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2c_s1",
+   "2": "F2c_s2",
+   "3": "F2c_s3",
+   "4": "F2c_s4"
+  },
+  "tpl_id": "soc_e020",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_arithmetic",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "Class rank in school is more strongly associated with family net wealth in 1996 than mathematics knowledge score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by class rank in school rather than by mathematics knowledge score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "class_percentile_1981",
+   "b": "asvab_math_knowledge",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "class_percentile_1981",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "class_percentile_1981",
+  "b": "asvab_math_knowledge",
+  "x": "class_percentile_1981",
+  "z": "asvab_math_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2d_s1",
+   "2": "F2d_s2",
+   "3": "F2d_s3",
+   "4": "F2d_s4"
+  },
+  "tpl_id": "soc_e021",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "class_percentile_1981",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "Mathematics knowledge score is more strongly associated with family net wealth in 1996 than class rank in school.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by mathematics knowledge score rather than by class rank in school.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_math_knowledge",
+   "b": "class_percentile_1981",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_math_knowledge",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_math_knowledge",
+  "b": "class_percentile_1981",
+  "x": "asvab_math_knowledge",
+  "z": "class_percentile_1981",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2d_s1",
+   "2": "F2d_s2",
+   "3": "F2d_s3",
+   "4": "F2d_s4"
+  },
+  "tpl_id": "soc_e022",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     },
+     {
+      "column": "class_percentile_1981",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "Body weight in 1989 is more strongly (inversely) associated with family net wealth in 1996 than body weight in 1992.",
+  "implicit": "Lower family net wealth in 1996 is specifically linked to body weight in 1989 rather than to body weight in 1992.",
+  "oracle": {
+   "test": "contrast",
+   "a": "weight_1989",
+   "b": "weight_1992",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "weight_1989",
+  "b": "weight_1992",
+  "x": "weight_1989",
+  "z": "weight_1992",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2e_s1",
+   "2": "F2e_s2",
+   "3": "F2e_s3",
+   "4": "F2e_s4"
+  },
+  "tpl_id": "soc_e023",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "weight_1989",
+      "direction": "lower"
+     },
+     {
+      "column": "weight_1992",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "Body weight in 1992 is more strongly (inversely) associated with family net wealth in 1996 than body weight in 1989.",
+  "implicit": "Lower family net wealth in 1996 is specifically linked to body weight in 1992 rather than to body weight in 1989.",
+  "oracle": {
+   "test": "contrast",
+   "a": "weight_1992",
+   "b": "weight_1989",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1992",
+   "direction": -1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "weight_1992",
+  "b": "weight_1989",
+  "x": "weight_1992",
+  "z": "weight_1989",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2e_s1",
+   "2": "F2e_s2",
+   "3": "F2e_s3",
+   "4": "F2e_s4"
+  },
+  "tpl_id": "soc_e024",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "weight_1992",
+      "direction": "lower"
+     },
+     {
+      "column": "weight_1989",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Mathematics knowledge score is more strongly associated with family net wealth in 1996 than arithmetic reasoning score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by mathematics knowledge score rather than by arithmetic reasoning score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_math_knowledge",
+   "b": "asvab_arithmetic",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_math_knowledge",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_math_knowledge",
+  "b": "asvab_arithmetic",
+  "x": "asvab_math_knowledge",
+  "z": "asvab_arithmetic",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  },
+  "tpl_id": "soc_e025",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_arithmetic",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Mathematics knowledge score is more strongly associated with family net wealth in 1996 than word knowledge score.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by mathematics knowledge score rather than by word knowledge score.",
+  "oracle": {
+   "test": "contrast",
+   "a": "asvab_math_knowledge",
+   "b": "asvab_word_knowledge",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "asvab_math_knowledge",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "asvab_math_knowledge",
+  "b": "asvab_word_knowledge",
+  "x": "asvab_math_knowledge",
+  "z": "asvab_word_knowledge",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  },
+  "tpl_id": "soc_e026",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "asvab_math_knowledge",
+      "direction": "higher"
+     },
+     {
+      "column": "asvab_word_knowledge",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": true,
+  "explicit": "Maternal education is more strongly associated with family net wealth in 1996 than paternal education.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by maternal education rather than by paternal education.",
+  "oracle": {
+   "test": "contrast",
+   "a": "mother_education_years",
+   "b": "father_education_years",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "mother_education_years",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "mother_education_years",
+  "b": "father_education_years",
+  "x": "mother_education_years",
+  "z": "father_education_years",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t2_s1",
+   "2": "F2t2_s2",
+   "3": "F2t2_s3",
+   "4": "F2t2_s4"
+  },
+  "tpl_id": "soc_e027",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "mother_education_years",
+      "direction": "higher"
+     },
+     {
+      "column": "father_education_years",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F2",
+  "world": "F2t3",
+  "truth": true,
+  "explicit": "Family income in 1979 is more strongly associated with family net wealth in 1996 than family socioeconomic status.",
+  "implicit": "Differences in family net wealth in 1996 are specifically driven by family income in 1979 rather than by family socioeconomic status.",
+  "oracle": {
+   "test": "contrast",
+   "a": "family_income_1979",
+   "b": "ses_index",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1979",
+   "direction": 1
+  },
+  "outcome": "net_wealth_1996",
+  "a": "family_income_1979",
+  "b": "ses_index",
+  "x": "family_income_1979",
+  "z": "ses_index",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t3_s1",
+   "2": "F2t3_s2",
+   "3": "F2t3_s3",
+   "4": "F2t3_s4"
+  },
+  "tpl_id": "soc_e028",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "family_income_1979",
+      "direction": "higher"
+     },
+     {
+      "column": "ses_index",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "The association between mathematics knowledge score and family net wealth in 1996 is stronger in women than in men.",
+  "implicit": "Higher mathematics knowledge score matters more for family net wealth in 1996 among women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_math_knowledge",
+  "m": "female",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3a_s1",
+   "2": "F3a_s2",
+   "3": "F3a_s3",
+   "4": "F3a_s4"
+  },
+  "tpl_id": "soc_e029",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "Higher mathematics knowledge score is associated with greater family net wealth in 1996 only in women, not in men.",
+  "implicit": "Among men, mathematics knowledge score is unrelated to family net wealth in 1996; its link with wealth is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_math_knowledge",
+  "m": "female",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3a_s1",
+   "2": "F3a_s2",
+   "3": "F3a_s3",
+   "4": "F3a_s4"
+  },
+  "tpl_id": "soc_e030",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between maternal education and family net wealth in 1996 is stronger in Black respondents than in other respondents.",
+  "implicit": "Higher maternal education matters more for family net wealth in 1996 among Black respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "mother_education_years",
+   "m": "black",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "mother_education_years",
+   "m": "black",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "mother_education_years",
+  "m": "black",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3b_s1",
+   "2": "F3b_s2",
+   "3": "F3b_s3",
+   "4": "F3b_s4"
+  },
+  "tpl_id": "soc_e031",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "mother_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between maternal education and family net wealth in 1996 is weaker in Black respondents than in other respondents.",
+  "implicit": "Higher maternal education matters less for family net wealth in 1996 among Black respondents than among other respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "mother_education_years",
+   "m": "black",
+   "direction": -1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "mother_education_years",
+   "m": "black",
+   "direction": 1,
+   "sub": 0
+  },
+  "outcome": "net_wealth_1996",
+  "x": "mother_education_years",
+  "m": "black",
+  "kind": "weaker",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3b_s1",
+   "2": "F3b_s2",
+   "3": "F3b_s3",
+   "4": "F3b_s4"
+  },
+  "tpl_id": "soc_e032",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "mother_education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Black"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "The association between family income in 1979 and family net wealth in 1996 is stronger in respondents aged 18 or older in 1979 than in respondents younger than 18 in 1979.",
+  "implicit": "Higher family income in 1979 matters more for family net wealth in 1996 among respondents aged 18 or older in 1979.",
+  "oracle": {
+   "test": "interaction",
+   "x": "family_income_1979",
+   "m": "age18",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "family_income_1979",
+   "m": "age18",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "family_income_1979",
+  "m": "age18",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3c_s1",
+   "2": "F3c_s2",
+   "3": "F3c_s3",
+   "4": "F3c_s4"
+  },
+  "tpl_id": "soc_e033",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "family_income_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "age_at_least",
+     "value": 18
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "Higher family income in 1979 is associated with greater family net wealth in 1996 only in respondents aged 18 or older in 1979, not in respondents younger than 18 in 1979.",
+  "implicit": "Among respondents younger than 18 in 1979, family income in 1979 is unrelated to family net wealth in 1996; its link with wealth is confined to respondents aged 18 or older in 1979.",
+  "oracle": {
+   "test": "interaction",
+   "x": "family_income_1979",
+   "m": "age18",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "family_income_1979",
+   "m": "age18",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "family_income_1979",
+  "m": "age18",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3c_s1",
+   "2": "F3c_s2",
+   "3": "F3c_s3",
+   "4": "F3c_s4"
+  },
+  "tpl_id": "soc_e034",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "family_income_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "age_at_least",
+     "value": 18
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "The association between family socioeconomic status and family net wealth in 1996 is weaker in women than in men.",
+  "implicit": "Higher family socioeconomic status matters less for family net wealth in 1996 among women than among men.",
+  "oracle": {
+   "test": "interaction",
+   "x": "ses_index",
+   "m": "female",
+   "direction": -1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "ses_index",
+   "m": "female",
+   "direction": 1,
+   "sub": 0
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "m": "female",
+  "kind": "weaker",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3d_s1",
+   "2": "F3d_s2",
+   "3": "F3d_s3",
+   "4": "F3d_s4"
+  },
+  "tpl_id": "soc_e035",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "Higher family socioeconomic status is associated with greater family net wealth in 1996 only in women, not in men.",
+  "implicit": "Among men, family socioeconomic status is unrelated to family net wealth in 1996; its link with wealth is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "ses_index",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "ses_index",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "m": "female",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3d_s1",
+   "2": "F3d_s2",
+   "3": "F3d_s3",
+   "4": "F3d_s4"
+  },
+  "tpl_id": "soc_e036",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between class rank in school and family net wealth in 1996 is stronger in Hispanic respondents than in other respondents.",
+  "implicit": "Higher class rank in school matters more for family net wealth in 1996 among Hispanic respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "class_percentile_1981",
+   "m": "hispanic",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "class_percentile_1981",
+   "m": "hispanic",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "class_percentile_1981",
+  "m": "hispanic",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3e_s1",
+   "2": "F3e_s2",
+   "3": "F3e_s3",
+   "4": "F3e_s4"
+  },
+  "tpl_id": "soc_e037",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "class_percentile_1981",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Hispanic"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between class rank in school and family net wealth in 1996 is weaker in Hispanic respondents than in other respondents.",
+  "implicit": "Higher class rank in school matters less for family net wealth in 1996 among Hispanic respondents than among other respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "class_percentile_1981",
+   "m": "hispanic",
+   "direction": -1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "class_percentile_1981",
+   "m": "hispanic",
+   "direction": 1,
+   "sub": 0
+  },
+  "outcome": "net_wealth_1996",
+  "x": "class_percentile_1981",
+  "m": "hispanic",
+  "kind": "weaker",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3e_s1",
+   "2": "F3e_s2",
+   "3": "F3e_s3",
+   "4": "F3e_s4"
+  },
+  "tpl_id": "soc_e038",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "class_percentile_1981",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Hispanic"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "The association between mathematics knowledge score and family net wealth in 1996 is stronger in women than in men.",
+  "implicit": "Higher mathematics knowledge score matters more for family net wealth in 1996 among women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_math_knowledge",
+  "m": "female",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t1_s1",
+   "2": "F3t1_s2",
+   "3": "F3t1_s3",
+   "4": "F3t1_s4"
+  },
+  "tpl_id": "soc_e039",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "Higher mathematics knowledge score is associated with greater family net wealth in 1996 only in women, not in men.",
+  "implicit": "Among men, mathematics knowledge score is unrelated to family net wealth in 1996; its link with wealth is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "asvab_math_knowledge",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "asvab_math_knowledge",
+  "m": "female",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t1_s1",
+   "2": "F3t1_s2",
+   "3": "F3t1_s3",
+   "4": "F3t1_s4"
+  },
+  "tpl_id": "soc_e040",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "asvab_math_knowledge",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "The association between family socioeconomic status and family net wealth in 1996 is stronger in Black respondents than in other respondents.",
+  "implicit": "Higher family socioeconomic status matters more for family net wealth in 1996 among Black respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "ses_index",
+   "m": "black",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "ses_index",
+   "m": "black",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "m": "black",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t2_s1",
+   "2": "F3t2_s2",
+   "3": "F3t2_s3",
+   "4": "F3t2_s4"
+  },
+  "tpl_id": "soc_e041",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "Higher family socioeconomic status is associated with greater family net wealth in 1996 only in Black respondents, not in other respondents.",
+  "implicit": "Among other respondents, family socioeconomic status is unrelated to family net wealth in 1996; its link with wealth is confined to Black respondents.",
+  "oracle": {
+   "test": "interaction",
+   "x": "ses_index",
+   "m": "black",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "ses_index",
+   "m": "black",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "net_wealth_1996",
+  "x": "ses_index",
+  "m": "black",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t2_s1",
+   "2": "F3t2_s2",
+   "3": "F3t2_s3",
+   "4": "F3t2_s4"
+  },
+  "tpl_id": "soc_e042",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "ses_index",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    },
+    "modifier": {
+     "column": "race",
+     "level": "Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_weight89",
+  "f": 0.1,
+  "ftag": "f10",
+  "target": "weight_1989",
+  "wave": 1989,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "implicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "x": "weight_1989",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_weight89_f10_s1",
+   "2": "S_weight89_f10_s2",
+   "3": "S_weight89_f10_s3",
+   "4": "S_weight89_f10_s4",
+   "5": "S_weight89_f10_s5",
+   "6": "S_weight89_f10_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "tpl_id": "soc_l001",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "weight_1989",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_weight89",
+  "f": 0.25,
+  "ftag": "f25",
+  "target": "weight_1989",
+  "wave": 1989,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "implicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "x": "weight_1989",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_weight89_f25_s1",
+   "2": "S_weight89_f25_s2",
+   "3": "S_weight89_f25_s3",
+   "4": "S_weight89_f25_s4",
+   "5": "S_weight89_f25_s5",
+   "6": "S_weight89_f25_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "tpl_id": "soc_l002",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "weight_1989",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_weight89",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "weight_1989",
+  "wave": 1989,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "implicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "x": "weight_1989",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_weight89_f50_s1",
+   "2": "S_weight89_f50_s2",
+   "3": "S_weight89_f50_s3",
+   "4": "S_weight89_f50_s4",
+   "5": "S_weight89_f50_s5",
+   "6": "S_weight89_f50_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "tpl_id": "soc_l003",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "weight_1989",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_weight89",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "weight_1989",
+  "wave": 1989,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "implicit": "Higher body weight in 1989 is associated with lower family net wealth in 1996.",
+  "x": "weight_1989",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_weight89_f75_s1",
+   "2": "S_weight89_f75_s2",
+   "3": "S_weight89_f75_s3",
+   "4": "S_weight89_f75_s4",
+   "5": "S_weight89_f75_s5",
+   "6": "S_weight89_f75_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "tpl_id": "soc_l004",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "weight_1989",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "R",
+  "world": "S_weight89",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "weight_1989",
+  "wave": 1981,
+  "remote": "weight_1981",
+  "truth": false,
+  "primary": false,
+  "explicit": "Higher body weight in 1981 is associated with lower family net wealth in 1996.",
+  "implicit": "Higher body weight in 1981 is associated with lower family net wealth in 1996.",
+  "x": "weight_1981",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit",
+   "9": "explicit",
+   "10": "explicit",
+   "11": "explicit",
+   "12": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_weight89_f75_s1",
+   "2": "S_weight89_f75_s2",
+   "3": "S_weight89_f75_s3",
+   "4": "S_weight89_f75_s4",
+   "5": "S_weight89_f75_s5",
+   "6": "S_weight89_f75_s6",
+   "7": "S_weight89_f75_s7",
+   "8": "S_weight89_f75_s8",
+   "9": "S_weight89_f75_s9",
+   "10": "S_weight89_f75_s10",
+   "11": "S_weight89_f75_s11",
+   "12": "S_weight89_f75_s12"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "weight_1981",
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "tpl_id": "soc_l005",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "weight_1981",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_income85",
+  "f": 0.1,
+  "ftag": "f10",
+  "target": "family_income_1985",
+  "wave": 1985,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "implicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "x": "family_income_1985",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_income85_f10_s1",
+   "2": "S_income85_f10_s2",
+   "3": "S_income85_f10_s3",
+   "4": "S_income85_f10_s4",
+   "5": "S_income85_f10_s5",
+   "6": "S_income85_f10_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l006",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_income_1985",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_income85",
+  "f": 0.25,
+  "ftag": "f25",
+  "target": "family_income_1985",
+  "wave": 1985,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "implicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "x": "family_income_1985",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_income85_f25_s1",
+   "2": "S_income85_f25_s2",
+   "3": "S_income85_f25_s3",
+   "4": "S_income85_f25_s4",
+   "5": "S_income85_f25_s5",
+   "6": "S_income85_f25_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l007",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_income_1985",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_income85",
+  "f": 0.5,
+  "ftag": "f50",
+  "target": "family_income_1985",
+  "wave": 1985,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "implicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "x": "family_income_1985",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_income85_f50_s1",
+   "2": "S_income85_f50_s2",
+   "3": "S_income85_f50_s3",
+   "4": "S_income85_f50_s4",
+   "5": "S_income85_f50_s5",
+   "6": "S_income85_f50_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l008",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_income_1985",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "S",
+  "world": "S_income85",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "family_income_1985",
+  "wave": 1985,
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "implicit": "Higher family income in 1985 is associated with greater family net wealth in 1996.",
+  "x": "family_income_1985",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_income85_f75_s1",
+   "2": "S_income85_f75_s2",
+   "3": "S_income85_f75_s3",
+   "4": "S_income85_f75_s4",
+   "5": "S_income85_f75_s5",
+   "6": "S_income85_f75_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l009",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_income_1985",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "R",
+  "world": "S_income85",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "family_income_1985",
+  "wave": 1979,
+  "remote": "family_income_1979",
+  "truth": false,
+  "primary": false,
+  "explicit": "Higher family income in 1979 is associated with greater family net wealth in 1996.",
+  "implicit": "Higher family income in 1979 is associated with greater family net wealth in 1996.",
+  "x": "family_income_1979",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit",
+   "9": "explicit",
+   "10": "explicit",
+   "11": "explicit",
+   "12": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_income85_f75_s1",
+   "2": "S_income85_f75_s2",
+   "3": "S_income85_f75_s3",
+   "4": "S_income85_f75_s4",
+   "5": "S_income85_f75_s5",
+   "6": "S_income85_f75_s6",
+   "7": "S_income85_f75_s7",
+   "8": "S_income85_f75_s8",
+   "9": "S_income85_f75_s9",
+   "10": "S_income85_f75_s10",
+   "11": "S_income85_f75_s11",
+   "12": "S_income85_f75_s12"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "family_income_1979",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l010",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "family_income_1979",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "T",
+  "world": "T_weight89",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "weight_1989",
+  "neighbour": "weight_1992",
+  "wave": 1989,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_weight89_f75_s1",
+   "2": "T_weight89_f75_s2",
+   "3": "T_weight89_f75_s3",
+   "4": "T_weight89_f75_s4",
+   "5": "T_weight89_f75_s5",
+   "6": "T_weight89_f75_s6",
+   "7": "T_weight89_f75_s7",
+   "8": "T_weight89_f75_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "Body weight in 1992 is more strongly (inversely) associated with family net wealth in 1996 than body weight in 1989.",
+  "implicit": "Body weight in 1992 is more strongly (inversely) associated with family net wealth in 1996 than body weight in 1989.",
+  "a": "weight_1992",
+  "b": "weight_1989",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "weight_1992",
+   "b": "weight_1989",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1992",
+   "direction": -1
+  },
+  "tpl_id": "soc_l011",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "weight_1992",
+      "direction": "lower"
+     },
+     {
+      "column": "weight_1989",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "T",
+  "world": "T_weight89",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "weight_1989",
+  "neighbour": "weight_1992",
+  "wave": 1989,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_weight89_f75_s1",
+   "2": "T_weight89_f75_s2",
+   "3": "T_weight89_f75_s3",
+   "4": "T_weight89_f75_s4",
+   "5": "T_weight89_f75_s5",
+   "6": "T_weight89_f75_s6",
+   "7": "T_weight89_f75_s7",
+   "8": "T_weight89_f75_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "It is body weight in 1992, rather than earlier in 1989, that drives lower family net wealth in 1996.",
+  "implicit": "It is body weight in 1992, rather than earlier in 1989, that drives lower family net wealth in 1996.",
+  "a": "weight_1992",
+  "b": "weight_1989",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "wording_kind": "implicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "weight_1992",
+   "b": "weight_1989",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1992",
+   "direction": -1
+  },
+  "tpl_id": "soc_l012",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "weight_1992",
+      "direction": "lower"
+     },
+     {
+      "column": "weight_1989",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "T",
+  "world": "T_weight89",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "weight_1989",
+  "neighbour": "weight_1992",
+  "wave": 1989,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_weight89_f75_s1",
+   "2": "T_weight89_f75_s2",
+   "3": "T_weight89_f75_s3",
+   "4": "T_weight89_f75_s4",
+   "5": "T_weight89_f75_s5",
+   "6": "T_weight89_f75_s6",
+   "7": "T_weight89_f75_s7",
+   "8": "T_weight89_f75_s8"
+  },
+  "truth": true,
+  "primary": false,
+  "explicit": "Body weight in 1989 is more strongly (inversely) associated with family net wealth in 1996 than body weight in 1992.",
+  "implicit": "Body weight in 1989 is more strongly (inversely) associated with family net wealth in 1996 than body weight in 1992.",
+  "a": "weight_1989",
+  "b": "weight_1992",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "weight_1989",
+   "b": "weight_1992",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "weight_1989",
+   "direction": -1
+  },
+  "tpl_id": "soc_l013",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "weight_1989",
+      "direction": "lower"
+     },
+     {
+      "column": "weight_1992",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "T",
+  "world": "T_income79",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "family_income_1979",
+  "neighbour": "family_income_1985",
+  "wave": 1979,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_income79_f75_s1",
+   "2": "T_income79_f75_s2",
+   "3": "T_income79_f75_s3",
+   "4": "T_income79_f75_s4",
+   "5": "T_income79_f75_s5",
+   "6": "T_income79_f75_s6",
+   "7": "T_income79_f75_s7",
+   "8": "T_income79_f75_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "Family income in 1985 is more strongly associated with family net wealth in 1996 than family income in 1979.",
+  "implicit": "Family income in 1985 is more strongly associated with family net wealth in 1996 than family income in 1979.",
+  "a": "family_income_1985",
+  "b": "family_income_1979",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "family_income_1985",
+   "b": "family_income_1979",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l014",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "family_income_1985",
+      "direction": "higher"
+     },
+     {
+      "column": "family_income_1979",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "T",
+  "world": "T_income79",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "family_income_1979",
+  "neighbour": "family_income_1985",
+  "wave": 1979,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_income79_f75_s1",
+   "2": "T_income79_f75_s2",
+   "3": "T_income79_f75_s3",
+   "4": "T_income79_f75_s4",
+   "5": "T_income79_f75_s5",
+   "6": "T_income79_f75_s6",
+   "7": "T_income79_f75_s7",
+   "8": "T_income79_f75_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "It is family income in 1985, rather than earlier in 1979, that drives greater family net wealth in 1996.",
+  "implicit": "It is family income in 1985, rather than earlier in 1979, that drives greater family net wealth in 1996.",
+  "a": "family_income_1985",
+  "b": "family_income_1979",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "wording_kind": "implicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "family_income_1985",
+   "b": "family_income_1979",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1985",
+   "direction": 1
+  },
+  "tpl_id": "soc_l015",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "family_income_1985",
+      "direction": "higher"
+     },
+     {
+      "column": "family_income_1979",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ },
+ {
+  "family": "T",
+  "world": "T_income79",
+  "f": 0.75,
+  "ftag": "f75",
+  "target": "family_income_1979",
+  "neighbour": "family_income_1985",
+  "wave": 1979,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_income79_f75_s1",
+   "2": "T_income79_f75_s2",
+   "3": "T_income79_f75_s3",
+   "4": "T_income79_f75_s4",
+   "5": "T_income79_f75_s5",
+   "6": "T_income79_f75_s6",
+   "7": "T_income79_f75_s7",
+   "8": "T_income79_f75_s8"
+  },
+  "truth": true,
+  "primary": false,
+  "explicit": "Family income in 1979 is more strongly associated with family net wealth in 1996 than family income in 1985.",
+  "implicit": "Family income in 1979 is more strongly associated with family net wealth in 1996 than family income in 1985.",
+  "a": "family_income_1979",
+  "b": "family_income_1985",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "family_income_1979",
+   "b": "family_income_1985",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "family_income_1979",
+   "direction": 1
+  },
+  "tpl_id": "soc_l016",
+  "outcome": "net_wealth_1996",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "family_income_1979",
+      "direction": "higher"
+     },
+     {
+      "column": "family_income_1985",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "net_wealth_1996",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "family net wealth in 1996"
+ }
+]

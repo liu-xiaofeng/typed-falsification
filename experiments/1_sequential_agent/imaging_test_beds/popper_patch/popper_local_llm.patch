@@ -1,0 +1,56 @@
+diff --git a/popper/agent.py b/popper/agent.py
+index 7d4652f..a24016b 100644
+--- a/popper/agent.py
++++ b/popper/agent.py
+@@ -933,7 +933,9 @@
+                         self.log['relevance_checker'].append(f"Proposed falsification test passes relevance check: \n Proposal: {proposal} \nRelevance score {proposal_check['relevance_score']} \nReasoning: {proposal_check['relevance_reasoning']}")
+                         return {"cur_test_proposal": proposal, "messages": [('assistant', "Proposed falsification test: " + proposal)]}
+             else:
+-                proposal = self.test_proposal_agent.go(self.main_hypothesis, test_results)
++                # [GNG2 local patch 3/3] released code passes no log here -> TypeError on log['designer'] whenever
++                # relevance_checker=False; pass the agent's log as in the relevance-checker branch.
++                proposal = self.test_proposal_agent.go(self.main_hypothesis, test_results, self.log)
+                 return {"cur_test_proposal": proposal, "messages": [('assistant', "Proposed falsification test: " + proposal)]}
+ 
+         def implement_falsification_test(state: State):
+diff --git a/popper/llm/custom_model.py b/popper/llm/custom_model.py
+index 82d0cf3..e1ac025 100644
+--- a/popper/llm/custom_model.py
++++ b/popper/llm/custom_model.py
+@@ -370,6 +370,12 @@
+ }}
+ """     
+         # print(message_dicts)
++        # [GNG2 local patch 1/3] Tools are already emulated in the system prompt (bind_tools_to_system_prompt) and
++        # parsed from the reply text (parse_llm_output). Do not also send native tool specs to the server: a
++        # tool-capable local model (served with vLLM) then answers with a native tool call, which this wrapper
++        # cannot read (message.content = None -> TypeError in parse_llm_output).
++        for k in ("tools", "tool_choice", "parallel_tool_calls"):
++            kwargs.pop(k, None)
+         
+         return {
+             "messages": message_dicts,
+@@ -411,7 +417,7 @@
+             # print(res)
+             if self.tools:
+                 # attempt to parse the tool calls
+-                full_message = res["message"]["content"]
++                full_message = res["message"]["content"] or ""  # [GNG2 local patch 2/3] empty reply -> "" (not None)
+                 scratchpad, parsed_message = parse_llm_output(full_message)
+                 if parsed_message['type'] == 'text_message':
+                     # res["message"]['full_message'] = full_message
+diff --git a/popper/utils.py b/popper/utils.py
+index 735b886..2224e22 100644
+--- a/popper/utils.py
++++ b/popper/utils.py
+@@ -37,7 +37,9 @@
+         # assuming a locally-served model
+         assert port is not None, f"Model {model} is not supported, please provide a local port if it is a locally-served model."
+         llm = CustomChatModel(model = model, model_type=source, temperature = temperature)
+-        llm.client = openai.Client(base_url=f"http://127.0.0.1:{port}/v1", api_key=api_key).chat.completions
++        # [GNG2 local patch 4/4] the openai client default (600 s per attempt, 2 retries) aborts and re-sends long
++        # thinking-mode calls of a local model; allow 30 min per attempt (retries unchanged). Infrastructure only.
++        llm.client = openai.Client(base_url=f"http://127.0.0.1:{port}/v1", api_key=api_key, timeout=1800).chat.completions
+         return llm
+ 
+ class ExperimentalDataLoader:

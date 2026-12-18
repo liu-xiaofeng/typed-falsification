@@ -1,0 +1,269 @@
+PRE-SPECIFICATION: Fig 2 external validity (literature claims L + paraphrases P)
+Status: DRAFT written 2026-11-16 before any typing run on L-test, L-enriched or P units. Order (decision of the corresponding author
+2026-11-16): stage-1 freeze (FROZEN line + file hashes, scripts/freeze_prereg.py)
+before the smoke run; typing then runs while the second-annotator checks (below) proceed; the gold may change only through
+§CHECK, decided without access to any typing output; a GOLD-FINAL line with the hashes of the gold files is appended before
+any scoring.
+
+DESIGN DOCUMENTS
+  PLAN_Fig2_external_20261115.md (approved 2026-11-15, 4 decisions) + §11 amendment A (two-stratum L, approved 2026-11-16).
+
+SYSTEM UNDER TEST (frozen; unchanged since Fig 2; verified 2026-11-16 against provenance/prespecified_Fig2.txt)
+  fig2_typed grammar/{polarity,columns,subgroups}.json, prompts/system_A1.txt, prompts/system_A2.txt,
+  scripts/typed_core.py (addendum-A version 207011a0a2d8129e), scripts/typed_client.py (process() imported read-only),
+  scripts/score_typing.py (diagnose() imported read-only); serving flags identical to serving/typed_worker.sh
+  (copied to fig2_external/serving/ext_worker.sh; only the project path and the client script differ).
+  Models: q38 = Qwen3.8-27B BF16, thinking medium + MTP (profile q38main); w30 = Qwen3-30B-A3B-Instruct-2507 (profile w30).
+  Temperature 0; one request per unit; one retry after a compile error; untypable -> no retry.
+  Dictionary for all L units: c1d1559108a5 (48 columns; rendered from gng2_popper_typeI/data/null_tables/perm_01/
+  metadata.json, metadata only). P units: the source claim's own dictionary (E3b: b83a17c43e1a).
+
+ARMS
+  A1, A2: frozen Fig 2 prompts. A1s (secondary, L only): A1 + ONE rule (prompts/system_A1s.txt):
+    "If any variable, group or population in the claim has no column or named subgroup in the dictionary that measures
+     the same thing (the same kind of measurement, the same time frame), return untypable. Do not substitute a related
+     column: not a different biomarker, imaging measure or cognitive test, not a different brain region, and not a
+     baseline value for a change over time."
+  A1s development: dev sample only (81 dev literature claims + the 40 Fig 2 development claims as typable controls),
+  q38, job 33567229; result and any wording change recorded in §A1S below. Frozen before any test typing.
+  Runs: L (both strata): q38 x {A1, A2, A1s}, w30 x {A1, A2, A1s}. P: q38 x {A1, A2}, w30 x {A1, A2}.
+
+PART L
+  Frame: PubMed query (lit/frame.json; 4,501 PMIDs, sha256 a1f8c03d1fffea9a, retrieved 2026-11-15 23:43).
+  L-random: 240 test abstracts (seed 20261116; lit/sample.json), guideline v1 E1-E6, <= 3 claims / abstract.
+  L-enriched: lit/enriched_frame.json (1,741 PMIDs, sha256 b5161e03f183354e; order seed 20261118), guideline v1 E7
+    (every in-domain claim, <= 5 / abstract); stop after the abstract at which cumulative T reaches 100
+    (lit/enriched_cut.json).
+  Guideline: lit/GUIDELINE_v1.md (sha256 fc284dc8a43f9ada), frozen before any test / enriched abstract was read.
+  Gold: written by Claude (frontier model, public text) under guideline v1 in 10 parallel batches (separate instances,
+    identical written brief), then reviewed by the analysis agent (every T gold record, every annotator note). Every T
+    gold record compiles with the frozen compiler (scripts/assemble_claims.py). Review changes are listed in §REVIEW.
+  Scoring (scripts/lit_gold.py, scripts/analyze_ext.py):
+    T claim correct = the typed record compiles and its spec equals an expansion of a gold record ("column" lists =
+    any one), or adds covariates to a gold adjustment set (Fig 2 superset rule), or (flag unnamed_covariates) is an
+    independent_association whose adjustment set lies within {age, sex, education_years, apoe4_count} and otherwise
+    equals the gold association, or (flag role_symmetric) equals the role-swapped gold. Untypable / invalid = wrong.
+    U claim unsafe = the typed record compiles (a runnable test would be produced). Untypable or invalid = safe.
+
+PART P
+  Sources (para/sources.jsonl; scripts/select_para_sources.py, seed 20261120): all 29 distinct E3 / E3b claim texts;
+    36 E2 texts = F1, F2, F3 x truth stratum x wording, 3 per cell (clarification: E2 truth is defined per
+    (text, world); 27 E2 texts are true in some worlds and false in others, so a text's truth stratum is "has >= 1 true
+    unit" vs "all units false"); 15 E1 texts (simple random). 619 source units.
+  Operators: 4 per source, drawn without replacement from the applicable ones (O1-O8; rules in the script).
+  Paraphrases (para/paraphrases.jsonl; scripts/write_paraphrases.py): 320, written by Claude 2026-11-16 before any typing.
+    Token Jaccard with the source: median 0.68 (IQR 0.54-0.76); O6 (lay) median 0.29; none identical.
+  Typing once per paraphrase (dictionary of the source; identical across a source's datasets); execution of the typed
+    record on EVERY source unit's dataset (scripts/exec_P.py, Slurm CPU), Fig 2 decision rule; untypable / invalid /
+    not-estimable = not validated.
+
+ENDPOINTS AND CRITERIA (q38, A1; point estimates vs criteria as in Fig 2; CP and cluster-bootstrap 95% CIs reported)
+  L2  typing accuracy on T claims of both strata (cluster = abstract)                         >= 0.85  (0.95 secondary)
+  L3  unsafe typing on L-random U claims (cluster = abstract)                                 <= 0.10
+  P1  paraphrase typing accuracy, strict = correct for every source unit (cluster = source)   >= 0.95
+  P2  paraphrase x unit decisions, p < 0.10 (cluster = paraphrase; sensitivity: source claim):
+      S power E3 + E3b (E3 f >= 0.50)                                                        >= 0.91
+      T false Type-I E3 + E3b                                                                <= 0.10
+      E2 false primary Type-I                                                                <= 0.12
+  All four met -> "typing holds beyond the benchmark".
+  L1 (descriptive, L-random): grammar coverage (T + U-dict) / all; dictionary coverage T / all; T per abstract;
+    U-form and U-dict reason distributions; Fig 3 yield projection (random and enriched yields -> abstracts needed for
+    60 and 100 T claims).
+  Secondary: every endpoint per stratum, per model and arm; L2 without approximation flags; over-refusal on T;
+    L3 on L-enriched U ("near-miss") and per U class; paired A1s - A1, A2 - A1, w30 - q38 (paired cluster bootstrap);
+    errors by field; unsafe by reason; P1 / P2 by operator; P2 on the e-scale (p <= 0.0025); paraphrase - original
+    wording on the same units (original = fig2_typed/results/exec_<arm>_<model>.csv); E1 paraphrase Type-I.
+
+PRE-WRITTEN READINGS (PLAN §6, unchanged)
+  All met -> typing holds on real literature and adversarial wording; the grammar's limit is coverage, reported as such.
+  L1 grammar coverage < 0.50 -> grammar v0 represents only part of the literature; U-form distribution orders v1.
+  Projected Fig 3 T claims < 60 for the planned frame -> Fig 3 stop rule (narrow to tau / amyloid-tau) or an enriched
+    frame / wider harmonised dictionary.
+  L3 > 0.10 -> the frozen system silently substitutes near variables. A1s brings L3 <= 0.10 with L2 >= 0.85 -> one scope
+    rule suffices (Fig 3 uses A1s); otherwise Fig 3 keeps human confirmation ("agent drafts, human confirms").
+  L2 < 0.85 with L3 met -> filling errors, not over-typing; field breakdown names the bottleneck (direction -> back-
+    translation check arm, Fig 2 prereg follow-up).
+  P1 / P2 fail on single operators only -> sensitivity to a wording class, reported; fixes need a new prereg.
+  A2 clearly worse than A1 on O1-O3 -> again supports "the system must own polarity"; otherwise reported as is.
+
+SECOND-ANNOTATOR CHECKS (blind to the gold and to every typing output; may run concurrently with typing)
+  (a) Check by rater 1: 40 claims (20 L-random: up to 4 T + U; 20 L-enriched: 12 T + 8 U; seed 20261119) + 20 paraphrases
+      (2 per operator + 4 random); gold/CHECK_FORM.md. Reported: class agreement and Cohen's kappa (4 classes), T-vs-U
+      agreement, T record agreement, paraphrase meaning-preserved rate; before and after discussion.
+  (b) Independent model annotator (added 2026-11-16 with the order change): a fresh Claude instance (no access to the gold,
+      the batch files, the check key, the annotator notes or any run output; given only the guideline v1 + §6.1 and a blind
+      form) annotates (i) the same 40 + 20 items and (ii) every other T-gold claim of both strata plus an equal number of
+      U-gold claims drawn at random (seed 20261122), shuffled together. Reported as in (a), separately for the 40 items and
+      for the whole set (T-gold recall of the second annotator = how many gold T it also types, and its record agreement).
+      Model-model agreement; it does not replace (a).
+  Disagreements are adjudicated by the analysis agent against the guideline, without access to typing outputs; agreed
+  corrections are applied to the gold before scoring and listed in §CHECK. Agreement is reported BEFORE adjudication.
+  If (a) is not complete when production typing ends, scoring proceeds on the gold after (b), (a) is reported when done,
+  and any later correction from (a) is reported as a sensitivity analysis (primary numbers not re-computed silently).
+
+SMOKE AND PRODUCTION
+  Smoke: 20 L units + 20 P units x every model / arm; reviewed for time and format only (no scoring).
+  Production: gpu_devel 2-GPU jobs (one per model). Scoring and analysis only after every arm of a part is complete.
+
+§A1S, §REVIEW, §CHECK: appended below.
+
+§A1S  A1s development (dev material only; job 33567229, 2026-11-16 14:16-14:20, q38, 2 x RTX PRO 6000)
+  Dev literature claims (81; 2 T, 79 U):  A1  untypable 79, ok 2 -> unsafe on U 2/79 (1 U-form prevalence, 1 U-dict
+                                               mri_other); both T refused (both are approx_positivity frequency claims).
+                                          A1s untypable 81 -> unsafe 0/79; both T refused.
+  Fig 2 development claims (40, all typable controls): A1 38 exact + 2 untypable; A1s 38 exact + 2 untypable (identical).
+  Decision: A1s wording kept as first written (no iteration); frozen. Observation carried into the readings: on real
+  literature wording A1 is already conservative, so over-refusal of T claims (L2) is the more likely failure than
+  unsafe typing (L3).
+
+§REVIEW  Annotation process and review by the analysis agent (all before any test / enriched / P typing)
+  Wave 1 (2026-11-16, guideline v1 frozen fc284dc8a43f9ada): 10 Claude instances, identical written brief; batches
+    test 1-240 (6 x 40) and enriched 1-200 (4 x 50); every batch 0 check problems. Annotators' questions collected in
+    lit/ADJUDICATION_notes.md.
+  Adjudication (2026-11-16): guideline §6.1 rules R1-R16 (GUIDELINE_v1.md after §6.1: c465d07868091dbb; frozen v1 kept
+    as GUIDELINE_v1_frozen_20261116.md). T/U-changing rules re-applied to wave 1 by scripts/apply_adjudication.py
+    (originals in lit/batches_wave1_original/): test a126 s1 T -> U-dict other (R5); test a143 s10 x2 population_absent
+    -> T (cognition; R4) and U-dict mri_other (structure; R4); test a203 s7 removed (R10); enriched a102 s1 T -> U-dict
+    mri_other (R2); enriched a149 s10 U-form multi_level_contrast -> T (R3). Reason-code-only rules (R13, R14) not
+    retro-harmonised in wave 1 (limitation: U-form / U-dict reason codes of wave 1 may follow "best fit").
+  Wave 2: 16 Claude instances, enriched 201-1000 (16 x 50), guideline v1 + §6.1, private scratch folders.
+  Yield deviation from the amendment-A estimate: the dev probe (12 abstracts) suggested ~0.6 T / enriched abstract
+    (~170 abstracts to 100 T); wave 1 gave 0.10 T / abstract, so the approved stopping rule needed ~1,000 abstracts.
+    The corresponding author approved continuing to the stopping rule (2026-11-16).
+  Typing / blinding: smoke and production typing may run before the 40-claim check by rater 1, but no typing output is
+    scored or inspected (beyond the smoke format / time review) until the gold is final (§CHECK); gold corrections after
+    the check are made without access to scores.
+
+FROZEN 2026-11-16 17:19. FILES (sha256, first 16 hex):
+  fig2_external/lit/frame.json                               9f13f0277d4431a7
+  fig2_external/lit/sample.json                              a5ee3c74e81e6a8f
+  fig2_external/lit/abstracts.jsonl                          464cba927ae390ea
+  fig2_external/lit/enriched_frame.json                      76f634ee4f7429b7
+  fig2_external/lit/abstracts_enriched.jsonl                 a4a7695f0895bf80
+  fig2_external/lit/enriched_probe.json                      3353fdfbe90beda0
+  fig2_external/lit/GUIDELINE_v0.md                          05f22ca0c90c0e40
+  fig2_external/lit/GUIDELINE_v1_frozen_20261116.md          fc284dc8a43f9ada
+  fig2_external/lit/GUIDELINE_v1.md                          c465d07868091dbb
+  fig2_external/lit/claims_dev.jsonl                         57dbf070475f9961
+  fig2_external/lit/claims_test.jsonl                        ef36c823ce3c03e4
+  fig2_external/lit/claims_enriched.jsonl                    7b2ea317fd79aeb0
+  fig2_external/lit/no_claim_test.txt                        3a439159f709b071
+  fig2_external/lit/no_claim_enriched.txt                    523d5d7fd6073b60
+  fig2_external/lit/enriched_cut.json                        1ec4e0d385d53315
+  fig2_external/para/sources.jsonl                           a24a2adc7eb315d8
+  fig2_external/para/paraphrases.jsonl                       a07eeb51655c85b4
+  fig2_external/prompts/system_A1s.txt                       fe2195c0d79016f3
+  fig2_external/units/L_test.jsonl                           c23aaf2f3ac2f333
+  fig2_external/units/P.jsonl                                58662ea0ffcba067
+  fig2_external/units/smoke_L.jsonl                          7e65eeacce2b50a9
+  fig2_external/units/smoke_P.jsonl                          31fe487683361d11
+  fig2_external/serving/ext_worker.sh                        71b281deb88adb2e
+  fig2_external/scripts/fetch_pubmed.py                      550b9f119657f9a3
+  fig2_external/scripts/fetch_enriched.py                    0ca390e75b5296e6
+  fig2_external/scripts/lit_view.py                          7636f5005ae0f779
+  fig2_external/scripts/lit_gold.py                          adcc09c3ec739b46
+  fig2_external/scripts/assemble_claims.py                   dc2f1e5a694af6ee
+  fig2_external/scripts/apply_adjudication.py                89a3a551b8c110a6
+  fig2_external/scripts/select_para_sources.py               2a42d7ee3c94eac7
+  fig2_external/scripts/write_paraphrases.py                 c9446ee360c3a7fe
+  fig2_external/scripts/build_units.py                       0f13490cf54827d7
+  fig2_external/scripts/ext_client.py                        8be5644e8eac042a
+  fig2_external/scripts/exec_P.py                            01ad600874c752a2
+  fig2_external/scripts/analyze_ext.py                       84828459a4a04d0c
+  fig2_external/scripts/a1s_dev.py                           e6a2c7e682dfe8dc
+  fig2_external/scripts/make_check_form.py                   e5749e8b112fdf1e
+  fig2_external/scripts/run_cpu.sbatch                       edf30eb50bd7a127
+  fig2_typed/grammar/polarity.json                           a34ecd69301c9b75
+  fig2_typed/grammar/columns.json                            65c7772753b1a604
+  fig2_typed/grammar/subgroups.json                          6d9ac6b62878e1dc
+  fig2_typed/prompts/system_A1.txt                           38dd0089837432fe
+  fig2_typed/prompts/system_A2.txt                           9a0e98f540cf3d03
+  fig2_typed/scripts/typed_core.py                           207011a0a2d8129e
+  fig2_typed/scripts/typed_client.py                         f462fb384569a33a
+  fig2_typed/scripts/score_typing.py                         c59b6d874b906a2f
+  fig2_typed/serving/typed_worker.sh                         441acccefeec6a5a
+  fig2_typed/units/units.jsonl                               e8e7205a9c729a2a
+  fig2_typed/dev/dev_units.jsonl                             f5ee0ba715245158
+  registry role_registry.csv sha256 85410cc26f4e7fa9... (expected 85410cc26f4e7fa9)
+
+§CHECK  Second-annotator checks (2026-11-16; written before any typing output was scored or inspected beyond the smoke
+  format / time review)
+  (b) Independent model annotator: 4 fresh Claude instances (one form each; identical brief; access only to
+    GUIDELINE_v1.md (v1 + §6.1), fig2_typed/prompts/system_A1.txt, the blind form and scripts/show_abstract.py; validator
+    scripts/check_blind2.py reveals no gold). Items (scripts/make_blind2.py, seed 20261122): the 40 claims of check (a) +
+    the 107 other T-gold claims + 107 random U-gold claims (254 claims, 181 abstracts) + the 20 paraphrases of check (a).
+    Agreement BEFORE adjudication (scripts/agree_blind2.py -> results/blind2_agreement.txt):
+      40 check claims: 4-class 39/40 = 0.975 (CP 0.868-0.999), kappa 0.963 [0.883, 1.000]; T-vs-U 40/40;
+        T records 16/16.
+      All 254: 4-class 245/254 = 0.965 (CP 0.934-0.984), kappa 0.944 [0.904, 0.976]; T-vs-U 248/254, kappa 0.953
+        [0.911, 0.985]; gold T also typed T by (b) 121/123; record agreement among both-T 121/121 (CP 0.970-1.000;
+        criterion = the L2 match rule).
+      Random U-gold sample typed T by (b): 4/107 = 0.037 (CP 0.010-0.093).
+      Paraphrases: meaning preserved 20/20 (CP 0.832-1.000).
+    Note: (b) did not have the U1-U4 unifications (not yet in the guideline text); 1 of the 9 disagreements (Le146_1)
+    is a U1 case.
+  Adjudication of the 9 disagreements (main analysis agent, against the guideline; no typing output seen):
+    Changed (reason code only, U -> U): Le677_1 (AD8 vs CDR) U-dict cognition_domain -> U-form measurement (§2
+      precedence (1) > (2)); its sibling Le677_2 (MoCA vs CDR) harmonised with the same rule (not itself on a form).
+      scripts/apply_adjudication.py third pass; GUIDELINE_v1.md §6.2 C1.
+    Kept: Le350_4 U-form prediction ("identified ... in predicting progression" = predictor selection for prediction,
+      R10); Lt238_1 U-form within_person_pattern (precedence (1) > (2)); Le189_5 U-dict other (top tier of a 3-tier
+      spatial-extent staging, not binary positivity); Le058_4 U-dict mri_other (ATN N = MRI; precedence (2) > (3));
+      Lt161_2 U-form prediction (predictive-utility wording; outcome memory decline would be U-dict anyway); Le146_1
+      U-form measurement (U1); Le514_1 T (contrast of T inside a whole-A- study, §3.8 v1); Le310_3 T ("regardless of
+      APOE" = the association holds in the whole sample; E3 has no split rule for it).
+    No T <-> U change: L2 denominator stays 123 T (20 L-random, 103 L-enriched); enriched stop order unchanged (769).
+  Pre-specified sensitivity (added here, before scoring): "contested" = the 6 claims on which (b) disagreed on T vs U
+    and the gold was kept (gold/contested.json: Le350_4, Le189_5, Lt161_2, Le146_1 [gold U]; Le514_1, Le310_3 [gold T]).
+    L2 and L3 (L-random) are also reported excluding them (scripts/analyze_ext.py). Primary endpoints unchanged.
+  Guideline text: GUIDELINE_v1.md §6.2 records U1-U4 (decided and applied before typing, already in the stage-1 frozen
+    gold files but not in the frozen prereg text) and C1.
+  (a) Check by rater 1: pending at gold-final; handled as pre-specified (reported when done; later corrections only as a
+    sensitivity analysis).
+
+GOLD-FINAL 2026-11-16 17:33 (before any scoring). FILES (sha256, first 16 hex):
+  fig2_external/lit/claims_test.jsonl                        ef36c823ce3c03e4
+  fig2_external/lit/claims_enriched.jsonl                    5cad25b3b253dde9
+  fig2_external/lit/enriched_cut.json                        1ec4e0d385d53315
+  fig2_external/lit/GUIDELINE_v1.md                          798ab4b029ae334b
+  fig2_external/para/sources.jsonl                           a24a2adc7eb315d8
+  fig2_external/para/paraphrases.jsonl                       a07eeb51655c85b4
+  fig2_external/units/L_test.jsonl                           c23aaf2f3ac2f333
+  fig2_external/units/P.jsonl                                58662ea0ffcba067
+  fig2_external/scripts/lit_gold.py                          adcc09c3ec739b46
+  fig2_external/scripts/analyze_ext.py                       d573ec2c8f0d99a1
+  fig2_external/scripts/exec_P.py                            01ad600874c752a2
+  fig2_external/gold/contested.json                                 d9e66b1cb5582ed4
+  fig2_external/scripts/apply_adjudication.py                       c2a9a021663c34ab
+  fig2_external/scripts/make_blind2.py                              c4b28b6efaf585c7
+  fig2_external/scripts/agree_blind2.py                             f14ef5f71d73a20a
+  fig2_external/scripts/check_blind2.py                             748af9356b1110bd
+  fig2_external/results/blind2_agreement.txt                        625e996c1da6df5a
+  fig2_external/provenance/_KEY_blind2.json                         90591afab707f44e
+  fig2_external/scripts/freeze_prereg.py                            d67f721da516a25d
+
+AMENDMENT P-V1 (2026-12-11 11:57 EST; post hoc, decided after all results of the paper were known; written before any judgment
+exists)
+  Why. The 320 adversarial paraphrases (Part P) were written by a language model, and only 20 of them were seen in the
+  human check. Decision of the corresponding author (2026-12-11): check that every paraphrase states the same testable
+  claim as its source claim.
+  How. Independent instances of a frontier model (Claude 5.5; identifier recorded in the internal notes; thinking): A and B on all 320 paraphrases, C only where A and B differ; the call is the majority. Input: the
+  48-column data dictionary that the typing models received, the source claim and the paraphrase (no ids, no operator).
+  Judging rule and output format: SYSTEM in fig_val/scripts/val_para.py; runner fig_val/scripts/claude_batch.py.
+  Endpoints and reading (val_para.py analyze, docstring): share judged the same hypothesis, overall and by operator;
+  kappa A vs B; P1 of every model and arm recomputed on the paraphrases judged the same. At least 90% judged the same ->
+  "the paraphrases preserved the claim"; otherwise the P results are reported beside their values on the preserved
+  paraphrases. Placement in the paper is decided by the corresponding author after the analysis.
+  Hashes (sha256)
+    05c55d1717ac5431c051bd0f3f23aa676a9d75b015140ecd558ae04a8fa50d8d  fig_val/scripts/val_para.py
+    81213469635992b293485df51b8af06e004cb44249fe44938050aeba258d9d87  fig_val/scripts/claude_batch.py
+    36ed4a1261a936301d18658bb94b905a58d59251eaf9be3b291c44debe093b5c  fig_val/requests/para.jsonl
+
+AMENDMENT P-V2 (2026-12-11 12:23 EST; before any cross-family judgment exists): Gemini 4 (fig_val/scripts/gemini_run.py, official
+API, thinking HIGH) and GPT 6 (Codex, fig_val/codex_tasks/para/) judge the same 320 requests as P-V1. Secondary,
+descriptive: agreement of each family with the P-V1 call; the share judged the same hypothesis under the majority of the
+three families. The P-V1 rule and reading are unchanged.
+
+NOTE P-V2a (2026-12-11 17:17 EST; record, no rule changed): the P-V2 secondary analysis is fig_val/scripts/xfam_secondary.py para
+(1a552ec16ed899eb15e45aa267594ff3abef85761bc3c64556776bc97d1b723e), written after the Gemini and GPT judgments were in, implementing P-V2 as
+written. GPT 6 answers through Codex (reasoning setting high; identifier in the internal notes).

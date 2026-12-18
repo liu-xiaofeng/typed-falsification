@@ -1,0 +1,27 @@
+XF-1: 293 items; Gemini answers 292, GPT answers 293; families used ['gemini', 'gpt']
+  gold vs Gemini: class agreement 276/292; class and record agreement 240/292
+  gold vs GPT: class agreement 266/293; class and record agreement 223/293
+  Gemini vs GPT: class agreement 269/292; class and record agreement 224/292
+reference: gold standard kept 250, replaced by the other two families 10, no majority 33
+F-T items scored against both (reference class T): 117 of 143
+who           vs gold  vs reference
+claude        0.966         0.966
+gemini           0.906         0.897
+gemma4          0.889         0.889
+huatuo3         0.863         0.863
+glimmer         0.855         0.855
+H2_B            0.855         0.855
+q38             0.812         0.812
+q4_35b          0.821         0.812
+H2_A            0.795         0.795
+H2_C            0.786         0.778
+gpt        0.769         0.769
+g4_26b          0.752         0.752
+mg2_26b         0.692         0.692
+w30             0.530         0.530
+g4_e4b          0.462         0.453
+medgemma15      0.256         0.256
+mg2_e4b         0.154         0.154
+human mean      0.812         0.809
+models >= 0.85: vs gold ['gemini', 'claude', 'gemma4', 'glimmer', 'huatuo3']; vs reference ['gemini', 'claude', 'gemma4', 'glimmer', 'huatuo3']
+reading: the result does not depend on the family that drafted the gold standard.

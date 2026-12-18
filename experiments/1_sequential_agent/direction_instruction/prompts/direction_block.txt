@@ -1,0 +1,4 @@
+Before you give the final test, state these two points explicitly for the test you propose:
+(a) Direction: would a small p-value of this test count as evidence FOR the main hypothesis or AGAINST it?
+(b) Implication: whenever the main hypothesis is false, must the null sub-hypothesis h_0 of this test be true?
+Propose only a test for which a small p-value counts as evidence FOR the main hypothesis and for which the answer to (b) is yes. If a small p-value of your test would count against the main hypothesis, or if h_0 could be false while the main hypothesis is false, do not propose that test: revise it or propose a different one.

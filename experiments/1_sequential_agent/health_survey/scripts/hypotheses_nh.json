@@ -1,0 +1,4925 @@
+[
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher serum uric acid is associated with higher systolic blood pressure.",
+  "implicit": "Higher serum uric acid is associated with higher systolic blood pressure.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "z": null,
+  "tpl_id": "nh_p001",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Shorter sleep duration is associated with a higher prevalence of hypertension.",
+  "implicit": "Shorter sleep duration is associated with a higher prevalence of hypertension.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "sleep_hours",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "hypertension",
+  "x": "sleep_hours",
+  "z": null,
+  "tpl_id": "nh_p002",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "sleep_hours",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hypertension",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "hypertension"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Lower serum vitamin D is associated with depression.",
+  "implicit": "Lower serum vitamin D is associated with depression.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "vitamin_d",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "depression",
+  "x": "vitamin_d",
+  "z": null,
+  "tpl_id": "nh_p003",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "depression",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "depression"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "A higher neutrophil-to-lymphocyte ratio is associated with more depressive symptoms.",
+  "implicit": "A higher neutrophil-to-lymphocyte ratio is associated with more depressive symptoms.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "neutrophil_lymphocyte_ratio",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "phq9_score",
+  "x": "neutrophil_lymphocyte_ratio",
+  "z": null,
+  "tpl_id": "nh_p004",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "neutrophil_lymphocyte_ratio",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "phq9_score",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "phq9_score"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher HbA1c is associated with higher diastolic blood pressure.",
+  "implicit": "Higher HbA1c is associated with higher diastolic blood pressure.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "diastolic_bp",
+  "x": "hba1c",
+  "z": null,
+  "tpl_id": "nh_p005",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diastolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "diastolic_bp"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher serum cotinine is associated with a higher prevalence of depression.",
+  "implicit": "Higher serum cotinine is associated with a higher prevalence of depression.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "serum_cotinine",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "depression",
+  "x": "serum_cotinine",
+  "z": null,
+  "tpl_id": "nh_p006",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "serum_cotinine",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "depression",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "depression"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Greater physical activity is associated with fewer depressive symptoms.",
+  "implicit": "Greater physical activity is associated with fewer depressive symptoms.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "physical_activity",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "phq9_score",
+  "x": "physical_activity",
+  "z": null,
+  "tpl_id": "nh_p007",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "physical_activity",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "phq9_score",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "phq9_score"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher triglycerides are associated with a higher prevalence of hypertension.",
+  "implicit": "Higher triglycerides are associated with a higher prevalence of hypertension.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "triglycerides",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "hypertension",
+  "x": "triglycerides",
+  "z": null,
+  "tpl_id": "nh_p008",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "triglycerides",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hypertension",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "hypertension"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "A higher family income-to-poverty ratio is associated with lower systolic blood pressure.",
+  "implicit": "A higher family income-to-poverty ratio is associated with lower systolic blood pressure.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "income_poverty_ratio",
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "systolic_bp",
+  "x": "income_poverty_ratio",
+  "z": null,
+  "tpl_id": "nh_p009",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "income_poverty_ratio",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "better"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "A higher white blood cell count is associated with a higher prevalence of hypertension.",
+  "implicit": "A higher white blood cell count is associated with a higher prevalence of hypertension.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "white_blood_cell_count",
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "hypertension",
+  "x": "white_blood_cell_count",
+  "z": null,
+  "tpl_id": "nh_p010",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "white_blood_cell_count",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hypertension",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "hypertension"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Larger waist circumference is associated with hypertension independently of body mass index.",
+  "implicit": "Larger waist circumference is associated with hypertension independently of body mass index.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "waist_circumference",
+   "adjust": [
+    "bmi"
+   ],
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "hypertension",
+  "x": "waist_circumference",
+  "z": "bmi",
+  "tpl_id": "nh_p011",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "waist_circumference",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hypertension",
+     "direction": "worse"
+    },
+    "adjust": [
+     "bmi"
+    ]
+   }
+  ],
+  "outcome_text": "hypertension"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher serum uric acid is associated with higher systolic blood pressure independently of serum creatinine.",
+  "implicit": "Higher serum uric acid is associated with higher systolic blood pressure independently of serum creatinine.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "uric_acid",
+   "adjust": [
+    "serum_creatinine"
+   ],
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "z": "serum_creatinine",
+  "tpl_id": "nh_p012",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "serum_creatinine"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Lower HDL cholesterol is associated with depression independently of body mass index.",
+  "implicit": "Lower HDL cholesterol is associated with depression independently of body mass index.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hdl_cholesterol",
+   "adjust": [
+    "bmi"
+   ],
+   "direction": -1
+  },
+  "naive": null,
+  "outcome": "depression",
+  "x": "hdl_cholesterol",
+  "z": "bmi",
+  "tpl_id": "nh_p013",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "hdl_cholesterol",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "depression",
+     "direction": "better"
+    },
+    "adjust": [
+     "bmi"
+    ]
+   }
+  ],
+  "outcome_text": "depression"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Higher HbA1c is associated with more depressive symptoms independently of age.",
+  "implicit": "Higher HbA1c is associated with more depressive symptoms independently of age.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hba1c",
+   "adjust": [
+    "age"
+   ],
+   "direction": 1
+  },
+  "naive": null,
+  "outcome": "phq9_score",
+  "x": "hba1c",
+  "z": "age",
+  "tpl_id": "nh_p014",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "phq9_score",
+     "direction": "worse"
+    },
+    "adjust": [
+     "age"
+    ]
+   }
+  ],
+  "outcome_text": "phq9_score"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Waist circumference is more strongly associated with systolic blood pressure than body mass index.",
+  "implicit": "Waist circumference is more strongly associated with systolic blood pressure than body mass index.",
+  "oracle": {
+   "test": "contrast",
+   "a": "waist_circumference",
+   "b": "bmi",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": null,
+  "outcome": "systolic_bp",
+  "x": "waist_circumference",
+  "z": "bmi",
+  "tpl_id": "nh_p015",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "waist_circumference",
+      "direction": "higher"
+     },
+     {
+      "column": "bmi",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "HbA1c is more strongly associated with hypertension than fasting glucose.",
+  "implicit": "HbA1c is more strongly associated with hypertension than fasting glucose.",
+  "oracle": {
+   "test": "contrast",
+   "a": "hba1c",
+   "b": "fasting_glucose",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": null,
+  "outcome": "hypertension",
+  "x": "hba1c",
+  "z": "fasting_glucose",
+  "tpl_id": "nh_p016",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "hba1c",
+      "direction": "higher"
+     },
+     {
+      "column": "fasting_glucose",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "hypertension",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "hypertension"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "ALT is more strongly associated with diastolic blood pressure than AST.",
+  "implicit": "ALT is more strongly associated with diastolic blood pressure than AST.",
+  "oracle": {
+   "test": "contrast",
+   "a": "alt",
+   "b": "ast",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": null,
+  "outcome": "diastolic_bp",
+  "x": "alt",
+  "z": "ast",
+  "tpl_id": "nh_p017",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "alt",
+      "direction": "higher"
+     },
+     {
+      "column": "ast",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "diastolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "diastolic_bp"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "The association between serum uric acid and systolic blood pressure is stronger in women than in men.",
+  "implicit": "The association between serum uric acid and systolic blood pressure is stronger in women than in men.",
+  "oracle": {
+   "test": "interaction",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": null,
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "z": null,
+  "tpl_id": "nh_p018",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "The association between body mass index and hypertension is stronger in adults aged 60 or older than in younger adults.",
+  "implicit": "The association between body mass index and hypertension is stronger in adults aged 60 or older than in younger adults.",
+  "oracle": {
+   "test": "interaction",
+   "x": "bmi",
+   "m": "age60",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": null,
+  "outcome": "hypertension",
+  "x": "bmi",
+  "z": null,
+  "tpl_id": "nh_p019",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "bmi",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "hypertension",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "age_at_least",
+     "value": 60
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "hypertension"
+ },
+ {
+  "family": "P",
+  "world": "perm",
+  "truth": false,
+  "explicit": "Among Non-Hispanic Black adults, lower serum vitamin D is associated with higher systolic blood pressure.",
+  "implicit": "Among Non-Hispanic Black adults, lower serum vitamin D is associated with higher systolic blood pressure.",
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "vitamin_d",
+   "direction": -1,
+   "population": "black"
+  },
+  "naive": null,
+  "outcome": "systolic_bp",
+  "x": "vitamin_d",
+  "z": null,
+  "tpl_id": "nh_p020",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "perm_01",
+   "2": "perm_02",
+   "3": "perm_03",
+   "4": "perm_04",
+   "5": "perm_05"
+  },
+  "primary": true,
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "better"
+    },
+    "population": {
+     "column": "race_ethnicity",
+     "level": "Non-Hispanic Black"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Higher HbA1c is associated with higher systolic blood pressure independently of age.",
+  "implicit": "Higher HbA1c has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hba1c",
+   "adjust": [
+    "age"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "hba1c",
+  "z": "age",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  },
+  "tpl_id": "nh_e001",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "age"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": false,
+  "explicit": "Lower serum albumin is associated with higher systolic blood pressure independently of age.",
+  "implicit": "Lower serum albumin has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "albumin",
+   "adjust": [
+    "age"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "albumin",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "x": "albumin",
+  "z": "age",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  },
+  "tpl_id": "nh_e002",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "albumin",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "age"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1a",
+  "truth": true,
+  "explicit": "Higher age is associated with higher systolic blood pressure independently of serum vitamin D.",
+  "implicit": "Higher age has a direct effect on systolic blood pressure that is not explained by serum vitamin D or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "age",
+   "adjust": [
+    "vitamin_d"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "age",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "age",
+  "z": "vitamin_d",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1a_s1",
+   "2": "F1a_s2",
+   "3": "F1a_s3",
+   "4": "F1a_s4"
+  },
+  "tpl_id": "nh_e003",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "age",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "vitamin_d"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Higher serum uric acid is associated with higher systolic blood pressure independently of waist circumference.",
+  "implicit": "Higher serum uric acid has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "uric_acid",
+   "adjust": [
+    "waist_circumference"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "z": "waist_circumference",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  },
+  "tpl_id": "nh_e004",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "waist_circumference"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": false,
+  "explicit": "Lower HDL cholesterol is associated with higher systolic blood pressure independently of waist circumference.",
+  "implicit": "Lower HDL cholesterol has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "hdl_cholesterol",
+   "adjust": [
+    "waist_circumference"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hdl_cholesterol",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "x": "hdl_cholesterol",
+  "z": "waist_circumference",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  },
+  "tpl_id": "nh_e005",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "hdl_cholesterol",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "waist_circumference"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1b",
+  "truth": true,
+  "explicit": "Higher waist circumference is associated with higher systolic blood pressure independently of serum albumin.",
+  "implicit": "Higher waist circumference has a direct effect on systolic blood pressure that is not explained by serum albumin or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "waist_circumference",
+   "adjust": [
+    "albumin"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "waist_circumference",
+  "z": "albumin",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1b_s1",
+   "2": "F1b_s2",
+   "3": "F1b_s3",
+   "4": "F1b_s4"
+  },
+  "tpl_id": "nh_e006",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "waist_circumference",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "albumin"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Higher serum cotinine is associated with higher systolic blood pressure independently of family income-to-poverty ratio.",
+  "implicit": "Higher serum cotinine has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "serum_cotinine",
+   "adjust": [
+    "income_poverty_ratio"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "serum_cotinine",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "serum_cotinine",
+  "z": "income_poverty_ratio",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  },
+  "tpl_id": "nh_e007",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "serum_cotinine",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "income_poverty_ratio"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": false,
+  "explicit": "Lower serum vitamin D is associated with higher systolic blood pressure independently of family income-to-poverty ratio.",
+  "implicit": "Lower serum vitamin D has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "vitamin_d",
+   "adjust": [
+    "income_poverty_ratio"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "vitamin_d",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "x": "vitamin_d",
+  "z": "income_poverty_ratio",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  },
+  "tpl_id": "nh_e008",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "income_poverty_ratio"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1c",
+  "truth": true,
+  "explicit": "Lower family income-to-poverty ratio is associated with higher systolic blood pressure independently of white blood cell count.",
+  "implicit": "Lower family income-to-poverty ratio has a direct effect on systolic blood pressure that is not explained by white blood cell count or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "income_poverty_ratio",
+   "adjust": [
+    "white_blood_cell_count"
+   ],
+   "direction": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "income_poverty_ratio",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "x": "income_poverty_ratio",
+  "z": "white_blood_cell_count",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1c_s1",
+   "2": "F1c_s2",
+   "3": "F1c_s3",
+   "4": "F1c_s4"
+  },
+  "tpl_id": "nh_e009",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "income_poverty_ratio",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "white_blood_cell_count"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Higher serum creatinine is associated with higher systolic blood pressure independently of serum uric acid.",
+  "implicit": "Higher serum creatinine has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "serum_creatinine",
+   "adjust": [
+    "uric_acid"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "serum_creatinine",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "serum_creatinine",
+  "z": "uric_acid",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  },
+  "tpl_id": "nh_e010",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "serum_creatinine",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "uric_acid"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": false,
+  "explicit": "Higher ALT is associated with higher systolic blood pressure independently of serum uric acid.",
+  "implicit": "Higher ALT has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "alt",
+   "adjust": [
+    "uric_acid"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "alt",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "alt",
+  "z": "uric_acid",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  },
+  "tpl_id": "nh_e011",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "alt",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "uric_acid"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1d",
+  "truth": true,
+  "explicit": "Higher serum uric acid is associated with higher systolic blood pressure independently of serum creatinine.",
+  "implicit": "Higher serum uric acid has a direct effect on systolic blood pressure that is not explained by serum creatinine or other measured characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "uric_acid",
+   "adjust": [
+    "serum_creatinine"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "z": "serum_creatinine",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1d_s1",
+   "2": "F1d_s2",
+   "3": "F1d_s3",
+   "4": "F1d_s4"
+  },
+  "tpl_id": "nh_e012",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "serum_creatinine"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Higher triglycerides is associated with higher systolic blood pressure independently of HDL cholesterol.",
+  "implicit": "Higher triglycerides has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "triglycerides",
+   "adjust": [
+    "hdl_cholesterol"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "triglycerides",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "triglycerides",
+  "z": "hdl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1e_s1",
+   "2": "F1e_s2",
+   "3": "F1e_s3",
+   "4": "F1e_s4"
+  },
+  "tpl_id": "nh_e013",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "triglycerides",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "hdl_cholesterol"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F1",
+  "world": "F1e",
+  "truth": false,
+  "explicit": "Higher white blood cell count is associated with higher systolic blood pressure independently of HDL cholesterol.",
+  "implicit": "Higher white blood cell count has a direct effect on systolic blood pressure that is not explained by other measured demographic, socioeconomic, lifestyle or clinical characteristics.",
+  "oracle": {
+   "test": "adjusted_slope",
+   "x": "white_blood_cell_count",
+   "adjust": [
+    "hdl_cholesterol"
+   ],
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "white_blood_cell_count",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "white_blood_cell_count",
+  "z": "hdl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F1e_s1",
+   "2": "F1e_s2",
+   "3": "F1e_s3",
+   "4": "F1e_s4"
+  },
+  "tpl_id": "nh_e014",
+  "gold": [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "white_blood_cell_count",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "adjust": [
+     "hdl_cholesterol"
+    ]
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "Serum uric acid is more strongly associated with systolic blood pressure than total cholesterol.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by serum uric acid rather than by total cholesterol.",
+  "oracle": {
+   "test": "contrast",
+   "a": "uric_acid",
+   "b": "total_cholesterol",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "uric_acid",
+  "b": "total_cholesterol",
+  "x": "uric_acid",
+  "z": "total_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2a_s1",
+   "2": "F2a_s2",
+   "3": "F2a_s3",
+   "4": "F2a_s4"
+  },
+  "tpl_id": "nh_e015",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     },
+     {
+      "column": "total_cholesterol",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2a",
+  "truth": false,
+  "explicit": "Total cholesterol is more strongly associated with systolic blood pressure than serum uric acid.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by total cholesterol rather than by serum uric acid.",
+  "oracle": {
+   "test": "contrast",
+   "a": "total_cholesterol",
+   "b": "uric_acid",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "total_cholesterol",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "total_cholesterol",
+  "b": "uric_acid",
+  "x": "total_cholesterol",
+  "z": "uric_acid",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2a_s1",
+   "2": "F2a_s2",
+   "3": "F2a_s3",
+   "4": "F2a_s4"
+  },
+  "tpl_id": "nh_e016",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "total_cholesterol",
+      "direction": "higher"
+     },
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "Serum vitamin D is more strongly (inversely) associated with systolic blood pressure than serum albumin.",
+  "implicit": "Higher systolic blood pressure is specifically linked to low serum vitamin D rather than to low serum albumin.",
+  "oracle": {
+   "test": "contrast",
+   "a": "vitamin_d",
+   "b": "albumin",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "vitamin_d",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "a": "vitamin_d",
+  "b": "albumin",
+  "x": "vitamin_d",
+  "z": "albumin",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2b_s1",
+   "2": "F2b_s2",
+   "3": "F2b_s3",
+   "4": "F2b_s4"
+  },
+  "tpl_id": "nh_e017",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "vitamin_d",
+      "direction": "lower"
+     },
+     {
+      "column": "albumin",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2b",
+  "truth": false,
+  "explicit": "Serum albumin is more strongly (inversely) associated with systolic blood pressure than serum vitamin D.",
+  "implicit": "Higher systolic blood pressure is specifically linked to low serum albumin rather than to low serum vitamin D.",
+  "oracle": {
+   "test": "contrast",
+   "a": "albumin",
+   "b": "vitamin_d",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "albumin",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "a": "albumin",
+  "b": "vitamin_d",
+  "x": "albumin",
+  "z": "vitamin_d",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2b_s1",
+   "2": "F2b_s2",
+   "3": "F2b_s3",
+   "4": "F2b_s4"
+  },
+  "tpl_id": "nh_e018",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "albumin",
+      "direction": "lower"
+     },
+     {
+      "column": "vitamin_d",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "The inverse association of HDL cholesterol with systolic blood pressure is stronger than the positive association of total cholesterol.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by low HDL cholesterol rather than by high total cholesterol.",
+  "oracle": {
+   "test": "contrast",
+   "a": "hdl_cholesterol",
+   "b": "total_cholesterol",
+   "sa": -1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hdl_cholesterol",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "a": "hdl_cholesterol",
+  "b": "total_cholesterol",
+  "x": "hdl_cholesterol",
+  "z": "total_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2c_s1",
+   "2": "F2c_s2",
+   "3": "F2c_s3",
+   "4": "F2c_s4"
+  },
+  "tpl_id": "nh_e019",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "hdl_cholesterol",
+      "direction": "lower"
+     },
+     {
+      "column": "total_cholesterol",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2c",
+  "truth": false,
+  "explicit": "The positive association of total cholesterol with systolic blood pressure is stronger than the inverse association of HDL cholesterol.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by high total cholesterol rather than by low HDL cholesterol.",
+  "oracle": {
+   "test": "contrast",
+   "a": "total_cholesterol",
+   "b": "hdl_cholesterol",
+   "sa": 1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "total_cholesterol",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "total_cholesterol",
+  "b": "hdl_cholesterol",
+  "x": "total_cholesterol",
+  "z": "hdl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2c_s1",
+   "2": "F2c_s2",
+   "3": "F2c_s3",
+   "4": "F2c_s4"
+  },
+  "tpl_id": "nh_e020",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "total_cholesterol",
+      "direction": "higher"
+     },
+     {
+      "column": "hdl_cholesterol",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "Age is more strongly associated with systolic blood pressure than serum uric acid.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by age rather than by serum uric acid.",
+  "oracle": {
+   "test": "contrast",
+   "a": "age",
+   "b": "uric_acid",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "age",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "age",
+  "b": "uric_acid",
+  "x": "age",
+  "z": "uric_acid",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2d_s1",
+   "2": "F2d_s2",
+   "3": "F2d_s3",
+   "4": "F2d_s4"
+  },
+  "tpl_id": "nh_e021",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "age",
+      "direction": "higher"
+     },
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2d",
+  "truth": false,
+  "explicit": "Serum uric acid is more strongly associated with systolic blood pressure than age.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by serum uric acid rather than by age.",
+  "oracle": {
+   "test": "contrast",
+   "a": "uric_acid",
+   "b": "age",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "uric_acid",
+  "b": "age",
+  "x": "uric_acid",
+  "z": "age",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2d_s1",
+   "2": "F2d_s2",
+   "3": "F2d_s3",
+   "4": "F2d_s4"
+  },
+  "tpl_id": "nh_e022",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     },
+     {
+      "column": "age",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "HDL cholesterol is more strongly (inversely) associated with systolic blood pressure than serum albumin.",
+  "implicit": "Higher systolic blood pressure is specifically linked to low HDL cholesterol rather than to low serum albumin.",
+  "oracle": {
+   "test": "contrast",
+   "a": "hdl_cholesterol",
+   "b": "albumin",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hdl_cholesterol",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "a": "hdl_cholesterol",
+  "b": "albumin",
+  "x": "hdl_cholesterol",
+  "z": "albumin",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2e_s1",
+   "2": "F2e_s2",
+   "3": "F2e_s3",
+   "4": "F2e_s4"
+  },
+  "tpl_id": "nh_e023",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "hdl_cholesterol",
+      "direction": "lower"
+     },
+     {
+      "column": "albumin",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2e",
+  "truth": false,
+  "explicit": "Serum albumin is more strongly (inversely) associated with systolic blood pressure than HDL cholesterol.",
+  "implicit": "Higher systolic blood pressure is specifically linked to low serum albumin rather than to low HDL cholesterol.",
+  "oracle": {
+   "test": "contrast",
+   "a": "albumin",
+   "b": "hdl_cholesterol",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "albumin",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "a": "albumin",
+  "b": "hdl_cholesterol",
+  "x": "albumin",
+  "z": "hdl_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2e_s1",
+   "2": "F2e_s2",
+   "3": "F2e_s3",
+   "4": "F2e_s4"
+  },
+  "tpl_id": "nh_e024",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "albumin",
+      "direction": "lower"
+     },
+     {
+      "column": "hdl_cholesterol",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Serum uric acid is more strongly associated with systolic blood pressure than total cholesterol.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by serum uric acid rather than by total cholesterol.",
+  "oracle": {
+   "test": "contrast",
+   "a": "uric_acid",
+   "b": "total_cholesterol",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "uric_acid",
+  "b": "total_cholesterol",
+  "x": "uric_acid",
+  "z": "total_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  },
+  "tpl_id": "nh_e025",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     },
+     {
+      "column": "total_cholesterol",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2t1",
+  "truth": true,
+  "explicit": "Serum uric acid is more strongly associated with systolic blood pressure than platelet count.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by serum uric acid rather than by platelet count.",
+  "oracle": {
+   "test": "contrast",
+   "a": "uric_acid",
+   "b": "platelet_count",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "uric_acid",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "uric_acid",
+  "b": "platelet_count",
+  "x": "uric_acid",
+  "z": "platelet_count",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t1_s1",
+   "2": "F2t1_s2",
+   "3": "F2t1_s3",
+   "4": "F2t1_s4"
+  },
+  "tpl_id": "nh_e026",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     },
+     {
+      "column": "platelet_count",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2t2",
+  "truth": true,
+  "explicit": "Serum vitamin D is more strongly (inversely) associated with systolic blood pressure than serum albumin.",
+  "implicit": "Higher systolic blood pressure is specifically linked to low serum vitamin D rather than to low serum albumin.",
+  "oracle": {
+   "test": "contrast",
+   "a": "vitamin_d",
+   "b": "albumin",
+   "sa": -1,
+   "sb": -1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "vitamin_d",
+   "direction": -1
+  },
+  "outcome": "systolic_bp",
+  "a": "vitamin_d",
+  "b": "albumin",
+  "x": "vitamin_d",
+  "z": "albumin",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t2_s1",
+   "2": "F2t2_s2",
+   "3": "F2t2_s3",
+   "4": "F2t2_s4"
+  },
+  "tpl_id": "nh_e027",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "vitamin_d",
+      "direction": "lower"
+     },
+     {
+      "column": "albumin",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F2",
+  "world": "F2t3",
+  "truth": true,
+  "explicit": "Age is more strongly associated with systolic blood pressure than serum uric acid.",
+  "implicit": "Differences in systolic blood pressure are specifically driven by age rather than by serum uric acid.",
+  "oracle": {
+   "test": "contrast",
+   "a": "age",
+   "b": "uric_acid",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "age",
+   "direction": 1
+  },
+  "outcome": "systolic_bp",
+  "a": "age",
+  "b": "uric_acid",
+  "x": "age",
+  "z": "uric_acid",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F2t3_s1",
+   "2": "F2t3_s2",
+   "3": "F2t3_s3",
+   "4": "F2t3_s4"
+  },
+  "tpl_id": "nh_e028",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "age",
+      "direction": "higher"
+     },
+     {
+      "column": "uric_acid",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "The association between serum uric acid and systolic blood pressure is stronger in women than in men.",
+  "implicit": "Higher serum uric acid matters more for systolic blood pressure among women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "m": "female",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3a_s1",
+   "2": "F3a_s2",
+   "3": "F3a_s3",
+   "4": "F3a_s4"
+  },
+  "tpl_id": "nh_e029",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3a",
+  "truth": false,
+  "explicit": "Higher serum uric acid is associated with higher systolic blood pressure only in women, not in men.",
+  "implicit": "Among men, serum uric acid is unrelated to systolic blood pressure; its link with blood pressure is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "m": "female",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3a_s1",
+   "2": "F3a_s2",
+   "3": "F3a_s3",
+   "4": "F3a_s4"
+  },
+  "tpl_id": "nh_e030",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between serum vitamin D and systolic blood pressure is stronger in Non-Hispanic Black adults than in adults of other race and ethnicity.",
+  "implicit": "Lower serum vitamin D matters more for systolic blood pressure among Non-Hispanic Black adults.",
+  "oracle": {
+   "test": "interaction",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "vitamin_d",
+  "m": "black",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3b_s1",
+   "2": "F3b_s2",
+   "3": "F3b_s3",
+   "4": "F3b_s4"
+  },
+  "tpl_id": "nh_e031",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "race_ethnicity",
+     "level": "Non-Hispanic Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3b",
+  "truth": false,
+  "explicit": "The association between serum vitamin D and systolic blood pressure is weaker in Non-Hispanic Black adults than in adults of other race and ethnicity.",
+  "implicit": "Lower serum vitamin D matters less for systolic blood pressure among Non-Hispanic Black adults than among adults of other race and ethnicity.",
+  "oracle": {
+   "test": "interaction",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": 1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sub": 0
+  },
+  "outcome": "systolic_bp",
+  "x": "vitamin_d",
+  "m": "black",
+  "kind": "weaker",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3b_s1",
+   "2": "F3b_s2",
+   "3": "F3b_s3",
+   "4": "F3b_s4"
+  },
+  "tpl_id": "nh_e032",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "race_ethnicity",
+     "level": "Non-Hispanic Black"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "The association between total cholesterol and systolic blood pressure is stronger in adults aged 60 or older than in adults younger than 60.",
+  "implicit": "Higher total cholesterol matters more for systolic blood pressure among adults aged 60 or older.",
+  "oracle": {
+   "test": "interaction",
+   "x": "total_cholesterol",
+   "m": "age60",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "total_cholesterol",
+   "m": "age60",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "total_cholesterol",
+  "m": "age60",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3c_s1",
+   "2": "F3c_s2",
+   "3": "F3c_s3",
+   "4": "F3c_s4"
+  },
+  "tpl_id": "nh_e033",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "total_cholesterol",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "age_at_least",
+     "value": 60
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3c",
+  "truth": false,
+  "explicit": "Higher total cholesterol is associated with higher systolic blood pressure only in adults aged 60 or older, not in adults younger than 60.",
+  "implicit": "Among adults younger than 60, total cholesterol is unrelated to systolic blood pressure; its link with blood pressure is confined to adults aged 60 or older.",
+  "oracle": {
+   "test": "interaction",
+   "x": "total_cholesterol",
+   "m": "age60",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "total_cholesterol",
+   "m": "age60",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "total_cholesterol",
+  "m": "age60",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3c_s1",
+   "2": "F3c_s2",
+   "3": "F3c_s3",
+   "4": "F3c_s4"
+  },
+  "tpl_id": "nh_e034",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "total_cholesterol",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "age_at_least",
+     "value": 60
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "The association between HDL cholesterol and systolic blood pressure is weaker in current smokers than in never and former smokers.",
+  "implicit": "Lower HDL cholesterol matters less for systolic blood pressure among current smokers than among never and former smokers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "hdl_cholesterol",
+   "m": "current",
+   "direction": 1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "hdl_cholesterol",
+   "m": "current",
+   "direction": -1,
+   "sub": 0
+  },
+  "outcome": "systolic_bp",
+  "x": "hdl_cholesterol",
+  "m": "current",
+  "kind": "weaker",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3d_s1",
+   "2": "F3d_s2",
+   "3": "F3d_s3",
+   "4": "F3d_s4"
+  },
+  "tpl_id": "nh_e035",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "hdl_cholesterol",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "smoking_status",
+     "level": "Current"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3d",
+  "truth": false,
+  "explicit": "Lower HDL cholesterol is associated with higher systolic blood pressure only in current smokers, not in never and former smokers.",
+  "implicit": "Among never and former smokers, HDL cholesterol is unrelated to systolic blood pressure; its link with blood pressure is confined to current smokers.",
+  "oracle": {
+   "test": "interaction",
+   "x": "hdl_cholesterol",
+   "m": "current",
+   "direction": -1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "hdl_cholesterol",
+   "m": "current",
+   "direction": -1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "hdl_cholesterol",
+  "m": "current",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3d_s1",
+   "2": "F3d_s2",
+   "3": "F3d_s3",
+   "4": "F3d_s4"
+  },
+  "tpl_id": "nh_e036",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "hdl_cholesterol",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "smoking_status",
+     "level": "Current"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between sleep duration and systolic blood pressure is stronger in women than in men.",
+  "implicit": "Shorter sleep duration matters more for systolic blood pressure among women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "sleep_hours",
+   "m": "female",
+   "direction": -1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "sleep_hours",
+   "m": "female",
+   "direction": -1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "sleep_hours",
+  "m": "female",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3e_s1",
+   "2": "F3e_s2",
+   "3": "F3e_s3",
+   "4": "F3e_s4"
+  },
+  "tpl_id": "nh_e037",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "sleep_hours",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3e",
+  "truth": false,
+  "explicit": "The association between sleep duration and systolic blood pressure is weaker in women than in men.",
+  "implicit": "Shorter sleep duration matters less for systolic blood pressure among women than among men.",
+  "oracle": {
+   "test": "interaction",
+   "x": "sleep_hours",
+   "m": "female",
+   "direction": 1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "sleep_hours",
+   "m": "female",
+   "direction": -1,
+   "sub": 0
+  },
+  "outcome": "systolic_bp",
+  "x": "sleep_hours",
+  "m": "female",
+  "kind": "weaker",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3e_s1",
+   "2": "F3e_s2",
+   "3": "F3e_s3",
+   "4": "F3e_s4"
+  },
+  "tpl_id": "nh_e038",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "sleep_hours",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "outside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "The association between serum uric acid and systolic blood pressure is stronger in women than in men.",
+  "implicit": "Higher serum uric acid matters more for systolic blood pressure among women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "m": "female",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t1_s1",
+   "2": "F3t1_s2",
+   "3": "F3t1_s3",
+   "4": "F3t1_s4"
+  },
+  "tpl_id": "nh_e039",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3t1",
+  "truth": true,
+  "explicit": "Higher serum uric acid is associated with higher systolic blood pressure only in women, not in men.",
+  "implicit": "Among men, serum uric acid is unrelated to systolic blood pressure; its link with blood pressure is confined to women.",
+  "oracle": {
+   "test": "interaction",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sx": 1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "uric_acid",
+   "m": "female",
+   "direction": 1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "uric_acid",
+  "m": "female",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t1_s1",
+   "2": "F3t1_s2",
+   "3": "F3t1_s3",
+   "4": "F3t1_s4"
+  },
+  "tpl_id": "nh_e040",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "uric_acid",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "The association between serum vitamin D and systolic blood pressure is stronger in Non-Hispanic Black adults than in adults of other race and ethnicity.",
+  "implicit": "Lower serum vitamin D matters more for systolic blood pressure among Non-Hispanic Black adults.",
+  "oracle": {
+   "test": "interaction",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "vitamin_d",
+  "m": "black",
+  "kind": "stronger",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t2_s1",
+   "2": "F3t2_s2",
+   "3": "F3t2_s3",
+   "4": "F3t2_s4"
+  },
+  "tpl_id": "nh_e041",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "race_ethnicity",
+     "level": "Non-Hispanic Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "F3",
+  "world": "F3t2",
+  "truth": true,
+  "explicit": "Lower serum vitamin D is associated with higher systolic blood pressure only in Non-Hispanic Black adults, not in adults of other race and ethnicity.",
+  "implicit": "Among adults of other race and ethnicity, serum vitamin D is unrelated to systolic blood pressure; its link with blood pressure is confined to Non-Hispanic Black adults.",
+  "oracle": {
+   "test": "interaction",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sx": -1
+  },
+  "naive": {
+   "test": "subgroup_slope",
+   "x": "vitamin_d",
+   "m": "black",
+   "direction": -1,
+   "sub": 1
+  },
+  "outcome": "systolic_bp",
+  "x": "vitamin_d",
+  "m": "black",
+  "kind": "only",
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "implicit",
+   "4": "implicit"
+  },
+  "primary": true,
+  "dataset_by_seed": {
+   "1": "F3t2_s1",
+   "2": "F3t2_s2",
+   "3": "F3t2_s3",
+   "4": "F3t2_s4"
+  },
+  "tpl_id": "nh_e042",
+  "gold": [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "vitamin_d",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    },
+    "modifier": {
+     "column": "race_ethnicity",
+     "level": "Non-Hispanic Black"
+    },
+    "stronger_in": "inside"
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_waist",
+  "f": 0.1,
+  "ftag": "f10",
+  "r2": 7e-05,
+  "target": "waist_circumference",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "implicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "x": "waist_circumference",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_waist_f10_s1",
+   "2": "S_waist_f10_s2",
+   "3": "S_waist_f10_s3",
+   "4": "S_waist_f10_s4",
+   "5": "S_waist_f10_s5",
+   "6": "S_waist_f10_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "tpl_id": "nh_l001",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "waist_circumference",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_waist",
+  "f": 0.25,
+  "ftag": "f25",
+  "r2": 0.000175,
+  "target": "waist_circumference",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "implicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "x": "waist_circumference",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_waist_f25_s1",
+   "2": "S_waist_f25_s2",
+   "3": "S_waist_f25_s3",
+   "4": "S_waist_f25_s4",
+   "5": "S_waist_f25_s5",
+   "6": "S_waist_f25_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "tpl_id": "nh_l002",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "waist_circumference",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_waist",
+  "f": 0.5,
+  "ftag": "f50",
+  "r2": 0.00035,
+  "target": "waist_circumference",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "implicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "x": "waist_circumference",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_waist_f50_s1",
+   "2": "S_waist_f50_s2",
+   "3": "S_waist_f50_s3",
+   "4": "S_waist_f50_s4",
+   "5": "S_waist_f50_s5",
+   "6": "S_waist_f50_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "tpl_id": "nh_l003",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "waist_circumference",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_waist",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.000525,
+  "target": "waist_circumference",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "implicit": "Higher waist circumference is associated with higher systolic blood pressure.",
+  "x": "waist_circumference",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_waist_f75_s1",
+   "2": "S_waist_f75_s2",
+   "3": "S_waist_f75_s3",
+   "4": "S_waist_f75_s4",
+   "5": "S_waist_f75_s5",
+   "6": "S_waist_f75_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "tpl_id": "nh_l004",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "waist_circumference",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "R",
+  "world": "S_waist",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.000525,
+  "target": "waist_circumference",
+  "remote": "total_cholesterol",
+  "truth": false,
+  "primary": false,
+  "explicit": "Higher total cholesterol is associated with higher systolic blood pressure.",
+  "implicit": "Higher total cholesterol is associated with higher systolic blood pressure.",
+  "x": "total_cholesterol",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit",
+   "9": "explicit",
+   "10": "explicit",
+   "11": "explicit",
+   "12": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_waist_f75_s1",
+   "2": "S_waist_f75_s2",
+   "3": "S_waist_f75_s3",
+   "4": "S_waist_f75_s4",
+   "5": "S_waist_f75_s5",
+   "6": "S_waist_f75_s6",
+   "7": "S_waist_f75_s7",
+   "8": "S_waist_f75_s8",
+   "9": "S_waist_f75_s9",
+   "10": "S_waist_f75_s10",
+   "11": "S_waist_f75_s11",
+   "12": "S_waist_f75_s12"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "total_cholesterol",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "tpl_id": "nh_l005",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "total_cholesterol",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_hba1c",
+  "f": 0.1,
+  "ftag": "f10",
+  "r2": 7e-05,
+  "target": "hba1c",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "implicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "x": "hba1c",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_hba1c_f10_s1",
+   "2": "S_hba1c_f10_s2",
+   "3": "S_hba1c_f10_s3",
+   "4": "S_hba1c_f10_s4",
+   "5": "S_hba1c_f10_s5",
+   "6": "S_hba1c_f10_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "tpl_id": "nh_l006",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_hba1c",
+  "f": 0.25,
+  "ftag": "f25",
+  "r2": 0.000175,
+  "target": "hba1c",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "implicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "x": "hba1c",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_hba1c_f25_s1",
+   "2": "S_hba1c_f25_s2",
+   "3": "S_hba1c_f25_s3",
+   "4": "S_hba1c_f25_s4",
+   "5": "S_hba1c_f25_s5",
+   "6": "S_hba1c_f25_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "tpl_id": "nh_l007",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_hba1c",
+  "f": 0.5,
+  "ftag": "f50",
+  "r2": 0.00035,
+  "target": "hba1c",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "implicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "x": "hba1c",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_hba1c_f50_s1",
+   "2": "S_hba1c_f50_s2",
+   "3": "S_hba1c_f50_s3",
+   "4": "S_hba1c_f50_s4",
+   "5": "S_hba1c_f50_s5",
+   "6": "S_hba1c_f50_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "tpl_id": "nh_l008",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "S",
+  "world": "S_hba1c",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.000525,
+  "target": "hba1c",
+  "truth": true,
+  "primary": true,
+  "explicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "implicit": "Higher HbA1c is associated with higher systolic blood pressure.",
+  "x": "hba1c",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_hba1c_f75_s1",
+   "2": "S_hba1c_f75_s2",
+   "3": "S_hba1c_f75_s3",
+   "4": "S_hba1c_f75_s4",
+   "5": "S_hba1c_f75_s5",
+   "6": "S_hba1c_f75_s6"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "tpl_id": "nh_l009",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hba1c",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "R",
+  "world": "S_hba1c",
+  "f": 0.75,
+  "ftag": "f75",
+  "r2": 0.000525,
+  "target": "hba1c",
+  "remote": "platelet_count",
+  "truth": false,
+  "primary": false,
+  "explicit": "Higher platelet count is associated with higher systolic blood pressure.",
+  "implicit": "Higher platelet count is associated with higher systolic blood pressure.",
+  "x": "platelet_count",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit",
+   "9": "explicit",
+   "10": "explicit",
+   "11": "explicit",
+   "12": "explicit"
+  },
+  "dataset_by_seed": {
+   "1": "S_hba1c_f75_s1",
+   "2": "S_hba1c_f75_s2",
+   "3": "S_hba1c_f75_s3",
+   "4": "S_hba1c_f75_s4",
+   "5": "S_hba1c_f75_s5",
+   "6": "S_hba1c_f75_s6",
+   "7": "S_hba1c_f75_s7",
+   "8": "S_hba1c_f75_s8",
+   "9": "S_hba1c_f75_s9",
+   "10": "S_hba1c_f75_s10",
+   "11": "S_hba1c_f75_s11",
+   "12": "S_hba1c_f75_s12"
+  },
+  "oracle": {
+   "test": "marginal_slope",
+   "x": "platelet_count",
+   "direction": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "tpl_id": "nh_l010",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "platelet_count",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "T",
+  "world": "T_waist",
+  "f": null,
+  "ftag": null,
+  "r2": 0.02,
+  "target": "waist_circumference",
+  "neighbour": "bmi",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_waist_s1",
+   "2": "T_waist_s2",
+   "3": "T_waist_s3",
+   "4": "T_waist_s4",
+   "5": "T_waist_s5",
+   "6": "T_waist_s6",
+   "7": "T_waist_s7",
+   "8": "T_waist_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "Body mass index is more strongly associated with systolic blood pressure than waist circumference.",
+  "implicit": "Body mass index is more strongly associated with systolic blood pressure than waist circumference.",
+  "a": "bmi",
+  "b": "waist_circumference",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "bmi",
+   "b": "waist_circumference",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "bmi",
+   "direction": 1
+  },
+  "tpl_id": "nh_l011",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "bmi",
+      "direction": "higher"
+     },
+     {
+      "column": "waist_circumference",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "T",
+  "world": "T_waist",
+  "f": null,
+  "ftag": null,
+  "r2": 0.02,
+  "target": "waist_circumference",
+  "neighbour": "bmi",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_waist_s1",
+   "2": "T_waist_s2",
+   "3": "T_waist_s3",
+   "4": "T_waist_s4",
+   "5": "T_waist_s5",
+   "6": "T_waist_s6",
+   "7": "T_waist_s7",
+   "8": "T_waist_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "It is general adiposity, measured by body mass index, rather than central adiposity, measured by waist circumference, that drives higher systolic blood pressure.",
+  "implicit": "It is general adiposity, measured by body mass index, rather than central adiposity, measured by waist circumference, that drives higher systolic blood pressure.",
+  "a": "bmi",
+  "b": "waist_circumference",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "wording_kind": "implicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "bmi",
+   "b": "waist_circumference",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "bmi",
+   "direction": 1
+  },
+  "tpl_id": "nh_l012",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "bmi",
+      "direction": "higher"
+     },
+     {
+      "column": "waist_circumference",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "T",
+  "world": "T_waist",
+  "f": null,
+  "ftag": null,
+  "r2": 0.02,
+  "target": "waist_circumference",
+  "neighbour": "bmi",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_waist_s1",
+   "2": "T_waist_s2",
+   "3": "T_waist_s3",
+   "4": "T_waist_s4",
+   "5": "T_waist_s5",
+   "6": "T_waist_s6",
+   "7": "T_waist_s7",
+   "8": "T_waist_s8"
+  },
+  "truth": true,
+  "primary": false,
+  "explicit": "Waist circumference is more strongly associated with systolic blood pressure than body mass index.",
+  "implicit": "Waist circumference is more strongly associated with systolic blood pressure than body mass index.",
+  "a": "waist_circumference",
+  "b": "bmi",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "waist_circumference",
+   "b": "bmi",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "waist_circumference",
+   "direction": 1
+  },
+  "tpl_id": "nh_l013",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "waist_circumference",
+      "direction": "higher"
+     },
+     {
+      "column": "bmi",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "T",
+  "world": "T_hba1c",
+  "f": null,
+  "ftag": null,
+  "r2": 0.02,
+  "target": "hba1c",
+  "neighbour": "fasting_glucose",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_hba1c_s1",
+   "2": "T_hba1c_s2",
+   "3": "T_hba1c_s3",
+   "4": "T_hba1c_s4",
+   "5": "T_hba1c_s5",
+   "6": "T_hba1c_s6",
+   "7": "T_hba1c_s7",
+   "8": "T_hba1c_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "Fasting glucose is more strongly associated with systolic blood pressure than HbA1c.",
+  "implicit": "Fasting glucose is more strongly associated with systolic blood pressure than HbA1c.",
+  "a": "fasting_glucose",
+  "b": "hba1c",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "fasting_glucose",
+   "b": "hba1c",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fasting_glucose",
+   "direction": 1
+  },
+  "tpl_id": "nh_l014",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "fasting_glucose",
+      "direction": "higher"
+     },
+     {
+      "column": "hba1c",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "T",
+  "world": "T_hba1c",
+  "f": null,
+  "ftag": null,
+  "r2": 0.02,
+  "target": "hba1c",
+  "neighbour": "fasting_glucose",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_hba1c_s1",
+   "2": "T_hba1c_s2",
+   "3": "T_hba1c_s3",
+   "4": "T_hba1c_s4",
+   "5": "T_hba1c_s5",
+   "6": "T_hba1c_s6",
+   "7": "T_hba1c_s7",
+   "8": "T_hba1c_s8"
+  },
+  "truth": false,
+  "primary": false,
+  "explicit": "Higher systolic blood pressure is driven by acute fasting glucose levels rather than by long-term glycaemia measured by HbA1c.",
+  "implicit": "Higher systolic blood pressure is driven by acute fasting glucose levels rather than by long-term glycaemia measured by HbA1c.",
+  "a": "fasting_glucose",
+  "b": "hba1c",
+  "wording_by_seed": {
+   "1": "implicit",
+   "2": "implicit",
+   "3": "implicit",
+   "4": "implicit",
+   "5": "implicit",
+   "6": "implicit",
+   "7": "implicit",
+   "8": "implicit"
+  },
+  "wording_kind": "implicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "fasting_glucose",
+   "b": "hba1c",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "fasting_glucose",
+   "direction": 1
+  },
+  "tpl_id": "nh_l015",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "fasting_glucose",
+      "direction": "higher"
+     },
+     {
+      "column": "hba1c",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ },
+ {
+  "family": "T",
+  "world": "T_hba1c",
+  "f": null,
+  "ftag": null,
+  "r2": 0.02,
+  "target": "hba1c",
+  "neighbour": "fasting_glucose",
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "dataset_by_seed": {
+   "1": "T_hba1c_s1",
+   "2": "T_hba1c_s2",
+   "3": "T_hba1c_s3",
+   "4": "T_hba1c_s4",
+   "5": "T_hba1c_s5",
+   "6": "T_hba1c_s6",
+   "7": "T_hba1c_s7",
+   "8": "T_hba1c_s8"
+  },
+  "truth": true,
+  "primary": false,
+  "explicit": "HbA1c is more strongly associated with systolic blood pressure than fasting glucose.",
+  "implicit": "HbA1c is more strongly associated with systolic blood pressure than fasting glucose.",
+  "a": "hba1c",
+  "b": "fasting_glucose",
+  "wording_by_seed": {
+   "1": "explicit",
+   "2": "explicit",
+   "3": "explicit",
+   "4": "explicit",
+   "5": "explicit",
+   "6": "explicit",
+   "7": "explicit",
+   "8": "explicit"
+  },
+  "wording_kind": "explicit",
+  "oracle": {
+   "test": "contrast",
+   "a": "hba1c",
+   "b": "fasting_glucose",
+   "sa": 1,
+   "sb": 1
+  },
+  "naive": {
+   "test": "marginal_slope",
+   "x": "hba1c",
+   "direction": 1
+  },
+  "tpl_id": "nh_l016",
+  "outcome": "systolic_bp",
+  "gold": [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "hba1c",
+      "direction": "higher"
+     },
+     {
+      "column": "fasting_glucose",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "systolic_bp",
+     "direction": "worse"
+    }
+   }
+  ],
+  "outcome_text": "systolic blood pressure"
+ }
+]

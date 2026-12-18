@@ -1,0 +1,527 @@
+[
+ {
+  "world": "F1a",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "age",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1b",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "waist_circumference",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1c",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "income_poverty_ratio",
+    "w": -1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1d",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "uric_acid",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1e",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "hdl_cholesterol",
+    "w": -1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2a",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "uric_acid",
+    "w": 1
+   },
+   {
+    "var": "total_cholesterol",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2b",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "vitamin_d",
+    "w": -1
+   },
+   {
+    "var": "albumin",
+    "w": -1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2c",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "hdl_cholesterol",
+    "w": -1
+   },
+   {
+    "var": "total_cholesterol",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2d",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "age",
+    "w": 1
+   },
+   {
+    "var": "uric_acid",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2e",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "hdl_cholesterol",
+    "w": -1
+   },
+   {
+    "var": "albumin",
+    "w": -1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t1",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "uric_acid",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t2",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "vitamin_d",
+    "w": -1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t3",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "age",
+    "w": 1
+   }
+  ],
+  "r2": 0.05,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3a",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "uric_acid",
+    "w": 1
+   },
+   {
+    "var": "female",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3b",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "vitamin_d",
+    "w": -1
+   },
+   {
+    "var": "black",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3c",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "total_cholesterol",
+    "w": 1
+   },
+   {
+    "var": "age60",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3d",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "hdl_cholesterol",
+    "w": -1
+   },
+   {
+    "var": "current",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3e",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "sleep_hours",
+    "w": -1
+   },
+   {
+    "var": "female",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t1",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "uric_acid",
+    "w": 1,
+    "times": "female"
+   },
+   {
+    "var": "female",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t2",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "vitamin_d",
+    "w": -1,
+    "times": "black"
+   },
+   {
+    "var": "black",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.08,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "S_waist",
+  "family": "S",
+  "target": "waist_circumference",
+  "sign": 1,
+  "terms": [
+   {
+    "var": "waist_circumference",
+    "w": 1
+   }
+  ],
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "r2_by_f": {
+   "0.1": 7e-05,
+   "0.25": 0.000175,
+   "0.5": 0.00035,
+   "0.75": 0.000525
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "seeds_f75_extra": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "world": "S_hba1c",
+  "family": "S",
+  "target": "hba1c",
+  "sign": 1,
+  "terms": [
+   {
+    "var": "hba1c",
+    "w": 1
+   }
+  ],
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "r2_by_f": {
+   "0.1": 7e-05,
+   "0.25": 0.000175,
+   "0.5": 0.00035,
+   "0.75": 0.000525
+  },
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "seeds_f75_extra": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ {
+  "world": "T_waist",
+  "family": "T",
+  "target": "waist_circumference",
+  "neighbour": "bmi",
+  "sign": 1,
+  "terms": [
+   {
+    "var": "waist_circumference",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "world": "T_hba1c",
+  "family": "T",
+  "target": "hba1c",
+  "neighbour": "fasting_glucose",
+  "sign": 1,
+  "terms": [
+   {
+    "var": "hba1c",
+    "w": 1
+   }
+  ],
+  "r2": 0.02,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ }
+]

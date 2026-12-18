@@ -1,0 +1,29 @@
+block,item,rater,k,n
+readings,change the claim,consensus,632,744
+readings,keep the claim,consensus,100,744
+readings,cannot judge,consensus,12,744
+change,measure,rater 1,215,632
+change,population,rater 1,126,632
+change,other,rater 1,112,632
+change,specificity dropped,rater 1,63,632
+change,threshold read as continuous,rater 1,35,632
+change,comparison dropped,rater 1,32,632
+change,causal read as association,rater 1,22,632
+change,interaction dropped,rater 1,19,632
+change,none named,rater 1,5,632
+change,prediction read as association,rater 1,3,632
+change,population,rater 2,172,632
+change,measure,rater 2,145,632
+change,none named,rater 2,96,632
+change,other,rater 2,71,632
+change,threshold read as continuous,rater 2,51,632
+change,comparison dropped,rater 2,30,632
+change,prediction read as association,rater 2,25,632
+change,interaction dropped,rater 2,19,632
+change,causal read as association,rater 2,19,632
+change,specificity dropped,rater 2,4,632
+claims,all tested readings keep the claim,consensus,23,37
+claims,"some keep it, some change it",consensus,24,37
+claims,all tested readings change the claim,consensus,103,162
+claims,other (a reading that cannot be judged),consensus,4,5
+claims,supported claims without a tested reading that keeps the claim,consensus,107,154

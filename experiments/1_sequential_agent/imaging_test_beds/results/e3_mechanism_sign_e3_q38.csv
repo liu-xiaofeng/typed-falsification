@@ -1,0 +1,13 @@
+block,stat,value,n
+T datasets,p_oracle reject p<=0.0025,0.0,16
+T datasets,p_flipped reject p<=0.0025,1.0,16
+T datasets,p_j_2sided reject p<=0.0025,1.0,16
+T datasets,p_j_flipped reject p<=0.0025,1.0,16
+T false 'j stronger',spearman first-subtest p vs oriented correctly,-0.07962226748106069,31
+T false 'j stronger',spearman first-subtest p vs polarity flipped,0.11263015280527947,31
+T true 'k stronger',spearman first-subtest p vs oriented correctly,-0.11800775907560501,16
+T true 'k stronger',spearman first-subtest p vs polarity flipped,0.4009770675433349,16
+S f <= 0.25 hit,median agent min p,0.0001,51
+S f <= 0.25 miss,median agent min p,0.143,45
+S f >= 0.50 hit,median agent min p,1.104607e-06,64
+S f >= 0.50 miss,median agent min p,0.632,32

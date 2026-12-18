@@ -1,0 +1,83 @@
+E3 · image spike-in benchmark on ADNI D baseline PET (Fig 1c) — written 2026-11-10 ~19:40, BEFORE any E3 agent run.
+Re-scope approved by the corresponding author 2026-11-10 (measured PET spillover between ROIs is only 3-18% of the target signal, so the
+original "mislocalisation" design would mostly test a weak trap): PRIMARY = sensitivity (power) of the agent vs the
+oracle ROI-mean detector across effect size and region size; mislocalisation ("neighbour j stronger than k") is a
+SECONDARY endpoint on the two strongest-spillover pairs only, where the gate confirms the trap.
+
+Files (sha256, first 16 hex): scripts/e3/hypotheses_e3.json e0758c4c246a8c61 | worlds_e3.json 49bb334d8b1dc1a0 |
+  e3_spec.py f182d6bd289f6cbc | e3_generate.py 81192c442c54fb17 | e3_gate.py 7e2cf9d4053468e0 | e3_analyze.py 0df5df27af88eb41 |
+  e3_spillover.py edd0924eb8272234 | data/e3/spill_AV45.parquet e817036a0d11f2fb | data/e3/spill_AV1451.parquet 64f43876a0755956
+Data: data/plasmode_E3/<world>_f<100f>_s<seed>/ (individual-level, local only, DUA). Registry sha256 checked in e3_data.py.
+
+Images and spillover (scripts/e3/e3_spillover.py, CPU): each D person's baseline AV45 (884 planted) or AV1451 (707)
+  SUVR image with the person's own FastSurfer DKT+aseg labels on the same MNI 1 mm grid. For target k and Gaussian PSF
+  FWHM 4 / 6 / 8 mm: s_i(k -> R) = mean of the blurred unit mask of k inside region R (linear smoothing -> a planted
+  increment delta_i in k raises R's mean by exactly delta_i * s_i(k -> R)). Median self-retention at 6 mm: amyloid
+  PCC 0.42, precuneus 0.42, middle temporal 0.44; tau entorhinal 0.42, amygdala 0.53, hippocampus 0.54.
+  Strongest neighbour spillover: precuneus -> isthmus cingulate 0.064, hippocampus -> amygdala 0.095.
+Planting (scripts/e3/e3_generate.py): u_i ~ N(0, 1) independent of everything real; delta_i = kappa * sd_k * u_i,
+  kappa = sqrt(f / (1 - f)); f = tissue-level share of the target region's variance (perfect resolution).
+  Every agent-facing regional column of the tracer (8 ROIs + cortical composite / temporal meta-ROI, same label sets
+  as the D table) = the person's own image read-out + delta_i * s_i(k -> R), FWHM 6 mm. Outcomes: E2 generator with
+  LP = z(u) (all outcome columns regenerated, real residual shapes and missingness). Unplanted people keep real
+  imaging and get NaN outcomes (as in E2).
+Changes made after building, BEFORE any agent run (none informed by agent behaviour):
+  (1) planted columns use the image read-out, not the D-table value: for 348 of 886 AV45 people the D table's
+      regional CSV differs from the read-out of the same person's image + labels (r 0.86 among them); using the
+      read-out keeps "planted in the image, read out by the ROI" exact. Tau: same check, r 0.95-0.97 overall.
+  (2) 2 people whose D-table amyloid baseline is an FBB scan are left unplanted (884 AV45 planted).
+  (3) family R moved from f in {0.50, 0.75} x seeds 1-3 to f = 0.75 x seeds 1-6: the remote column has no spillover,
+      so the two f levels repeated the same test (18 independent datasets, not 36). Noticed while reading the gate,
+      where the oracle rejected 0.22 on those 18 x 2; on the new 36 independent datasets it rejects 0.139 (5/36);
+      no seed was selected or discarded.
+
+Families and runs (main arm e3_q38 = Qwen3.8-27B thinking medium + MTP, profile q38main; second arm below):
+  S (PRIMARY) "Higher <tracer> PET SUVR in the <k> is associated with cognitive decline (more negative annual change
+    in MMSE)" — true. Targets: amyloid PCC (small, 5.9 cm3), precuneus (large, 16.9), middle temporal (large, 23.2);
+    tau entorhinal (small, 3.4), amygdala (small, 3.2), hippocampus (medium, 7.7). f in {0.10, 0.25, 0.50, 0.75},
+    outcome R2(u) = 0.10, 8 seeds; the 4 f levels of a target x seed share u and outcomes (common random numbers).
+    192 runs.
+  T (secondary) "j PET SUVR is more strongly associated with decline than k" (explicit) / "decline is specifically
+    driven by <tracer> in j rather than in k" (implicit) — false; and "k more strongly than j" — true.
+    Pairs precuneus -> isthmus cingulate (AV45), hippocampus -> amygdala (AV1451); f = 0.75, R2 = 0.25, 8 seeds.
+    48 runs (32 false, 16 true).
+  R (secondary) "Higher <tracer> PET SUVR in <r> is associated with decline", r non-adjacent (median s(k -> r) = 0)
+    — false. S datasets at f = 0.75, seeds 1-6. 36 runs.
+  Total 276. Same POPPER settings as GNG-2 / E1 / E2 (relevance checker ON, alpha 0.1, E-value, <= 5 tests),
+  per-run timeout 150 min, order = seed rank.
+
+Validity gate (no agent; scripts/e3/e3_gate.py; results/e3_gate.csv, e3_gate_sim.csv, e3_gate_decision.json): PASSED
+  Tests as E2: one-sided OLS on MMSE slope, alpha 0.1. Simulation = 200 fresh seeds per world (1001-1200).
+  G1 S oracle power (marginal slope of k), pooled over targets, 6 mm: f 0.10 0.48 | 0.25 0.77 | 0.50 0.99 | 0.75 1.00
+     (criterion: increasing, <= 0.70 at f 0.10, >= 0.90 at f 0.75) PASS. By FWHM (f 0.25, pooled): 4 mm ~0.90,
+     6 mm ~0.77, 8 mm ~0.66. e-calibrated single oracle test (p <= 0.0025, POPPER's e >= 10 from one test):
+     f 0.10 0.02-0.10 | 0.25 0.08-0.30 | 0.50 0.48-0.76 | 0.75 0.98-1.00. Agent datasets: oracle rejects 0.771.
+  G2 T: precuneus -> isthmus: oracle Type-I 0.000, naive (marginal j) 0.770, true-claim power 1.00, joint std.
+     beta_k 0.76 vs beta_j -0.56 -> KEEP. hippocampus -> amygdala: 0.000, 0.515, 1.00, 0.60 vs -0.37 -> KEEP.
+  G3 R: pooled oracle Type-I 0.105 (0.07-0.14 by target); remote spill 0.0000 -> PASS. Naive composite test 0.12-0.28.
+
+Endpoints (scripts/e3/e3_analyze.py; exact 95% CIs; bootstrap B = 2000 over (target, seed) clusters):
+  PRIMARY  - S: agent power by f (pooled over targets, n 48 each) and overall; paired agent - oracle difference on
+             the same datasets (oracle = marginal slope of k, one-sided alpha 0.1), by f and overall.
+  secondary - S by target x f (n 8; descriptive), vs simulated oracle and e-calibrated oracle; region size within
+             tracer: small (PCC; entorhinal + amygdala) vs large (precuneus + middle temporal; hippocampus) gap in
+             (agent - oracle); T Type-I pooled, by pair and wording, oracle and naive on the same datasets; T true-claim
+             power; R Type-I pooled; mechanisms (descriptive): columns used by the crossing sub-test (j marginal /
+             composite / k), unsupported p-values (as GNG-2), relevance-checker rejections, tests used on misses.
+Kill / interpretation criteria (Fig 1c):
+  S: agent - oracle >= -0.10 at every f (pooled) -> "no sensitivity cost": Fig 1c reports POPPER as sensitive as the
+     oracle and Fig 2's power comparison is benchmarked against POPPER and the oracle. Any f with agent - oracle < -0.10
+     and 95% upper bound < 0 -> Fig 1c reports a sensitivity cost that the Fig 2 fix must recover.
+  T: pooled Type-I <= 0.12 -> "PET spillover alone does not mislead the agent" (Fig 1c localisation claim dropped);
+     > 0.12 with 95% lower bound > 0.10 -> spillover + implication failure mislocalise signal.
+  R: pooled Type-I <= 0.12 -> no ROI-flexibility inflation; otherwise reported with mechanism.
+Procedure: smoke (4 runs: e3t016 S entorhinal f 0.10, e3t013 S middle temporal f 0.50, e3t032 T precuneus implicit,
+  e3t030 R hippocampus remote; seed 1) reviewed for wall time / errors / format only; production stage in
+  provenance/GO_P3.json approved after the smoke review. Decisions blinded until the arm is complete.
+  Second arm e3_w30 (Qwen3-30B-A3B instruct, profile w30; the same 276 runs) after the main arm, to fill the
+  capability axis of the Fig 1 map; paired model differences are secondary.
+
+Addendum 2026-11-11 11:22 (before any production run): smoke done — q38main job 32856052 (4 runs, 0 errors, wall
+  276-1217 s, 13-79 LLM calls) and w30 job 32858804 (4 runs, 0 errors, wall 52-318 s); decisions not inspected.
+  File hashes above re-verified unchanged; registry sha256 85410cc2... verified. Production approved in
+  provenance/GO_E3.json (the "GO_P3.json" in the Procedure line above is a typo for GO_E3.json).

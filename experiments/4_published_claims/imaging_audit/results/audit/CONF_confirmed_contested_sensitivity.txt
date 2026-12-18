@@ -1,0 +1,1 @@
+CONF_confirmed excluding contested (2 removed): E1 153/240 = 0.637 [CP 0.573, 0.698]

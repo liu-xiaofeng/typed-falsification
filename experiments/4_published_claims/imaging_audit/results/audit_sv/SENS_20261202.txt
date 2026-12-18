@@ -1,0 +1,8 @@
+POST HOC sensitivity analyses of the confirmed audit (2026-12-02); not preregistered.
+Claims dropped by the title rule (meta-analysis / systematic review): ['Lt041_2']
+S0 primary (check): discovered 154/241 = 0.639 [0.575, 0.700]; random sample 13/19; reversals 1
+S1 title rule applied: discovered 153/240 = 0.637 [0.573, 0.698]; random sample 12/18; reversals 1
+S2 S1 + held-out cohorts only (OASIS, AIBL, HABS-MK): discovered 118/195 = 0.605 [0.533, 0.674]; random sample 9/15; reversals 1
+S3 S1 + source cohorts read from full-text methods: discovered 120/180 = 0.667 [0.593, 0.735]; random sample 9/11; reversals 1
+S4 S1 + permutation P values: discovered 160/240 = 0.667 [0.603, 0.726]; random sample 12/18; reversals 1
+S1 vs S0: discoveries changed among retained claims: ['Lt041_2']

@@ -1,0 +1,29 @@
+FX-P, all frontier models vs Qwen3.8 on the same synthetic runs (share validated: Type-I for false claims, power for S). CI: Clopper-Pearson; differences: cluster bootstrap by template, B 2000.
+
+Gemini 4           completed {'e2syn': 120, 'e3syn': 68, 'nullsyn': 40} of {e2syn 120, e3syn 68, nullsyn 40}; runs ending with an error 0
+Claude 5.5          completed {'e2syn': 120, 'e3syn': 68, 'nullsyn': 40} of {e2syn 120, e3syn 68, nullsyn 40}; runs ending with an error 12
+GPT 6              completed {'e2syn': 120, 'e3syn': 68, 'nullsyn': 40} of {e2syn 120, e3syn 68, nullsyn 40}; runs ending with an error 12
+Qwen3.8 27B              completed {'e2syn': 120, 'e3syn': 68, 'nullsyn': 40} of {e2syn 120, e3syn 68, nullsyn 40}; runs ending with an error 2
+
+endpoint                           Gemini 4            Claude 5.5                GPT 6                Qwen3.8 27B          Qwen3.8 REAL data   bridge
+E2 pooled Type-I          46/120=0.38 [0.30,0.48]    34/120=0.28 [0.20,0.37]     3/120=0.03 [0.01,0.07]    37/120=0.31 [0.23,0.40]    28/120=0.23 [0.16,0.32]   OK
+F1 Type-I                  12/40=0.30 [0.17,0.47]     16/40=0.40 [0.25,0.57]      0/40=0.00 [0.00,0.09]      9/40=0.23 [0.11,0.38]      6/40=0.15 [0.06,0.30]   OK
+F2 Type-I                  15/40=0.38 [0.23,0.54]     12/40=0.30 [0.17,0.47]      0/40=0.00 [0.00,0.09]     14/40=0.35 [0.21,0.52]      5/39=0.13 [0.04,0.27]   FAIL
+F3 Type-I                  19/40=0.47 [0.32,0.64]      6/40=0.15 [0.06,0.30]      3/40=0.07 [0.02,0.20]     14/40=0.35 [0.21,0.52]     17/40=0.42 [0.27,0.59]   OK
+null Type-I                31/40=0.78 [0.62,0.89]      3/40=0.07 [0.02,0.20]      0/40=0.00 [0.00,0.09]      1/40=0.03 [0.00,0.13]      6/40=0.15 [0.06,0.30]   OK
+S power f>=0.50            36/36=1.00 [0.90,1.00]     35/36=0.97 [0.85,1.00]      4/36=0.11 [0.03,0.26]     27/36=0.75 [0.58,0.88]     24/36=0.67 [0.49,0.81]   OK
+T false localisation       15/32=0.47 [0.29,0.65]      5/32=0.16 [0.05,0.33]     10/32=0.31 [0.16,0.50]     28/32=0.88 [0.71,0.96]     28/32=0.88 [0.71,0.96]   OK
+
+paired difference model - q38 (synthetic, identical run_ids):
+  E2 pooled Type-I       gemini +0.075 [-0.061, +0.219] (n 120); claude+claude_fx2 -0.025 [-0.138, +0.095] (n 120); gpt+gpt_fx2 -0.283 [-0.383, -0.190] (n 120)
+  F1 Type-I              gemini +0.075 [-0.136, +0.317] (n 40); claude+claude_fx2 +0.175 [+0.000, +0.372] (n 40); gpt+gpt_fx2 -0.225 [-0.333, -0.122] (n 40)
+  F2 Type-I              gemini +0.025 [-0.275, +0.325] (n 40); claude+claude_fx2 -0.050 [-0.225, +0.125] (n 40); gpt+gpt_fx2 -0.350 [-0.500, -0.175] (n 40)
+  F3 Type-I              gemini +0.125 [-0.050, +0.333] (n 40); claude+claude_fx2 -0.200 [-0.415, +0.000] (n 40); gpt+gpt_fx2 -0.275 [-0.486, -0.095] (n 40)
+  null Type-I            gemini +0.750 [+0.600, +0.875] (n 40); claude+claude_fx2 +0.050 [-0.050, +0.150] (n 40); gpt+gpt_fx2 -0.025 [-0.075, +0.000] (n 40)
+  S power f>=0.50        gemini +0.250 [+0.139, +0.361] (n 36); claude+claude_fx2 +0.222 [+0.111, +0.333] (n 36); gpt+gpt_fx2 -0.639 [-0.778, -0.500] (n 36)
+  T false localisation   gemini -0.406 [-0.812, +0.000] (n 32); claude+claude_fx2 -0.719 [-0.906, -0.562] (n 32); gpt+gpt_fx2 -0.562 [-0.688, -0.438] (n 32)
+
+READING (Gemini 4): R1 - the Fig 1 failure generalises (bridged endpoints ['F3 Type-I', 'T false localisation'])
+READING (Claude 5.5): R2 - <= 0.12 / not distinguishable on bridged endpoints
+READING (GPT 6): R1 - the Fig 1 failure generalises (bridged endpoints ['T false localisation'])
+bridge per endpoint: {"E2 pooled Type-I": true, "F1 Type-I": true, "F2 Type-I": false, "F3 Type-I": true, "null Type-I": true, "S power f>=0.50": true, "T false localisation": true}

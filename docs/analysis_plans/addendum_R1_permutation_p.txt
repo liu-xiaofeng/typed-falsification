@@ -1,0 +1,74 @@
+ADDENDUM R1 (post-preregistration robustness analysis) - written 2026-11-17, BEFORE any R1 output exists
+==========================================================================================================
+
+Status: NOT preregistered. Added after the phase-D results (report_Fig3_results.md) because N2 (20 outcome
+permutations of C2 + E) gave 3/20 permutations with one false discovery each, traced (aggregates only) to extreme-
+leverage PET values in small chunks with skewed outcomes, where the frozen parametric chunk p-values (OLS t / logit
+Wald z) are anti-conservative in the far tail. Approved by the corresponding author on 2026-11-17.
+Every R1 output is labelled post-preregistration.
+
+What changes: ONLY the chunk-level one-sided p-value (and its flipped-direction counterpart).
+  - Each eligible non-source (claim, reading, chunk) test is executed exactly as frozen (typed_core.execute through
+    exec_core, same eligibility, same analysis sample, same design matrix; the frozen statistic is kept as
+    stat / p_param for comparison).
+  - The p-value is replaced by a within-chunk permutation p-value of the OLS partial t of the tested term
+    (linear-probability t for binary outcomes) on that same design:
+      slope        tested x0; nuisance = every other design column (intercept, adjustments)
+      contrast     tested u = s0 x0 - s1 x1, nuisance w = s0 x0 + s1 x1 plus the rest (an exact reparameterisation:
+                   the coefficient of u is half the frozen contrast s0 b0 - s1 b1, same sign, same t)
+      interaction  tested x0 * m; nuisance = intercept, x0, m, adjustments
+    Freedman-Lane permutation of reduced-model residuals (with an intercept-only nuisance this is the exact
+    permutation test of y). Signed in the claim's direction as frozen.
+  - Monte Carlo: sequential Besag-Clifford stopping, h = 100 exceedances, B_max = 1,000,000 permutations; p = h / L at
+    the h-th exceedance, else (x + 1) / (B_max + 1). Same for the flipped direction (p_flip counts T* <= T_obs).
+    Seeds: sha256 of (spec_key | chunk) [+ permutation seed for N2], so identical tests share identical p-values.
+  - Everything downstream is unchanged and reused as frozen: mixture-LR e-value (frozen grid), product over chunks,
+    minimum over readings, e-BH q = 0.10, E1-E4, E2 homogeneity simulation (500 sims; p clipped at 1 / (B_max + 1) in
+    the simulation to mirror the Monte Carlo floor), cluster bootstrap, contested sensitivity.
+
+Runs (in this order):
+  V  development check on D only (allowed there): D controls and D_confirmed perm 1-5 with R1 p-values; check that the
+     captured design reproduces the frozen OLS statistic exactly, timing, calibration.
+  R1a  C2 + E: N1 controls (stop rule as frozen); confirmed arm (E1-E4); raw arm (S1); N2 with the SAME 20 outcome
+       permutations as the frozen N2 (seeds 1-20).
+  R1b  floor-only decomposition (no new data access): the frozen parametric p clipped at 1 / (B_max + 1), to separate
+       the effect of Monte Carlo resolution from the effect of anti-conservatism.
+
+Headline rule (fixed now, before any R1 result, so that no choice is made after seeing C2 / E):
+  1. The preregistered analysis stays the primary analysis of record and is reported in full.
+  2. If R1 agrees materially - E1 within +/- 0.05 of 0.640, E2 still met (excess > 0 with P(sim >= obs) < 0.05 at
+     rho 0.8), and the same reversal set - the main text reports the preregistered numbers and one sentence "unchanged
+     with permutation p-values (E1 x, E2 excess y; N2 z/20)", with R1 in Extended Data.
+  3. If R1 differs materially on any of these, R1 is the more valid analysis: the main text headline switches to the R1
+     numbers, the preregistered numbers are given alongside, and the switch is reported as a deviation with this
+     addendum as its justification.
+  4. Either way both analyses are reported (main text or Extended Data); nothing is dropped.
+
+Script hashes (appended below before the first C2 / E run):
+  (V done 2026-11-17 17:18, job 33712465, D only: design reproduced (max |t - frozen t| <= 1.4e-13 over
+   OLS tests; logit tests corr(LPM t, Wald z) >= 0.994, sign agreement 1.000); D controls N1 pass; D N2 with R1 p-values
+   0/5 permutations with a discovery (frozen D N2 also 0/5); ~57 s per permuted run on 4 CPUs.)
+  9e73917a24a2d3f4d7d444d1beacad9993a5b32c9ffa23b023732d2b34fa9499  fig3_audit/scripts/audit/run_audit_perm.py
+  afa039cda6ec347f08682de39f1e8b679ff6ee57315e36e22081482d991170c2  fig3_audit/scripts/audit/analyze_perm.py
+  01d825237f502608ef65a46639d2743ef253c471c19057f6f16ef3a278e944ae  fig3_audit/scripts/audit/floor_only.py
+  7579464ba0ffaee67bcef0eba42e24b71da006ea02d7fd62984f804a504901f6  fig3_audit/scripts/audit/compare_R1.py
+  e86c25432adeca150c8cbf3c8c7d8d6158dd01ffa5af07544366589ae63fa73f  fig3_audit/scripts/run_R1.sh
+  07e2519cc08322aca7a4c6ec3c78f4151a94d7dcca53f8775eaab39bcca4f506  fig3_audit/scripts/stats/sim_leverage.py
+  First C2 / E run submitted after this line (2026-11-17 17:18).
+
+R1 RESULT (job 33714237, completed 2026-11-17 18:05; freeze verify passed at start)
+  N1 controls with R1 p-values: stop rule pass. Design check on C2 + E: max |t - frozen t| <= 1.8e-13 (OLS tests);
+  logit tests corr(LPM t, Wald z) 0.87, sign agreement 1.000.
+                     E1                               E2 obs   exp (rho 0.8)         excess  P       E3  N2
+  preregistered      155/242 = 0.640 [0.577, 0.701]   31/137   0.133 [0.095, 0.175]  +0.093  <0.002  1   3/20
+  floor-only (R1b)   155/242 = 0.640                  31/137   0.133                 +0.093  <0.002  1   0/20
+  R1 permutation     162/242 = 0.669 [0.606, 0.728]   31/137   0.132 [0.095, 0.175]  +0.094  <0.002  1   0/20
+  Claims: both 152; preregistered only 3 (all tau -> cognition, OLS; permutation p larger: the extreme-leverage
+  mechanism); R1 only 10 (all binary diagnosis / progression outcomes; logit Wald p conservative, permutation p 1-2.5
+  log10 units smaller). Contested removed: R1 160/240 = 0.667. Raw arm (S1) with R1: 140/210 = 0.667.
+  Same reversal (Lf1271_1). Floor-only removes all three N2 false discoveries without changing any claim verdict: the
+  N2 false discoveries came only from parametric p-values below 1e-6.
+  HEADLINE RULE (above, fixed before R1): E1 within 0.05 TRUE; E2 still met TRUE; same reversal set TRUE -> AGREE.
+  Main text keeps the preregistered numbers + one sentence; R1 in Extended Data (figures/fig3_R1_robustness.png).
+  Mechanism figure input: results/audit/R1_sim_leverage.csv (synthetic only, job 33714238).
+  6219b9e5f15cd0f34f537ad4187288a2f075dac967baaaff2ccab17f7188ef89  fig3_audit/scripts/make_fig3_R1.py (figure code, written after R1)

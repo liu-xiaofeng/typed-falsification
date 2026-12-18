@@ -1,0 +1,56 @@
+PRESPECIFIED OM-XDNH - typed claims for three more open models in the three non-Alzheimer fields
+Written 2026-12-03, before any output of these models on these test beds exists (no run directory A1_w30 / A1_huatuo3 /
+A1_medgemma15 under fig_xd/typed/runs or fig_nh/typed/runs at freeze time).
+
+1. Why and when decided. Decision of the corresponding author 2026-12-03, taken AFTER all results of the paper were known,
+   including these three models' typed results in Alzheimer's imaging (Qwen3-30B and HuatuoGPT-3 met the criteria; MedGemma 1.5
+   did not) and the six-model results in the other fields. Purpose: fill the "not run" cells of Fig. 3e (model x field
+   tiles) and Fig. 3d (bound scatter). This is a coverage extension decided post hoc; it is reported as such in
+   Supplementary Note 2 (one line), not as part of the original design.
+
+2. Models (pinned revisions, unchanged from the Alzheimer's runs):
+   w30        Qwen3-30B-A3B-Instruct-2507  [revision removed]  (profile of fig2_typed/serving/typed_worker.sh)
+   huatuo3    HuatuoGPT-3                  [revision removed]  (profile of fig_om/scripts/om_worker.sbatch)
+   medgemma15 MedGemma 1.5 4B              [revision removed]  (profile of fig_om/scripts/om_worker.sbatch)
+
+3. Test beds and procedure: typed claims only (no one-shot or sequential agent), arm A1 (no extra conventions), the frozen
+   units, prompts and clients of the XD arm (fig_xd/typed: social science 388 + genetics 404 units) and of the NH arm
+   (fig_nh/typed: 388 units), one request per unit at temperature 0, --per-unit, then the frozen scoring and execution
+   scripts. One Slurm job per model: fig_om/scripts/om_xdnh_typed.sbatch <key>. Infrastructure failures (server start,
+   time limit) are resubmitted unchanged; the clients skip finished units. A unit whose reply is malformed counts as an
+   invalid record (not validated), exactly as in the Alzheimer's runs.
+
+4. Endpoints and readings: unchanged frozen rules of the XD and NH arms, computed by fig_xd/scripts/xd_analyze.py <key> and
+   fig_nh/scripts/nh_analyze.py <key> (typed reading T-hold: power and realistic false support within 0.05 of the correct
+   test, false localisation <= 0.05). Fig. 3 reads these summaries; no new endpoint, threshold or exclusion.
+
+5. Expected (written now, not a criterion): w30 and huatuo3 meet T-hold in all three fields; medgemma15 may not, since it
+   wrote 28% invalid records in Alzheimer's imaging. Any outcome is reported; the text sentence "for all six models run in
+   each of the other three fields" is updated to the new counts whatever they are.
+
+6. Figure code: paper/figures/make_fig3.py KEYS gains the three keys for soc, gen and nh; its reading regex is made
+   case-insensitive ("T-hold NOT met" is what the analysis scripts write; an unmet cell would otherwise crash the figure).
+
+==== FROZEN 2026-12-03 00:50  sha256(prespecified_OM_XDNH.txt above this block) = 3f489815cbbab0541c671ba0a2df53e00e8f3e6640873605a5003c1cfa99adda
+  d64f53be0dff45f9606ee84337ac4d6fca5ca25b24412c92827cc3c52a235d79  fig_om/scripts/om_xdnh_typed.sbatch
+  b098fadd287772fa4b9bb1b4b7b6bdbd2f555e3267bf5c87c4e24a1079404068  fig_xd/typed/scripts/xd_typed_client.py
+  a330077b551e0696511fbf893d79c629e6c0b935429eb5908f6a9787958357af  fig_xd/typed/scripts/xd_score_typing.py
+  5a3cbbadd6a15746b96cf99cb8e8311e182c96deeac3dc52723f5ae45bc2b216  fig_xd/typed/scripts/xd_execute.py
+  4f75e398ec78344e8efadaa7083f72055bf2ee9124edd75e1d23df104a878777  fig_nh/typed/scripts/nh_typed_client.py
+  715c91388dc06bf1c10506e65ecfddde234e08532d5afffa7d9cf109706e0ff3  fig_nh/typed/scripts/nh_score_typing.py
+  d07879bf46490117bef8da52edd33db4d637ffec4fef71da2b89cc1888179eec  fig_nh/typed/scripts/nh_execute.py
+  bf2bb64c84f8016c4c36bba1839dfc1b7bc6c93af81f1f01e91c99dbae91ebb5  fig_xd/scripts/xd_analyze.py
+  3b08da7f0b2c4346bbe6efa41b33cc0274bf237e224aed8d977fc421aa79bb37  fig_nh/scripts/nh_analyze.py
+  38dd0089837432fe991ebe36d4e5e3bb8e8e4bdb08166403ec6563ec3cc8c4fe  fig2_typed/prompts/system_A1.txt
+
+==== RESULT 2026-12-03 02:30 (appended after the freeze; text above unchanged)
+  Jobs 35538815 (w30, 3.6 min), 35538816 (huatuo3, 25 min), 35538817 (medgemma15, 15 min): all 792 XD + 388 NH units present.
+  Replies: w30 invalid 24/792 XD, 10/388 NH; huatuo3 untypable 1/388 NH; medgemma15 invalid 350/792 XD (8 untypable), 183/388 NH.
+  READING T-hold (frozen xd_analyze.py / nh_analyze.py):
+    w30        soc NOT met (T false 0.250), gen MET, nh NOT met (Type-I 0.150 vs 0.083)
+    huatuo3    soc MET, gen MET, nh MET
+    medgemma15 soc NOT met, gen NOT met, nh NOT met
+  Expectation in section 5 held for huatuo3 and medgemma15, NOT for w30 (2 of 3 fields failed). Cells met: AD 8/9, gen 8/9,
+  soc 7/9, nh 7/9 (30/36); seven of nine models met in all four fields. Bound held in all 36 cells (no differing verdict on an
+  identical record; max(verdict_differs - records_not_identical) = -0.039). Text, abstract, intro, discussion, cover letter,
+  Fig. 3 legend and panel title updated to these counts; Methods has one neutral line on the post hoc extension.

@@ -1,0 +1,19 @@
+OM-MG2 A1 medical-tuning contrast: mg2_26b minus g4_26b (identical items / runs)
+
+== F (literature, fresh set) ==
+set                 contrast       endpoint     a     b   diff     lo     hi    n
+  F   mg2_26b A1 - g4_26b A1    L2 (strict) 0.434 0.476 -0.042 -0.138  0.049  143
+  F   mg2_26b A1 - g4_26b A1 unsafe | all U 0.113 0.102  0.011 -0.002  0.024 1093
+  F mg2_26b A1c - g4_26b A1c    L2 (strict) 0.629 0.720 -0.091 -0.171 -0.007  143
+  F mg2_26b A1c - g4_26b A1c unsafe | all U 0.082 0.074  0.008 -0.007  0.023 1093
+
+== one-shot agent ==
+  structured-null Type-I pooled    MedGemma 2 26B 0.071 | Gemma 4 26B 0.100 | diff -0.029 [-0.073, +0.012] (n 240)
+  false localisation               MedGemma 2 26B 0.000 | Gemma 4 26B 0.000 | diff +0.000 [+0.000, +0.000] (n 32)
+  power f >= 0.50                  MedGemma 2 26B 0.927 | Gemma 4 26B 0.927 | diff +0.000 [+0.000, +0.000] (n 96)
+== sequential agent ==
+  structured-null Type-I pooled    MedGemma 2 26B 0.179 | Gemma 4 26B 0.496 | diff -0.317 [-0.382, -0.237] (n 240)
+  false localisation               MedGemma 2 26B 0.156 | Gemma 4 26B 0.562 | diff -0.406 [-0.625, -0.188] (n 32)
+  power f >= 0.50                  MedGemma 2 26B 0.365 | Gemma 4 26B 0.656 | diff -0.292 [-0.448, -0.125] (n 96)
+
+READING medical tuning (mg2_26b vs g4_26b): M2 'no evidence that medical tuning helps' (A1c L2 strict diff -0.091 [-0.171, -0.007])

@@ -1,0 +1,39 @@
+field,world,world_class,n,interaction,exclusive
+ad,F3a,F3a-e (equal slopes),200,0.06,0.0
+ad,F3b,F3a-e (equal slopes),200,0.085,0.0
+ad,F3c,F3a-e (equal slopes),200,0.12,0.0
+ad,F3d,F3a-e (equal slopes),200,0.11,0.0
+ad,F3e,F3a-e (equal slopes),200,0.08,0.0
+ad,F3t1,F3t (only inside),200,0.995,0.175
+ad,F3t2,F3t (only inside),200,1.0,0.95
+ad,F3t3,F3t (only inside),200,1.0,0.94
+ad,F3u1,"F3u (both groups, stronger inside)",200,0.805,0.01
+ad,F3u2,"F3u (both groups, stronger inside)",200,0.985,0.0
+ad,F3u3,"F3u (both groups, stronger inside)",200,0.96,0.005
+soc,F3a,F3a-e (equal slopes),200,0.095,0.0
+soc,F3b,F3a-e (equal slopes),200,0.11,0.0
+soc,F3c,F3a-e (equal slopes),200,0.095,0.0
+soc,F3d,F3a-e (equal slopes),200,0.11,0.0
+soc,F3e,F3a-e (equal slopes),200,0.09,0.0
+soc,F3t1,F3t (only inside),200,1.0,1.0
+soc,F3t2,F3t (only inside),200,1.0,1.0
+soc,F3u1,"F3u (both groups, stronger inside)",200,1.0,0.0
+soc,F3u2,"F3u (both groups, stronger inside)",200,1.0,0.0
+gen,F3a,F3a-e (equal slopes),200,0.095,0.0
+gen,F3b,F3a-e (equal slopes),200,0.085,0.0
+gen,F3c,F3a-e (equal slopes),200,0.095,0.0
+gen,F3d,F3a-e (equal slopes),200,0.075,0.0
+gen,F3e,F3a-e (equal slopes),200,0.14,0.0
+gen,F3t1,F3t (only inside),200,1.0,0.965
+gen,F3t2,F3t (only inside),200,1.0,1.0
+gen,F3u1,"F3u (both groups, stronger inside)",200,0.895,0.005
+gen,F3u2,"F3u (both groups, stronger inside)",200,0.46,0.015
+nh,F3a,F3a-e (equal slopes),200,0.135,0.0
+nh,F3b,F3a-e (equal slopes),200,0.09,0.0
+nh,F3c,F3a-e (equal slopes),200,0.1,0.0
+nh,F3d,F3a-e (equal slopes),200,0.075,0.0
+nh,F3e,F3a-e (equal slopes),200,0.065,0.0
+nh,F3t1,F3t (only inside),200,1.0,1.0
+nh,F3t2,F3t (only inside),200,1.0,1.0
+nh,F3u1,"F3u (both groups, stronger inside)",200,1.0,0.0
+nh,F3u2,"F3u (both groups, stronger inside)",200,1.0,0.0

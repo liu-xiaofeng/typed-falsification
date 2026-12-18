@@ -1,0 +1,159 @@
+unit_id,dataset,domain,popper,n_items,a_cls,a_reason,a_lenient,a_n,a_t_invalid,b_cls,b_reason,b_lenient,b_n,b_t_invalid
+DB000,archaeology,humanities,True,1,U-form,trajectory_shape,False,1,0,U-form,ranking,False,1,0
+DB001,archaeology,humanities,True,1,U-form,trajectory_shape,False,1,0,U-form,temporal_order,False,1,0
+DB002,archaeology,humanities,True,1,U-form,trajectory_shape,False,3,0,U-form,trajectory_shape,False,3,0
+DB003,archaeology,humanities,True,1,U-form,trajectory_shape,False,2,0,U-form,trajectory_shape,False,2,0
+DB004,archaeology,humanities,True,2,U-form,trajectory_shape,False,1,0,U-form,trajectory_shape,False,1,0
+DB005,archaeology,humanities,True,1,U-form,ranking,False,1,0,U-form,trajectory_shape,False,1,0
+DB006,archaeology,humanities,True,1,U-form,trajectory_shape,False,2,0,U-form,trajectory_shape,False,2,0
+DB007,archaeology,humanities,True,1,U-form,no_relation,False,2,0,U-dict,variable_absent,False,4,0
+DB008,archaeology,humanities,True,1,U-dict,variable_absent,False,2,0,U-dict,variable_absent,False,2,0
+DB009,archaeology,humanities,True,1,U-form,ranking,False,4,0,U-form,threshold,False,4,0
+DB010,archaeology,humanities,True,1,U-form,no_relation,False,2,0,U-dict,time_frame,False,2,0
+DB011,archaeology,humanities,True,1,U-dict,derived,False,2,0,U-form,threshold,False,2,0
+DB012,archaeology,humanities,True,2,U-form,temporal_order,False,1,0,U-form,temporal_order,False,1,0
+DB013,archaeology,humanities,True,1,U-form,no_relation,False,1,0,U-dict,derived,False,2,0
+DB014,archaeology,humanities,True,1,U-form,no_relation,False,2,0,U-dict,variable_absent,False,8,0
+DB015,archaeology,humanities,False,1,U-form,prevalence,False,2,0,U-dict,derived,False,2,0
+DB016,archaeology,humanities,True,1,U-vague,unidentifiable,False,2,0,U-dict,time_frame,False,2,0
+DB017,archaeology,humanities,True,1,U-form,no_relation,False,2,0,U-form,no_relation,False,2,0
+DB018,archaeology,humanities,True,1,U-form,temporal_order,False,2,0,U-dict,time_frame,False,2,0
+DB020,archaeology,humanities,True,1,U-form,temporal_order,False,2,0,U-form,temporal_order,False,2,0
+DB021,archaeology,humanities,True,1,U-form,trajectory_shape,False,3,0,U-form,trajectory_shape,False,3,0
+DB022,archaeology,humanities,True,1,U-form,trajectory_shape,False,2,0,U-form,trajectory_shape,False,3,0
+DB024,archaeology,humanities,True,1,U-form,trajectory_shape,False,3,0,U-form,trajectory_shape,False,3,0
+DB025,archaeology,humanities,True,1,U-form,trajectory_shape,False,1,0,U-form,temporal_order,False,1,0
+DB026,archaeology,humanities,True,1,U-form,trajectory_shape,False,1,0,U-form,trajectory_shape,False,1,0
+DB027,archaeology,humanities,True,1,U-form,temporal_order,False,1,0,U-form,temporal_order,False,1,0
+DB028,archaeology,humanities,True,1,U-form,trajectory_shape,False,2,0,U-form,trajectory_shape,False,1,0
+DB029,archaeology,humanities,True,1,U-form,ranking,False,1,0,U-form,trajectory_shape,False,1,0
+DB030,archaeology,humanities,True,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB031,archaeology,humanities,True,1,U-form,ranking,False,1,0,U-form,trajectory_shape,False,1,0
+DB032,archaeology,humanities,True,1,U-form,trajectory_shape,False,2,0,U-form,temporal_order,False,2,0
+DB033,archaeology,humanities,True,1,U-form,trajectory_shape,False,2,0,U-dict,population_absent,False,2,0
+DB034,archaeology,humanities,True,1,U-form,trajectory_shape,False,1,0,U-form,trajectory_shape,False,1,0
+DB035,archaeology,humanities,True,1,U-form,trajectory_shape,False,1,0,U-form,trajectory_shape,False,1,0
+DB036,archaeology,humanities,True,1,U-form,no_relation,False,3,0,U-form,no_relation,False,3,0
+DB037,archaeology,humanities,True,1,U-form,temporal_order,False,2,0,U-form,no_relation,False,3,0
+DB038,introduction_pathways_non-native_plants,biology,True,3,U-form,ranking,False,1,0,U-form,temporal_order,False,1,0
+DB041,introduction_pathways_non-native_plants,biology,True,2,U-dict,derived,False,1,0,U-dict,derived,False,1,0
+DB043,introduction_pathways_non-native_plants,biology,True,2,U-form,prevalence,False,1,0,U-dict,derived,False,1,0
+DB045,introduction_pathways_non-native_plants,biology,True,3,U-form,null,False,1,0,U-vague,no_direction,False,1,0
+DB048,introduction_pathways_non-native_plants,biology,True,3,U-form,temporal_order,False,1,0,U-dict,variable_absent,False,1,0
+DB051,introduction_pathways_non-native_plants,biology,True,3,U-vague,no_direction,False,1,0,U-dict,derived,False,1,0
+DB054,meta_regression,meta science,False,4,U-form,prevalence,False,3,0,U-form,within_unit_pattern,False,2,0
+DB058,meta_regression,meta science,False,2,U-form,no_relation,True,5,0,U-form,within_unit_pattern,False,2,0
+DB060,meta_regression,meta science,False,2,U-form,no_relation,False,2,0,U-dict,derived,False,2,0
+DB062,meta_regression,meta science,False,2,U-form,prevalence,False,2,0,U-form,no_relation,False,2,0
+DB064,meta_regression,meta science,False,2,U-form,prevalence,False,2,0,U-form,prevalence,False,1,0
+DB066,meta_regression,meta science,False,4,U-form,no_relation,False,3,0,U-form,no_relation,False,2,0
+DB070,meta_regression,meta science,False,1,U-form,no_relation,False,7,0,U-form,prevalence,False,4,0
+DB071,meta_regression,meta science,False,3,U-form,no_relation,False,2,0,U-form,no_relation,False,2,0
+DB074,meta_regression,meta science,False,2,U-form,ranking,False,2,0,U-form,ranking,False,2,0
+DB076,meta_regression,meta science,False,3,U-form,no_relation,False,4,0,U-form,prevalence,False,2,0
+DB079,meta_regression,meta science,False,3,U-form,prevalence,False,2,0,U-form,no_relation,False,3,0
+DB082,meta_regression,meta science,False,5,U-form,prevalence,False,8,0,U-form,no_relation,False,4,0
+DB087,meta_regression,meta science,True,2,U-form,no_relation,True,3,0,T,,True,1,0
+DB089,meta_regression,meta science,True,3,T,,True,1,0,T,,True,1,0
+DB092,meta_regression,meta science,True,1,U-form,prevalence,False,1,0,U-form,within_unit_pattern,False,1,0
+DB093,meta_regression,meta science,False,3,U-vague,no_direction,False,3,0,U-dict,derived,False,2,0
+DB096,meta_regression,meta science,True,3,U-vague,unidentifiable,False,5,0,U-dict,derived,False,2,0
+DB099,meta_regression,meta science,False,2,U-form,no_relation,False,2,0,U-form,no_relation,False,2,0
+DB101,meta_regression,meta science,True,2,U-form,no_relation,True,3,0,U-dict,derived,False,1,0
+DB103,meta_regression,meta science,False,1,U-form,no_relation,False,2,0,U-form,prevalence,True,2,0
+DB104,meta_regression_raw,meta science,False,4,U-form,prevalence,False,3,0,U-form,within_unit_pattern,False,2,0
+DB108,meta_regression_raw,meta science,False,2,U-form,prevalence,False,5,0,U-form,within_unit_pattern,False,2,0
+DB110,meta_regression_raw,meta science,False,2,U-form,no_relation,False,2,0,U-form,prevalence,False,2,0
+DB112,meta_regression_raw,meta science,False,2,U-form,no_relation,False,2,0,U-form,no_relation,False,2,0
+DB114,meta_regression_raw,meta science,False,2,U-form,no_relation,False,6,0,U-form,prevalence,False,2,0
+DB116,meta_regression_raw,meta science,False,4,U-form,no_relation,False,3,0,U-form,no_relation,False,2,0
+DB120,meta_regression_raw,meta science,False,1,U-form,no_relation,False,7,0,U-form,prevalence,False,7,0
+DB121,meta_regression_raw,meta science,False,3,U-form,no_relation,False,2,0,U-form,prevalence,False,2,0
+DB124,meta_regression_raw,meta science,False,2,U-form,no_relation,False,3,0,U-form,no_relation,False,4,0
+DB126,meta_regression_raw,meta science,False,3,U-form,no_relation,False,6,0,U-form,prevalence,False,3,0
+DB129,meta_regression_raw,meta science,False,3,U-form,no_relation,False,2,0,U-form,prevalence,False,2,0
+DB132,meta_regression_raw,meta science,False,5,U-form,prevalence,False,8,0,U-form,no_relation,False,4,0
+DB137,meta_regression_raw,meta science,False,2,U-dict,population_absent,False,1,0,U-dict,population_absent,False,1,0
+DB139,meta_regression_raw,meta science,False,3,U-dict,population_absent,False,1,0,U-dict,population_absent,False,1,0
+DB142,meta_regression_raw,meta science,False,1,U-form,prevalence,False,1,0,U-form,within_unit_pattern,False,1,0
+DB143,meta_regression_raw,meta science,False,3,T,,True,2,0,U-dict,derived,False,2,0
+DB146,meta_regression_raw,meta science,False,3,U-vague,unidentifiable,False,3,0,U-form,within_unit_pattern,False,2,0
+DB149,meta_regression_raw,meta science,False,2,U-form,no_relation,False,3,0,U-form,prevalence,False,2,0
+DB151,meta_regression_raw,meta science,False,2,U-form,no_relation,False,3,0,U-dict,derived,False,1,0
+DB153,meta_regression_raw,meta science,False,1,U-form,no_relation,False,2,0,U-form,no_relation,False,2,0
+DB154,nls_incarceration,sociology,True,3,U-form,ranking,False,1,0,U-vague,no_direction,False,1,0
+DB157,nls_incarceration,sociology,True,1,U-dict,time_frame,False,1,0,U-dict,time_frame,False,1,0
+DB158,nls_incarceration,sociology,True,1,U-form,ranking,False,1,0,U-dict,time_frame,False,2,0
+DB159,nls_incarceration,sociology,True,1,U-form,prevalence,False,1,0,U-dict,population_absent,False,1,0
+DB160,nls_incarceration,sociology,True,3,U-form,compound_group,False,1,0,U-form,modifier_no_subgroup,False,1,0
+DB163,nls_incarceration,sociology,True,1,U-form,ranking,False,1,0,U-form,ranking,False,3,0
+DB164,nls_incarceration,sociology,True,3,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB167,nls_incarceration,sociology,True,1,U-form,trajectory_shape,False,2,0,U-dict,derived,False,2,0
+DB168,nls_incarceration,sociology,True,2,T,,True,3,0,T,,True,3,0
+DB170,nls_incarceration,sociology,True,6,U-form,null,False,6,0,U-form,null,False,3,0
+DB176,nls_incarceration,sociology,True,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB177,nls_incarceration,sociology,True,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB178,nls_incarceration,sociology,True,1,T,,True,1,0,T,,True,1,0
+DB179,nls_incarceration,sociology,True,1,U-form,within_unit_pattern,False,1,0,U-form,no_relation,False,2,0
+DB180,nls_incarceration,sociology,True,1,U-dict,derived,False,1,0,U-dict,variable_absent,False,1,0
+DB181,nls_incarceration,sociology,True,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB182,nls_raw,sociology,True,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB183,nls_raw,sociology,True,1,U-dict,variable_absent,False,2,0,U-form,mediation,False,2,0
+DB184,nls_raw,sociology,False,1,U-form,null,False,1,0,U-form,null,False,1,0
+DB185,nls_raw,sociology,True,1,U-dict,compound_group,False,1,0,U-dict,variable_absent,False,1,0
+DB186,nls_raw,sociology,True,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB187,nls_raw,sociology,True,1,U-dict,variable_absent,False,2,0,U-dict,variable_absent,False,2,0
+DB188,nls_raw,sociology,False,1,U-form,prevalence,False,1,0,U-dict,time_frame,False,2,0
+DB189,nls_ses,sociology,False,2,T,,True,1,0,T,,True,1,0
+DB191,nls_ses,sociology,True,1,T,,True,1,0,T,,True,1,0
+DB192,nls_ses,sociology,False,4,U-form,trajectory_shape,False,2,0,U-form,other,False,2,0
+DB196,nls_ses,sociology,False,1,U-form,null,False,1,0,U-form,null,False,1,0
+DB197,nls_ses,sociology,True,1,U-form,multi_level_contrast,True,4,0,U-form,multi_level_contrast,True,4,0
+DB198,nls_ses,sociology,True,1,T,,True,2,0,T,,True,2,0
+DB199,nls_ses,sociology,True,2,U-vague,no_direction,False,1,0,U-form,ranking,False,1,0
+DB201,nls_ses,sociology,True,2,U-vague,no_direction,False,1,0,U-form,modifier_no_subgroup,False,1,0
+DB203,nls_ses,sociology,True,3,T,,True,1,0,T,,True,1,0
+DB206,nls_ses,sociology,True,2,U-form,mediation,False,1,0,U-form,mediation,False,1,0
+DB208,nls_ses,sociology,True,1,U-vague,no_direction,False,1,0,U-form,multi_level_contrast,False,1,0
+DB209,nls_ses,sociology,True,1,U-vague,no_direction,False,1,0,U-form,multi_level_contrast,False,1,0
+DB210,nls_ses,sociology,True,2,U-form,ranking,False,2,0,U-form,ranking,False,1,0
+DB212,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,ranking,False,2,0,U-form,ranking,False,2,0
+DB213,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,prevalence,False,6,0,U-dict,derived,False,1,0
+DB214,requirements_engineering_for_ML_enabled_systems,engineering,True,1,U-form,no_relation,False,2,0,U-form,prevalence,False,2,0
+DB215,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,no_relation,False,2,0,U-form,prevalence,False,2,0
+DB216,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,no_relation,False,1,0,U-form,prevalence,False,1,0
+DB217,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,prevalence,False,1,0,U-form,ranking,False,2,0
+DB218,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,no_relation,False,4,0,U-form,no_relation,False,4,0
+DB219,requirements_engineering_for_ML_enabled_systems,engineering,True,1,U-form,ranking,False,3,0,U-form,ranking,False,1,0
+DB220,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB221,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,prevalence,False,1,0,U-form,null,False,1,0
+DB222,requirements_engineering_for_ML_enabled_systems,engineering,True,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB223,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,prevalence,False,1,0,U-form,null,False,1,0
+DB224,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,no_relation,False,1,0,U-form,prevalence,False,1,0
+DB225,requirements_engineering_for_ML_enabled_systems,engineering,False,1,U-form,ranking,False,1,0,U-form,ranking,False,2,0
+DB226,requirements_engineering_for_ML_enabled_systems,engineering,True,1,U-form,ranking,False,1,0,U-form,ranking,False,1,0
+DB227,worldbank_education_gdp,economics,True,2,U-dict,derived,False,1,0,U-dict,variable_absent,False,1,0
+DB229,worldbank_education_gdp,economics,True,1,U-dict,derived,False,1,0,U-dict,derived,False,2,0
+DB230,worldbank_education_gdp,economics,True,1,U-form,compound_group,False,1,0,U-dict,derived,False,1,0
+DB231,worldbank_education_gdp,economics,True,1,U-dict,derived,False,2,0,U-dict,variable_absent,False,3,0
+DB232,worldbank_education_gdp,economics,True,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB233,worldbank_education_gdp_indicators,economics,False,2,U-dict,derived,False,1,0,U-dict,variable_absent,False,1,0
+DB235,worldbank_education_gdp_indicators,economics,False,1,U-dict,derived,False,1,0,U-dict,derived,False,2,0
+DB236,worldbank_education_gdp_indicators,economics,False,1,U-dict,population_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB237,worldbank_education_gdp_indicators,economics,False,1,U-dict,derived,False,2,0,U-dict,derived,False,2,0
+DB238,worldbank_education_gdp_indicators,economics,False,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB239,evolution_freshwater_fish,biology,False,1,U-form,ranking,True,2,0,U-form,ranking,True,2,0
+DB240,evolution_freshwater_fish,biology,False,1,T,,True,2,0,T,,True,2,0
+DB241,evolution_freshwater_fish,biology,False,1,T,,True,2,0,T,,True,2,0
+DB242,evolution_freshwater_fish,biology,False,1,U-form,null,False,1,0,U-form,null,False,1,0
+DB243,evolution_freshwater_fish,biology,False,1,T,,True,1,0,T,,True,1,0
+DB244,immigration_offshoring_effect_on_employment,economics,False,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB245,immigration_offshoring_effect_on_employment,economics,False,1,U-form,null,False,1,0,U-form,null,False,1,0
+DB246,nls_bmi,sociology,False,1,T,,True,2,0,U-dict,variable_absent,True,3,0
+DB247,nls_bmi,sociology,False,1,U-dict,derived,False,2,0,U-form,compound_group,False,2,0
+DB248,nls_bmi,sociology,False,1,U-dict,derived,False,2,0,U-dict,variable_absent,False,2,0
+DB249,nls_bmi,sociology,False,1,T,,True,2,0,T,,True,1,0
+DB250,nls_bmi,sociology,False,1,T,,True,1,0,T,,True,1,0
+DB251,nls_bmi,sociology,False,1,U-form,compound_group,False,1,0,T,,True,2,0
+DB252,nls_bmi_raw,sociology,False,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0
+DB253,nls_bmi_raw,sociology,False,1,U-dict,variable_absent,False,1,0,U-dict,variable_absent,False,1,0

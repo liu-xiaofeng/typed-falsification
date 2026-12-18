@@ -1,0 +1,1 @@
+CONF_confirmed excluding contested (2 removed): E1 152/239 = 0.636 [CP 0.572, 0.697]

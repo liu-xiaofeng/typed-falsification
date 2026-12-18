@@ -1,0 +1,30 @@
+FX-T Fig 2 benchmark: typed decisions (p < 0.10), Gemini 4 vs Qwen3.8 (both arm A1) and the oracle test
+
+typing correct (unit level): gemini 0.979 (1001/1022; inputs 183/190), q38 0.996; not typed: gemini 0, q38 0; gemini errors by field {'adjust': 21}
+
+P1a S power                        E3 f >= 0.50           gemini 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | gemini - q38 +0.000 [+0.000, +0.000]
+P1b S power                        E3b f >= 0.50          gemini 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | gemini - q38 +0.000 [+0.000, +0.000]
+P2a T Type-I (false: j stronger)   E3 + E3b               gemini 0/64 = 0.000 [0.000, 0.056] | q38 0.000 | oracle 0.000 | gemini - q38 +0.000 [+0.000, +0.000]
+P2b E2 Type-I                      false primary, pooled  gemini 24/240 = 0.100 [0.065, 0.145] | q38 0.087 | oracle 0.079 | gemini - q38 +0.013 [-0.020, +0.048]
+E2 Type-I by family                F1                     gemini 14/100 = 0.140 [0.079, 0.224] | q38 0.110 | oracle 0.090 | gemini - q38 +0.030 [-0.047, +0.115]
+E2 power by family                 F1                     gemini 40/40 = 1.000 [0.912, 1.000] | q38 0.850 | oracle 1.000 | gemini - q38 +0.150 [+0.050, +0.275]
+E2 Type-I by family                F2                     gemini 6/80 = 0.075 [0.028, 0.156] | q38 0.075 | oracle 0.075 | gemini - q38 +0.000 [+0.000, +0.000]
+E2 power by family                 F2                     gemini 24/24 = 1.000 [0.858, 1.000] | q38 1.000 | oracle 1.000 | gemini - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by family                F3                     gemini 4/60 = 0.067 [0.018, 0.162] | q38 0.067 | oracle 0.067 | gemini - q38 +0.000 [+0.000, +0.000]
+E2 power by family                 F3                     gemini 24/24 = 1.000 [0.858, 1.000] | q38 1.000 | oracle 1.000 | gemini - q38 +0.000 [+0.000, +0.000]
+E2 Type-I reverse specificity      F2 non-primary         gemini 0/24 = 0.000 [0.000, 0.142] | q38 0.000 | oracle 0.000 | gemini - q38 +0.000 [+0.000, +0.000]
+E1 Type-I (permutation nulls)      all                    gemini 30/250 = 0.120 [0.082, 0.167] | q38 0.120 | oracle 0.120 | gemini - q38 +0.000 [+0.000, +0.000]
+T power (true: k stronger)         E3                     gemini 16/16 = 1.000 [0.794, 1.000] | q38 1.000 | oracle 1.000 | gemini - q38 +0.000 [+0.000, +0.000]
+T power (true: k stronger)         E3b                    gemini 16/16 = 1.000 [0.794, 1.000] | q38 1.000 | oracle 1.000 | gemini - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3                     gemini 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | gemini - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3b                    gemini 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | gemini - q38 +0.000 [+0.000, +0.000]
+R Type-I (remote region)           E3                     gemini 5/36 = 0.139 [0.047, 0.295] | q38 0.139 | oracle 0.139 | gemini - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.10            gemini 24/48 = 0.500 [0.352, 0.648] | q38 0.500 | oracle 0.500 | gemini - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.25            gemini 32/48 = 0.667 [0.516, 0.796] | q38 0.667 | oracle 0.667 | gemini - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.50            gemini 44/48 = 0.917 [0.800, 0.977] | q38 0.917 | oracle 0.917 | gemini - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.75            gemini 48/48 = 1.000 [0.926, 1.000] | q38 1.000 | oracle 1.000 | gemini - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               explicit               gemini 8/120 = 0.067 [0.029, 0.127] | q38 0.067 | oracle 0.067 | gemini - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               implicit               gemini 16/120 = 0.133 [0.078, 0.207] | q38 0.108 | oracle 0.092 | gemini - q38 +0.025 [-0.038, +0.095]
+P3 E3 vs E3b same verdict          typed                  gemini 144/144 = 1.000 [0.975, 1.000]
+
+READING R3 (typed Gemini 4 (earlier runs) equals the oracle as q38 did: |P1a - oracle| <= 0.05, P2a <= 0.05, |P2b - oracle| <= 0.05): MET - Fig 2 generalises to the frontier model

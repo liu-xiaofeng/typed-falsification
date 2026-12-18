@@ -1,0 +1,14 @@
+143 F-T items; human majority (>= 2 of 3 annotators correct) agrees with the gold standard on 107/143 = 0.748
+Claude   accuracy vs gold 0.930; on its 10 departures the human majority sides with the gold standard in 1/10 = 0.100
+Gemini   accuracy vs gold 0.839; on its 23 departures the human majority sides with the gold standard in 4/23 = 0.174
+GPT      accuracy vs gold 0.699; on its 43 departures the human majority sides with the gold standard in 18/43 = 0.419
+Qwen3.8  accuracy vs gold 0.748; on its 36 departures the human majority sides with the gold standard in 10/36 = 0.278
+Claude correct, Gemini not: 14 items; human majority with the gold standard 4/14
+Gemini correct, Claude not: 1 items; human majority with the gold standard 1/1
+Claude correct, GPT not: 34 items; human majority with the gold standard 18/34
+GPT correct, Claude not: 1 items; human majority with the gold standard 1/1
+all three frontier families depart: 9 items; human majority with the gold standard 0/9
+Claude   correct/incorrect pattern matches the human majority on 115/143
+Gemini   correct/incorrect pattern matches the human majority on 122/143
+GPT      correct/incorrect pattern matches the human majority on 114/143
+Qwen3.8  correct/incorrect pattern matches the human majority on 123/143

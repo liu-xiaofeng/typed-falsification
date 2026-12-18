@@ -1,0 +1,20 @@
+design: 254 claims with >= 1 eligible non-source chunk on the D projection; readings 799; reps 400
+evalue       scenario   d  pi1   FDR  FDR_se  power  mean_discoveries
+ kappa       all null 0.0  0.0 0.000   0.000    NaN             0.000
+ kappa pi1 0.7, d 0.1 0.1  0.7 0.001   0.000  0.098            15.450
+ kappa pi1 0.7, d 0.2 0.2  0.7 0.002   0.000  0.527            83.792
+ kappa pi1 0.7, d 0.3 0.3  0.7 0.002   0.000  0.706           111.795
+ kappa pi1 0.3, d 0.1 0.1  0.3 0.001   0.001  0.057             3.898
+ kappa pi1 0.3, d 0.2 0.2  0.3 0.002   0.000  0.476            32.125
+ kappa pi1 0.3, d 0.3 0.3  0.3 0.002   0.000  0.653            44.175
+ mixLR       all null 0.0  0.0 0.005   0.004    NaN             0.005
+ mixLR pi1 0.7, d 0.1 0.1  0.7 0.001   0.000  0.090            14.142
+ mixLR pi1 0.7, d 0.2 0.2  0.7 0.001   0.000  0.572            90.740
+ mixLR pi1 0.7, d 0.3 0.3  0.7 0.001   0.000  0.743           118.112
+ mixLR pi1 0.3, d 0.1 0.1  0.3 0.000   0.000  0.062             4.228
+ mixLR pi1 0.3, d 0.2 0.2  0.3 0.001   0.000  0.520            35.418
+ mixLR pi1 0.3, d 0.3 0.3  0.3 0.001   0.000  0.700            47.470
+
+valid (max FDR <= 0.1 + 2 se): {'kappa': True, 'mixLR': True}
+mean power: {'kappa': 0.42, 'mixLR': 0.448}
+choice: mixLR

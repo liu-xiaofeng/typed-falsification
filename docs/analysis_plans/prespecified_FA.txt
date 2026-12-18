@@ -1,0 +1,37 @@
+PRESPECIFIED ANALYSIS - FA: field ablation of the typed record (written 2026-11-19 before any AD FA result was opened)
+STATUS: FROZEN (block at the end). Before the freeze: XD FA (public data) was executed as a code check; AD FA ran only as a
+code check on 5 units with counts printed (no rates opened). Draft archived: provenance/_archive/prespecified_FA_DRAFT_20261119.txt.
+
+0. Question: which field of the typed record closes which failure? Descriptive (no decision rule). Offline, no LLM.
+1. Units: every unit with a gold record: XD 792 (fig_xd/typed/units/units.jsonl); AD 1,022 (fig2_typed/units/units.jsonl:
+   E1 250, E2 352, E3 276, E3b 144). Gold record = first reading, compiled with the frozen domain compiler (A1).
+2. Ablations (one field of the compiled spec at a time, replaced by the naive default; others unchanged):
+   Z adjustment set -> none (F1); C comparator dropped: contrast -> slope of the claimed-stronger exposure, same sign (F2, T);
+   M interaction -> slope of the exposure within the group where the effect is claimed stronger (F3); S population filter ->
+   full sample (E1 / P); V level-versus reference -> all other levels (E1); d direction -> two-sided p = 2 min(p, 1 - p).
+   Not ablated: R family (its gate naive test swaps the exposure column, not a field); outcome polarity (no unique naive reading).
+   A test that is not estimable on its dataset counts as not validated (AD Addendum A).
+3. Endpoint: validation rate (p < 0.10) of the full record and of each applicable ablation, per setting x family x truth
+   (false primary = Type-I; true = power), Clopper-Pearson 95% CI; full-record rate on the same units alongside.
+4. Validity check (must hold before any table is read): for F1 (Z), F2 (C), F3 (M) and T (C) the ablated p equals the gate's
+   naive p on the same dataset. XD: 448 / 448 identical. AD code check (5 units): 4 / 4 identical.
+5. Scripts: fig_sx/fa/fa_run.py (xd | ad), fig_sx/fa/fa_analyze.py; AD through Slurm (compute node), aggregates only.
+
+6. Decided by the analysis agent before freeze (2026-11-19): FA is descriptive only (no readings); frozen together with SX; the
+   AD run follows the freeze via srun on the 'agent' partition with aggregate output only; the analysis agent reads the tables.
+
+FREEZE 2026-11-19 12:45 EST - sha256 of every file the FA analysis depends on:
+  40254bb7b364209ba1e904e5d3338e7ccef418fe3a5ab52bd337dc1c1d7029fe  fig_sx/fa/fa_run.py
+  1eb47d192d88a443fae629edc25704e106db1e4ce964710c6a16f4c1d0c09d8a  fig_sx/fa/fa_analyze.py
+  a091f27a340bd8296b2de47d1050eeabd31794409fcb6c1631858af7a633e912  fig_sx/scripts/sx_spec.py
+  207011a0a2d8129e3e1d51258c3c0a1fc27bb4c60a6d6e1af14220530b08fe0b  fig2_typed/scripts/typed_core.py
+  0790bdc0d64ed7e2286dc282e0c28d14c1c8af30543b3feb798323087b3cad0a  fig_xd/soc/scripts/typed_core.py
+  d50a249e9ea7d37a69162f54849ebc7f1a224319ff08baf80a0ce07a1183636b  fig_xd/gen/scripts/typed_core_gen.py
+  e8e7205a9c729a2ae2e6ba5ccd297ea9191040ae6a866d4054c88195da3f4af5  fig2_typed/units/units.jsonl
+  4c2772a2fcfb2118dba7fcbc7d35a5bacbaa527ccf7ea981141392bbe371ad96  fig_xd/typed/units/units.jsonl
+  007493a9a684d51ea32e696dd377666a0da3f71436c60d3718e73f7943974399  fig_xd/soc/results/gate_runs.csv
+  9e851b5b73396efd52e9d42893c17d2cdea7046dd8ecd18b0ea79d6da540f4ee  fig_xd/gen/results/gen_gate_production.csv
+  7065c1f2a107e91682169b08d809e313b1a2185fba71de69cd1005179afedcd5  gng2_popper_typeI/results/e2_gate.csv
+  7567f8f79c6266f9ac8009ba1bd83973b13deb9b7052941439ef4b6bca1cfa60  gng2_popper_typeI/results/e3_gate.csv
+  d901897192a665f6ad045e0f4318a0e357e3c78c075d2615554cce781cf73562  gng2_popper_typeI/results/e3b_gate.csv
+  - 12:46: AD FA run (srun, agent partition) completed; outputs fa/results/fa_ad.csv, FA_ad_table.csv, FA_ad_summary.txt - not opened by the helper agent.

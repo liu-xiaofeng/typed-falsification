@@ -1,0 +1,4 @@
+claims 266; confirmation {'refused': 38, 'confirmed': 153, 'narrower': 50, 'differs': 25}
+by set {('F', 'confirmed'): 81, ('F', 'differs'): 16, ('F', 'narrower'): 26, ('F', 'refused'): 20, ('L_enriched', 'confirmed'): 59, ('L_enriched', 'differs'): 8, ('L_enriched', 'narrower'): 20, ('L_enriched', 'refused'): 16, ('L_random', 'confirmed'): 13, ('L_random', 'differs'): 1, ('L_random', 'narrower'): 4, ('L_random', 'refused'): 2}
+raw arm testable records (draft typed and compiled): 228
+draft alternatives per typed claim: Counter({1: 134, 3: 58, 6: 14, 2: 11, 5: 7, 12: 2, 9: 1, 4: 1})

@@ -1,0 +1,154 @@
+q38 A1c failures on F-T: 36 (refused 20, typed 16, invalid 0)
+### Lf0771_2 [untypable] A1 untypable flags=['approx_event', 'approx_population'] any_alt_ok=False
+  claim: In patients with amnestic MCI, AD converters showed higher scores in modified RCTU scores.
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, P:{"diagnosis", "level": "MCI"}}
+  A1c  : untypable: modified RCTU scores is a domain-specific neuropsychological test with no corresponding column in the dictionary (U2)
+### Lf0809_3 [untypable] A1 untypable flags=['approx_region'] any_alt_ok=False
+  claim: In the AD group, [18F]-APN-1607 binding was elevated in widespread cortical regions (P < 0.001 for VOI analysis, familywise error-corrected P < 0.01 for SPM analysis).
+  gold : {"association", X:{["tau_temporal_metaroi_suvr", "tau_suvr_entorhinal", "tau_suvr_parahippocampal", "tau_suvr_fusiform", "tau_suvr_inferiortemporal", "tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  gold : {"association", X:{["tau_temporal_metaroi_suvr", "tau_suvr_entorhinal", "tau_suvr_parahippocampal", "tau_suvr_fusiform", "tau_suvr_inferiortemporal", "tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, Y:{"diagnosis", "level": "Dementia"}}
+  A1c  : untypable: The claim is a within-group descriptive finding (tau binding 'elevated' in the AD group) without a stated comparison to another group, and 'widespread cortical regions' does not correspond to a specific column in the dictionary (U2/U4).
+### Lf0816_3 [ok] A1 correct flags=['approx_event', 'approx_region'] any_alt_ok=True
+  claim: The group of MCI patients who converted to AD within 5 years (MCI-AD) showed significantly lower FDG uptake values in the temporoparietal cortex than the group of MCI patients who had not converted to AD at 5 years (nc-MCI).
+  gold : {"association", X:{["fdg_metaroi_suvr", "fdg_suvr_inferiortemporal", "fdg_suvr_inferiorparietal", "fdg_suvr_precuneus"], d:"lower"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, P:{"diagnosis", "level": "MCI"}}
+  A1c  : {"association", X:{["fdg_suvr_inferiorparietal", "fdg_suvr_inferiortemporal", "fdg_suvr_posteriorcingulate", "fdg_suvr_precuneus"], d:"lower"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, P:{"diagnosis", "level": "MCI"}, "assumptions": ["approx_event", "approx_region"]}
+### Lf0843_2 [ok] A1 correct flags=[] any_alt_ok=False
+  claim: The AD group had significantly reduced volume in the hippocampus (P < 0.001) relative to that of normal controls determined by using ROI analysis.
+  gold : {"association", X:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  A1c  : {"association", X:{"group": {"diagnosis", "level": "Dementia"}}, Y:{"hippocampus_volume_mm3", d:"lower"}, "assumptions": []}
+### Lf0857_2 [untypable] A1 correct flags=[] any_alt_ok=False
+  claim: In AD patients, global SUVR was significantly higher than those of MCI patients (1.73 ± 0.62 vs. 1.55 ± 0.11, P < 0.001).
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["MCI"]}}
+  A1c  : untypable: The claim refers to 'global SUVR' without specifying the PET modality (amyloid, tau, or FDG), so the correct column cannot be identified (U2).
+### Lf0996_2 [untypable] A1 correct flags=['approx_cutoff', 'unnamed_covariates'] any_alt_ok=False
+  claim: The adjusted prevalence estimates of an amyloid-positive PET status markedly increased with APOE4 allele count [9.7% (8.8; 10.6) in non-carriers versus 38.4% (36; 40.8) to 60.4% (54; 66.8) in carriers of one or two risk allele(s)].
+  gold : {"association", X:{"apoe4_count", d:"higher"}, Y:{"amyloid_cortical_composite_suvr", d:"higher"}}
+  gold : {"association", X:{"group": {"subgroup": "apoe4_carrier"}}, Y:{"amyloid_cortical_composite_suvr", d:"higher"}}
+  A1c  : untypable: the outcome (binary amyloid-positive PET status) has no column in the dictionary; it is only available as a named subgroup, which the grammar does not permit in the outcome position (U2)
+### Lf1002_2 [untypable] A1 correct flags=['approx_event'] any_alt_ok=False
+  claim: In a large cohort of cognitively unimpaired individuals enrolled in a Phase 3 clinical trial and companion observational study, higher baseline levels of amyloid markers are associated with increased rates of progression to functional impairment.
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, P:{"diagnosis", "level": "CN"}}
+  A1c  : untypable: the outcome 'progression to functional impairment' refers to functional/ADL scales, which have no column in this dataset (U2)
+### Lf1049_2 [ok] A1 ok flags=[] any_alt_ok=False
+  claim: Baseline hippocampal volume predicted cognitive decline, regardless of baseline cognitive status.
+  gold : {"association", X:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}}
+  A1c  : {"independent_association", X:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}, "adjust": ["diagnosis"], "assumptions": []}
+### Lf1082_1 [ok] A1 ok flags=['role_symmetric', 'approx_population'] any_alt_ok=False
+  claim: The negative relationship between age and cortical tau whereby younger patients with mild AD had relatively greater tau burden is potentially important.
+  gold : {"association", X:{"age", d:"higher"}, Y:{"tau_temporal_metaroi_suvr", d:"lower"}, P:{"diagnosis", "level": "Dementia"}}
+  A1c  : {"association", X:{"age", d:"lower"}, Y:{["tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, P:{"diagnosis", "level": "Dementia"}, "assumptions": ["approx_population", "approx_region"]}
+### Lf1198_2 [untypable] A1 ok flags=[] any_alt_ok=False
+  claim: In subjects with suspected AD, the results of correlation test between the value of FDG metabolic activity and MMSE score shows that the value of metabolic activity in the posterior cingulate cortex (PCC) area tends to increase along with the increase of MMSE score (rs = 0.411, P = 0.024).
+  gold : {"association", X:{"fdg_suvr_posteriorcingulate", d:"higher"}, Y:{"mmse", d:"better"}, P:{"diagnosis", "level": "Dementia"}}
+  A1c  : untypable: the population 'subjects with suspected AD' does not map to any diagnosis level (CN, MCI, Dementia) or named subgroup in the dictionary (U2)
+### Lf1214_1 [ok] A1 correct flags=[] any_alt_ok=False
+  claim: Glucose uptake maps showed significant reductions in the precuneus in AD compared to the control groups.
+  gold : {"association", X:{"fdg_suvr_precuneus", d:"lower"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  A1c  : {"association", X:{"fdg_suvr_precuneus", d:"lower"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN", "MCI"]}, "assumptions": []}
+### Lf1266_4 [ok] A1 ok flags=['approx_event', 'approx_cutoff'] any_alt_ok=False
+  claim: In the multivariate Cox regression analyses, elevated Abeta increased the risk of AD.
+  gold : {"independent_association", X:{"group": {"subgroup": "amyloid_positive"}}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, "adjust": ["fdg_metaroi_suvr"]}
+  gold : {"independent_association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, "adjust": ["fdg_metaroi_suvr"]}
+  A1c  : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, "assumptions": ["approx_event", "unnamed_covariates"]}
+### Lf1271_1 [untypable] A1 untypable flags=[] any_alt_ok=False
+  claim: Standardized uptake value ratio (SUVr) correlated with Mini-Mental State Examination (MMSE; r = 0.62, p < 0.05).
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"mmse", d:"better"}}
+  A1c  : untypable: The claim refers to 'SUVr' without specifying which PET modality (amyloid, tau, or FDG) or region, so the quantity cannot be identified (U4).
+### Lf1299_2 [untypable] A1 ok flags=['approx_region'] any_alt_ok=False
+  claim: AD participants showed elevated tracer relative to controls in most cortical ROIs (P < 0.05).
+  gold : {"association", X:{["tau_temporal_metaroi_suvr", "tau_suvr_entorhinal", "tau_suvr_parahippocampal", "tau_suvr_fusiform", "tau_suvr_inferiortemporal", "tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  A1c  : untypable: "most cortical ROIs" is a general statement about a pattern across multiple regions rather than a single named column, and the tracer (amyloid, tau, or FDG) is not specified (U2).
+### Lf1299_3 [ok] A1 ok flags=[] any_alt_ok=False
+  claim: Only AD participants showed elevated retention in the entorhinal cortex.
+  gold : {"association", X:{"tau_suvr_entorhinal", d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  gold : {"association", X:{"tau_suvr_entorhinal", d:"higher"}, Y:{"diagnosis", "level": "Dementia"}}
+  A1c  : {"association", X:{"group": {"diagnosis", "level": "Dementia"}}, Y:{"tau_suvr_entorhinal", d:"higher"}, "assumptions": []}
+### Lf1328_1 [ok] A1 correct flags=['approx_population'] any_alt_ok=False
+  claim: We could demonstrate a significant increase in cortical tau deposition in aMCI patients in comparison to normal controls.
+  gold : {"association", X:{"tau_temporal_metaroi_suvr", d:"higher"}, Y:{"diagnosis", "level": "MCI", "versus": ["CN"]}}
+  A1c  : {"association", X:{["tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, Y:{"diagnosis", "level": "MCI", "versus": ["CN"]}, "assumptions": ["approx_region", "approx_population"]}
+### Lf1328_3 [ok] A1 ok flags=['approx_population'] any_alt_ok=True
+  claim: aMCI revealed significantly higher standardized uptake value ratios in precuneus in comparison to normal controls.
+  gold : {"association", X:{"tau_suvr_precuneus", d:"higher"}, Y:{"diagnosis", "level": "MCI", "versus": ["CN"]}}
+  A1c  : {"association", X:{["amyloid_suvr_precuneus", "tau_suvr_precuneus", "fdg_suvr_precuneus"], d:"higher"}, Y:{"diagnosis", "level": "MCI", "versus": ["CN"]}, "assumptions": ["approx_population"]}
+### Lf1342_4 [untypable] A1 untypable flags=['approx_positivity', 'approx_cutoff'] any_alt_ok=False
+  claim: The A+(N)+ subgroup (n = 32; (N)+ = neurodegeneration on [18F]FDG-PET) showed decreased (p < 0.001) cognitive test scores compared to A+(N)- (n = 18) subjects.
+  gold : {"association", X:{"fdg_metaroi_suvr", d:"lower"}, Y:{["mmse", "cdr_sb", "adas_cog13"], d:"worse"}, P:{"subgroup": "amyloid_positive"}}
+  A1c  : untypable: The (N)+ group (binary FDG-PET neurodegeneration status) has no named subgroup or column in the dictionary (U2).
+### Lf1387_2 [untypable] A1 untypable flags=['approx_region'] any_alt_ok=False
+  claim: In addition, the SUVRs of 18F-THK-5351 were increased in the medial parietal areas (P < 0.001) in the patients with sAD compared with the HCs.
+  gold : {"association", X:{"tau_suvr_precuneus", d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  A1c  : untypable: 18F-THK-5351 is not among the tracers listed in the codebook as mapping to the tau PET columns in this dataset (U2)
+### Lf1387_4 [ok] A1 untypable flags=['approx_region'] any_alt_ok=True
+  claim: In addition, the SUVRs of 18F-THK-5351 were increased in the lateral temporal areas (P < 0.001) in the patients with sAD compared with the HCs.
+  gold : {"association", X:{"tau_suvr_inferiortemporal", d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  A1c  : {"association", X:{["tau_suvr_fusiform", "tau_suvr_inferiortemporal"], d:"higher"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}, "assumptions": ["approx_region"]}
+### Lf1431_1 [ok] A1 ok flags=['approx_region'] any_alt_ok=False
+  claim: AD showed glucose hypometabolism in temporoparietal regions.
+  gold : {"association", X:{["fdg_suvr_inferiortemporal", "fdg_suvr_inferiorparietal", "fdg_suvr_precuneus", "fdg_suvr_posteriorcingulate", "fdg_suvr_isthmuscingulate", "fdg_metaroi_suvr"], d:"lower"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  gold : {"association", X:{["fdg_suvr_inferiortemporal", "fdg_suvr_inferiorparietal", "fdg_suvr_precuneus", "fdg_suvr_posteriorcingulate", "fdg_suvr_isthmuscingulate", "fdg_metaroi_suvr"], d:"lower"}, Y:{"diagnosis", "level": "Dementia"}}
+  A1c  : {"association", X:{"group": {"diagnosis", "level": "Dementia"}}, Y:{["fdg_suvr_posteriorcingulate", "fdg_suvr_isthmuscingulate", "fdg_suvr_precuneus", "fdg_suvr_inferiorparietal", "fdg_suvr_inferiortemporal"], d:"lower"}, "assumptions": ["approx_region"]}
+### Lf1431_2 [ok] A1 ok flags=['approx_region'] any_alt_ok=False
+  claim: AD showed glucose hypometabolism in frontal regions.
+  gold : {"association", X:{"fdg_suvr_superiorfrontal", d:"lower"}, Y:{"diagnosis", "level": "Dementia", "versus": ["CN"]}}
+  gold : {"association", X:{"fdg_suvr_superiorfrontal", d:"lower"}, Y:{"diagnosis", "level": "Dementia"}}
+  A1c  : {"association", X:{"group": {"diagnosis", "level": "Dementia"}}, Y:{"fdg_suvr_superiorfrontal", d:"lower"}, "assumptions": ["approx_region"]}
+### Lf1480_2 [untypable] A1 correct flags=['approx_region'] any_alt_ok=False
+  claim: Clinical Dementia Rating Scale scores correlated with [18F]AV-1451 SUVr in multiple areas reflecting Braak stages I-IV, including the right (r = 0.65, p = 0.004) entorhinal cortex in MCI.
+  gold : {"association", X:{["tau_suvr_entorhinal", "tau_suvr_hippocampus", "tau_suvr_parahippocampal", "tau_suvr_amygdala", "tau_suvr_fusiform", "tau_suvr_inferiortemporal"], d:"higher"}, Y:{["cdr_global", "cdr_sb"], d:"worse"}, P:{"diagnosis", "level": "MCI"}}
+  A1c  : untypable: the claim specifies the right (one-hemisphere) entorhinal cortex, which has no column in the dictionary (U2)
+### Lf1480_3 [untypable] A1 correct flags=['approx_region'] any_alt_ok=False
+  claim: Clinical Dementia Rating Scale scores correlated with [18F]AV-1451 SUVr in multiple areas reflecting Braak stages III-VI, including the right (r = 0.062, p = 0.009) parahippocampal gyrus in AD.
+  gold : {"association", X:{["tau_suvr_entorhinal", "tau_suvr_parahippocampal", "tau_suvr_amygdala", "tau_suvr_hippocampus", "tau_suvr_fusiform", "tau_suvr_inferiortemporal", "tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, Y:{["cdr_global", "cdr_sb"], d:"worse"}, P:{"diagnosis", "level": "Dementia"}}
+  A1c  : untypable: the claim specifies the right parahippocampal gyrus, a one-hemisphere measure with no corresponding column (U2)
+### Lf1502_1 [untypable] A1 correct flags=['approx_event', 'approx_cutoff', 'unnamed_covariates'] any_alt_ok=False
+  claim: In MCI outpatients, without FDG-PET, MMSE score <28 remained associated with conversion to Alzheimer dementia (CAD) (6.0, 2.2-16.9).
+  gold : {"association", X:{"mmse", d:"lower"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, P:{"diagnosis", "level": "MCI"}}
+  A1c  : untypable: the claim uses a specific cut-point (MMSE < 28) to define the exposure, which is a threshold claim (U1)
+### Lf1556_3 [ok] A1 ok flags=['role_symmetric'] any_alt_ok=False
+  claim: [18F]-D3FSP strongly correlates with neurodegeneration.
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{["hippocampus_icv_ratio", "hippocampus_volume_mm3", "fdg_metaroi_suvr"], d:"lower"}}
+  A1c  : {"association", X:{"tau_temporal_metaroi_suvr", d:"higher"}, Y:{["hippocampus_icv_ratio", "hippocampus_volume_mm3", "fdg_metaroi_suvr"], d:"lower"}, "assumptions": []}
+### Lf1556_4 [ok] A1 ok flags=[] any_alt_ok=False
+  claim: [18F]-D3FSP strongly correlates with cognitive decline.
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}}
+  A1c  : {"association", X:{"tau_temporal_metaroi_suvr", d:"higher"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}, "assumptions": []}
+### Lf1593_2 [ok] A1 ok flags=[] any_alt_ok=False
+  claim: Baseline cognitive impairment was significantly associated smaller hippocampal volume (p < 0.0001).
+  gold : {"association", X:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, Y:{["mmse", "cdr_sb", "adas_cog13"], d:"worse"}}
+  A1c  : {"association", X:{"mmse", d:"lower"}, Y:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, "assumptions": []}
+### Lf1628_2 [untypable] A1 untypable flags=['approx_event'] any_alt_ok=False
+  claim: Among 180 patients with MCI, 76 (42.2%) were converters, who exhibited significantly higher baseline values for SUVR than nonconverters (p < 0.001).
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"progressed_to_worse_diagnosis", d:"worse"}, P:{"diagnosis", "level": "MCI"}}
+  A1c  : untypable: The claim refers to 'SUVR' without specifying the tracer (amyloid, tau, or FDG) or region, so it cannot be mapped to a specific column (U2).
+### Lf1659_4 [untypable] A1 untypable flags=['approx_cutoff', 'role_symmetric'] any_alt_ok=False
+  claim: In amyloid-positive patients, 18F-PI-2620 standardized uptake value ratio (SUVR) was correlated with increased 18F-florbetaben CL in several regions of interest.
+  gold : {"association", X:{"amyloid_cortical_composite_suvr", d:"higher"}, Y:{"tau_temporal_metaroi_suvr", d:"higher"}, P:{"subgroup": "amyloid_positive"}}
+  A1c  : untypable: The outcome '18F-florbetaben CL' (clearance) is a kinetic parameter with no corresponding column in the dictionary, which only contains amyloid SUVR measures (U2).
+### Lf1678_1 [untypable] A1 correct flags=[] any_alt_ok=False
+  claim: Decreased hippocampal volume was observed in cognitively unimpaired APOEε4 homozygotes compared to non-carriers.
+  gold : {"association", X:{"apoe4_count", d:"higher"}, Y:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, P:{"diagnosis", "level": "CN"}}
+  gold : {"association", X:{"group": {"subgroup": "apoe4_carrier"}}, Y:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, P:{"diagnosis", "level": "CN"}}
+  A1c  : untypable: APOEε4 homozygotes (apoe4_count == 2) is not a named subgroup and apoe4_count is not a categorical column, so the specific homozygote-vs-non-carrier contrast cannot be expressed in the grammar (U2).
+### Lf1700_1 [untypable] A1 correct flags=['approx_region'] any_alt_ok=False
+  claim: Tau deposition in the temporal lobe more closely tracked dementia status than Aβ deposition in any region of the brain.
+  gold : {"comparison", "exposures": [{["tau_temporal_metaroi_suvr", "tau_suvr_entorhinal", "tau_suvr_parahippocampal", "tau_suvr_amygdala", "tau_suvr_hippocampus", "tau_suvr_fusiform", "tau_suvr_inferiortemporal"], d:"higher"}, {["amyloid_cortical_composite_suvr", "amyloid_suvr_precuneus", "amyloid_suvr_posteriorcingulate", "amyloid_suvr_isthmuscingulate", "amyloid_suvr_medialorbitofrontal", "amyloid_suvr_superiorfrontal", "amyloid_suvr_inferiorparietal", "amyloid_suvr_middletemporal", "amyloid_suvr_lateraloccipital"], d:"higher"}], "stronger": 0, Y:{"diagnosis", d:"worse"}}
+  gold : {"comparison", "exposures": [{["amyloid_cortical_composite_suvr", "amyloid_suvr_precuneus", "amyloid_suvr_posteriorcingulate", "amyloid_suvr_isthmuscingulate", "amyloid_suvr_medialorbitofrontal", "amyloid_suvr_superiorfrontal", "amyloid_suvr_inferiorparietal", "amyloid_suvr_middletemporal", "amyloid_suvr_lateraloccipital"], d:"higher"}, {["tau_temporal_metaroi_suvr", "tau_suvr_entorhinal", "tau_suvr_parahippocampal", "tau_suvr_amygdala", "tau_suvr_hippocampus", "tau_suvr_fusiform", "tau_suvr_inferiortemporal"], d:"higher"}], "stronger": 1, Y:{"diagnosis", d:"worse"}}
+  A1c  : untypable: "Aβ deposition in any region of the brain" is a quantification over all amyloid regional columns rather than a single identifiable column, so it cannot be expressed as one exposure in the comparison grammar (U2).
+### Lf1720_1 [untypable] A1 ok flags=['approx_cutoff'] any_alt_ok=False
+  claim: Cortical hypometabolism was observed in Aβ-MCI.
+  gold : {"association", X:{"fdg_metaroi_suvr", d:"lower"}, Y:{"diagnosis", "level": "MCI", "versus": ["CN"]}, P:{"subgroup": "amyloid_negative"}}
+  gold : {"association", X:{"fdg_metaroi_suvr", d:"lower"}, Y:{"diagnosis", "level": "MCI"}, P:{"subgroup": "amyloid_negative"}}
+  A1c  : untypable: the population 'Aβ-MCI' is defined by two conditions (amyloid-negative and MCI) with no contrast that would allow restructuring as a single-condition population (U3)
+### Lf1720_3 [untypable] A1 untypable flags=['approx_cutoff'] any_alt_ok=False
+  claim: Hippocampal atrophy was mostly found in Aβ+ MCI.
+  gold : {"association", X:{"group": {"subgroup": "amyloid_positive"}}, Y:{["hippocampus_icv_ratio", "hippocampus_volume_mm3"], d:"lower"}, P:{"diagnosis", "level": "MCI"}}
+  A1c  : untypable: The group 'Aβ+ MCI' is defined by two conditions (amyloid positivity and MCI diagnosis), which is not expressible in the grammar (U3).
+### Lf1724_2 [ok] A1 correct flags=['approx_positivity'] any_alt_ok=False
+  claim: Abnormal tau deposition in the cortex predicts cognitive decline.
+  gold : {"association", X:{"tau_temporal_metaroi_suvr", d:"higher"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}}
+  A1c  : {"association", X:{["tau_suvr_precuneus", "tau_suvr_lateraloccipital"], d:"higher"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}, "assumptions": ["approx_region"]}
+### Lf1732_1 [untypable] A1 correct flags=[] any_alt_ok=False
+  claim: Tau-PET is a highly predictive marker of future cognitive decline.
+  gold : {"association", X:{"tau_temporal_metaroi_suvr", d:"higher"}, Y:{["mmse_slope_per_year", "cdr_sb_slope_per_year", "adas_cog13_slope_per_year"], d:"worse"}}
+  A1c  : untypable: a claim about the predictive power/discrimination of a marker ('highly predictive marker'), not a specific directional association (U1)

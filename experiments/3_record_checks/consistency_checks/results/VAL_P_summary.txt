@@ -1,0 +1,30 @@
+VAL-P: 320 of 320 paraphrases with a call; A vs B agreement 1.000, kappa 1.000; C used for 0
+judged the same hypothesis: 320/320 = 1.000 [0.989, 1.000]
+  O1: 55/55 = 1.000 [0.935, 1.000]
+  O2: 12/12 = 1.000 [0.735, 1.000]
+  O3: 64/64 = 1.000 [0.944, 1.000]
+  O4: 56/56 = 1.000 [0.936, 1.000]
+  O5: 54/54 = 1.000 [0.934, 1.000]
+  O6: 63/63 = 1.000 [0.943, 1.000]
+  O7: 9/9 = 1.000 [0.664, 1.000]
+  O8: 7/7 = 1.000 [0.590, 1.000]
+sensitivity P1 (strict paraphrase typing accuracy): all paraphrases -> paraphrases judged the same
+  A1_gemini: 0.978 (n 320) -> 0.978 (n 320)
+  A1_claude: 0.984 (n 320) -> 0.984 (n 320)
+  A1_g4_26b: 0.925 (n 320) -> 0.925 (n 320)
+  A1_g4_e4b: 0.909 (n 320) -> 0.909 (n 320)
+  A1_gemma4: 0.972 (n 320) -> 0.972 (n 320)
+  A1_glimmer: 0.981 (n 320) -> 0.981 (n 320)
+  A1_gpt: 0.916 (n 320) -> 0.916 (n 320)
+  A1_huatuo3: 0.978 (n 320) -> 0.978 (n 320)
+  A1_medgemma15: 0.381 (n 320) -> 0.381 (n 320)
+  A1_mg2_26b: 0.928 (n 320) -> 0.928 (n 320)
+  A1_mg2_e4b: 0.506 (n 320) -> 0.506 (n 320)
+  A1_q38: 0.972 (n 320) -> 0.972 (n 320)
+  A1_q4_35b: 0.950 (n 320) -> 0.950 (n 320)
+  A1_w30: 0.925 (n 320) -> 0.925 (n 320)
+  A1cx_q38: 0.997 (n 320) -> 0.997 (n 320)
+  A1cx_w30: 0.934 (n 320) -> 0.934 (n 320)
+  A2_q38: 0.912 (n 320) -> 0.912 (n 320)
+  A2_w30: 0.566 (n 320) -> 0.566 (n 320)
+reading: the paraphrases preserved the claim (>= 90% judged the same hypothesis).

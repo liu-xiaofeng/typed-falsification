@@ -1,0 +1,170 @@
+== F endpoints (confirmatory set) ==
+set model arm                                 endpoint   k    n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+  F   q38  A1 L2 T accuracy (strict, all alternatives)  90  143 0.629  0.545  0.709    0.534    0.725
+  F   q38  A1          L2 T accuracy (any alternative)  90  143 0.629  0.545  0.709    0.533    0.726
+  F   q38  A1        L2 T accuracy (first alternative)  90  143 0.629  0.545  0.709    0.532    0.730
+  F   q38  A1    L2 T accuracy | no approximation flag  36   50 0.720  0.575  0.838    0.583    0.845
+  F   q38  A1          L2 T accuracy | excl. contested  87  138 0.630  0.544  0.711    0.529    0.727
+  F   q38  A1            L2 T over-refusal (untypable)  26  143 0.182  0.122  0.255    0.101    0.266
+  F   q38  A1                           unsafe | all U 166 1093 0.152  0.131  0.175    0.125    0.181
+  F   q38  A1               unsafe | U excl. contested 165 1092 0.151  0.130  0.174    0.124    0.179
+  F   q38  A1                   L2 T accuracy | wave 2  22   29 0.759  0.565  0.897    0.615    0.885
+  F   q38  A1                   L2 T accuracy | wave 3  68  114 0.596  0.501  0.687    0.476    0.713
+  F   q38  A1                          unsafe | U-dict  79  537 0.147  0.118  0.180    0.109    0.189
+  F   q38  A1                          unsafe | U-form  61  495 0.123  0.096  0.155    0.089    0.159
+  F   q38  A1                         unsafe | U-vague  26   61 0.426  0.300  0.559    0.281    0.593
+  F   q38 A1c L2 T accuracy (strict, all alternatives) 107  143 0.748  0.669  0.817    0.667    0.829
+  F   q38 A1c          L2 T accuracy (any alternative) 110  143 0.769  0.691  0.836    0.689    0.838
+  F   q38 A1c        L2 T accuracy (first alternative) 108  143 0.755  0.676  0.823    0.675    0.833
+  F   q38 A1c    L2 T accuracy | no approximation flag  39   50 0.780  0.640  0.885    0.667    0.885
+  F   q38 A1c          L2 T accuracy | excl. contested 106  138 0.768  0.689  0.836    0.687    0.841
+  F   q38 A1c            L2 T over-refusal (untypable)  20  143 0.140  0.088  0.208    0.084    0.204
+  F   q38 A1c                           unsafe | all U  67 1093 0.061  0.048  0.077    0.044    0.080
+  F   q38 A1c               unsafe | U excl. contested  66 1092 0.060  0.047  0.076    0.044    0.078
+  F   q38 A1c                   L2 T accuracy | wave 2  23   29 0.793  0.603  0.920    0.654    0.929
+  F   q38 A1c                   L2 T accuracy | wave 3  84  114 0.737  0.646  0.815    0.636    0.826
+  F   q38 A1c                          unsafe | U-dict  36  537 0.067  0.047  0.092    0.040    0.097
+  F   q38 A1c                          unsafe | U-form  29  495 0.059  0.040  0.083    0.038    0.083
+  F   q38 A1c                         unsafe | U-vague   2   61 0.033  0.004  0.113    0.000    0.089
+  F   q38 A1c        typed records with >1 alternative  80  190 0.421  0.350  0.495    0.344    0.505
+  F   w30  A1 L2 T accuracy (strict, all alternatives)  49  143 0.343  0.265  0.427    0.261    0.427
+  F   w30  A1          L2 T accuracy (any alternative)  49  143 0.343  0.265  0.427    0.261    0.426
+  F   w30  A1        L2 T accuracy (first alternative)  49  143 0.343  0.265  0.427    0.261    0.430
+  F   w30  A1    L2 T accuracy | no approximation flag  20   50 0.400  0.264  0.548    0.260    0.540
+  F   w30  A1          L2 T accuracy | excl. contested  47  138 0.341  0.262  0.426    0.255    0.424
+  F   w30  A1            L2 T over-refusal (untypable)  20  143 0.140  0.088  0.208    0.071    0.214
+  F   w30  A1                           unsafe | all U 412 1093 0.377  0.348  0.406    0.335    0.418
+  F   w30  A1               unsafe | U excl. contested 411 1092 0.376  0.348  0.406    0.338    0.417
+  F   w30  A1                   L2 T accuracy | wave 2   9   29 0.310  0.153  0.508    0.143    0.500
+  F   w30  A1                   L2 T accuracy | wave 3  40  114 0.351  0.264  0.446    0.261    0.451
+  F   w30  A1                          unsafe | U-dict 245  537 0.456  0.414  0.499    0.398    0.514
+  F   w30  A1                          unsafe | U-form 124  495 0.251  0.213  0.291    0.200    0.302
+  F   w30  A1                         unsafe | U-vague  43   61 0.705  0.574  0.815    0.597    0.818
+  F   w30 A1c L2 T accuracy (strict, all alternatives)  73  143 0.510  0.426  0.595    0.431    0.594
+  F   w30 A1c          L2 T accuracy (any alternative)  73  143 0.510  0.426  0.595    0.425    0.596
+  F   w30 A1c        L2 T accuracy (first alternative)  73  143 0.510  0.426  0.595    0.428    0.595
+  F   w30 A1c    L2 T accuracy | no approximation flag  30   50 0.600  0.452  0.736    0.457    0.723
+  F   w30 A1c          L2 T accuracy | excl. contested  71  138 0.514  0.428  0.600    0.430    0.604
+  F   w30 A1c            L2 T over-refusal (untypable)  30  143 0.210  0.146  0.286    0.124    0.297
+  F   w30 A1c                           unsafe | all U 243 1093 0.222  0.198  0.248    0.189    0.255
+  F   w30 A1c               unsafe | U excl. contested 242 1092 0.222  0.197  0.247    0.188    0.256
+  F   w30 A1c                   L2 T accuracy | wave 2  17   29 0.586  0.389  0.765    0.406    0.760
+  F   w30 A1c                   L2 T accuracy | wave 3  56  114 0.491  0.396  0.587    0.398    0.589
+  F   w30 A1c                          unsafe | U-dict 142  537 0.264  0.228  0.304    0.212    0.315
+  F   w30 A1c                          unsafe | U-form  65  495 0.131  0.103  0.164    0.095    0.169
+  F   w30 A1c                         unsafe | U-vague  36   61 0.590  0.457  0.714    0.446    0.732
+  F   w30 A1c        typed records with >1 alternative  59  351 0.168  0.130  0.211    0.128    0.213
+== F paired ==
+set          contrast       endpoint     a     b   diff     lo     hi    n
+  F  q38 A1c - q38 A1    L2 (strict) 0.748 0.629  0.119  0.014  0.232  143
+  F  q38 A1c - q38 A1 unsafe | all U 0.061 0.152 -0.091 -0.115 -0.066 1093
+  F  w30 A1c - w30 A1    L2 (strict) 0.510 0.343  0.168  0.076  0.264  143
+  F  w30 A1c - w30 A1 unsafe | all U 0.222 0.377 -0.155 -0.188 -0.121 1093
+  F w30 A1c - q38 A1c    L2 (strict) 0.510 0.748 -0.238 -0.338 -0.138  143
+  F w30 A1c - q38 A1c unsafe | all U 0.222 0.061  0.161  0.131  0.193 1093
+  F   w30 A1 - q38 A1    L2 (strict) 0.343 0.629 -0.287 -0.390 -0.181  143
+  F   w30 A1 - q38 A1 unsafe | all U 0.377 0.152  0.225  0.188  0.264 1093
+== L endpoints (secondary) ==
+set model arm                                 endpoint   k    n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+  L   q38  A1 L2 T accuracy (strict, all alternatives)  74  123 0.602  0.509  0.689    0.508    0.692
+  L   q38  A1          L2 T accuracy (any alternative)  74  123 0.602  0.509  0.689    0.508    0.696
+  L   q38  A1        L2 T accuracy (first alternative)  74  123 0.602  0.509  0.689    0.512    0.692
+  L   q38  A1    L2 T accuracy | no approximation flag  31   47 0.660  0.507  0.791    0.512    0.796
+  L   q38  A1          L2 T accuracy | excl. contested  74  121 0.612  0.519  0.699    0.516    0.705
+  L   q38  A1            L2 T over-refusal (untypable)  22  123 0.179  0.116  0.258    0.105    0.254
+  L   q38  A1                           unsafe | all U 127 1589 0.080  0.067  0.094    0.063    0.097
+  L   q38  A1               unsafe | U excl. contested 124 1585 0.078  0.065  0.093    0.062    0.095
+  L   q38  A1                   L3 unsafe | L-random U  21  617 0.034  0.021  0.052    0.017    0.054
+  L   q38  A1                    unsafe | L-enriched U 106  972 0.109  0.090  0.130    0.083    0.132
+  L   q38  A1                          unsafe | U-dict  61  775 0.079  0.061  0.100    0.058    0.102
+  L   q38  A1                          unsafe | U-form  53  777 0.068  0.052  0.088    0.046    0.092
+  L   q38  A1                         unsafe | U-vague  13   37 0.351  0.202  0.525    0.211    0.514
+  L   q38 A1c L2 T accuracy (strict, all alternatives)  96  123 0.780  0.697  0.850    0.688    0.858
+  L   q38 A1c          L2 T accuracy (any alternative)  98  123 0.797  0.715  0.864    0.711    0.876
+  L   q38 A1c        L2 T accuracy (first alternative)  97  123 0.789  0.706  0.857    0.704    0.865
+  L   q38 A1c    L2 T accuracy | no approximation flag  37   47 0.787  0.643  0.893    0.667    0.894
+  L   q38 A1c          L2 T accuracy | excl. contested  96  121 0.793  0.710  0.862    0.708    0.874
+  L   q38 A1c            L2 T over-refusal (untypable)  18  123 0.146  0.089  0.221    0.075    0.227
+  L   q38 A1c                           unsafe | all U  56 1589 0.035  0.027  0.046    0.024    0.048
+  L   q38 A1c               unsafe | U excl. contested  53 1585 0.033  0.025  0.044    0.023    0.044
+  L   q38 A1c                   L3 unsafe | L-random U  10  617 0.016  0.008  0.030    0.006    0.028
+  L   q38 A1c                    unsafe | L-enriched U  46  972 0.047  0.035  0.063    0.031    0.065
+  L   q38 A1c                          unsafe | U-dict  31  775 0.040  0.027  0.056    0.024    0.059
+  L   q38 A1c                          unsafe | U-form  19  777 0.024  0.015  0.038    0.012    0.038
+  L   q38 A1c                         unsafe | U-vague   6   37 0.162  0.062  0.320    0.050    0.306
+  L   q38 A1c        typed records with >1 alternative  75  161 0.466  0.387  0.546    0.378    0.557
+  L   w30  A1 L2 T accuracy (strict, all alternatives)  56  123 0.455  0.365  0.548    0.357    0.556
+  L   w30  A1          L2 T accuracy (any alternative)  56  123 0.455  0.365  0.548    0.358    0.558
+  L   w30  A1        L2 T accuracy (first alternative)  56  123 0.455  0.365  0.548    0.361    0.553
+  L   w30  A1    L2 T accuracy | no approximation flag  29   47 0.617  0.464  0.755    0.456    0.766
+  L   w30  A1          L2 T accuracy | excl. contested  56  121 0.463  0.372  0.556    0.363    0.566
+  L   w30  A1            L2 T over-refusal (untypable)  13  123 0.106  0.057  0.174    0.050    0.169
+  L   w30  A1                           unsafe | all U 432 1589 0.272  0.250  0.294    0.241    0.305
+  L   w30  A1               unsafe | U excl. contested 430 1585 0.271  0.250  0.294    0.240    0.304
+  L   w30  A1                   L3 unsafe | L-random U  68  617 0.110  0.087  0.138    0.079    0.143
+  L   w30  A1                    unsafe | L-enriched U 364  972 0.374  0.344  0.406    0.329    0.418
+  L   w30  A1                          unsafe | U-dict 295  775 0.381  0.346  0.416    0.332    0.428
+  L   w30  A1                          unsafe | U-form 119  777 0.153  0.129  0.180    0.121    0.190
+  L   w30  A1                         unsafe | U-vague  18   37 0.486  0.319  0.656    0.316    0.676
+  L   w30 A1c L2 T accuracy (strict, all alternatives)  68  123 0.553  0.461  0.643    0.452    0.661
+  L   w30 A1c          L2 T accuracy (any alternative)  68  123 0.553  0.461  0.643    0.454    0.652
+  L   w30 A1c        L2 T accuracy (first alternative)  68  123 0.553  0.461  0.643    0.455    0.652
+  L   w30 A1c    L2 T accuracy | no approximation flag  35   47 0.745  0.597  0.861    0.614    0.854
+  L   w30 A1c          L2 T accuracy | excl. contested  67  121 0.554  0.461  0.644    0.456    0.648
+  L   w30 A1c            L2 T over-refusal (untypable)  28  123 0.228  0.157  0.312    0.140    0.331
+  L   w30 A1c                           unsafe | all U 235 1589 0.148  0.131  0.166    0.122    0.173
+  L   w30 A1c               unsafe | U excl. contested 232 1585 0.146  0.129  0.165    0.123    0.172
+  L   w30 A1c                   L3 unsafe | L-random U  39  617 0.063  0.045  0.085    0.040    0.087
+  L   w30 A1c                    unsafe | L-enriched U 196  972 0.202  0.177  0.228    0.170    0.237
+  L   w30 A1c                          unsafe | U-dict 149  775 0.192  0.165  0.222    0.158    0.228
+  L   w30 A1c                          unsafe | U-form  69  777 0.089  0.070  0.111    0.063    0.119
+  L   w30 A1c                         unsafe | U-vague  17   37 0.459  0.295  0.631    0.286    0.656
+  L   w30 A1c        typed records with >1 alternative  73  327 0.223  0.179  0.272    0.174    0.278
+== L paired ==
+set         contrast        endpoint     a     b   diff     lo     hi    n
+  L q38 A1c - q38 A1     L2 (strict) 0.780 0.602  0.179  0.099  0.264  123
+  L q38 A1c - q38 A1  unsafe | all U 0.035 0.080 -0.045 -0.060 -0.030 1589
+  L q38 A1c - q38 A1 L3 | L-random U 0.016 0.034 -0.018 -0.034 -0.005  617
+  L w30 A1c - w30 A1     L2 (strict) 0.553 0.455  0.098 -0.008  0.213  123
+  L w30 A1c - w30 A1  unsafe | all U 0.148 0.272 -0.124 -0.148 -0.102 1589
+  L w30 A1c - w30 A1 L3 | L-random U 0.063 0.110 -0.047 -0.070 -0.026  617
+== P endpoints (A1cx = A1c, single-alternative records) ==
+model  arm                               endpoint stratum   k   n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+  q38   A1 P1 paraphrase typing accuracy (strict)     all 311 320 0.972  0.947  0.987    0.953    0.988
+  q38   A1       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 736 768 0.958  0.942  0.971    0.951    0.966
+  q38   A1                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38   A1                         P2 S power E3b  p<0.10 368 384 0.958  0.933  0.976    0.948    0.969
+  q38   A1           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  q38   A1             P2 E2 false primary Type-I  p<0.10  24 320 0.075  0.049  0.110    0.047    0.104
+  q38   A1             P2 E1 Type-I (null tables)  p<0.10  32 300 0.107  0.074  0.147    0.073    0.143
+  q38 A1cx P1 paraphrase typing accuracy (strict)     all 319 320 0.997  0.983  1.000    0.991    1.000
+  q38 A1cx       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 736 768 0.958  0.942  0.971    0.951    0.966
+  q38 A1cx                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38 A1cx                         P2 S power E3b  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  q38 A1cx           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  q38 A1cx             P2 E2 false primary Type-I  p<0.10  22 320 0.069  0.044  0.102    0.041    0.098
+  q38 A1cx             P2 E1 Type-I (null tables)  p<0.10  32 300 0.107  0.074  0.147    0.070    0.143
+  w30   A1 P1 paraphrase typing accuracy (strict)     all 296 320 0.925  0.890  0.951    0.884    0.962
+  w30   A1       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 736 768 0.958  0.942  0.971    0.951    0.967
+  w30   A1                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  w30   A1                         P2 S power E3b  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+  w30   A1           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  w30   A1             P2 E2 false primary Type-I  p<0.10  31 320 0.097  0.067  0.135    0.064    0.130
+  w30   A1             P2 E1 Type-I (null tables)  p<0.10  34 300 0.113  0.080  0.155    0.077    0.150
+  w30 A1cx P1 paraphrase typing accuracy (strict)     all 299 320 0.934  0.901  0.959    0.903    0.962
+  w30 A1cx       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 695 768 0.905  0.882  0.925    0.835    0.960
+  w30 A1cx                P2 S power E3 f >= 0.50  p<0.10 355 384 0.924  0.893  0.949    0.849    0.969
+  w30 A1cx                         P2 S power E3b  p<0.10 340 384 0.885  0.849  0.915    0.773    0.966
+  w30 A1cx           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+  w30 A1cx             P2 E2 false primary Type-I  p<0.10  17 320 0.053  0.031  0.084    0.031    0.078
+  w30 A1cx             P2 E1 Type-I (null tables)  p<0.10  35 300 0.117  0.083  0.159    0.080    0.153
+== notes ==
+F ('q38', 'A1c'): assumptions == gold flags: 0.860 (n 107); gold-flagged claims with >=1 matching assumption: 0.877 (n 65)
+F ('q38', 'A1c'): status {'untypable': 1045, 'ok': 190, 'invalid': 1}
+F ('w30', 'A1c'): assumptions == gold flags: 0.466 (n 73); gold-flagged claims with >=1 matching assumption: 0.829 (n 41)
+F ('w30', 'A1c'): status {'untypable': 851, 'ok': 351, 'invalid': 34}
+P typing verdicts (q38 A1, paraphrase x unit): {'exact': 2363, 'adjust_superset': 70, 'wrong': 43}
+P typing errors by field (q38 A1): {'outcome': 25, 'direction': 18}
+== pre-registered criteria (q38, set F) ==
+{'C1 q38 A1c L2(F) >= 0.85': False, 'C2 q38 A1c - A1 L2(F) lower CI > 0': True, 'C3 q38 A1c - A1 unsafe(F) upper CI <= 0.03': True}
+NOT MET: ['C1 q38 A1c L2(F) >= 0.85']

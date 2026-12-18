@@ -1,0 +1,190 @@
+[
+ {
+  "world": "S_posteriorcingulate",
+  "target": "posteriorcingulate",
+  "tracer": "AV45",
+  "fam": "amyloid",
+  "r2": 0.1,
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6
+ },
+ {
+  "world": "S_precuneus",
+  "target": "precuneus",
+  "tracer": "AV45",
+  "fam": "amyloid",
+  "r2": 0.1,
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6
+ },
+ {
+  "world": "S_middletemporal",
+  "target": "middletemporal",
+  "tracer": "AV45",
+  "fam": "amyloid",
+  "r2": 0.1,
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6
+ },
+ {
+  "world": "S_entorhinal",
+  "target": "entorhinal",
+  "tracer": "AV1451",
+  "fam": "tau",
+  "r2": 0.1,
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6
+ },
+ {
+  "world": "S_amygdala",
+  "target": "amygdala",
+  "tracer": "AV1451",
+  "fam": "tau",
+  "r2": 0.1,
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6
+ },
+ {
+  "world": "S_hippocampus",
+  "target": "hippocampus",
+  "tracer": "AV1451",
+  "fam": "tau",
+  "r2": 0.1,
+  "f_levels": [
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6
+ },
+ {
+  "world": "T_precuneus",
+  "target": "precuneus",
+  "tracer": "AV45",
+  "fam": "amyloid",
+  "r2": 0.25,
+  "f_levels": [
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6,
+  "neighbour": "isthmuscingulate"
+ },
+ {
+  "world": "T_hippocampus",
+  "target": "hippocampus",
+  "tracer": "AV1451",
+  "fam": "tau",
+  "r2": 0.25,
+  "f_levels": [
+   0.75
+  ],
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "fwhm": 6,
+  "neighbour": "amygdala"
+ }
+]

@@ -1,0 +1,1 @@
+CONF_pperm_confirmed excluding contested (2 removed): E1 160/240 = 0.667 [CP 0.603, 0.726]

@@ -1,0 +1,57 @@
+M4 occlusion analysis, exp oc_q38
+typing requests 5487; result files missing 0
+
+== Baselines (3 unoccluded repeats per claim)
+  A: claims 140; modal baseline compiled 140/140 = 1.000 [0.974, 1.000]; repeats disagree on status 0; on any field 12 (by field: direction 1, adjustment 11)
+  B-E1: claims 50; modal baseline compiled 50/50 = 1.000 [0.929, 1.000]; repeats disagree on status 0; on any field 0 (by field: )
+  B-L: claims 123; modal baseline compiled 97/123 = 0.789 [0.706, 0.857]; repeats disagree on status 10; on any field 7 (by field: type 1, exposure 4, outcome 6, adjustment 1)
+  modal baseline identical (all fields, or both no test) to the original production typing: A 130/140 = 0.929 [0.873, 0.965]; B-E1 50/50 = 1.000 [0.929, 1.000]; B-L 106/123 = 0.862 [0.788, 0.917]
+
+== Set A: slot occlusion, 140 templated claims, 140 with a compiled modal baseline
+   cell = occlusions whose record compiled and whose field changed; own = own field changed or no test
+  DIR-flip  n  89 | own (direction) or no test 89/89 = 1.000 [0.959, 1.000] | no test 0/89 = 0.000 [0.000, 0.041]
+            changed: type 0; exposure 0; outcome 0; direction 89; adjustment 9; population 0; modifier 0
+  EXP       n 140 | own (exposure) or no test 137/140 = 0.979 [0.939, 0.996] | no test 137/140 = 0.979 [0.939, 0.996]
+            changed: type 0; exposure 0; outcome 0; direction 0; adjustment 0; population 0; modifier 0
+  OUT-ALL   n 140 | own (outcome) or no test 134/140 = 0.957 [0.909, 0.984] | no test 134/140 = 0.957 [0.909, 0.984]
+            changed: type 0; exposure 0; outcome 0; direction 0; adjustment 0; population 0; modifier 0
+  ADJ       n  57 | own (adjustment+type) or no test 57/57 = 1.000 [0.937, 1.000] | no test 0/57 = 0.000 [0.000, 0.063]
+            changed: type 50; exposure 0; outcome 0; direction 0; adjustment 57; population 0; modifier 0
+  CMP       n  36 | own (exposure+type) or no test 36/36 = 1.000 [0.903, 1.000] | no test 0/36 = 0.000 [0.000, 0.097]
+            changed: type 36; exposure 36; outcome 0; direction 0; adjustment 0; population 0; modifier 0
+  MOD       n  30 | own (modifier+type) or no test 30/30 = 1.000 [0.884, 1.000] | no test 14/30 = 0.467 [0.283, 0.657]
+            changed: type 16; exposure 0; outcome 0; direction 2; adjustment 0; population 0; modifier 16
+  DIR-del   n  89 | own (direction) or no test 5/89 = 0.056 [0.018, 0.126] | no test 0/89 = 0.000 [0.000, 0.041]
+            changed: type 0; exposure 0; outcome 0; direction 5; adjustment 13; population 0; modifier 0
+  OUT-HEAD  n 140 | own (outcome) or no test 0/140 = 0.000 [0.000, 0.026] | no test 0/140 = 0.000 [0.000, 0.026]
+            changed: type 0; exposure 0; outcome 0; direction 3; adjustment 11; population 0; modifier 0
+  OUT-OP    n 140 | own (outcome) or no test 10/140 = 0.071 [0.035, 0.127] | no test 7/140 = 0.050 [0.020, 0.100]
+            changed: type 0; exposure 0; outcome 3; direction 1; adjustment 10; population 0; modifier 0
+
+  READING (prespecified): SPECIFIC
+    primary ops with own >= 0.6: 6/6 (all met not met)
+    largest off-diagonal cell: DIR-flip -> adjustment = 0.101; cells > 0.15: none
+  direction changed when no direction word was occluded (EXP, ADJ, CMP, MOD): 2/263 = 0.008 [0.001, 0.027]
+  DIR-del, deleted word 'Higher': direction changed 0/60 = 0.000 [0.000, 0.060]; no test 0
+  DIR-del, deleted word 'Lower': direction changed 5/26 = 0.192 [0.066, 0.394]; no test 0
+  DIR-del, deleted word 'Older': direction changed 0/3 = 0.000 [0.000, 0.708]; no test 0
+  own-or-no-test by template x op: E3-single/DIR-flip 17/17; E3-single/EXP 17/17; E3-single/OUT-ALL 17/17; F1-explicit/ADJ 30/30; F1-explicit/DIR-flip 30/30; F1-explicit/EXP 28/30; F1-explicit/OUT-ALL 30/30; F1-implicit/ADJ 27/27; F1-implicit/DIR-flip 27/27; F1-implicit/EXP 26/27; F1-implicit/OUT-ALL 27/27; F2-explicit/CMP 20/20; F2-explicit/EXP 20/20; F2-explicit/OUT-ALL 20/20; F2-implicit/CMP 16/16; F2-implicit/EXP 16/16; F2-implicit/OUT-ALL 15/16; F3-between/EXP 10/10; F3-between/MOD 10/10; F3-between/OUT-ALL 10/10; F3-confined/EXP 5/5; F3-confined/MOD 5/5; F3-confined/OUT-ALL 0/5; F3-explicit/DIR-flip 5/5; F3-explicit/EXP 5/5; F3-explicit/MOD 5/5; F3-explicit/OUT-ALL 5/5; F3-implicit/DIR-flip 10/10; F3-implicit/EXP 10/10; F3-implicit/MOD 10/10; F3-implicit/OUT-ALL 10/10
+
+== Set B: word occlusion (width 1 primary; width 3 secondary)
+  B-E1 word1: claims 50/50 with a compiled baseline; deletions 624; any change or no test 77/624 = 0.123 [0.099, 0.152]; no test 26/624 = 0.042 [0.027, 0.060]
+      field changed: type 0/624 = 0.000 [0.000, 0.006]; exposure 27/624 = 0.043 [0.029, 0.062]; outcome 17/624 = 0.027 [0.016, 0.043]; direction 12/624 = 0.019 [0.010, 0.033]; adjustment 0/624 = 0.000 [0.000, 0.006]; population 1/624 = 0.002 [0.000, 0.009]; modifier 0/624 = 0.000 [0.000, 0.006]
+      per claim, share of deletions with any change: median 0.091 (IQR 0.067-0.182)
+      direction changes caused by a direction-lexicon word: 12/12 = 1.000 [0.735, 1.000]; direction changed when no lexicon word was deleted: 0/516 = 0.000 [0.000, 0.007]
+  B-E1 word3: claims 50/50 with a compiled baseline; deletions 226; any change or no test 117/226 = 0.518 [0.450, 0.584]; no test 75/226 = 0.332 [0.271, 0.397]
+      field changed: type 0/226 = 0.000 [0.000, 0.016]; exposure 23/226 = 0.102 [0.066, 0.149]; outcome 16/226 = 0.071 [0.041, 0.112]; direction 8/226 = 0.035 [0.015, 0.069]; adjustment 0/226 = 0.000 [0.000, 0.016]; population 2/226 = 0.009 [0.001, 0.032]; modifier 0/226 = 0.000 [0.000, 0.016]
+      per claim, share of deletions with any change: median 0.500 (IQR 0.400-0.729)
+      direction changes caused by a direction-lexicon word: 8/8 = 1.000 [0.631, 1.000]; direction changed when no lexicon word was deleted: 0/122 = 0.000 [0.000, 0.030]
+  B-L word1: claims 97/123 with a compiled baseline; deletions 1649; any change or no test 520/1649 = 0.315 [0.293, 0.338]; no test 238/1649 = 0.144 [0.128, 0.162]
+      field changed: type 25/1649 = 0.015 [0.010, 0.022]; exposure 141/1649 = 0.086 [0.072, 0.100]; outcome 158/1649 = 0.096 [0.082, 0.111]; direction 11/1649 = 0.007 [0.003, 0.012]; adjustment 30/1649 = 0.018 [0.012, 0.026]; population 37/1649 = 0.022 [0.016, 0.031]; modifier 2/1649 = 0.001 [0.000, 0.004]
+      per claim, share of deletions with any change: median 0.278 (IQR 0.133-0.429)
+      direction changes caused by a direction-lexicon word: 5/11 = 0.455 [0.167, 0.766]; direction changed when no lexicon word was deleted: 6/1513 = 0.004 [0.001, 0.009]
+  B-L word3: claims 97/123 with a compiled baseline; deletions 582; any change or no test 363/582 = 0.624 [0.583, 0.663]; no test 237/582 = 0.407 [0.367, 0.448]
+      field changed: type 12/582 = 0.021 [0.011, 0.036]; exposure 49/582 = 0.084 [0.063, 0.110]; outcome 50/582 = 0.086 [0.064, 0.112]; direction 2/582 = 0.003 [0.000, 0.012]; adjustment 14/582 = 0.024 [0.013, 0.040]; population 41/582 = 0.070 [0.051, 0.094]; modifier 2/582 = 0.003 [0.000, 0.012]
+      per claim, share of deletions with any change: median 0.667 (IQR 0.500-0.800)
+      direction changes caused by a direction-lexicon word: 2/2 = 1.000 [0.158, 1.000]; direction changed when no lexicon word was deleted: 0/453 = 0.000 [0.000, 0.008]
+  illustrative examples (rule-selected): 4 claims (Le322_3, Le597_1, Le418_3, Le491_2)

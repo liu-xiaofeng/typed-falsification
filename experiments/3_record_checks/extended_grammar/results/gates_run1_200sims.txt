@@ -1,0 +1,60 @@
+XG gates (typed_core_xg.py; 200 simulations per world; alpha 0.1; seed 20261119)
+Type-I gate [0.05, 0.15] (least-favourable null); power gate >= 0.80
+
+  PASS  Type-I 0.090  level mean, null mean = reference (n 200)
+  PASS  power  0.995  level mean, mean = reference + 0.25 SD (n 200)
+  PASS  Type-I 0.070  level median (sign test), null median = reference (n 200)
+  PASS  power  0.915  level median, median = reference - 0.25 SD (n 200)
+  PASS  Type-I 0.060  level proportion ('majority'), null p = 0.5 (n 200)
+  PASS  power  0.990  level proportion, p = 0.62 (n 200)
+  PASS  Type-I 0.080  ranking groups mean (IUT), focal = best competitor (A=B=0, C=D=-1; 150/group)
+  PASS  power  0.985  ranking groups mean, focal +0.35 SD over best
+  PASS  Type-I 0.105  ranking groups median (Mann-Whitney IUT), focal = best
+  PASS  power  0.940  ranking groups median, focal +0.35 SD over best
+  PASS  Type-I 0.085  ranking groups proportion (IUT), focal = best (0.4, 0.4, 0.3, 0.3; 300/group)
+  PASS  power  0.880  ranking groups proportion, focal 0.5 vs best 0.4
+  PASS  Type-I 0.080  ranking groups count ('most frequent'), focal = best (0.3, 0.3, 0.2, 0.2; n 800)
+  PASS  power  0.935  ranking groups count, focal 0.36 vs best 0.28 (n 800)
+  FAIL  Type-I 0.165  ranking exposures (joint model IUT), b1 = b2 = 0.3, b3 = 0 (n 400)
+  PASS  Type-I 0.130  ranking exposures, b1 = -b2 boundary (|b2| = b1 = 0.3)
+  PASS  power  0.905  ranking exposures, b1 = 0.5, b2 = 0.3
+  PASS  Type-I 0.115  ranking columns (paired IUT), focal = best (0, 0, -1; n 200)
+  PASS  power  0.910  ranking columns, focal +0.2 SD over best
+  PASS  Type-I 0.150  ranking columns in a time window (HAC), AR(1) rho 0.5, focal = best (n 300)
+  PASS  power  0.835  ranking columns in a time window (HAC), focal +0.3 SD
+  PASS  Type-I 0.140  trend increasing (HAC), iid null slope 0 (n 200)
+  PASS  power  0.950  trend increasing, slope 0.2 SD per SD of time (iid)
+  PASS  Type-I 0.110  trend increasing (HAC), AR(1) rho 0.5 null (n 300)
+  PASS  power  0.960  trend increasing (HAC), AR(1) rho 0.5, slope 0.3
+  FAIL  Type-I 0.155  trend inverted_U (quadratic), null quadratic 0 (n 200)
+  PASS  power  0.990  trend inverted_U, quadratic -0.25
+  PASS  Type-I 0.110  trend increasing, repeated units (cluster-robust), null (100 x 4)
+  PASS  power  0.915  trend increasing, repeated units, slope 0.15
+  PASS  Type-I 0.100  equivalence numeric (TOST +-0.10 SD), true standardized slope = 0.10 (n 1000)
+  PASS  Type-I 0.120  equivalence numeric, true slope = -0.10 (n 1000)
+  PASS  power  0.930  equivalence numeric, true slope 0 (n 1000)
+  PASS  Type-I 0.110  equivalence binary (TOST OR in [0.8, 1.25] per SD), true OR = 1.25 (n 3000)
+  PASS  power  1.000  equivalence binary, true OR = 1 (n 3000)
+  PASS  Type-I 0.120  equivalence group exposure, binary outcome, OR per SD = 1.25 (n 3000)
+  PASS  power  1.000  equivalence group exposure, binary outcome, OR = 1
+  PASS  Type-I 0.085  derive ratio -> association, null (n 300)
+  PASS  power  0.975  derive ratio -> association, slope 0.2
+  PASS  Type-I 0.145  derive group_count by year -> trend increasing, null (40 years, ~20 rows/yr)
+  PASS  power  1.000  derive group_count by year -> trend increasing, log-rate slope 0.15
+
+  PASS  derive: row-wise and group-aggregate columns equal a hand computation
+
+Compiler gate (worked examples compile on their table and give the intended spec):
+  PASS  X1 (evolution_freshwater_fish)
+  PASS  X2 (nls_ses)
+  PASS  X3 (nls_incarceration)
+  PASS  X4 (nls_incarceration)
+  PASS  X5 (nls_ses)
+  PASS  X6 (archaeology)
+  PASS  X7 (archaeology)
+  PASS  X8 (archaeology)
+  PASS  X9 (nls_ses)
+  PASS  G1 (invented)
+  PASS  G2 (invented)
+
+ALL GATES: FAIL

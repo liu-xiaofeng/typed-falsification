@@ -1,0 +1,59 @@
+exp,family,claim,level,n,p_le_0025,p_gt_09,n_share,by
+e3_q38,S,true,correct,99,0.535,0.263,0.419,sign_vs_coding
+e3_q38,S,true,none,68,0.103,0.721,0.288,sign_vs_coding
+e3_q38,S,true,wrong,69,0.029,0.754,0.292,sign_vs_coding
+e3_q38,T,false,correct,25,0.4,0.48,0.446,sign_vs_coding
+e3_q38,T,false,none,24,0.667,0.25,0.429,sign_vs_coding
+e3_q38,T,false,wrong,7,0.429,0.286,0.125,sign_vs_coding
+e3_q38,T,true,correct,25,0.2,0.72,0.463,sign_vs_coding
+e3_q38,T,true,none,24,0.125,0.625,0.444,sign_vs_coding
+e3_q38,T,true,wrong,5,0.2,0.8,0.093,sign_vs_coding
+e3_w30,S,true,correct,163,0.252,0.086,0.642,sign_vs_coding
+e3_w30,S,true,none,69,0.217,0.232,0.272,sign_vs_coding
+e3_w30,S,true,wrong,22,0.227,0.091,0.087,sign_vs_coding
+e3_w30,T,false,correct,44,0.205,0.591,0.506,sign_vs_coding
+e3_w30,T,false,none,36,0.25,0.278,0.414,sign_vs_coding
+e3_w30,T,false,wrong,7,0.571,0.0,0.08,sign_vs_coding
+e3_w30,T,true,correct,14,0.5,0.357,0.333,sign_vs_coding
+e3_w30,T,true,none,25,0.16,0.76,0.595,sign_vs_coding
+e3_w30,T,true,wrong,3,0.667,0.333,0.071,sign_vs_coding
+e3b_q38,S,true,correct,85,0.753,0.153,0.392,sign_vs_coding
+e3b_q38,S,true,none,49,0.102,0.612,0.226,sign_vs_coding
+e3b_q38,S,true,wrong,83,0.024,0.892,0.382,sign_vs_coding
+e3b_q38,T,false,correct,5,0.6,0.4,0.119,sign_vs_coding
+e3b_q38,T,false,none,23,0.565,0.261,0.548,sign_vs_coding
+e3b_q38,T,false,wrong,14,1.0,0.0,0.333,sign_vs_coding
+e3b_q38,T,true,correct,11,0.091,0.727,0.169,sign_vs_coding
+e3b_q38,T,true,none,47,0.106,0.809,0.723,sign_vs_coding
+e3b_q38,T,true,wrong,7,0.143,0.714,0.108,sign_vs_coding
+e3b_w30,S,true,correct,78,0.321,0.064,0.344,sign_vs_coding
+e3b_w30,S,true,none,133,0.331,0.113,0.586,sign_vs_coding
+e3b_w30,S,true,wrong,16,0.25,0.25,0.07,sign_vs_coding
+e3b_w30,T,false,correct,23,0.478,0.043,0.284,sign_vs_coding
+e3b_w30,T,false,none,57,0.246,0.491,0.704,sign_vs_coding
+e3b_w30,T,false,wrong,1,0.0,1.0,0.012,sign_vs_coding
+e3b_w30,T,true,correct,2,0.5,0.5,0.067,sign_vs_coding
+e3b_w30,T,true,none,27,0.481,0.185,0.9,sign_vs_coding
+e3b_w30,T,true,wrong,1,0.0,0.0,0.033,sign_vs_coding
+e3_q38,T,false,j first,36,0.528,0.417,0.643,order
+e3_q38,T,false,k first,10,0.4,0.4,0.179,order
+e3_q38,T,false,one/none named,10,0.6,0.1,0.179,order
+e3_q38,T,true,j first,10,0.2,0.7,0.185,order
+e3_q38,T,true,k first,44,0.159,0.682,0.815,order
+e3_w30,T,false,j first,64,0.141,0.531,0.736,order
+e3_w30,T,false,k first,6,0.833,0.167,0.069,order
+e3_w30,T,false,one/none named,17,0.471,0.059,0.195,order
+e3_w30,T,true,j first,2,0.0,1.0,0.048,order
+e3_w30,T,true,k first,37,0.324,0.568,0.881,order
+e3_w30,T,true,one/none named,3,0.333,0.667,0.071,order
+e3b_q38,T,false,j first,28,0.607,0.25,0.667,order
+e3b_q38,T,false,k first,4,0.75,0.25,0.095,order
+e3b_q38,T,false,one/none named,10,1.0,0.0,0.238,order
+e3b_q38,T,true,j first,10,0.0,0.8,0.154,order
+e3b_q38,T,true,k first,39,0.154,0.744,0.6,order
+e3b_q38,T,true,one/none named,16,0.062,0.875,0.246,order
+e3b_w30,T,false,j first,46,0.174,0.587,0.568,order
+e3b_w30,T,false,k first,5,0.8,0.2,0.062,order
+e3b_w30,T,false,one/none named,30,0.433,0.067,0.37,order
+e3b_w30,T,true,j first,2,0.0,1.0,0.067,order
+e3b_w30,T,true,k first,28,0.5,0.143,0.933,order

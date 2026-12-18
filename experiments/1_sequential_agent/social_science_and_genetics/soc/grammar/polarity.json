@@ -1,0 +1,17 @@
+{
+ "_doc": "System-side outcome polarity, written once from the data dictionary descriptions (XD-S, 2026-11-19) and frozen. 'worse' = the raw direction of the column that means a worse economic or educational state. Outcomes not listed have no polarity: claims about them must use higher/lower. Shown to nobody but the compiler.",
+ "outcomes": {
+  "net_wealth_1996": {
+   "worse": "lower",
+   "source": "description: assets minus debts; higher = more wealth"
+  },
+  "negative_net_wealth_1996": {
+   "worse": "higher",
+   "source": "description: 1 = net debt"
+  },
+  "ba_degree": {
+   "worse": "lower",
+   "source": "description: 1 = completed a bachelor's degree"
+  }
+ }
+}

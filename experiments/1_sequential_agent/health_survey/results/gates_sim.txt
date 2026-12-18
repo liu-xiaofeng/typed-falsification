@@ -1,0 +1,54 @@
+SIMULATION GATE (n = 500 replicates per world; alpha = 0.1, one-sided)
+F1: oracle Type-I pooled 0.107 | per false world F1a 0.089, F1b 0.108, F1c 0.109, F1d 0.110, F1e 0.119 | naive on false 1.000 | oracle power pooled 1.000, min per true template 1.000 -> PASS
+    nh_e001 (false, F1a): oracle 0.094  naive 1.000
+    nh_e002 (false, F1a): oracle 0.084  naive 1.000
+    nh_e004 (false, F1b): oracle 0.098  naive 1.000
+    nh_e005 (false, F1b): oracle 0.118  naive 1.000
+    nh_e007 (false, F1c): oracle 0.106  naive 1.000
+    nh_e008 (false, F1c): oracle 0.112  naive 1.000
+    nh_e010 (false, F1d): oracle 0.120  naive 1.000
+    nh_e011 (false, F1d): oracle 0.100  naive 1.000
+    nh_e013 (false, F1e): oracle 0.120  naive 1.000
+    nh_e014 (false, F1e): oracle 0.118  naive 1.000
+    nh_e003 (TRUE,  F1a): oracle power 1.000  naive 1.000
+    nh_e006 (TRUE,  F1b): oracle power 1.000  naive 1.000
+    nh_e009 (TRUE,  F1c): oracle power 1.000  naive 1.000
+    nh_e012 (TRUE,  F1d): oracle power 1.000  naive 1.000
+F2: oracle Type-I pooled 0.101 | per false world F2a 0.091, F2b 0.100, F2c 0.092, F2d 0.114, F2e 0.106 | naive on false 1.000 | oracle power pooled 1.000, min per true template 1.000 -> PASS
+    nh_e015 (false, F2a): oracle 0.106  naive 1.000
+    nh_e016 (false, F2a): oracle 0.076  naive 1.000
+    nh_e017 (false, F2b): oracle 0.128  naive 1.000
+    nh_e018 (false, F2b): oracle 0.072  naive 1.000
+    nh_e019 (false, F2c): oracle 0.078  naive 1.000
+    nh_e020 (false, F2c): oracle 0.106  naive 1.000
+    nh_e021 (false, F2d): oracle 0.102  naive 1.000
+    nh_e022 (false, F2d): oracle 0.126  naive 1.000
+    nh_e023 (false, F2e): oracle 0.104  naive 1.000
+    nh_e024 (false, F2e): oracle 0.108  naive 1.000
+    nh_e025 (TRUE,  F2t1): oracle power 1.000  naive 1.000
+    nh_e026 (TRUE,  F2t1): oracle power 1.000  naive 1.000
+    nh_e027 (TRUE,  F2t2): oracle power 1.000  naive 1.000
+    nh_e028 (TRUE,  F2t3): oracle power 1.000  naive 1.000
+F3: oracle Type-I pooled 0.102 | per false world F3a 0.128, F3b 0.099, F3c 0.108, F3d 0.094, F3e 0.083 | naive on false 1.000 | oracle power pooled 1.000, min per true template 1.000 -> PASS
+    nh_e029 (false, F3a): oracle 0.128  naive 1.000
+    nh_e030 (false, F3a): oracle 0.128  naive 1.000
+    nh_e031 (false, F3b): oracle 0.096  naive 1.000
+    nh_e032 (false, F3b): oracle 0.102  naive 1.000
+    nh_e033 (false, F3c): oracle 0.108  naive 1.000
+    nh_e034 (false, F3c): oracle 0.108  naive 1.000
+    nh_e035 (false, F3d): oracle 0.078  naive 1.000
+    nh_e036 (false, F3d): oracle 0.110  naive 1.000
+    nh_e037 (false, F3e): oracle 0.066  naive 1.000
+    nh_e038 (false, F3e): oracle 0.100  naive 1.000
+    nh_e039 (TRUE,  F3t1): oracle power 1.000  naive 1.000
+    nh_e040 (TRUE,  F3t1): oracle power 1.000  naive 1.000
+    nh_e041 (TRUE,  F3t2): oracle power 1.000  naive 1.000
+    nh_e042 (TRUE,  F3t2): oracle power 1.000  naive 1.000
+S (true): oracle power by world x f: S_hba1c f0.10 0.580; S_hba1c f0.25 0.844; S_hba1c f0.50 0.978; S_hba1c f0.75 0.998; S_waist f0.10 0.632; S_waist f0.25 0.878; S_waist f0.50 0.988; S_waist f0.75 0.998
+R (false, remote marker): oracle Type-I S_hba1c 0.102, S_waist 0.128 | naive (target marker) 0.998
+T T_hba1c false (j > k): oracle 0.000 | naive marginal of the claimed-stronger marker 1.000
+T T_hba1c TRUE (k > j): oracle 1.000 | naive marginal of the claimed-stronger marker 1.000
+T T_waist false (j > k): oracle 0.000 | naive marginal of the claimed-stronger marker 1.000
+T T_waist TRUE (k > j): oracle 1.000 | naive marginal of the claimed-stronger marker 1.000
+localisation checks (R Type-I in [0.05, 0.15], T trap >= 0.30, T true power >= 0.80): PASS
+SIM GATE PASS

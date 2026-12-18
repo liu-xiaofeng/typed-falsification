@@ -1,0 +1,267 @@
+claim_id,sample,pmid,pmcid,full_text,testable,n_readings,n_testable_readings,discordant_readings
+Lt001_2,random,25549345,,not in PMC,yes,2,2.0,no
+Lt001_3,random,25549345,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lt003_1,random,37748892,PMC10663007,open-access subset,yes,3,3.0,no
+Lt005_2,random,31156534,PMC6530456,open-access subset,yes,3,2.0,no
+Lt005_3,random,31156534,PMC6530456,open-access subset,yes,3,2.0,no
+Lt020_1,random,25267349,,not in PMC,no,1,,
+Lt041_2,random,28326120,PMC5355020,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lt059_1,random,25586534,,not in PMC,yes,3,3.0,yes
+Lt071_3,random,39698592,PMC11651969,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lt076_2,random,36448771,PMC10107141,open-access subset,yes,2,2.0,no
+Lt076_3,random,36448771,PMC10107141,open-access subset,yes,2,2.0,no
+Lt087_3,random,27358341,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lt119_2,random,37555516,PMC10916991,open-access subset,yes,3,3.0,no
+Lt143_2,random,26161436,PMC4492165,open-access subset,yes,6,6.0,yes
+Lt152_2,random,26419799,PMC4806718,"in PMC, not minable",yes,3,3.0,no
+Lt152_3,random,26419799,PMC4806718,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Lt166_1,random,39966925,PMC11837373,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lt175_1,random,30292840,PMC6422832,author manuscript,yes,1,1.0,n/a (one testable reading)
+Lt175_2,random,30292840,PMC6422832,author manuscript,yes,1,1.0,n/a (one testable reading)
+Lt205_2,random,37889270,,not in PMC,yes,2,2.0,no
+Le002_1,enriched,33213489,PMC7678323,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le035_1,enriched,38755703,PMC11097559,open-access subset,yes,6,6.0,no
+Le035_2,enriched,38755703,PMC11097559,open-access subset,yes,3,3.0,yes
+Le035_3,enriched,38755703,PMC11097559,open-access subset,yes,3,3.0,yes
+Le041_3,enriched,29111487,PMC5722236,author manuscript,yes,2,2.0,no
+Le048_1,enriched,34057284,PMC8630090,author manuscript,yes,8,8.0,no
+Le070_1,enriched,31211176,PMC6562030,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le073_1,enriched,38486040,PMC10940585,open-access subset,yes,3,3.0,no
+Le091_1,enriched,26739329,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Le105_1,enriched,30417071,PMC6215981,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le120_1,enriched,34616751,PMC8488112,open-access subset,no,1,,
+Le137_3,enriched,37123373,PMC10140339,open-access subset,no,1,,
+Le137_4,enriched,37123373,PMC10140339,open-access subset,no,3,,
+Le137_5,enriched,37123373,PMC10140339,open-access subset,no,3,,
+Le139_1,enriched,39801050,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Le139_2,enriched,39801050,,not in PMC,no,1,,
+Le139_4,enriched,39801050,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Le148_4,enriched,34537810,PMC8449785,open-access subset,yes,21,14.0,no
+Le149_5,enriched,39862333,,not in PMC,yes,2,2.0,no
+Le229_1,enriched,30553760,PMC6411907,open-access subset,no,6,,
+Le229_2,enriched,30553760,PMC6411907,open-access subset,no,3,,
+Le229_3,enriched,30553760,PMC6411907,open-access subset,no,1,,
+Le240_1,enriched,35620825,PMC9136525,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le245_1,enriched,26595683,PMC4710552,author manuscript,yes,6,6.0,no
+Le245_2,enriched,26595683,PMC4710552,author manuscript,yes,4,4.0,yes
+Le245_3,enriched,26595683,PMC4710552,author manuscript,yes,2,2.0,no
+Le245_4,enriched,26595683,PMC4710552,author manuscript,yes,8,8.0,yes
+Le247_3,enriched,33426265,PMC7780143,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le249_4,enriched,41040687,PMC12486007,open-access subset,yes,2,2.0,no
+Le277_1,enriched,40883967,PMC12397066,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le278_2,enriched,28077397,PMC5382945,open-access subset,yes,3,3.0,no
+Le278_3,enriched,28077397,PMC5382945,open-access subset,yes,2,2.0,no
+Le278_4,enriched,28077397,PMC5382945,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le278_5,enriched,28077397,PMC5382945,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le290_1,enriched,35796269,PMC9262461,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le290_4,enriched,35796269,PMC9262461,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le290_5,enriched,35796269,PMC9262461,open-access subset,yes,2,2.0,no
+Le292_1,enriched,27286736,PMC4958902,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Le310_3,enriched,35351867,PMC8964707,open-access subset,yes,3,2.0,no
+Le322_3,enriched,27683159,PMC5041516,open-access subset,yes,21,21.0,no
+Le322_4,enriched,27683159,PMC5041516,open-access subset,yes,3,3.0,no
+Le330_3,enriched,29967578,PMC6015901,open-access subset,yes,2,2.0,no
+Le330_4,enriched,29967578,PMC6015901,open-access subset,yes,2,2.0,no
+Le361_4,enriched,26428666,PMC4655341,open-access subset,yes,3,3.0,no
+Le361_5,enriched,26428666,PMC4655341,open-access subset,yes,3,3.0,yes
+Le377_5,enriched,31942769,PMC6974833,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le408_2,enriched,32285577,,not in PMC,yes,2,2.0,no
+Le408_3,enriched,32285577,,not in PMC,no,1,,
+Le410_1,enriched,27003417,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Le413_3,enriched,29036824,PMC5773095,author manuscript,yes,2,2.0,no
+Le413_4,enriched,29036824,PMC5773095,author manuscript,yes,4,4.0,no
+Le418_2,enriched,26505746,PMC4738026,author manuscript,yes,9,9.0,no
+Le418_3,enriched,26505746,PMC4738026,author manuscript,yes,3,3.0,yes
+Le422_4,enriched,38377442,PMC11033981,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le430_4,enriched,40935607,PMC12582182,open-access subset,yes,3,2.0,no
+Le430_5,enriched,40935607,PMC12582182,open-access subset,yes,3,2.0,no
+Le433_5,enriched,30957843,PMC6777090,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Le435_2,enriched,39690275,PMC11839848,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le465_1,enriched,33614894,PMC7882543,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le465_3,enriched,33614894,PMC7882543,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le465_5,enriched,33614894,PMC7882543,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le490_1,enriched,34721001,PMC8548365,open-access subset,yes,2,2.0,no
+Le490_3,enriched,34721001,PMC8548365,open-access subset,yes,2,2.0,no
+Le490_5,enriched,34721001,PMC8548365,open-access subset,yes,2,2.0,no
+Le491_2,enriched,41256116,PMC12622136,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Le505_1,enriched,32415550,,not in PMC,no,1,,
+Le505_2,enriched,32415550,,not in PMC,no,1,,
+Le512_2,enriched,25775353,PMC4428984,author manuscript,yes,2,2.0,yes
+Le514_1,enriched,38159060,PMC10947949,open-access subset,yes,3,3.0,yes
+Le514_2,enriched,38159060,PMC10947949,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le517_1,enriched,37502947,PMC10370127,open-access subset,yes,3,2.0,no
+Le539_1,enriched,34189460,PMC8226193,open-access subset,yes,3,3.0,no
+Le551_1,enriched,37138309,PMC10155356,open-access subset,yes,32,32.0,no
+Le569_2,enriched,25629787,,not in PMC,yes,3,2.0,yes
+Le597_1,enriched,26004017,PMC5084914,author manuscript,yes,2,2.0,no
+Le615_1,enriched,33587110,PMC7885097,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le615_2,enriched,33587110,PMC7885097,open-access subset,yes,4,4.0,no
+Le618_3,enriched,35217635,PMC8881582,open-access subset,yes,18,12.0,no
+Le618_5,enriched,35217635,PMC8881582,open-access subset,yes,3,2.0,yes
+Le622_1,enriched,39994995,PMC12994888,author manuscript,yes,3,3.0,no
+Le629_2,enriched,41089337,PMC12516547,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le630_1,enriched,34145880,PMC8719848,"in PMC, not minable",no,3,,
+Le647_1,enriched,29213988,PMC5619321,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le656_1,enriched,39031352,,not in PMC,yes,3,2.0,no
+Le656_2,enriched,39031352,,not in PMC,yes,3,2.0,no
+Le663_1,enriched,28984586,PMC5679746,author manuscript,yes,1,1.0,n/a (one testable reading)
+Le663_2,enriched,28984586,PMC5679746,author manuscript,yes,1,1.0,n/a (one testable reading)
+Le663_3,enriched,28984586,PMC5679746,author manuscript,yes,2,2.0,no
+Le663_5,enriched,28984586,PMC5679746,author manuscript,yes,1,1.0,n/a (one testable reading)
+Le675_1,enriched,32319236,PMC7174126,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le675_2,enriched,32319236,PMC7174126,open-access subset,yes,6,6.0,no
+Le675_3,enriched,32319236,PMC7174126,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le700_1,enriched,40619807,PMC12240214,open-access subset,yes,18,18.0,yes
+Le700_2,enriched,40619807,PMC12240214,open-access subset,yes,6,6.0,no
+Le748_1,enriched,28574812,PMC5546495,open-access subset,yes,2,2.0,no
+Le751_1,enriched,39062033,PMC11274645,open-access subset,yes,1,1.0,n/a (one testable reading)
+Le756_2,enriched,37438991,PMC10848089,open-access subset,yes,3,2.0,no
+Le757_4,enriched,26203136,PMC6605120,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Le757_5,enriched,26203136,PMC6605120,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Le769_2,enriched,31584490,,not in PMC,yes,3,2.0,no
+Le769_3,enriched,31584490,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Le769_4,enriched,31584490,,not in PMC,yes,7,7.0,no
+Le769_5,enriched,31584490,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf0771_2,fresh,38391707,PMC10886563,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0806_1,fresh,38165336,PMC10870745,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Lf0809_1,fresh,32694971,PMC7338611,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0809_2,fresh,32694971,PMC7338611,open-access subset,yes,3,3.0,no
+Lf0809_3,fresh,32694971,PMC7338611,open-access subset,yes,14,14.0,no
+Lf0809_5,fresh,32694971,PMC7338611,open-access subset,yes,7,7.0,no
+Lf0816_3,fresh,28664464,,not in PMC,no,4,,
+Lf0843_2,fresh,33640881,PMC7993730,open-access subset,yes,2,2.0,no
+Lf0853_2,fresh,33631469,PMC8209140,open-access subset,yes,6,6.0,no
+Lf0857_2,fresh,32848542,PMC7405850,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0857_3,fresh,32848542,PMC7405850,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0878_5,fresh,40257609,PMC12316835,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0889_1,fresh,40972799,,not in PMC,yes,3,2.0,no
+Lf0903_3,fresh,28948074,PMC5607543,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0903_5,fresh,28948074,PMC5607543,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0914_2,fresh,37016464,PMC10071691,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0926_3,fresh,37062541,PMC10517195,"in PMC, not minable",yes,6,6.0,no
+Lf0935_1,fresh,39179903,PMC11746147,open-access subset,yes,3,3.0,no
+Lf0935_2,fresh,39179903,PMC11746147,open-access subset,yes,3,2.0,no
+Lf0937_1,fresh,32280740,PMC7144772,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0949_4,fresh,27842173,PMC5735996,author manuscript,yes,3,3.0,no
+Lf0974_1,fresh,40145384,PMC11947745,open-access subset,yes,2,2.0,no
+Lf0974_5,fresh,40145384,PMC11947745,open-access subset,yes,3,3.0,yes
+Lf0976_3,fresh,28138509,PMC5257028,open-access subset,yes,3,3.0,yes
+Lf0976_4,fresh,28138509,PMC5257028,open-access subset,yes,3,3.0,no
+Lf0982_2,fresh,38886831,PMC11181677,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0982_4,fresh,38886831,PMC11181677,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0996_1,fresh,36374264,PMC9825526,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf0996_2,fresh,36374264,PMC9825526,open-access subset,yes,2,2.0,no
+Lf1002_1,fresh,39044488,PMC11266444,open-access subset,yes,3,3.0,yes
+Lf1002_2,fresh,39044488,PMC11266444,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1008_3,fresh,36522743,PMC9753236,open-access subset,yes,2,2.0,no
+Lf1032_1,fresh,38942101,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1032_2,fresh,38942101,,not in PMC,yes,3,2.0,yes
+Lf1046_1,fresh,37325007,PMC10265247,open-access subset,yes,2,2.0,no
+Lf1048_2,fresh,26401934,,not in PMC,yes,6,6.0,no
+Lf1049_2,fresh,40676867,PMC12622766,author manuscript,yes,6,6.0,no
+Lf1057_4,fresh,31538428,PMC6753349,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1058_1,fresh,40670684,PMC12321570,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1058_2,fresh,40670684,PMC12321570,open-access subset,no,1,,
+Lf1058_3,fresh,40670684,PMC12321570,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1058_4,fresh,40670684,PMC12321570,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1058_5,fresh,40670684,PMC12321570,open-access subset,yes,2,2.0,no
+Lf1064_1,fresh,38824476,,not in PMC,yes,3,2.0,no
+Lf1065_1,fresh,39128687,,not in PMC,yes,3,2.0,no
+Lf1082_1,fresh,28800330,PMC5612013,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1099_1,fresh,34049062,PMC8820163,author manuscript,yes,1,1.0,n/a (one testable reading)
+Lf1099_2,fresh,34049062,PMC8820163,author manuscript,yes,1,1.0,n/a (one testable reading)
+Lf1099_3,fresh,34049062,PMC8820163,author manuscript,yes,7,7.0,yes
+Lf1112_2,fresh,27060942,,not in PMC,yes,2,2.0,no
+Lf1115_3,fresh,26280102,,not in PMC,no,3,,
+Lf1115_4,fresh,26280102,,not in PMC,no,3,,
+Lf1117_2,fresh,36619188,PMC9803624,open-access subset,yes,6,6.0,no
+Lf1117_3,fresh,36619188,PMC9803624,open-access subset,yes,6,6.0,no
+Lf1120_1,fresh,41437118,PMC12837085,open-access subset,yes,3,3.0,no
+Lf1120_3,fresh,41437118,PMC12837085,open-access subset,yes,3,3.0,no
+Lf1120_4,fresh,41437118,PMC12837085,open-access subset,yes,3,3.0,no
+Lf1125_1,fresh,40597399,PMC12220793,open-access subset,no,3,,
+Lf1125_2,fresh,40597399,PMC12220793,open-access subset,no,3,,
+Lf1145_3,fresh,34617688,PMC8528464,open-access subset,yes,3,2.0,no
+Lf1157_1,fresh,34852837,PMC8638526,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1157_2,fresh,34852837,PMC8638526,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1157_3,fresh,34852837,PMC8638526,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1176_1,fresh,39662155,PMC12180022,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1192_1,fresh,39873881,PMC12014784,open-access subset,yes,6,6.0,no
+Lf1198_2,fresh,28553176,PMC5436315,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1206_1,fresh,31961372,PMC6990861,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Lf1214_1,fresh,34891986,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1226_1,fresh,36909142,PMC9997077,open-access subset,yes,3,3.0,yes
+Lf1249_5,fresh,34611766,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1260_1,fresh,31256127,,not in PMC,yes,3,2.0,no
+Lf1264_2,fresh,32701794,,not in PMC,no,1,,
+Lf1266_1,fresh,33178360,PMC7647774,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1266_2,fresh,33178360,PMC7647774,open-access subset,yes,2,2.0,yes
+Lf1266_4,fresh,33178360,PMC7647774,open-access subset,yes,2,2.0,yes
+Lf1266_5,fresh,33178360,PMC7647774,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1271_1,fresh,41250666,PMC12620081,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1294_1,fresh,29546632,,not in PMC,yes,2,2.0,yes
+Lf1294_4,fresh,29546632,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1299_2,fresh,34259071,PMC8669274,"in PMC, not minable",yes,7,7.0,no
+Lf1299_3,fresh,34259071,PMC8669274,"in PMC, not minable",yes,2,2.0,no
+Lf1303_1,fresh,27489875,PMC4950175,open-access subset,yes,2,2.0,no
+Lf1318_1,fresh,27026271,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1328_1,fresh,33852534,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1328_2,fresh,33852534,,not in PMC,yes,6,6.0,no
+Lf1328_3,fresh,33852534,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1328_5,fresh,33852534,,not in PMC,yes,6,6.0,yes
+Lf1342_4,fresh,32986673,,not in PMC,no,3,,
+Lf1352_1,fresh,32250387,PMC7136861,"in PMC, not minable",yes,3,3.0,no
+Lf1352_4,fresh,32250387,PMC7136861,"in PMC, not minable",yes,1,1.0,n/a (one testable reading)
+Lf1356_2,fresh,40091557,,not in PMC,yes,3,2.0,no
+Lf1359_4,fresh,32748322,PMC7855234,author manuscript,yes,1,1.0,n/a (one testable reading)
+Lf1359_5,fresh,32748322,PMC7855234,author manuscript,yes,1,1.0,n/a (one testable reading)
+Lf1376_1,fresh,40220824,,not in PMC,yes,3,3.0,no
+Lf1387_2,fresh,31191427,PMC6538951,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1387_4,fresh,31191427,PMC6538951,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1387_5,fresh,31191427,PMC6538951,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1389_2,fresh,26028932,PMC4444480,open-access subset,yes,6,6.0,yes
+Lf1389_3,fresh,26028932,PMC4444480,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1389_4,fresh,26028932,PMC4444480,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1389_5,fresh,26028932,PMC4444480,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1401_3,fresh,32785820,,not in PMC,yes,3,2.0,no
+Lf1407_1,fresh,37505996,PMC10962797,open-access subset,no,18,,
+Lf1414_5,fresh,31835238,PMC6920114,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1427_1,fresh,35948658,PMC9734046,open-access subset,yes,6,6.0,no
+Lf1431_1,fresh,40773016,PMC12830480,open-access subset,yes,12,12.0,no
+Lf1431_2,fresh,40773016,PMC12830480,open-access subset,yes,2,2.0,yes
+Lf1440_1,fresh,26298664,,not in PMC,yes,2,2.0,no
+Lf1480_2,fresh,34057079,,not in PMC,yes,12,12.0,yes
+Lf1480_3,fresh,34057079,,not in PMC,yes,16,16.0,no
+Lf1502_1,fresh,33556635,,not in PMC,yes,1,1.0,n/a (one testable reading)
+Lf1512_1,fresh,33402198,PMC7786503,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1515_3,fresh,33361593,PMC7902948,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1556_3,fresh,38976036,,not in PMC,yes,3,3.0,yes
+Lf1556_4,fresh,38976036,,not in PMC,yes,3,2.0,no
+Lf1571_1,fresh,39470016,PMC11667509,open-access subset,no,1,,
+Lf1574_1,fresh,29897009,PMC6826855,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1574_2,fresh,29897009,PMC6826855,open-access subset,yes,2,2.0,no
+Lf1592_3,fresh,39609257,PMC11775450,open-access subset,yes,3,3.0,no
+Lf1593_2,fresh,30775991,PMC6615551,author manuscript,yes,6,6.0,no
+Lf1593_4,fresh,30775991,PMC6615551,author manuscript,yes,3,3.0,no
+Lf1594_1,fresh,35843629,PMC9773651,open-access subset,yes,12,12.0,no
+Lf1594_2,fresh,35843629,PMC9773651,open-access subset,yes,4,4.0,no
+Lf1626_3,fresh,28743782,PMC5582410,open-access subset,yes,3,3.0,no
+Lf1628_2,fresh,40137577,PMC11945403,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1635_1,fresh,32391858,PMC7215644,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1635_2,fresh,32391858,PMC7215644,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1659_1,fresh,35897078,PMC9327167,open-access subset,yes,2,2.0,yes
+Lf1659_3,fresh,35897078,PMC9327167,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1659_4,fresh,35897078,PMC9327167,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1659_5,fresh,35897078,PMC9327167,open-access subset,yes,14,14.0,yes
+Lf1678_1,fresh,38762725,PMC11102270,open-access subset,yes,4,4.0,no
+Lf1679_1,fresh,34335226,PMC8317580,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1679_4,fresh,34335226,PMC8317580,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1700_1,fresh,27169802,PMC5267531,open-access subset,yes,63,63.0,no
+Lf1708_1,fresh,29799986,PMC6143121,"in PMC, not minable",yes,3,3.0,yes
+Lf1720_1,fresh,27232217,,not in PMC,no,2,,
+Lf1720_3,fresh,27232217,,not in PMC,yes,2,2.0,yes
+Lf1724_1,fresh,39121123,PMC11776372,author manuscript,yes,3,2.0,no
+Lf1724_2,fresh,39121123,PMC11776372,author manuscript,yes,3,2.0,no
+Lf1732_1,fresh,34384484,PMC8361801,open-access subset,yes,3,2.0,no
+Lf1732_3,fresh,34384484,PMC8361801,open-access subset,yes,1,1.0,n/a (one testable reading)
+Lf1732_4,fresh,34384484,PMC8361801,open-access subset,no,1,,

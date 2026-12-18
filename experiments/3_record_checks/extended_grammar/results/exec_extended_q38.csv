@@ -1,0 +1,80 @@
+unit_id,dataset,k,type,kind,p,n,err,null_reject,null_ok
+DB000,archaeology,0,ranking,rank_columns,,,NotEstimable: too few values or no variation (n 5),,0
+DB004,archaeology,0,trend,trend,,,NotEstimable: n 5,,0
+DB005,archaeology,0,trend,trend,2.5933997140262427e-08,901.0,,0.11,100
+DB006,archaeology,0,trend,trend,1.0285659513142631e-13,201.0,,0.12,100
+DB006,archaeology,1,trend,trend,4.728307797954561e-11,401.0,,0.1,100
+DB018,archaeology,0,trend,trend,,,NotEstimable: n 5,,0
+DB018,archaeology,1,trend,trend,,,NotEstimable: n 5,,0
+DB018,archaeology,2,trend,trend,,,NotEstimable: n 5,,0
+DB022,archaeology,0,trend,trend,,,NotEstimable: n 5,,0
+DB022,archaeology,1,trend,trend,,,NotEstimable: n 5,,0
+DB022,archaeology,2,trend,trend,,,NotEstimable: n 5,,0
+DB026,archaeology,0,trend,trend,,,NotEstimable: n 5,,0
+DB029,archaeology,0,trend,trend,2.1032669912587818e-06,101.0,,0.13,100
+DB033,archaeology,0,trend,trend,0.9709103350569556,13.0,,0.1875,96
+DB033,archaeology,1,trend,trend,0.24774533530389717,13.0,,0.1935483870967742,93
+DB034,archaeology,0,trend,trend,,,NotEstimable: n 5,,0
+DB054,meta_regression,0,level,level,3.534008522086284e-12,86.0,,0.07,100
+DB058,meta_regression,0,level,level,1.0197518219636034e-07,86.0,,0.06,100
+DB062,meta_regression,0,level,level,0.15009463529699915,18.0,,0.0,100
+DB062,meta_regression,1,level,level,0.15009463529699915,18.0,,0.0,100
+DB066,meta_regression,0,level,level,7.2479248046875e-05,18.0,,0.08,100
+DB066,meta_regression,1,level,level,0.15009463529699915,18.0,,0.0,100
+DB070,meta_regression,0,level,level,3.1047478687810937e-08,68.0,,0.14,100
+DB070,meta_regression,1,level,level,1.3732885561341078e-07,68.0,,0.09,100
+DB074,meta_regression,0,ranking,rank_groups,2.9026612224924975e-09,68.0,,0.05,100
+DB074,meta_regression,1,ranking,rank_groups,0.00017300057015745549,68.0,,0.07,100
+DB087,meta_regression,0,association,slope,1.5179670314469056e-15,86.0,,0.08,100
+DB089,meta_regression,0,association,slope,0.42435313826816634,86.0,,0.11,100
+DB092,meta_regression,0,level,level,0.008426996360575196,18.0,,0.04,100
+DB093,meta_regression,0,level,level,5.4519001428382845e-09,68.0,,0.06,100
+DB096,meta_regression,0,level,level,0.18379792022480357,18.0,,0.11,100
+DB099,meta_regression,0,level,level,7.363838926028042e-07,18.0,,0.16,100
+DB099,meta_regression,1,level,level,3.396943301061953e-05,18.0,,0.09,100
+DB104,meta_regression_raw,0,level,level,0.003327187284919073,18.0,,0.04,100
+DB108,meta_regression_raw,0,level,level,0.02754241311915559,18.0,,0.05,100
+DB112,meta_regression_raw,0,level,level,0.15009463529699915,18.0,,0.0,100
+DB112,meta_regression_raw,1,level,level,0.15009463529699915,18.0,,0.0,100
+DB116,meta_regression_raw,0,level,level,7.2479248046875e-05,18.0,,0.09,100
+DB116,meta_regression_raw,1,level,level,0.15009463529699915,18.0,,0.0,100
+DB129,meta_regression_raw,0,level,level,0.15009463529699915,18.0,,0.0,100
+DB129,meta_regression_raw,1,level,level,0.15009463529699915,18.0,,0.0,100
+DB129,meta_regression_raw,2,level,level,0.8630814438138317,96.0,,0.04,100
+DB139,meta_regression_raw,0,association,slope,0.9995619316410598,927.0,,0.1,100
+DB142,meta_regression_raw,0,level,level,0.008426996360575196,18.0,,0.05,100
+DB143,meta_regression_raw,0,level,level,2.4159320107451696e-12,97.0,,0.06,100
+DB146,meta_regression_raw,0,level,level,0.18379792022480354,18.0,,0.15,100
+DB146,meta_regression_raw,1,level,level,0.10970856605824773,18.0,,0.07,100
+DB149,meta_regression_raw,0,level,level,7.363838926028042e-07,18.0,,0.15,100
+DB149,meta_regression_raw,1,level,level,3.3969433010619615e-05,18.0,,0.12,100
+DB151,meta_regression_raw,0,level,level,0.00043301651852503735,97.0,,0.11,100
+DB157,nls_incarceration,0,association,slope,2.6537508215280168e-08,12013.0,,0.1,100
+DB164,nls_incarceration,0,ranking,rank_groups,1.0,12013.0,,0.65,100
+DB168,nls_incarceration,0,association,slope,0.0017675481899765643,12013.0,,0.02,100
+DB168,nls_incarceration,1,association,slope,5.181445858603725e-06,12013.0,,0.09,100
+DB168,nls_incarceration,2,association,slope,2.6537508215280168e-08,12013.0,,0.05,100
+DB176,nls_incarceration,0,ranking,rank_groups,0.45187849203116254,12013.0,,0.14,100
+DB177,nls_incarceration,0,ranking,rank_groups,6.078863985002461e-06,12013.0,,0.06,100
+DB178,nls_incarceration,0,association,slope,0.8867345234434455,12013.0,,0.11,100
+DB181,nls_incarceration,0,ranking,rank_groups,0.6565091417190141,12013.0,,0.06,100
+DB185,nls_raw,0,association,slope,0.1005984059806153,1517.0,,0.09,100
+DB189,nls_ses,0,association,slope,5.138149042147139e-09,8773.0,,0.08,100
+DB191,nls_ses,0,association,slope,8.226310242674728e-36,8773.0,,0.08,100
+DB196,nls_ses,0,equivalence,equivalence,0.033811670788308754,8773.0,,0.11,100
+DB208,nls_ses,0,association,slope,7.92256008630842e-06,8773.0,,0.11,100
+DB209,nls_ses,0,association,slope,7.92256008630842e-06,8773.0,,0.11,100
+DB210,nls_ses,0,ranking,rank_exposures,1.0,8773.0,,0.01,100
+DB224,requirements_engineering_for_ML_enabled_systems,0,level,level,0.0029063121939487888,276.0,,0.04,100
+DB239,evolution_freshwater_fish,0,ranking,rank_exposures,0.0505032074639604,460.0,,0.07,100
+DB239,evolution_freshwater_fish,1,association,slope,9.72298376067731e-153,460.0,,0.12,100
+DB240,evolution_freshwater_fish,0,association,slope,1.0,460.0,,0.1,100
+DB240,evolution_freshwater_fish,1,association,slope,0.00232316299285276,460.0,,0.12,100
+DB241,evolution_freshwater_fish,0,association,slope,1.0,460.0,,0.03,100
+DB241,evolution_freshwater_fish,1,association,slope,0.00232316299285276,460.0,,0.11,100
+DB242,evolution_freshwater_fish,0,equivalence,equivalence,0.9999999999999077,460.0,,0.13,100
+DB243,evolution_freshwater_fish,0,association,slope,0.16839884541987526,460.0,,0.07,100
+DB249,nls_bmi,0,association,slope,1.8955704347249662e-06,12686.0,,0.09,100
+DB250,nls_bmi,0,association,slope,8.445648665716933e-11,12686.0,,0.09,100
+DB251,nls_bmi,0,modification,interaction,0.12482793878965769,12686.0,,0.06,100
+DB251,nls_bmi,1,modification,interaction,0.7585923980706466,12686.0,,0.14,100

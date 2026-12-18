@@ -1,0 +1,442 @@
+[
+ {
+  "world": "F1a",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "tau_suvr_inferiortemporal",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1b",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "tau_temporal_metaroi_suvr",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1c",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "amyloid_cortical_composite_suvr",
+    "w": 1
+   }
+  ],
+  "r2": 0.16,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1d",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "fdg_metaroi_suvr",
+    "w": -1
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F1e",
+  "family": "F1",
+  "terms": [
+   {
+    "var": "hippocampus_icv_ratio",
+    "w": -1
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2a",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "tau_suvr_entorhinal",
+    "w": 1
+   },
+   {
+    "var": "tau_suvr_fusiform",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "world": "F2b",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "tau_suvr_entorhinal",
+    "w": 1
+   },
+   {
+    "var": "tau_suvr_inferiortemporal",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "world": "F2c",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "amyloid_suvr_precuneus",
+    "w": 1
+   },
+   {
+    "var": "amyloid_suvr_superiorfrontal",
+    "w": 1
+   }
+  ],
+  "r2": 0.16,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "world": "F2d",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "fdg_suvr_posteriorcingulate",
+    "w": -1
+   },
+   {
+    "var": "fdg_suvr_inferiorparietal",
+    "w": -1
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "world": "F2e",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "tau_suvr_precuneus",
+    "w": 1
+   },
+   {
+    "var": "tau_suvr_inferiortemporal",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "world": "F2t1",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "tau_suvr_entorhinal",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t2",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "fdg_suvr_posteriorcingulate",
+    "w": -1
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F2t3",
+  "family": "F2",
+  "terms": [
+   {
+    "var": "tau_suvr_inferiortemporal",
+    "w": 1
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3a",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "tau_temporal_metaroi_suvr",
+    "w": 1
+   },
+   {
+    "var": "amyloid_pos",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3b",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "amyloid_cortical_composite_suvr",
+    "w": 1
+   },
+   {
+    "var": "apoe4_carrier",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.16,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3c",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "hippocampus_icv_ratio",
+    "w": -1
+   },
+   {
+    "var": "female",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3d",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "fdg_metaroi_suvr",
+    "w": -1
+   },
+   {
+    "var": "age75",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3e",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "tau_suvr_inferiortemporal",
+    "w": 1
+   },
+   {
+    "var": "apoe4_carrier",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t1",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "tau_temporal_metaroi_suvr",
+    "w": 1,
+    "times": "amyloid_pos"
+   },
+   {
+    "var": "amyloid_pos",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.25,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t2",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "amyloid_cortical_composite_suvr",
+    "w": 1,
+    "times": "apoe4_carrier"
+   },
+   {
+    "var": "apoe4_carrier",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.16,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "world": "F3t3",
+  "family": "F3",
+  "terms": [
+   {
+    "var": "fdg_metaroi_suvr",
+    "w": -1,
+    "times": "age75"
+   },
+   {
+    "var": "age75",
+    "w": 0.5,
+    "binary": true
+   }
+  ],
+  "r2": 0.12,
+  "seeds": [
+   1,
+   2,
+   3,
+   4
+  ]
+ }
+]

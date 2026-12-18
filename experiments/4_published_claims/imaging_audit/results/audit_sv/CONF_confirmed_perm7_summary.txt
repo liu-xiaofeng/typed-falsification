@@ -1,0 +1,16 @@
+CONF_confirmed_perm7: claims in the input 266; testable 233; testable readings 732 of 851; tests 3256
+E1 discovered 1/233 = 0.004 [CP 0.000, 0.024; cluster-bootstrap 0.000, 0.014]
+E3 reversals 0/233: []
+E2 discordant 0/134 = 0.000 [CP 0.000, 0.027]
+E4 discovery share by group (descriptive):
+   set: F 0.00 (n 124); L_enriched 0.01 (n 90); L_random 0.00 (n 19)
+   exposure_family: FDG 0.00 (n 23); MRI 0.00 (n 10); amyloid 0.00 (n 41); group 0.00 (n 18); other (demographic, genetic, clinical) 0.00 (n 53); tau 0.01 (n 88)
+   outcome_family: cognition 0.01 (n 91); diagnosis/progression 0.00 (n 76); imaging 0.00 (n 66)
+   pop: CN 0.00 (n 40); Dementia 0.00 (n 9); MCI 0.00 (n 21); none 0.01 (n 148); other 0.00 (n 15)
+   approx: False 0.01 (n 90); True 0.00 (n 143)
+   GEE not estimated: fewer than 5 claims in one outcome class
+E1 by set F: 0/124 = 0.000 [CP 0.000, 0.029]
+E1 by set L_enriched: 1/90 = 0.011 [CP 0.000, 0.060]
+E1 by set L_random: 0/19 = 0.000 [CP 0.000, 0.176]
+readings dropped as untestable: 119; claims untestable: 33
+effects (testable readings): median d_RE -0.002; share with d_RE > 0 0.467; median I2 0.00

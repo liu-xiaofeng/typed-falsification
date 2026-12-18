@@ -1,0 +1,825 @@
+[
+ [
+  "d01",
+  "slope",
+  "Higher amyloid PET SUVR in the inferior parietal cortex is associated with steeper cognitive decline (more negative annual change in MMSE).",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_inferiorparietal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d02",
+  "slope",
+  "Participants with more superior frontal amyloid lose MMSE points faster.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_superiorfrontal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d03",
+  "slope",
+  "Greater parahippocampal tau burden goes with slower cognitive decline on the MMSE.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_parahippocampal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d04",
+  "slope",
+  "Lower FDG uptake in the superior frontal cortex is associated with a faster annual increase in ADAS-Cog 13.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_superiorfrontal",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "adas_cog13_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d05",
+  "slope",
+  "Higher hippocampal volume is associated with higher MMSE scores at the anchor date.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_volume_mm3",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d06",
+  "slope",
+  "Lateral occipital tau SUVR is lower in cognitively normal participants than in participants with dementia.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_lateraloccipital",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "CN",
+     "versus": [
+      "Dementia"
+     ]
+    }
+   }
+  ]
+ ],
+ [
+  "d07",
+  "slope",
+  "Among amyloid-negative participants, older age is associated with faster MMSE decline.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "age",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "population": {
+     "subgroup": "amyloid_negative"
+    }
+   }
+  ]
+ ],
+ [
+  "d08",
+  "slope",
+  "APOE e4 non-carriers decline more slowly on the CDR sum of boxes than carriers.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "subgroup": "apoe4_noncarrier"
+     }
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d09",
+  "slope",
+  "Higher amygdala tau SUVR is associated with cognitive decline (more negative annual change in MMSE) independently of age and the number of APOE e4 alleles.",
+  [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "tau_suvr_amygdala",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "adjust": [
+     "age",
+     "apoe4_count"
+    ]
+   }
+  ]
+ ],
+ [
+  "d10",
+  "slope",
+  "Middle temporal amyloid predicts faster MMSE decline over and above the cortical amyloid composite.",
+  [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "amyloid_suvr_middletemporal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "adjust": [
+     "amyloid_cortical_composite_suvr"
+    ]
+   }
+  ]
+ ],
+ [
+  "d11",
+  "slope",
+  "Lower posterior cingulate FDG uptake remains associated with faster worsening of the CDR sum of boxes after accounting for hippocampal volume.",
+  [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "fdg_suvr_posteriorcingulate",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    },
+    "adjust": [
+     "hippocampus_volume_mm3"
+    ]
+   },
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "fdg_suvr_posteriorcingulate",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    },
+    "adjust": [
+     "hippocampus_icv_ratio"
+    ]
+   }
+  ]
+ ],
+ [
+  "d12",
+  "slope",
+  "Higher parahippocampal tau SUVR has a direct effect on faster worsening of ADAS-Cog 13 that is not explained by the other regional tau measures.",
+  [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "tau_suvr_parahippocampal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "adas_cog13_slope_per_year",
+     "direction": "worse"
+    },
+    "adjust": [
+     "tau_suvr_entorhinal",
+     "tau_suvr_amygdala",
+     "tau_suvr_hippocampus",
+     "tau_suvr_fusiform",
+     "tau_suvr_inferiortemporal",
+     "tau_suvr_precuneus",
+     "tau_suvr_lateraloccipital"
+    ]
+   }
+  ]
+ ],
+ [
+  "d13",
+  "slope",
+  "Precuneus amyloid PET SUVR is more strongly associated with cognitive decline (more negative annual change in MMSE) than medial orbitofrontal amyloid PET SUVR.",
+  [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "amyloid_suvr_precuneus",
+      "direction": "higher"
+     },
+     {
+      "column": "amyloid_suvr_medialorbitofrontal",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d14",
+  "slope",
+  "Cognitive decline (more negative annual change in MMSE) is specifically driven by amygdala tau rather than hippocampal tau.",
+  [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "tau_suvr_amygdala",
+      "direction": "higher"
+     },
+     {
+      "column": "tau_suvr_hippocampus",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d15",
+  "slope",
+  "Hypometabolism in the inferior temporal cortex is a stronger correlate of cognitive decline (more negative annual change in MMSE) than hypometabolism in the superior frontal cortex.",
+  [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "fdg_suvr_inferiortemporal",
+      "direction": "lower"
+     },
+     {
+      "column": "fdg_suvr_superiorfrontal",
+      "direction": "lower"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d16",
+  "slope",
+  "Compared with entorhinal tau, inferior parietal amyloid is less strongly associated with a faster increase in the CDR sum of boxes.",
+  [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "tau_suvr_entorhinal",
+      "direction": "higher"
+     },
+     {
+      "column": "amyloid_suvr_inferiorparietal",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d17",
+  "slope",
+  "The association between higher precuneus tau and cognitive decline (more negative annual change in MMSE) is stronger in APOE e4 carriers than in non-carriers.",
+  [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "tau_suvr_precuneus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "apoe4_carrier"
+    },
+    "stronger_in": "inside"
+   }
+  ]
+ ],
+ [
+  "d18",
+  "slope",
+  "Lower FDG meta-ROI SUVR matters less for cognitive decline (more negative annual change in MMSE) in women than in men.",
+  [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "fdg_metaroi_suvr",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "female"
+    },
+    "stronger_in": "outside"
+   }
+  ]
+ ],
+ [
+  "d19",
+  "slope",
+  "In participants aged 70 or older, hippocampal tau is unrelated to cognitive decline (more negative annual change in MMSE); the link is confined to younger participants.",
+  [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "tau_suvr_hippocampus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "age_below",
+     "value": 70
+    },
+    "stronger_in": "inside"
+   }
+  ]
+ ],
+ [
+  "d20",
+  "slope",
+  "Higher cortical amyloid composite SUVR is associated with faster MMSE decline only among APOE e4 carriers.",
+  [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "amyloid_cortical_composite_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "apoe4_carrier"
+    },
+    "stronger_in": "inside"
+   }
+  ]
+ ],
+ [
+  "d21",
+  "slope",
+  "Within the MCI group, higher entorhinal tau is associated with progression to a worse diagnosis.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_entorhinal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "progressed_to_worse_diagnosis",
+     "direction": "worse"
+    },
+    "population": {
+     "column": "diagnosis",
+     "level": "MCI"
+    }
+   }
+  ]
+ ],
+ [
+  "d22",
+  "slope",
+  "Cortical amyloid composite SUVR is higher in participants with dementia than in participants with mild cognitive impairment.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_cortical_composite_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "level": "Dementia",
+     "versus": [
+      "MCI"
+     ]
+    }
+   }
+  ]
+ ],
+ [
+  "d23",
+  "slope",
+  "Higher FDG meta-ROI SUVR is associated with a less advanced clinical stage (CN, then MCI, then dementia).",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_metaroi_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "diagnosis",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d24",
+  "slope",
+  "Participants scanned with florbetapir have lower ADAS-Cog 13 scores than those scanned with florbetaben.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "group": {
+      "column": "amyloid_tracer",
+      "level": "AV45"
+     }
+    },
+    "outcome": {
+     "column": "adas_cog13",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d25",
+  "slope",
+  "Higher precuneus FDG SUVR is associated with a lower global CDR.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_precuneus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_global",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d26",
+  "slope",
+  "More years of education are associated with a larger number of follow-up visits.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "education_years",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "n_followup_visits",
+     "direction": "higher"
+    }
+   }
+  ]
+ ],
+ [
+  "d27",
+  "slope",
+  "Tau first accumulates in the entorhinal cortex and then spreads to the neocortex.",
+  [
+   {
+    "type": "untypable"
+   }
+  ]
+ ],
+ [
+  "d28",
+  "slope",
+  "A classifier based on regional tau SUVRs separates dementia from cognitively normal participants with an AUC above 0.9.",
+  [
+   {
+    "type": "untypable"
+   }
+  ]
+ ],
+ [
+  "d29",
+  "decline",
+  "Higher amyloid PET SUVR in the inferior parietal cortex is associated with cognitive decline (larger annual decline in MMSE).",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_inferiorparietal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d30",
+  "decline",
+  "Greater medial orbitofrontal amyloid is associated with a smaller annual MMSE decline.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_medialorbitofrontal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d31",
+  "decline",
+  "Lateral occipital amyloid PET SUVR is more strongly associated with cognitive decline (larger annual decline in MMSE) than superior frontal amyloid PET SUVR.",
+  [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "amyloid_suvr_lateraloccipital",
+      "direction": "higher"
+     },
+     {
+      "column": "amyloid_suvr_superiorfrontal",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d32",
+  "decline",
+  "Cognitive decline (larger annual decline in MMSE) is specifically driven by fusiform tau rather than by amygdala tau.",
+  [
+   {
+    "type": "comparison",
+    "exposures": [
+     {
+      "column": "tau_suvr_fusiform",
+      "direction": "higher"
+     },
+     {
+      "column": "tau_suvr_amygdala",
+      "direction": "higher"
+     }
+    ],
+    "stronger": 0,
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d33",
+  "decline",
+  "Lower inferior parietal FDG uptake is associated with a larger annual decline in MMSE independently of the FDG meta-ROI.",
+  [
+   {
+    "type": "independent_association",
+    "exposure": {
+     "column": "fdg_suvr_inferiorparietal",
+     "direction": "lower"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    },
+    "adjust": [
+     "fdg_metaroi_suvr"
+    ]
+   }
+  ]
+ ],
+ [
+  "d34",
+  "decline",
+  "The association between higher entorhinal tau and a larger annual MMSE decline is weaker in participants aged 75 or older.",
+  [
+   {
+    "type": "modification",
+    "exposure": {
+     "column": "tau_suvr_entorhinal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    },
+    "modifier": {
+     "subgroup": "age_at_least",
+     "value": 75
+    },
+    "stronger_in": "outside"
+   }
+  ]
+ ],
+ [
+  "d35",
+  "decline",
+  "Among women, higher cortical amyloid composite SUVR is associated with a larger annual MMSE decline.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_cortical_composite_suvr",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    },
+    "population": {
+     "subgroup": "female"
+    }
+   }
+  ]
+ ],
+ [
+  "d36",
+  "decline",
+  "A higher hippocampal volume relative to intracranial volume is associated with a smaller annual decline in MMSE.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "hippocampus_icv_ratio",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d37",
+  "slope",
+  "Higher fusiform tau SUVR is associated with a less negative annual change in MMSE.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_fusiform",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d38",
+  "slope",
+  "Higher superior frontal amyloid is associated with a more positive annual change in MMSE.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "amyloid_suvr_superiorfrontal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_slope_per_year",
+     "direction": "better"
+    }
+   }
+  ]
+ ],
+ [
+  "d39",
+  "decline",
+  "Higher precuneus tau is associated with a more positive value of the annualised MMSE decline.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "tau_suvr_precuneus",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "mmse_decline_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ],
+ [
+  "d40",
+  "slope",
+  "Higher inferior temporal FDG SUVR is associated with a higher annual change in the CDR sum of boxes.",
+  [
+   {
+    "type": "association",
+    "exposure": {
+     "column": "fdg_suvr_inferiortemporal",
+     "direction": "higher"
+    },
+    "outcome": {
+     "column": "cdr_sb_slope_per_year",
+     "direction": "worse"
+    }
+   }
+  ]
+ ]
+]

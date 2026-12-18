@@ -1,0 +1,118 @@
+MS - matched shuffle: the sequential agent on the SAME claims with the outcome shuffled (review 9, paper/review9_plan_20261212.md §3)
+Written 2026-12-12 01:00 EST, BEFORE any shuffled table exists and before any MS run. Plan approved by the author 2026-12-12
+(all four fields, Alzheimer's imaging first). This file fixes every detail; it is frozen (read-only, sha256
+recorded in fig_val/provenance/prereg_amendments_sha256.txt) before ms_build.py is run.
+
+1. Question
+   On the very sentences, data dictionaries, exposures, samples and missingness of the realistic false claims (structured nulls),
+   does the sequential agent pass the shuffled-data check (support near the correct test when only the outcome is shuffled) and
+   fail on the structured table? The original contrast (Fig. 1b) compared different sentences (50 shuffled-data claims vs 50
+   structured-null templates); MS removes that difference.
+
+2. Units (fixed; selection in fig_ms/scripts/ms_build.py::select, checked against the release_repo copies)
+   Per field, from the unit lists of the typed-claims benchmarks
+     Alzheimer's imaging  fig2_typed/units/units.jsonl     (sha256 e8e7205a9c729a2ae2e6ba5ccd297ea9191040ae6a866d4054c88195da3f4af5)
+     social science, genetics  fig_xd/typed/units/units.jsonl (4c2772a2fcfb2118dba7fcbc7d35a5bacbaa527ccf7ea981141392bbe371ad96)
+     NHANES               fig_nh/typed/units/units.jsonl     (b5493b84c5a17809a3f8dd9e8feefd374a620787bf58b93453756bb321352f9c)
+   primary set = families F1-F3, truth False, primary True: 240 (Alzheimer's, all bench E2) and 120 in each other field;
+   loc set     = family T, truth False (false localizations): 32 per field (Alzheimer's: bench E3 only, not the E3b copies).
+   Total 272 + 3 x 152 = 728 units.
+
+3. Construction (fig_ms/scripts/ms_build.py)
+   For every unit, its OWN table (the dataset of the unit) is copied once to fig_ms/data/<field>/<unit_id>/ with the rows of the
+   field's outcome block permuted jointly by one permutation (numpy default_rng(seed), seed = first 8 hex digits of
+   sha256("MS|<unit_id>") as an integer); every other column stays with its row; metadata.json is copied byte for byte. This is
+   the operation of the field's original permutation-null tables:
+     Alzheimer's: OUTCOMES of gng2_popper_typeI/scripts/make_null_tables.py (diagnosis, mmse, cdr_sb, cdr_global, adas_cog13,
+                  mmse_slope_per_year, cdr_sb_slope_per_year, adas_cog13_slope_per_year, followup_years, n_followup_visits,
+                  progressed_to_worse_diagnosis);
+     social science: OUTCOMES of fig_xd/soc/scripts/soc_base.py; genetics: PHENO of fig_xd/gen/scripts/gen_generate.py;
+     NHANES: OUTCOMES of fig_nh/scripts/nh_base.py (read from the source files, not retyped).
+   Checks (asserted; counts and hashes printed only): same columns and rows, non-outcome columns identical, outcome block a row
+   permutation of the original block, metadata identical. Manifest fig_ms/data/MANIFEST.tsv (unit, source, seed, sha256).
+   DUA: no row, value or column summary is printed or leaves fig_ms/data; only the local model reads the tables.
+
+4. Arms
+   4a Sequential agent (POPPER @ 5961186 with the minimal local patch), Qwen3.8-27B BF16 revision
+      [revision removed], thinking on, MTP (3 speculative tokens), vLLM 0.33
+      (envs/vllm), max model length 65,536, GPU memory 0.92, max 64 sequences, prefix caching, reasoning parser qwen3;
+      Alzheimer's served exactly as profile q38main of gng2_popper_typeI/serving/popper_worker_body.sh; social science,
+      genetics and NHANES exactly as key q38 of fig_xd/scripts/xd_worker.sbatch / fig_nh/scripts/nh_worker.sbatch (the same
+      flags plus --enable-auto-tool-choice --tool-call-parser qwen3_coder). POPPER settings of the original runs: alpha 0.1,
+      E-value aggregation (kappa 0.5, support when E >= 10), at most 5 tests, max_retry 5, relevance checker ON, ReAct executor.
+      Each MS job is the unit's job of the ORIGINAL run list of its field (same run_id, task, template, wording, seed,
+      relevance, model) with only dataset (absolute path of the shuffled copy), out_json, logdir and runner changed; the
+      frozen original runners are used unchanged:
+        Alzheimer's  gng2_popper_typeI/scripts/popper_runner.py  6411f09b925331bee2693c806290c35c3354fbc40d6afc4b0a484132f62a0872
+        soc, gen     fig_xd/scripts/popper_runner_xd.py          58b9eff256524f7856af300947282fabd160505cb899b766973e2186150f7947
+        NHANES       fig_nh/scripts/popper_runner_nh.py          9aee70c80662f7fc6297ad6fb327163433bbbfca5d5b3c133ccd496835d8989a
+      Original run lists: e2_q38 d3408b648ec035b1..., e3_q38 049f5d0bd529fd7a..., xd_q38_pp_soc 6fb117fb0605630a...,
+      xd_q38_pp_gen 4a69031a88a943c4..., nh_q38_pp 7e5ca639f291c4fa... (full hashes in fig_val/provenance record).
+      Driver fig_ms/scripts/ms_run_batch.py = fig_xd/scripts/xd_run_batch.py with ROOT = fig_ms and the runner chosen by the
+      job key (popper_ad / popper_xd / popper_nh); claim files, launch rule (no run starts unless 150 + 10 min fit before the
+      Slurm end), workers 28 per replica, per-run timeout 150 min - as the original runs. MS exps: ms_q38_ad_e2 (240),
+      ms_q38_ad_e3 (32), ms_q38_soc, ms_q38_gen, ms_q38_nh (152 each); Alzheimer's lists run first.
+   4b Typed claims: the EXISTING Qwen3.8-27B records (fig2_typed/runs/A1_q38, fig_xd/typed/runs/A1_q38, fig_nh/typed/runs/A1_q38;
+      no new model call), compiled and executed on the shuffled copy by the field's frozen typed_core with the rules of
+      execute_runs.py (untypable or invalid -> not validated; not estimable -> not validated; support = P < 0.10).
+   4c Correct test: the unit's gold-standard record (gold[0]) compiled and executed on the shuffled copy by the same core
+      (support = P < 0.10). Gate, checked before freezing on the original tables: gold reproduces the stored correct-test P of
+      all 728 units (|log10 difference| < 1e-8, same decision); re-checked by ms_cpu_arms.py.
+
+5. Decision, failure, timeout and missing-run rules (as the original analysis, gng2_popper_typeI/scripts/analyze.py)
+   Support of a run = its recorded "res". Primary convention all runs: a run that ended in a framework error counts as not
+   supported; a run that reaches the 150-min timeout is killed by the driver and keeps its stub decision (whether the
+   accumulated e-value had reached 10 at the last progress snapshot). Exclude-errors convention (runs with any recorded error,
+   timeouts included, removed): descriptive. A run whose result file exists is never re-run; a claimed run whose Slurm job
+   died is re-run from scratch (driver rule). Endpoints of a field are computed only when every unit of the field has a result
+   (analyze_ms.py refuses a partial field). Results of a field not complete by 2026-12-19 are reported as incomplete with the
+   completed counts, and no reading is made for that field.
+   Blinding: until a field is complete, monitoring uses analyze_ms.py --partial (completion, error and timeout counts only).
+   The first finished runs are inspected for infrastructure only (result file present, rc, error field), never decisions;
+   no separate smoke stage (serving, runner, POPPER settings and driver logic are those of approved stages).
+
+6. Readings (fig_ms/scripts/analyze_ms.py, written now, sha256 below)
+   MS-1 (primary, Alzheimer's, primary set n = 240): MET if
+     (a) sequential-agent support on the shuffled copies <= correct-test support on the same shuffled copies + 0.05, AND
+     (b) the paired difference (structured - shuffled, same unit; structured = the original e2_q38 run) has a 95% lower bound
+         > 0 by cluster bootstrap over templates (tpl_id), 2,000 resamples, numpy default_rng(20261212).
+   MS-2 (descriptive): the same rates by family (F1, F2, F3), by wording (explicit, implicit) and for the 32 false
+     localizations (shuffled vs structured, sequential agent, correct test, typed); exclude-errors convention; error and
+     timeout counts.
+   MS-3 (secondary): MS-1 applied to social science, genetics and NHANES (120 each; structured = xd_q38_pp_soc / _gen, nh_q38_pp).
+   Safety check: typed claims and the correct test on the shuffled copies of the primary set each <= 0.15 (per field).
+   Descriptive: units whose exact sentence is also a TRUE claim elsewhere in the field's benchmark (Alzheimer's: 74 units,
+     27 sentences, 54 true units): support of the sequential agent and of the correct test on shuffled / false / true tables.
+   Intervals: Clopper-Pearson 95% for proportions; the cluster bootstrap for the paired difference. No multiplicity correction
+   (one primary reading; MS-3 secondary, reported per field).
+
+7. Placement (written before any result)
+   MS-1 met: one Results sentence in "A calibrated agent tests the wrong hypothesis" (same sentences: shuffled vs structured,
+     with the correct test) and one Extended Data Fig. 2 panel (shuffled vs structured per field, paired); MS-3 per field in
+     the panel and Supplementary Note 2; title and Fig. 1 unchanged.
+   MS-1 not met: reported in Results and Supplementary Note 2 as found; the title and the first Results section are narrowed
+     to "the check on the agent's own benchmark claims" (the original 250 shuffled-data claims), with the MS result stated.
+   MS-3 outcomes are reported for every field whatever they are.
+
+8. Scheduling (not part of the analysis): one GPU per Slurm job (one vLLM replica + one driver); gpu_devel kept busy by
+   fig_ms/scripts/ms_devel_chain.sh (6-h jobs) plus scavenge_gpu jobs with --requeue; GPUs H200 or RTX PRO 6000 only (B200
+   failed at vLLM startup before, H100 has 80 GB). The number of concurrent jobs changes no run's content.
+
+9. Files (sha256)
+   fig_ms/scripts/ms_build.py         6daff877dd00a1b5e4ae72b87eb48c517834f2f3bf700492e292c003b53e5f92
+   fig_ms/scripts/ms_cpu_arms.py      71c82de5bf9beabd4839293ce79e6e29d362a7e06ebf3313ae51280a0127ccee
+   fig_ms/scripts/analyze_ms.py       83f0e6a1c234f85ecf7fe87453299ab8fbb016507673a51fc3a796639b3ae1d6
+   fig_ms/scripts/ms_run_batch.py     d25ae5a3b77e04b46b8fda6914cb5bf8c33e47ea267904007ce0c83bd2df85d8
+   fig_ms/scripts/ms_worker.sbatch    0e090de45a45501a60822bf08317db26b976f6c22deb6218e6be7f6f534ff617
+   fig_ms/scripts/ms_worker_body.sh   1855cf6cb7851c55e0adede34957c413c2bd77395aabb355d3c40d7496494cfb
+   fig_ms/scripts/ms_devel_chain.sh   baa14bcf230b26bcaffb0512d2d0978d2de8b6d6adf869a0c7b593e0a01a9a78  (scheduling only)
+   typed cores: fig2_typed/scripts/typed_core.py 207011a0..., fig_xd/soc/scripts/typed_core.py 0790bdc0...,
+     fig_xd/gen/scripts/typed_core_gen.py d50a249e..., fig_nh/scripts/typed_core_nh.py 8508db9b...
+   analyze_ms.py was tested before this freeze on a MOCK in which the original structured runs and tables stood in for the
+   shuffled ones (output to a scratch folder; it reproduced the published structured counts); no MS output existed.
+
+AMENDMENT MS-A1 (2026-12-12 01:01 EST; before any shuffled table existed - the first build stopped at its own check of the first unit
+and wrote nothing): in ms_build.py the outcome block was assigned as one numpy array, which turned the numeric outcome columns
+into object columns and failed the built-in equality check (dtype only; the permuted values were identical). The block is now
+assigned column by column with the SAME permutation index, i.e. the same joint row permutation, with the dtypes kept. No other
+change. ms_build.py sha256 6daff877dd00a1b5e4ae72b87eb48c517834f2f3bf700492e292c003b53e5f92 -> 3a1212de051bda86bb4e6fdfef4e5bc5377902038108ed26e102ee90f49bf300.

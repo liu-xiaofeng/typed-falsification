@@ -1,0 +1,10 @@
+{
+ "_doc": "Named subgroups defined by the system (data-steward definitions). The agent sees name + definition; the compiler computes the indicator. Pairs are complements of each other.",
+ "subgroups": {
+  "female": "sex == Female",
+  "male": "sex == Male",
+  "age_at_least": "age >= value (give \"value\" in years; age at screening)",
+  "age_below": "age < value (give \"value\" in years)"
+ },
+ "level_groups": "Any level of a categorical column can also be used as a group: {\"column\": \"race_ethnicity\", \"level\": \"Non-Hispanic Black\"} (the complement is everyone else). Levels: survey_cycle (2007-2008, 2009-2010, 2011-2012, 2013-2014, 2015-2016, 2017-2018); sex (Female, Male); race_ethnicity (Mexican American, Other Hispanic, Non-Hispanic White, Non-Hispanic Black, Other or multiracial); education (Less than 9th grade, 9-11th grade, High school or GED, Some college or AA degree, College graduate or above); smoking_status (Never, Former, Current); diagnosed_diabetes (Yes, No, Borderline)."
+}

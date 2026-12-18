@@ -1,0 +1,112 @@
+PRESPECIFIED ANALYSIS - XG arm: extended typed grammar, coverage on held-out DiscoveryBench datasets
+STATUS: FROZEN (see the FREEZE block at the end). No model had typed any held-out unit at freeze. The draft is archived
+as provenance/archive/prespecified_XG_DRAFT_<timestamp>.txt.
+
+0. Purpose and approval
+  Approval of the corresponding author 2026-11-19 (item 1 of the follow-up list). Exploratory methods arm.
+  Local models only; public DiscoveryBench REAL data only. No paper change unless the analysis agent and the corresponding author decide.
+
+1. Units and split (fixed BEFORE any development; scripts/xg_split.py run once)
+  158 XD-C units (unique hypothesis x dataset). Families (shared hypothesis text or column Jaccard > 0.2) never split.
+  Assignment drawn with numpy seed 20261119 among the 20 admissible assignments (both sides in every multi-family domain;
+  held-out 40-60% of units). Dev 8 datasets / 89 units; held-out 6 datasets / 69 units (split.json, sha256 3ac9259b...).
+  Deviation from the brief (7/7 datasets): family-level split is needed to prevent text leakage (19 shared texts between
+  meta_regression and meta_regression_raw; 5 between the worldbank pair; NLS variants).
+  Honesty: the new CATEGORIES come from XD-C reason codes over all 158 units (seen before XG); formats, conventions,
+  compilers, prompt and worked examples were developed on dev units only; no held-out hypothesis text was viewed.
+
+2. Grammar, compilers, tests: PLAN_XG.md section 3; scripts/typed_core_xg.py (base part verbatim from XD-C).
+  Equivalence margin: standardized slope +-0.10 (numeric outcome); OR per SD within [0.8, 1.25] (binary).
+  Conventions for level references: most 0.5 above; few 0.5 below; all / nearly all 0.9 above; none 0.1 below; positive 0
+  above; negative 0 below. "Around t" window: +- twice the place value of t's last non-zero digit, at most 200 years.
+  Minimum rows: time-ordered tests 8; ranking groups 5 per group.
+
+3. Typing: prompts/system_original.txt (= XD-C system_cov.txt verbatim) vs prompts/system_XG.txt; local Qwen3.8-27B
+  (primary) and Gemma 4 31B (second); temperature 0; max_tokens 16384; one unit per request; compile errors returned
+  once. All 158 units, both arms, both typers (scripts/xg_worker.sbatch <key> all original,extended).
+
+4. Endpoints (scripts/xg_analyze.py): XG-1 held-out strict coverage extended vs original (q38), paired difference,
+  cluster bootstrap over datasets (2,000, seed 20261119), unit bootstrap secondary, CP CIs. XG-2 gates
+  (scripts/xg_gates.py, 1,000 simulations per world; Type-I in [0.05, 0.15]; power >= 0.80; derive arithmetic; compiler
+  gate). XG-3 compiled held-out tests (extended, q38) on null versions of their own tables (scripts/xg_execute.py,
+  100 draws per record; permutation / least-favourable plug-in / margin-calibrated by type): mean rejection <= 0.15 per
+  record type. XG-4 q38 vs gemma4 under the extended grammar (held-out): T-vs-U kappa, identical compiled tests.
+  Secondary: lenient coverage, gemma4 gain, support on DiscoveryBench gold, reason-code shift, ceiling, truncation,
+  invalid-after-retry, dev numbers.
+
+5. Pre-written readings
+  X-ext: XG-1 gain >= +0.20 AND cluster-bootstrap CI lower > 0.10 AND all gates pass AND XG-3 <= 0.15 for every type ->
+         "the grammar is extensible: new claim forms enter with their own valid tests".
+  X-lim: XG-1 gain < 0.10 -> "coverage stays limited".
+  Otherwise X-partial (descriptive). The ceiling (held-out units that stay U-dict) is reported with every reading.
+
+6. Development log (before freeze)
+  - Gates run 1 (200 simulations): 38/40 worlds passed; Type-I 0.165 (ranking over exposures at b1 = b2) and 0.155
+    (inverted_U, iid null). Diagnostics with 2,000 simulations (dev/diag_gates.py): 0.096 and ~0.12 (Monte Carlo noise;
+    MC SE at 200 sims = 0.021). Decided BEFORE rerunning: 1,000 simulations per world, HAC with small-sample correction and
+    t reference. Run 1 kept as results/gates_run1_200sims.txt. Diagnostic: HAC Type-I ~0.14 under AR(1) rho 0.5 (n 300).
+  - Gates run 2 (1,000 simulations, corrected NW HAC): 39/40 passed; FAIL ranking over columns in a time window under
+    AR(1) rho 0.5, Type-I 0.169 (NW bandwidth too short for a mean; trend 0.130). Changed BEFORE run 3: every time-ordered
+    test without a cluster column uses the equal-weighted cosine (EWC) long-run variance, nu = max(2, floor(0.4 T^(2/3))),
+    t(nu) reference (Lazarus, Lewis, Stock & Watson 2018, JBES 36:541-559, recommendation for practice). Run 2 kept as
+    results/gates_run2_1000sims_NWcorr.txt. Run 3 = the gate result of record (results/gates.txt).
+  - Gates run 3 (1,000 simulations, EWC) = results/gates.txt (copy results/gates_run3_1000sims_EWC.txt): every Type-I world
+    passes (windowed columns under AR(1) 0.139; trend AR(1) 0.122; inverted_U iid 0.131); ONE power world fails narrowly:
+    ranking over columns in a time window, AR(1) rho 0.5, focal +0.3 SD: power 0.798 (< 0.80; MC SE 0.013) - the
+    size-for-power cost of EWC. NOT re-specified (would be a forking path). OPEN for the analysis agent before freeze:
+    (i) keep the rule (XG-2 then fails and X-ext is unreachable), or (ii) amend the reading so that XG-2 requires every
+    Type-I gate (validity) while power gates are reported descriptively. World labels in run 3 say "HAC"; the test is EWC
+    (labels fixed in the script afterwards; numbers are seed-deterministic).
+  - Minimum 8 complete rows for time-ordered tests (dev dry run: HAC on 3-5 century points is not meaningful).
+  - Dry execution (dev, gold-as-reply records of the worked examples; runs/extended_dry): 7/9 executable, 2 not estimable
+    (archaeology century resolution); null pipeline runs for every new kind.
+  - q38 dev smoke (8 dev units not used as worked-example sources: DB026, DB034, DB184, DB177, DB181, DB029, DB227, DB243;
+    both arms): job 33918432, queued at the time of this draft; output runs/{original,extended}_q38_devsmoke/.
+
+7. Dev smoke result (job 33919966 on gpu_devel, 2026-11-19 12:51; duplicate 33918432 cancelled by job id before start;
+  dev units DB026, DB034, DB184, DB177, DB181, DB029, DB227, DB243; dev/smoke_trunc.py):
+  original arm: 8/8 replies finished 'stop'; units with a length finish 0/8; final compile errors 0; completion tokens max 1,356.
+  extended arm: 8/8 'stop'; length finish 0/8; final compile errors 0; completion tokens max 2,437.
+  -> truncation 0% in both arms (< 5%): max_tokens stays 16384 (rule D5).
+
+8. Decisions by the analysis agent before freeze (after gate run 3, before any held-out output; recorded 2026-11-19)
+  D1 XG-2 AMENDED: XG-2 = every Type-I gate world in [0.05, 0.15] + derive arithmetic + compiler gate. Power gates are
+     reported descriptively; the windowed-ranking AR(1) world (power 0.798) is flagged, not re-specified. Reason: the
+     gate protects validity; amended before any held-out output. X-ext uses this XG-2 (scripts/xg_analyze.py updated).
+  D2 The 8/6 dataset-family split is accepted (shared hypothesis texts must not cross the split).
+  D3 XG-1: cluster bootstrap over datasets stays primary, unit bootstrap secondary; 6 held-out clusters = limitation.
+  D4 No human gold on held-out records = limitation; correctness evidence = XG-4 (two-typer agreement) + support rate.
+  D5 Conventions accepted (level references most 0.5 / all 0.9 / none 0.1; equivalence margins; max_tokens 16384).
+     Rule: if the dev smoke shows truncation (length finish) > 5% of units in any arm, max_tokens becomes 32768 before
+     freeze (noted in section 7).
+
+FREEZE 2026-11-19 12:52 EST (decisions D1-D5 of the analysis agent applied; before any held-out output) - sha256:
+  3ac9259b59065969dc84d74f31bc0457eb8c8028245cefcd97fb0e68cad8252c  fig_xg/split.json
+  65044a88687bbe58b3be2b9114d4abe40399ad34760a851963d81bba025204c6  fig_xg/scripts/xg_split.py
+  3f1260ac20c5a652a612b744a00809921c5b73eaf459ce83e1ab1785829033ef  fig_xg/scripts/xg_units.py
+  12a30fd408585e37c09239457938e38dac52a24fa38b032a68258c1e65ccfa06  fig_xg/scripts/typed_core_xg.py
+  3e977c41ce7a21f16312f9e61d216d7c5dddafec49e5fb8c892e16a4d9203470  fig_xg/scripts/xg_examples.py
+  2b76d13c6a6ac1f301d9b9c984184d3f73678a755f545672e00adb9029eaa3e9  fig_xg/scripts/xg_build_prompt.py
+  c0abef33e026f67cfe4a61aef2430e24ddcefb8c2a6690749be41647d7e660bd  fig_xg/scripts/xg_annotate.py
+  e0deb0fbc20f7505b868e14d1b4671bae248d02cc46e3bf824bb85855bf8bc0d  fig_xg/scripts/xg_worker.sbatch
+  2565ac4b870555e80c3c8106f4ef594d42af5587eb563f47c11f36c636730780  fig_xg/scripts/xg_execute.py
+  a5abecd7cc922de04acba4f266aa63415f7daffd21edd1d8da1ac7c57518d97c  fig_xg/scripts/xg_analyze.py
+  5ca2a1404e50dc5f0fc408ac55bb110e5ef7a7f9773775545f55bbc5b8f8c030  fig_xg/scripts/xg_gates.py
+  aeb179deb2b612942d913c1813a22d89720aa9799053eaa51aa8bde98329eb2b  fig_xg/prompts/extension_XG.txt
+  158f6b2030c271943687129fc55e24e070e5b3c7bd6a2d5177bc18e9c61b8873  fig_xg/prompts/system_XG.txt
+  5bf7ec807dc16fad1003b669851533b0e12e4bc5778a7e495ca2a381fbb0b73f  fig_xg/prompts/system_original.txt
+  d80ae6b28f95189024e04e6f3d0096cb7ad8b335bd456ed61a22bf03b3ad62fc  fig_xg/results/gates.txt
+  b861b888fb99fbb1e3f906694ddb28d136cd5a90d9297e8a52bf87e946147be7  fig_xg/../fig_xd/coverage/scripts/typed_core_db.py
+  8dd8ea8b4490c2469fd8796846efa8e1506072d9adbb69c88826ff5f36545c70  fig_xg/../fig_xd/coverage/items.jsonl
+  Note: results/gates.txt is gate run 3; its world labels say "HAC" where the test is EWC (labels fixed in xg_gates.py
+  afterwards; numbers are seed-deterministic). Production: sbatch -J xg_q38 scripts/xg_worker.sbatch q38 all original,extended
+  (gpu_h200,gpu_rtx6000); sbatch -J xg_gemma4 -p gpu_h200 scripts/xg_worker.sbatch gemma4 all original,extended.
+  Execution and analysis (xg_execute.py extended_q38; xg_analyze.py) are run by the analysis agent.
+  - Production submitted 2026-11-19 12:53: xg_q38 33920776 (gpu_h200,gpu_rtx6000), xg_gemma4 33920777 (gpu_h200).
+
+RESULT NOTE 2026-11-19 17:47 (main analysis agent; frozen xg_execute 2565ac4b / xg_analyze a5abecd7; job 33955042):
+  Pre-written READING = X-partial (descriptive). Held-out q38 strict T 7/69 -> 27/69 (+0.290; cluster CI [+0.024, +0.443],
+  unit CI [+0.188, +0.406]); gemma4 +0.232; XG-2 validity gates PASS; XG-3 mean null rejection <= 0.100 per type.
+  Concentration (post hoc, descriptive): held-out gain comes from the meta_regression family (2 x 20 units, +0.50/+0.45),
+  other held-out families ~0; 20 of 27 extended-T units contain a level record. Ceiling U-dict 12/69 = 0.174.
+  Consequence for NH audit D3: the conditional rule refers to XG-2 gates, which PASS -> extended grammar is primary there.

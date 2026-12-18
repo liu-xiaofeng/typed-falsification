@@ -1,0 +1,31 @@
+nls_raw (12686, 61), nls_ses (8773, 9); nls_ses rows linked to nls_raw by CASE ID = ID#: 1.000
+ASVAB: nls_ses ABILITY composite vs sum of the four nls_raw subtest columns: r = 1.0000
+sex: nls_ses Female == nls_raw code 2 in 1.0000
+race: nls_ses label x nls_raw code (counts): Black: code 1 0, code 2 2113, code 3 0; Hispanic: code 1 1323, code 2 0, code 3 0; White: code 1 0, code 2 0, code 3 5337
+family size: exact agreement 1.0000
+SES composite correlates with mother education / father education / family income 1979: 0.72, 0.73, 0.83
+class percentile vs 1 - rank / class size: r = 0.9991
+age                            <- 'Age of respondent, 1979': n_unique 9, missing 0.00, min 14, median 18, max 22
+mother_education_years         <- 'Highest grade completed by respondent's mother, 1979': n_unique 21, missing 0.06, min 0, median 12, max 20
+father_education_years         <- 'Highest grade completed by respondent's father, 1979': n_unique 21, missing 0.14, min 0, median 12, max 20
+education_years_1979           <- 'Highest grade completed, 1979': n_unique 20, missing 0.01, min 0, median 11, max 95
+family_size_1979               <- 'Family size, 1979': n_unique 15, missing 0.00, min 1, median 4, max 15
+family_income_1979             <- 'Total net family income, previous calendar year, 1979': n_unique 2104, missing 0.20, min 0, median 10700, max 75001
+height_1981                    <- 'Height of respondent, 1981': n_unique 34, missing 0.04, min 400, median 507, max 611
+weight_1981                    <- 'Weight of respondent, 1981': n_unique 181, missing 0.04, min 53, median 140, max 375
+asvab_arithmetic               <- 'ASVAB - Arithmetic Reasoning Z Score (rounded), 1981': n_unique 523, missing 0.12, min 165, median 473, max 825
+asvab_word_knowledge           <- 'ASVAB - Word Knowledge Z Score (rounded), 1981': n_unique 515, missing 0.12, min 168, median 470, max 825
+asvab_paragraph_comprehension  <- 'ASVAB - Paragraph Comprehension Z Score (rounded), 1981': n_unique 466, missing 0.12, min 171, median 473, max 730
+asvab_math_knowledge           <- 'ASVAB - Mathematics Knowledge Z Score (rounded), 1981': n_unique 520, missing 0.12, min 168, median 475, max 757
+family_income_1985             <- 'Total net family income, previous calendar year, 1985': n_unique 3592, missing 0.29, min 0, median 17458, max 100001
+net_wealth_1985                <- 'Family net wealth, 1985': n_unique 2371, missing 0.20, min -144143, median 2000, max 1054132
+home_value_1985                <- 'Market value of residential property respondent/spouse own, 1985': n_unique 175, missing 0.87, min 500, median 45000, max 230938
+weight_1989                    <- 'Weight of respondent, 1989': n_unique 215, missing 0.17, min 73, median 158, max 996
+family_income_1989             <- 'Total net family income, previous calendar year, 1989': n_unique 3362, missing 0.31, min 0, median 25000, max 1057448
+net_wealth_1990                <- 'Family net wealth, 1990': n_unique 2633, missing 0.27, min -1011900, median 6200, max 1321099
+home_value_1990                <- 'Market value of residential property respondent/spouse own, 1990': n_unique 271, missing 0.70, min 0, median 65000, max 467447
+weight_1992                    <- 'Weight of respondent, 1992': n_unique 216, missing 0.30, min 50, median 165, max 393
+net_wealth_1996                <- 'Family net wealth, 1996 (key data point)': n_unique 2289, missing 0.45, min -548001, median 16500, max 1232183
+home_value_1996                <- 'Market value of residential property respondent/spouse own, 1996': n_unique 283, missing 0.66, min 0, median 90000, max 504172
+vehicle_value_1996             <- 'Market Value of vehicles respondent/spouse own, 96': n_unique 177, missing 0.46, min 0, median 9750, max 61268
+plausibility notes: ages 14-22 in 1979 and 24-32 in 1989 (NLSY79 birth cohorts 1957-64); grades 0-20 (95 = ungraded -> missing); height 1981 coded feet*100 + inches (400-611), height 1985 in inches (48-81); weights 50-400 lb with a few code values > 500 (-> missing); income top-coded at 75,001 (1979) and 100,001 (1985); wealth may be negative (debt); waves of weight correlate 0.81-0.92.

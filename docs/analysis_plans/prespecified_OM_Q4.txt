@@ -1,0 +1,71 @@
+PRESPECIFIED OM-Q4 - Qwen4-35B-A3B through every pipeline the other open models went through        
+Written 2026-12-09, before any study output of this model exists (weights downloaded; only infrastructure smoke tests with
+synthetic prompts, fig_om/logs/omq4_smoke_*.log; no run directory containing "q4_" under fig2_typed/runs, fig2_external/runs,
+fig_xd/typed/runs, fig_nh/typed/runs, fig_ni or fig_om/results).
+
+1. Why and when decided. Requests of the corresponding author 2026-12-09, taken AFTER all results of the paper were known. Qwen4 is the successor
+   family of the main model. On 2026-12-09 its only open-weight release is Qwen4-35B-A3B (official BF16 and FP8 repositories,
+   released 2026-12-03); [model-access detail removed]. Post hoc coverage
+   extension, reported as such (one neutral line in Methods, as for OM-MG2).
+
+2. Models (pinned revisions; provenance/models_selected_Q4.json; Apache-2.0):
+   q4_35b      Qwen4-35B-A3B           [revision removed]  BF16, mixture of experts, 35B total / 3B
+               active plus a 20B n-gram embedding table and a 2B MTP module; 106 GB on disk
+   Selection rule R-b (native precision on one 96 GB GPU): q4_35b meets it as served by the vendor's recipe, which keeps the
+   n-gram table in host memory (smoke test 2026-12-09 on one RTX PRO 6000, 96 GB: 88 GB of GPU memory in use at a memory
+   fraction of 0.92). The vendor's FP8 quantization is not run (decision of the corresponding author 2026-12-09). R-c (the installed inference server) is NOT met: vLLM 0.33.0 has no Qwen4 classes; it is served with
+   the nightly vLLM 0.35.0rc1.dev651+gf540f8579 (<ENVS>/vllm_q4, torch 2.14.0+cu130, prebuilt FlashInfer kernels). This
+   deviation is stated in Methods.
+
+3. Serving: one GPU (RTX PRO 6000 96 GB, H200 or B200), context 65,536, 28 agent workers, no prompt changes. Flags of the vLLM
+   recipe for Qwen4-35B-A3B: --trust-remote-code, prefix caching, reasoning parser qwen4, tool-call parser qwen4, MTP
+   speculative decoding (3 tokens, as for the main model), --disable-flashinfer-autotune; KV cache at the model's default
+   precision (--kv-cache-dtype auto, as for every other model; the recipe's 4-bit KV cache is NOT used; smoke test 36403234,
+   2026-12-09: ready after 100 s, 88 GB of 96 GB in use, reasoning and a native tool call parsed). Reasoning effort at the vendor default, as for the other open models; image and video inputs disabled.
+   Sampling as in the paper: typed claims temperature 0; sequential agent as the POPPER code sets it; one-shot agent sends no
+   sampling parameters (server defaults = the model's generation_config).
+
+4. Arms, all through FROZEN code (no change to prompts, clients, runners or scoring):
+   T, G, S  in Alzheimer's imaging, exactly as section 4 of prespecified_OM.txt (typed claims on the 1,022 benchmark units and
+            on P, L, F and F with conventions; one-shot agent with its 3-run smoke gate; sequential agent on the 878 Fig 1
+            runs), including the complete-test-bed rule and the 25%-error rule.
+   X        typed claims in social science, genetics and the health survey, as section 3 of prespecified_OM_XDNH.txt.
+   NI       typed claims and the one-shot agent on the 516 written-claim units (fig_ni, FREEZE-3 units and labels), as
+            section 6 of prespecified_NI.txt; analysis by a copy of ni_analyze.py whose model list adds the key.
+   Jobs: one job with phases T G X, one with phase S, one with phase N (fig_om/scripts/om_q4_worker.sbatch; phase blocks
+   copied verbatim from om_mg2_worker.sbatch and fig_ni/scripts/ni_worker.sbatch). Partitions scavenge_gpu, gpu_h200,
+   gpu_b200, gpu_rtx6000 with a GPU constraint (RTX PRO 6000, H200 or B200), never gpu_devel (decision of the corresponding author 2026-12-09); scavenge
+   jobs may be preempted and are requeued, and clients and drivers skip finished work. Infrastructure failures are
+   resubmitted unchanged.
+
+5. Endpoints and readings, unchanged: om_analyze.py (previous final call plus the new keys; combined files copied to
+   fig_om/results/_pre_Q4/ first), xd_analyze.py / nh_analyze.py <key>, rule R3 for typed claims, the GA rule for agents,
+   NI readings of prespecified_NI.txt section 8 for the new keys (NI-2 counts them only if they met R3 on the templates).
+
+6. Where results go: q4_35b as one more row wherever the other open models appear (Fig. 3c-e, Extended Data Figs 3-4,
+   Supplementary Tables 5 and 6). All counts in the abstract, Results, Discussion and
+   cover letter ("nine of thirteen", "every general-purpose reasoning model", "seven of eight") are updated to the new counts
+   whatever they are, including a failure of the abstract's claim.
+
+7. Expected (written now, not a criterion): q4_35b meets the typed criteria in all four fields (Qwen3.8-27B did); its
+   sequential agent supports a third or more of realistic false claims; its one-shot agent is close to the correct test.
+   Any outcome is reported.
+
+8. Governance: local serving only (HF_HUB_OFFLINE; network guard in both runners); individual-level data never leave the
+   node; logs stay in fig_om/logs and the run directories and are never printed; analyses print aggregates.
+
+==== FROZEN 2026-12-09 12:31  sha256(prespecified_OM_Q4.txt above this block) = 04c697add1d2ca1218c986f806251dc115ca66e53fffdf91af4907801411c4eb
+  9f4cfc1dd0c025fec4fc6535860e6bd9a2d0c049ce107ad27444b8258f9f22b5  fig_om/scripts/om_q4_worker.sbatch
+  e3e5829622df452ed330b0d941858407f311714e3a90e97d3f2769f19d87ccca  fig_om/scripts/om_download_q4.sh
+  40b175912f07006ba291e726193e7fdda8ed24df33f5ef3f39ff85f45fbdfd46  fig_om/provenance/models_selected_Q4.json
+  da5d700083c6307d962962c7a76a9ee36fd6c9c84e30f937e0e2f7c66c007e8b  fig_om/scripts/om_make_jobs.py
+  6c367077646159defc5c9d50e4d6f5c89335e5a13b47aff4194baddffb6be224  fig_ni/scripts/ni_make_jobs.py
+  0082aa8e2a4931b362e6f76f8393a08f9873845e5cf1d2b053840f28f9449f38  fig_om/scripts/om_q4_smoke.sbatch
+  8575b702177243b76c8d7691f957f0fa1a2ba0741782010a29780e9c05f6ab6f  fig_om/scripts/om_q4_smoke_kvauto.sbatch
+
+==== AMENDMENT Q4-A1 (2026-12-09 17:06; infrastructure only, before any analysis; no result looked at)
+  B200 GPUs excluded: on B200 the nightly vLLM needed a FlashInfer kernel that is not in the prebuilt cache and tried to compile it,
+  and compute nodes have no nvcc (devel job 36443170 failed at start-up, no study output). RTX PRO 6000 and H200 served the model
+  (smoke tests; devel job 36437742 completed phase N on an H200). Pending jobs 36404673 and 36404674 updated to partitions
+  scavenge_gpu, gpu_h200, gpu_rtx6000 and constraint gpu:rtx_pro_6000_blackwell|gpu:h200; the gpu_devel scheduling helper
+  (scripts/om_q4_devel_chain.sh, permission of the corresponding author 2026-12-09) uses the same constraint. Worker, phases, prompts and analysis unchanged.

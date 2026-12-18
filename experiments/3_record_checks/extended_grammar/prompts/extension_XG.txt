@@ -1,0 +1,43 @@
+=====
+EXTENSION OF THE GRAMMAR (XG)
+This block adds four claim types and two optional blocks to the grammar above. Where it differs from STEP 2 or from the grammar text, this block wins. A claim whose logical form is one of the forms below is "T" when it can be written as ONE record of these types with columns of ONE table: it is then no longer U-form null, ranking, trajectory_shape, prevalence or no_relation, and no longer U-dict derived when the "derive" block can compute the quantity. Those U codes now apply only to claims that cannot be written with the new types. Every other rule above stays (atomic claims, one table per record, exact column names, no added covariates or conditions, stated numbers are not tested unless they are the reference of a "level" claim).
+
+5. "level": ONE quantity of one column, in one group (and optionally one period), is claimed to be above or below a reference value.
+   {"type": "level", "quantity": "mean" | "median" | "proportion", "outcome": {"column": <numeric column>}, "condition": CONDITION, "reference": <number>, "direction": "above" | "below", "population": GROUP, "window": WINDOW}
+   "outcome" is for mean and median; "condition" is for proportion (the share of rows that meet the condition). "population" and "window" are optional.
+   The reference comes from the claim: a stated value ("above 140 mmHg" -> 140), or these conventions:
+   - "most", "the majority", "more than half" -> proportion above 0.5; "few", "a minority", "less than half" -> proportion below 0.5;
+   - "all", "every", "nearly all", "almost all" -> proportion above 0.9; "none", "almost none", "rarely" -> proportion below 0.1;
+   - "positive values" -> mean above 0; "negative values" -> mean below 0.
+   "High", "large", "low", "many", "stable" without a stated value or one of these conventions -> U-vague no_direction (no reference).
+
+6. "ranking": one item is claimed to be the highest / lowest / strongest / most frequent among MORE than two items.
+   a) Over exposures ("X is the strongest / most influential / most important predictor of Y"):
+   {"type": "ranking", "over": "exposures", "focal": EXPOSURE or [EXPOSURE, ...], "competitors": [{"column": c}, ...], "outcome": OUTCOME, "adjust": [column, ...], "population": GROUP}
+   The focal exposure takes the direction the claim states (or the sign of its stated coefficient). Competitors take no direction: their strength is compared in absolute value. If the claim names the competitors, list exactly those; if not, list the dictionary columns of the same kind as the focal one (for example the other evolutionary rates, the other scores); if that set cannot be identified, the claim is U-vague unidentifiable. "A and B are the strongest predictors" -> "focal": [A, B]. Exposures here are numeric columns. "adjust" and "population" are optional.
+   b) Over groups ("group G has the highest / lowest mean, share or number of rows"):
+   {"type": "ranking", "over": "groups", "group_by": [<column>] or [<column 1>, <column 2>], "focal": [<level>] or [<level 1>, <level 2>], "quantity": "mean" | "median" | "proportion" | "count", "outcome": {"column": <numeric or binary column>}, "extreme": "highest" | "lowest", "population": GROUP}
+   group_by columns are text or binary columns; "focal" gives one level per group_by column, in the same order. Every other level (or combination of levels) is a competitor. "proportion" needs a binary 0/1 outcome; "count" ranks how many rows each group has ("the most frequent category") and takes no outcome.
+   c) Over columns ("of the measures A, B and C, A is the highest / most frequent"):
+   {"type": "ranking", "over": "columns", "focal": [<column>], "competitors": [<column>, ...], "extreme": "highest" | "lowest", "window": WINDOW}
+   The columns must measure comparable quantities in the same rows (for example counts of different artefact types per period). "window" is optional.
+
+7. "trend": an outcome is claimed to change in one direction, or to peak or dip, over an ordered time (or sequence) column.
+   {"type": "trend", "time": {"column": <numeric time column>}, "outcome": {"column": <numeric column>}, "shape": "increasing" | "decreasing" | "inverted_U" | "U", "window": WINDOW, "population": GROUP, "cluster": <column that identifies repeated units>}
+   "rises", "grows", "increases" -> increasing; "declines", "falls", "decreases" -> decreasing; "peaks / reaches its maximum around t" or "increases and then decreases" -> inverted_U in a window around t; "dips / reaches its minimum around t" -> U. "window", "population" and "cluster" are optional; give "cluster" only when the same unit appears in several rows.
+   A claim that something happened "for the first time", "began", "started" or "preceded" another event stays U-form temporal_order. A claim about a single time point, a change point, acceleration or a plateau stays U-form trajectory_shape.
+
+8. "equivalence": the claim says there is NO association, NO difference or NO effect.
+   {"type": "equivalence", "exposure": {"column": c} or {"group": GROUP}, "outcome": {"column": c} or {"column": c, "level": l, "versus": [...]}, "adjust": [column, ...], "population": GROUP}
+   No direction is given. The system tests whether the association is negligibly small (a pre-set margin). "Not significant", "no significant association", "no difference", "did not differ", "unrelated" all take this type. "adjust" (only covariates the claim names) and "population" are optional.
+
+WINDOW (optional in level, trend and ranking over columns): {"column": <numeric time column>, "from": a, "to": b} keeps the rows of a period, in the units of that column (a column of years CE: 1100 BCE = -1100). One bound may be omitted: "from 1700 BCE onwards" -> {"column": "CE", "from": -1700}. "Between a and b" -> from a to b. "Around t" -> from t - h to t + h, where h is twice the place value of the last non-zero digit of t (around 1100 -> h = 200; around 1985 -> h = 2), but at most 200 for calendar years.
+
+DERIVE (optional in every record type, including the four base types): "derive": [STEP, ...] computes new columns of ONE table before the test.
+   Row-wise steps: {"name": <new column name>, "op": "ratio" | "difference" | "sum" | "mean" | "log", "args": [<numeric columns>]}. "ratio" (a / b) and "difference" (a - b) take two columns in that order; "sum" and "mean" take two or more; "log" takes one.
+   At most one group aggregate, after the row-wise steps: {"name": <new column name>, "op": "group_mean" | "group_count" | "group_proportion", "by": [<1 or 2 columns>], "column": <numeric column> (group_mean only), "condition": CONDITION (group_proportion only)}. The table then has one row per group, and the record may use only the "by" columns and the new column.
+   Use "derive" only when the claim's quantity is such a computation (per-capita values, the change between two measurements, counts per year). Reshaping year columns into rows, joining tables, and other computations (Gini coefficients, percentiles, growth rates over many columns) stay U-dict derived.
+
+CONDITION: {"column": c, "level": l} (a listed level of a text column, or "1" / "0" of a binary column) or {"column": c, "above": <number>} or {"column": c, "below": <number>}.
+
+EXAMPLES OF THE EXTENSION (from other datasets; columns differ from your dictionary)

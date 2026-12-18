@@ -1,0 +1,264 @@
+{
+ "ad": [
+  {
+   "world": "F3u1",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "tau_temporal_metaroi_suvr",
+     "w": 1
+    },
+    {
+     "var": "tau_temporal_metaroi_suvr",
+     "w": 1,
+     "times": "amyloid_pos"
+    },
+    {
+     "var": "amyloid_pos",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.25,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t1"
+  },
+  {
+   "world": "F3u2",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "amyloid_cortical_composite_suvr",
+     "w": 1
+    },
+    {
+     "var": "amyloid_cortical_composite_suvr",
+     "w": 1,
+     "times": "apoe4_carrier"
+    },
+    {
+     "var": "apoe4_carrier",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.16,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t2"
+  },
+  {
+   "world": "F3u3",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "fdg_metaroi_suvr",
+     "w": -1
+    },
+    {
+     "var": "fdg_metaroi_suvr",
+     "w": -1,
+     "times": "age75"
+    },
+    {
+     "var": "age75",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.12,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t3"
+  }
+ ],
+ "soc": [
+  {
+   "world": "F3u1",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "asvab_math_knowledge",
+     "w": 1
+    },
+    {
+     "var": "asvab_math_knowledge",
+     "w": 1,
+     "times": "female"
+    },
+    {
+     "var": "female",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.08,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t1"
+  },
+  {
+   "world": "F3u2",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "ses_index",
+     "w": 1
+    },
+    {
+     "var": "ses_index",
+     "w": 1,
+     "times": "black"
+    },
+    {
+     "var": "black",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.08,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t2"
+  }
+ ],
+ "gen": [
+  {
+   "world": "F3u1",
+   "family": "F3",
+   "outcome": "ldl_cholesterol",
+   "terms": [
+    {
+     "var": "snp_8_19871320",
+     "w": 1
+    },
+    {
+     "var": "snp_8_19871320",
+     "w": 1,
+     "times": "EUR"
+    },
+    {
+     "var": "EUR",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.03,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t1"
+  },
+  {
+   "world": "F3u2",
+   "family": "F3",
+   "outcome": "systolic_bp",
+   "terms": [
+    {
+     "var": "snp_10_114636271",
+     "w": 1
+    },
+    {
+     "var": "snp_10_114636271",
+     "w": 1,
+     "times": "EAS"
+    },
+    {
+     "var": "EAS",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.03,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t2"
+  }
+ ],
+ "nh": [
+  {
+   "world": "F3u1",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "uric_acid",
+     "w": 1
+    },
+    {
+     "var": "uric_acid",
+     "w": 1,
+     "times": "female"
+    },
+    {
+     "var": "female",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.08,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t1"
+  },
+  {
+   "world": "F3u2",
+   "family": "F3",
+   "terms": [
+    {
+     "var": "vitamin_d",
+     "w": -1
+    },
+    {
+     "var": "vitamin_d",
+     "w": -1,
+     "times": "black"
+    },
+    {
+     "var": "black",
+     "w": 0.5,
+     "binary": true
+    }
+   ],
+   "r2": 0.08,
+   "seeds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "src_world": "F3t2"
+  }
+ ]
+}

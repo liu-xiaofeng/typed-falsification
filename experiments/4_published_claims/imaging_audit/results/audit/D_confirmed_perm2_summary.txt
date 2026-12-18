@@ -1,0 +1,16 @@
+D_confirmed_perm2: claims in the input 266; testable 254; testable readings 798 of 851; tests 4279
+E1 discovered 0/254 = 0.000 [CP 0.000, 0.014; cluster-bootstrap 0.000, 0.000]
+E3 reversals 0/254: []
+E2 discordant 0/141 = 0.000 [CP 0.000, 0.026]
+E4 discovery share by group (descriptive):
+   set: F 0.00 (n 138); L_enriched 0.00 (n 96); L_random 0.00 (n 20)
+   exposure_family: FDG 0.00 (n 31); MRI 0.00 (n 10); amyloid 0.00 (n 43); group 0.00 (n 18); other (demographic, genetic, clinical) 0.00 (n 61); tau 0.00 (n 91)
+   outcome_family: cognition 0.00 (n 100); diagnosis/progression 0.00 (n 85); imaging 0.00 (n 69)
+   pop: CN 0.00 (n 40); Dementia 0.00 (n 12); MCI 0.00 (n 31); none 0.00 (n 153); other 0.00 (n 18)
+   approx: False 0.00 (n 96); True 0.00 (n 158)
+   GEE (clustered by paper) log-odds: Intercept -27.57 [-28.07, -27.06]; C(outcome_family)[T.diagnosis/progression] -0.00 [-0.11, +0.11]; C(outcome_family)[T.imaging] +0.00 [-0.15, +0.15]; C(pop)[T.Dementia] -0.00 [-0.59, +0.59]; C(pop)[T.MCI] -0.00 [-0.44, +0.44]; C(pop)[T.none] -0.00 [-0.72, +0.72]; C(pop)[T.other] -0.00 [-0.92, +0.92]; approx[T.True] +0.00 [-0.10, +0.10]; logn -0.00 [-0.02, +0.02]
+E1 by set F: 0/138 = 0.000 [CP 0.000, 0.026]
+E1 by set L_enriched: 0/96 = 0.000 [CP 0.000, 0.038]
+E1 by set L_random: 0/20 = 0.000 [CP 0.000, 0.168]
+readings dropped as untestable: 53; claims untestable: 12
+effects (testable readings): median d_RE +0.001; share with d_RE > 0 0.513; median I2 0.00

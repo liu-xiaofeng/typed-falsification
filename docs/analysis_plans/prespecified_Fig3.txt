@@ -1,0 +1,305 @@
+PRE-SPECIFICATION: Fig 3, out-of-cohort audit of published AD PET claims (P3 flagship paper)
+Status: DRAFT 2026-11-17, written in phase C after phase A (D-only tables, claim list, availability projection) and the
+phase-B simulation, and BEFORE any C2 or E person-level data are read. No claim has been tested on real data of any role:
+on D the claims were run only with outcomes permuted (pipeline validation, §VALIDATION).
+Approvals: Fig 3 design approved 2026-11-16; phase A 2026-11-17;
+phase C 2026-11-17.
+Order: stage-1 freeze (FROZEN line + hashes of code, rules, statistics) now -> the 40 + 20 check by rater 1 and the
+adjudication of its disagreements (§GOLD-FINAL) -> GOLD-FINAL line + hashes of the claim files -> phase D (§RUN).
+build_tables.py --phase-d and run_audit.py --tables CONF refuse to run unless both lines exist and every hash matches.
+
+1. QUESTION
+  Of the published AD PET claims that a standard dataset can test, how many hold in cohorts their authors never used,
+  under a false-discovery guarantee; does the verdict depend on an operationalisation the claim never stated; and are
+  any reversed?
+
+2. CLAIMS (public text; lit/t_claims.jsonl, 266 claims from 164 papers)
+  All gold-T claims of Fig 2 external (L-random 20, L-enriched 103) and of the fresh set F (143), double-coded gold
+  (blind second annotator kappa 0.94-0.95).
+  Readings (lit/t_claim_readings.jsonl): every gold record of the claim with its "column" lists expanded, compiled with
+  the frozen Fig 2 compiler (arm A1 polarity); identical tests count once (851 readings; 150 claims with > 1 reading).
+  Records: PRIMARY = "confirmed": the q38 A1c draft (runs of amendment B) checked against the gold; the gold decides
+  (lit/t_claim_records.jsonl: confirmed 153, narrower 50, differs 25, refused 38). SENSITIVITY = "raw": the A1c draft's
+  own alternatives, untyped drafts not tested (228 claims) - the cost of skipping the human sign-off.
+  Source cohorts (lit/source_cohorts.csv, rules in scripts/claims/source_cohorts.py): abstract-named cohorts U cohorts
+  and institutions named in the PMC full-text methods (every regex hit read; 10 false positives removed); no usable
+  full text and no named cohort -> ADNI (decision of the corresponding author). A claim is never tested in a source cohort.
+
+3. DATA (phase D only)
+  Confirmatory people: role C2 of the 8 internal cohorts (ADNI, SCAN, HABS_HD, MCSA, A4LEARN, POINTER, HABS, ADNI_DOD)
+  and role E (OASIS, AIBL, HABS_MK, whole cohorts). C1 (reserved for another study), C_autopsy, C_overlap and D are not used.
+  Tables: the frozen builders (scripts/harmonise/, label adapters, common.py) with --phase-d; one row per person;
+  51 columns (grammar/fig3_columns.json). E adapters were written from file headers and coding conventions only.
+  §D0 integrity step: before any test, every C2 / E build prints counts only (people, scans with dates, SUVR + label
+  map, tracer-description conflicts, label visits, diagnosis codes, adapter INTEGRITY counts such as the OASIS
+  per-person time base). Allowed fixes after D0, all logged in provenance/sec_D0_log.txt: ID linkage, date parsing /
+  time-axis mapping, code mapping per data dictionary or NACC / ADNI convention, a crash. Not allowed: any change that
+  depends on outcome values, test statistics or results. A cohort whose label linkage stays below 50% of its people
+  after D0 is used for imaging-only readings and reported as such.
+
+4. CHUNKS AND ELIGIBILITY (scripts/harmonise/exec_core.py)
+  Chunk = cohort x tracer of each PET family the reading uses (amyloid tracer if it uses amyloid columns or
+  amyloid_positive, tau tracer if it uses tau columns, FDG one tracer); different chunks are different people.
+  Eligible (reading, chunk): complete-case n >= 30; exposure(s), outcome and modifier vary; binary / level outcomes
+  >= 10 per class; modifications >= 10 inside and outside the modifier group; the cohort is not a source cohort.
+  amyloid_positive cut-offs (grammar/amyloid_cutoffs.json): AV45 1.11, FBB 1.08 (frozen Fig 2), PIB 1.128, NAV4694 1.17,
+  HABS PIB (cerebellar grey reference) 1.24 (2-component mixtures on D); FMM none (amyloid_positive undefined).
+  apoe4_carrier uses released carrier status where no genotype count exists (MCSA).
+
+5. STATISTICS (scripts/stats/evalues.py, scripts/audit/run_audit.py, analyze_audit.py)
+  Test per eligible (reading, chunk): the frozen executor (typed_core.execute): OLS / logistic, z-scored predictors,
+  one-sided p in the claim's direction; flipped-direction p = 1 - p.
+  Chunk e-value: mixture likelihood ratio e = mean_d exp(d sqrt(n) z - d^2 n / 2), z = Phi^-1(1 - p),
+  d in {0.05, 0.1, 0.15, 0.2, 0.3, 0.5} (chosen over the kappa calibrator in the phase-B simulation by the rule written
+  before it ran: higher mean power, both valid; results/phaseB_sim.txt).
+  Reading e-value = product over its eligible chunks. Claim e-value = minimum over its TESTABLE readings (readings with
+  no eligible chunk are dropped and counted; a claim with none is untestable and reported). e-BH at q = 0.10 over the
+  testable claims (valid under any dependence).
+  Effects: per reading, standardised effect d = stat / sqrt(n) per chunk, DerSimonian-Laird pooled over chunks, I^2.
+  CIs: Clopper-Pearson; cluster bootstrap by paper (PMID), B 2000, seed 20261117.
+
+6. ENDPOINTS (confirmed records unless stated)
+  E1 PRIMARY  out-of-cohort replication: share of testable claims discovered by e-BH; overall and by set (L-random is the
+              unbiased sample of the literature; L-enriched and F oversample PET-cognition claims).
+  E2          operationalisation sensitivity: reading-level e-BH (q 0.10) over all testable readings; among claims with
+              >= 2 testable readings, share discordant (some readings discovered, some not); compared with the share
+              expected under HOMOGENEITY (common effect per claim, within-chunk reading correlation 0.8; sensitivity 0.5
+              and 0.95; 500 simulations): observed, expected, excess, P(simulated >= observed).
+  E3          reversals: e-BH (q 0.10) over the flipped-direction claim e-values; every reversal listed with its readings.
+  E4          where non-discovery concentrates (descriptive): discovery by set, exposure family, outcome family,
+              population restriction, approximation flag; GEE logistic clustered by paper.
+  S1          raw records (sensitivity): E1-E3 on the A1c drafts; share of claims tested in both arms whose verdict
+              differs (cost of skipping sign-off).
+  Effect estimates with 95% CIs are reported for every testable claim (a supplementary table, all claims).
+
+7. CONTROLS
+  N1 control panel (run_audit.CONTROLS, textbook associations, not claims): K1 amyloid higher in Dementia than CN; K2 tau
+     -> worse CDR-SB; K3 age -> lower hippocampal ratio; K4 FDG lower in Dementia than CN; K5 APOE e4 -> higher amyloid;
+     K6 amyloid-positive -> higher tau; and their flipped versions, each over all chunks. STOP RULE: any flipped control
+     discovered (e-BH over the 6 flipped, q 0.10) = pipeline sign error; nothing else is run or reported until fixed.
+     Non-discovery of an unflipped control is reported (power), not a stop.
+  N2 permutation null: the confirmed arm with the outcome permuted within every analysis sample, 20 seeds; reported:
+     mean number of discoveries and the share of seeds with >= 1 discovery (all discoveries are false).
+
+8. PRE-WRITTEN READINGS
+  Power (phase-B projection, conservative): discovery probability about 0.55 for a true standardised effect 0.2 and 0.72
+  for 0.3. Therefore a NON-discovery is not a refutation and is never called one; non-discovered claims are described
+  by their pooled effect and CI. Only E3 (e-BH evidence for the opposite direction) counts against a claim.
+  E1: no success threshold; read with the effect sizes (discovered = out-of-cohort support with an FDR guarantee).
+  E2: excess > 0 with P(simulated >= observed) < 0.05 -> "a published claim's verdict depends on a reading its authors
+      did not state, beyond what power explains" (main AD-facing result); otherwise E2 is reported as robustness and
+      Fig 3 rests on E1 + E3 + effect sizes.
+  E3: expected about 0; any reversal is examined individually (cohort, tracer, population, reading).
+  S1: a verdict difference between arms quantifies what the human sign-off adds.
+
+9. §GOLD-FINAL (after the check by rater 1)
+  Rater 1 fills fig2_external/gold/check_claims_fill.csv (40 claims) and check_para_fill.csv (20 paraphrases),
+  blind. scripts/claims/score_user_check.py (opens _KEY_check.json only then) reports agreement (4-class and T-vs-U
+  kappa, record agreement among both-T) as the human-expert spot check (methods) and writes the adjudication sheet:
+  every checked claim that is, or that rater 1 calls, testable and where class or record differs, with the gold; the
+  adjudicator's (X.L.) decision is written to fig3_audit/gold/user_adjudication.json and applied by scripts/claims/apply_user_check.py
+  (Fig 3 copy only; log provenance/sec_GOLD_FINAL_log.txt). Then freeze_fig3.py --gold-final.
+
+10. §RUN (phase D, in this order; aggregates only)
+  D0 builds (C2 x 8, E x 3) with integrity counts; allowed fixes as §3. D1 eligibility on C2 + E. D2 N1 controls (stop
+  rule). D3 confirmed arm: run_audit + analyze_audit (E1-E4, effects). D4 raw arm (S1). D5 N2, 20 permutations.
+  D6 report.
+
+11. WHAT WILL NOT BE DONE
+  No change to code, rules, cut-offs, statistics or claim files after their freeze (D0 fixes excepted, logged); no
+  re-running to change a result (resumption of an interrupted run only); no selection on C2 / E; no use of C1; claims are
+  never tested on real D data.
+
+12. DEVIATIONS SO FAR
+  Phase C, 2026-11-17 11:44-11:47: right after the first stage-1 freeze, a command meant to show that the phase-D build
+  is refused without GOLD-FINAL was NOT refused: the gate tested whether the string "GOLD-FINAL" occurred anywhere in the
+  prereg, and this text mentions it. build_tables.py --cohort ADNI --roles C2 --phase-d ran for about two minutes (C2
+  subject list, C2 PET images read in memory for regional SUVR) and was killed by PID. Nothing was written (no C2
+  table, no summary); no label file was opened; no test was computed. The only output shown was one count line (1 ADNI
+  C2 AV1451 scan excluded for a tracer / description conflict). Fix: FROZEN / GOLD-FINAL are now line-anchored
+  timestamps (freeze_fig3.py); the void first freeze is kept as provenance/prespecified_Fig3_VOID_1144.txt; stage 1
+  re-frozen below. The refusal was then re-tested (it must exit with "no GOLD-FINAL line").
+  Phase A: a helper agent's first exploration scripts summarised whole A4LEARN / HABS label files, including C1 / C2 /
+  C_overlap people of A4LEARN (univariate aggregates only: row counts, missingness, ranges, code counts; no rows, no
+  associations, not used for any choice). Reported in report_Fig3_phaseA.md §4.
+
+13. §VALIDATION (phase C, on D only; results/audit/D_*; no claim tested on real data)
+  N1 control panel on real D: 6/6 controls discovered in the expected direction (pooled d 0.26-0.46, log10 e 24-144);
+     0/6 flipped controls discovered (log10 e -7 to -43): stop rule passes.
+  Claims with outcomes permuted within every analysis sample (confirmed arm, seeds 1-5): 0 discoveries of ~255 testable
+     claims in every seed (E1 0/255, CP upper 0.014), 0 reversals (E3), pooled effects centred on 0 (49-53% positive),
+     E2 discordance 0-2/141; raw arm (seed 1): 0/221. E2 homogeneity simulation on permuted D: expected 0.0.
+  Projected testability on D (results/eligibility_D_summary.txt): 254-255 / 266 claims, ~800 / 851 readings.
+
+FROZEN 2026-11-17 11:47 (stage 1); registry sha256 85410cc26f4e7fa93a269f19584fa26139aa94b5447be80a17d210702784572e
+FILES sha256:
+  eb71edf46c0e8a6385184240533f72bce449f1724f6d948521bd72f3d3b4c4c4  fig3_audit/scripts/audit/analyze_audit.py
+  1b6877bacdf5de7de2749bb902e7d129eb9e94bd8a79d3672ace7e0659f7c598  fig3_audit/scripts/audit/run_audit.py
+  30252378da8d885311477c40d0b018592b1a1505125763a57a5378d904ad2886  fig3_audit/scripts/audit/summarize_n2.py
+  791e3182d672e63d22eb28d0add8ff4f0dbef1cfd3229616d86fc187fcd17014  fig3_audit/scripts/claims/apply_user_check.py
+  0bc10498ac09b9bcf1fd4411a77ee8a5ced1e475727440b5a55db2ae1043b3d1  fig3_audit/scripts/claims/claim_specs.py
+  05875c2f8e48ab9cc630e6029b1c81b2cf2057b1b6866a97c35ca54c27002b00  fig3_audit/scripts/claims/detect_cohorts.py
+  7d9b07b0b7fa83313690baad6b23393c5ad451fc8ee69aea425ccfdc83fd9809  fig3_audit/scripts/claims/fetch_fulltext.py
+  125e5078870f5b092e24ba101d3a5c42a24f741fb2679770037ccce6277de4e3  fig3_audit/scripts/claims/records.py
+  b83cc951e8db5605e0a1ccd37d2c83c9e7c8997cb6e255dc178818fc1fba1a67  fig3_audit/scripts/claims/score_user_check.py
+  05b7f5a038e8c68e48e868c057581956c86a2b4bfa6d65f20059ac5d1dd59a7d  fig3_audit/scripts/claims/source_cohorts.py
+  e3af1af670779238ab3dde8fcd7e66913c0b8031aa58540f12fd3a62d7bc6d0b  fig3_audit/scripts/freeze_fig3.py
+  daf18efaff4b0e14b886bd72c7b843ad99fa9f6ac19832be97cded6ffd6e7729  fig3_audit/scripts/harmonise/availability.py
+  2497f728f4e760c29721a038633ea56112b1c83fd933fdf082aa428e4b379201  fig3_audit/scripts/harmonise/build_tables.py
+  771da51de032f448af1c9582570441c144fb75cddee36ed6467dcdd2c57000db  fig3_audit/scripts/harmonise/common.py
+  52cf8942aad5775995be43e3edfce789e0588d6b30de9df00e4a0c53fc5d5851  fig3_audit/scripts/harmonise/derive_amyloid_cutoffs.py
+  c9c75dfe448033780ecd77df372c812add803a001faaa3dcf13fe033d23c56b3  fig3_audit/scripts/harmonise/exec_core.py
+  25cc63bf37ba558a60e11c588e8a1ca9de160dbf3a26ce2d0768935f72f586c7  fig3_audit/scripts/harmonise/labels_a4learn.py
+  2a22df71a6c5b4fe023b431b22d24f0967612fdda6d8083382d456ec46d393a1  fig3_audit/scripts/harmonise/labels_adni.py
+  836118fecc9a00569a5cdc87c74962399db971c4a7557d595d94b1a48494de29  fig3_audit/scripts/harmonise/labels_adni_dod.py
+  7df5abcc2f5241497f8fafd1fde5e5cf8ce028e88511b1f2aa451b35416178fc  fig3_audit/scripts/harmonise/labels_aibl.py
+  8882cf0d90116999d46cdd85c6802508120dbdb29251c275709a239420fcd8f8  fig3_audit/scripts/harmonise/labels_habs.py
+  6839cf0c70e95feaf888bd09c28ec50be7b434df5fe7d2a89acd2e7893fe69ff  fig3_audit/scripts/harmonise/labels_habs_hd.py
+  26ff6288ec842117cc8cb020f2e95ac87e603f9752e216c9867dfaba6350d013  fig3_audit/scripts/harmonise/labels_habs_mk.py
+  c78967e911dfd8979e0f780e5b003626c0f6563d97fa7de5d94721236b6e9713  fig3_audit/scripts/harmonise/labels_mcsa.py
+  8d6cd09a4703ef9d23f08338a63141a9db26c164406cf0d2ef3bd979b1921202  fig3_audit/scripts/harmonise/labels_oasis.py
+  ca5fee160f0bdeaebb443c3602fe72135800529637835a1252e5ea1313337313  fig3_audit/scripts/harmonise/labels_pointer.py
+  1d86d820d990f8feaea307e306fd0e2e8b5f6193cc75a4e36f576e0e0f28172a  fig3_audit/scripts/harmonise/labels_scan.py
+  bb46797e91d4349228e48d3bc20dff63553f1d5885e23d9695d54e1d9ef3c00c  fig3_audit/scripts/harmonise/validate_adni.py
+  063b5031327a06b214d79a641492f3ab4b648c027e2eec7cb91158768a0c027e  fig3_audit/scripts/harmonise/write_dictionary.py
+  661792dc65245eff3159095ecbe9f9371062691f13c76a52f6acc0786f940599  fig3_audit/scripts/make_fig3a.py
+  1bc37c6225384516a8ba185c2f51138a4a3fa69b60c9f68f7fb9019dcfd2259f  fig3_audit/scripts/stats/evalues.py
+  653d261a202bfb3150e8ce74e2c9b1d744ec7765000ad15428e4e3860b08d5d5  fig3_audit/scripts/stats/sim_phaseB.py
+  d81a38dcfc87dec339b8ac86142dbde07da2103cd3ab69771ce72b313ec4eef8  fig3_audit/scripts/audit/validate_D.sh
+  1679ea8c1fa458f98ab8c48033f88d46a9d753878e4ef2f08f5df597c9f038f7  fig3_audit/scripts/build_all_D.sh
+  86bb0d592ae387d7c6f9122f0a406b2e371c34042f25b34e362e10f1b0c06b03  fig3_audit/scripts/run_phaseD_build.sh
+  aba2c7686e6a57593c8ad70b99aa1e007f35bdbdbf626497a59bcffdda1e0713  fig3_audit/scripts/run_phaseD_tests.sh
+  9aac788e5f3c122e7bd6f0d896e3fc3a0a2d528eb7115c35f450c66730c6399c  fig3_audit/scripts/run_cpu.sbatch
+  137772456e5265d376da6b6d8b9780c82e30a509826513bc80ab4947f1444b6b  fig3_audit/grammar/amyloid_cutoffs.json
+  59fd0f9e105e4a858ae45d03bfedcd08a6e2843fa592bba1a2f64e89018a2581  fig3_audit/grammar/fig3_columns.json
+  b2eae50caace6608763d4aa290467f48c4ac75ef822e7de2862bca0135401e28  fig3_audit/results/phaseB_sim.txt
+  98eaf5cac915f91635668e456e8e905114e386490ae3ef460c2bf33e3093b912  fig3_audit/results/eligibility_D_summary.txt
+  207011a0a2d8129e3e1d51258c3c0a1fc27bb4c60a6d6e1af14220530b08fe0b  fig2_typed/scripts/typed_core.py
+  65c7772753b1a6041a38288abcdfbb23223ace3f448b6f7f9f952303b28fa2e8  fig2_typed/grammar/columns.json
+  a34ecd69301c9b7550b9d32e78a08e01b8e3f633aed52715e908fd4a27c3bf41  fig2_typed/grammar/polarity.json
+  6d9ac6b62878e1dc41d36b7f4445211c8dd6908c9f6675a5cd79ca020475b90e  fig2_typed/grammar/subgroups.json
+  adcc09c3ec739b469d2872a7d76b8be8f4cd6611df14b42545d742836af2f2fc  fig2_external/scripts/lit_gold.py
+  9046f39ae2375596b699e7f85c39481eb7e3a31fa13b76a3b8f036aba87dcbee  fig3_audit/provenance/BRIEF_label_adapters.md
+
+AMENDMENT C1 (2026-11-17 13:19; after the stage-1 freeze, before GOLD-FINAL and before any C2 / E data)
+  Human checks. Rater 1 (the check of §9) and rater 2 (a second human rater recruited by the corresponding author; same 40 claims +
+  20 paraphrases, same blind form, packaged in check_rater2/ with written instructions: independent, no AI tools).
+  Provenance (statement of the corresponding author 2026-11-17): both were filled by humans and transferred to the server with an AI tool.
+  Rater 1 vs gold: 4-class 38/40 (kappa 0.926), T-vs-U kappa 1.000, records among both-T 16/16, paraphrases 20/20.
+  Rater 2 vs gold: 4-class 36/40 (kappa 0.854), T-vs-U kappa 0.894, records among both-T 14/14, paraphrases 20/20.
+  Rater 1 vs rater 2: 4-class 38/40 (kappa 0.927), T-vs-U kappa 0.894, records 14/14, paraphrases 20/20; notes
+  independent (token Jaccard median 0.07, none >= 0.5).
+  Adjudication (§9 applied to both raters): rater 1 0 items; rater 2 2 items (C19 = Le769_5, C39 = Le413_3: gold T,
+  rater 2 U). Decision of the corresponding author: keep the gold for both and mark them contested (gold/contested_fig3.json). Added
+  sensitivity: E1 without contested claims (scripts/audit/contested_sensitivity.py, run after D3). No gold changed.
+  Files:
+  8fae198c78412d4e0448c68edab179613e6265a7b34c1b181b5ee3d7e7fa24b6  fig3_audit/scripts/claims/score_rater2.py
+  03459686d6be569fe930a2daf95e6eebfa5093974590d03b73a117e8aab21bd0  fig3_audit/scripts/audit/contested_sensitivity.py
+  538c80282cb1dbd8a2cae28ae34053e38c7cd2cec249efca20c9cb534c997140  fig3_audit/gold/user_adjudication.json
+  dd7a7eed90cf798e646f94ea99a1738d14d991946de5fb572e26cf98409541c0  fig3_audit/gold/contested_fig3.json
+  40fd51db29e6c1902aeb88b33d90f04201a23eabf1b1b5a05a7e6ba6dd1e4c2e  fig3_audit/gold/user_check_agreement.txt
+  2349c4ea4a57e7cf9dc1c1b8a0c1c2ea7acb2305fd8a02abd34c5ae758a45521  fig3_audit/gold/rater2_agreement.txt
+  86d1aafb6e549584303589c4006b81cbdab75cca5108f89174f771ea7c622377  fig3_audit/gold/rater2_adjudication_SHEET.md
+  0c1d80f9a8a66726d0144efa08a329750b2afe6ddb546ed6d9bfda894ab380d2  fig2_external/gold/check_rater1_20261117/check_claims_fill.csv
+  f21e4d6924dbbe2dd82ddfb87b4171694afdcc2a9db3691ca0a72a8a772965cb  fig2_external/gold/check_rater1_20261117/check_para_fill.csv
+  db8ca862a68cfe7321690ede0dcf3988cea02caa4302437bc76e61b87325c65e  check_rater2/rater2_check_claims_fill.csv
+  5f6a4262015945e6c10866fdbe5f6f001f4c524a52332b22372b87891dc070e0  check_rater2/rater2_check_para_fill.csv
+  cd10a4c2c5894267b91f370a2ccaeef76835054236e4aff3cb2af16919ea7d4b  fig3_audit/provenance/sec_GOLD_FINAL_log.txt
+
+GOLD-FINAL 2026-11-17 13:19
+GOLD sha256:
+  a0af8575f16f49c476e0461f844390e0cf144d277145a12a52854f7cbac7360f  fig3_audit/lit/t_claims.jsonl
+  2576763d02e9b9a901264c563b0765f60e1382e9eb4c6a29c45efb1e21a0e566  fig3_audit/lit/t_claim_readings.jsonl
+  634c56f1f69f8098acb1cf1a331315b9477a568574c83698c929f79777f2ca06  fig3_audit/lit/t_claim_records.jsonl
+  40cdc30267b193096229bf04db3ab1503dd3c71b62edfe84123a70e106a1b4b5  fig3_audit/lit/t_claims_sources.csv
+  187137328d7f98a7ed86e55d4c12f8f1b4bf27a51008aa45479730d8be0f1d92  fig3_audit/lit/source_cohorts.csv
+  85cbc75a480258c304e2858e50e8ccae4ba26469062b86dd6bd0cd30dfdf0fe1  fig3_audit/lit/cohort_evidence.jsonl
+  22185089a917505577125626d78f5ca7ab638b59fd57f441726fd0f335f58c9a  fig3_audit/lit/pmid_pmcid.json
+  ef36c823ce3c03e455dc81225ef963cfb200b175319301ac26c8900aeea04619  fig2_external/lit/claims_test.jsonl
+  5cad25b3b253dde9b824d8214eeb69b28172cdcf513f91d5abda1475752a8aa5  fig2_external/lit/claims_enriched.jsonl
+  6c17f3ae1c431cdcfc2936fed2d0500c252c365ba4d6a58f470b009b774e7b20  fig2_external/lit/claims_fresh.jsonl
+
+AMENDMENT S-V1 (2026-12-11 11:57 EST; post hoc, decided after all results of the paper were known; written before any judgment
+exists)
+  Why. The source cohorts of the 164 audit papers, which define the cohorts a claim may not be tested in, were set by
+  cohort-name rules on the abstract and the open-access methods with a review of every hit (lit/source_cohorts.csv),
+  without an independent check. Decision of the corresponding author (2026-12-11): check them.
+  How. Independent instances of a frontier model (Claude 5.5; identifier recorded in the internal notes; adaptive
+  thinking), A and B on all 164 papers, C only on papers where A and B differ for a cohort, read the same
+  title, abstract and methods text (detect_cohorts.body_sections) and classify each of the eleven audit cohorts as used,
+  overlap or no, with quotes (SYSTEM in fig_val/scripts/val_source.py; runner fig_val/scripts/claude_batch.py).
+  MISSED pairs (judges: used or overlap; not in the source set) go to a human adjudicator, an author named by the
+  corresponding author and recorded here before the sheet is sent, who sees the quotes and the paper text and no audit
+  result, and answers used / overlap / no. Confirmed MISSED pairs: sensitivity of E1 with those cohorts removed from the
+  affected claims' tests (post hoc, reported beside the prespecified value). EXTRA pairs (in the source set, judges no)
+  are descriptive (conservative exclusions). Kappa A vs B.
+  Hashes (sha256)
+    64909f93681c01c5d0d49548e7c72870d9ac945be9b1c1a2cd4526656d852db3  fig_val/scripts/val_source.py
+    81213469635992b293485df51b8af06e004cb44249fe44938050aeba258d9d87  fig_val/scripts/claude_batch.py
+    33b24b6cd60975690b2e438b53bb6c01024b32d05702d6857f0c68e2e90189aa  fig_val/requests/source.jsonl
+
+AMENDMENT S-V1a (2026-12-11 12:11 EST; before the adjudication sheet exists): the adjudicator of S-V1 is S.L. (named by the
+corresponding author).
+
+AMENDMENT S-V2 (2026-12-11 12:23 EST; before any cross-family judgment exists): Gemini 4 (fig_val/scripts/gemini_run.py) and GPT 6
+(Codex, fig_val/codex_tasks/source/) judge the same 164 requests as S-V1. Adjudication set for S.L. = the MISSED pairs of
+S-V1 plus every pair that Gemini and GPT both call used or overlap and that the source set lacks. Secondary: agreement of
+each family with the S-V1 calls. Everything else in S-V1 is unchanged.
+
+NOTE S-V2a (2026-12-11 17:17 EST; record, no rule changed): the S-V2 adjudication set is 10 paper-cohort pairs in 5 papers (S-V1
+MISSED 9, Gemini and GPT both 4, 3 in both). Sheet for S.L. built by fig_val/scripts/xfam_secondary.py sheet
+(1a552ec16ed899eb15e45aa267594ff3abef85761bc3c64556776bc97d1b723e): fig_val/adjudication_source/FORM_source_adjudication.xlsx
+(be26b39124c766c5c578e7a8c19812e608f2111c8632181a87d2dd361fd60031), quotes of the judges that called the pair used or
+overlap (unnamed, shuffled) and the text they read; no audit result. The secondary agreement analysis (same script) was
+written after the Gemini and GPT outputs were in, implementing S-V2 as written.
+
+NOTE S-V2b (2026-12-11 18:19 EST; record, no rule changed): S.L. returned the adjudication workbook
+(fig_val/adjudication_source/returned/, ca805f51e51a1ffa1373771dd662b4df82351eb19d63d7e4149535a76d3651ef); all
+10 pairs confirmed (used or overlap); the signature line of the statement in the workbook is blank (to be completed).
+E1 sensitivity with the confirmed cohorts treated as source cohorts: fig_val/scripts/val_source_sensitivity.py
+(1ade6909eac04c7081a1e151d634df84bc5eb4e8e31bdb787130eeed6e23bb87), same aggregation as analyze_audit.py; output
+fig_val/results/VAL_S_E1_sensitivity_CONF_confirmed.txt.
+
+NOTE S-V2c (2026-12-11 20:44 EST; record, no rule changed): S.L. signed the adjudicator statement for the source-cohort
+adjudication (fig_val/adjudication_source/returned/STATEMENT_source_adjudication_SL_signed.txt, 321901a986af2aa1ba768cdcd7c5466a7d7f0e1f32b5fb9d71f6ee557b10e962):
+all 10 pairs decided alone, from the paper texts and published articles, without AI tools, discussion, audit results or
+knowledge of which reader cited which quote. This completes the blank signature line recorded in NOTE S-V2b; the
+decisions and the E1 sensitivity are unchanged.
+
+NOTE S-V2d (2026-12-12 00:58 EST; decision of the author after review 9, post hoc; the corrected E1 154/241 was seen on 12-11):
+from 12-12 the audit is REPORTED with the ten adjudicated paper-cohort pairs of VAL-S (fig_val/results/
+VAL_S_confirmed_missed.json) treated as source cohorts in every arm (confirmed, raw drafts, permutation-P R1, floor,
+the 20 permuted-null N2 runs of each), i.e. their chunks are removed from those claims' tests. Nothing else changes:
+same tests, P values, e-values, aggregation, e-BH, simulations and analysis scripts. Corrected outputs go to
+fig3_audit/results/audit_sv/ (source flags set by fig3_audit/scripts/audit/make_sv_arms.py, then the frozen analysis
+scripts run with that directory as their results directory). The frozen outputs in results/audit/ stay unchanged and
+are reported beside the corrected ones in the Supplement (frozen E1 155/242 = 0.640; corrected 154/241 = 0.639).
+
+NOTE R-C1 (2026-12-12 00:58 EST; post hoc, after review 9, whose simulation with rho 0.8/0.5/0.25/0 was seen; written before
+any person-level resampling is run): empirical within-chunk correlation of the readings of a claim. For every
+(claim, chunk) of the corrected audit in which >= 2 testable readings have an eligible non-source test, the people of
+the chunk are resampled with replacement (B = 200, seed from claim, chunk and 20261212); each such reading is
+re-tested on every resample with the frozen eligibility and test; z = Phi^-1(1 - p), p clipped to [1e-12, 1 - 1e-12];
+Pearson correlation of z over resamples where both are estimable (pairs with < 100 joint resamples set to 0);
+projection to the nearest correlation matrix. The homogeneity simulation of E2 (analyze_audit.expected_discordance:
+common pooled effect per claim, mixture-LR e-values, reading-level e-BH q 0.10) is rerun with noise N(0, R) per
+(claim, chunk) in place of the fixed rho, 2,000 simulations, seed 20261117; fixed rho 0.8, 0.5, 0.25 and 0 are
+rerun for comparison. P = (#{sim >= observed} + 1) / 2,001. Also counted: duplicated person codes within and across
+cohorts. Reading R-C1: P < 0.05 under the empirical correlation -> the main-text statement of an excess beyond power
+stands, with the empirical-correlation result reported; otherwise the main text reports the empirical-correlation
+expectation and drops the claim of an excess. The frozen arm is run as a secondary. Script
+fig3_audit/scripts/audit/reading_corr.py (sha256 5b65d386899ecdb882745059867e056ec3b46604962731e5fdb3501492595aee); Slurm CPU job; person-level data are read only
+inside the job and the output is aggregates only (results/audit_sv/RC_reading_corr*.txt/.json).
+
+NOTE FC-a (2026-12-12 01:03 EST; pointer, no rule of this file changed): plan FC, a blind semantic-fidelity check of all 851
+readings of the 266 audited claims by S.L. and F.Z. (X.L. adjudicates category 3 against 1, 2 or 4), is prespecified in
+fig3_audit/provenance/prespecified_FC.txt (1193eca5664f07406ce83ea31e57baa2275fde54908f775132710488a903db94), frozen before
+the kits were sent; primary audit for FC-2 is the corrected audit (VAL-S pairs as source, 154/241). Its render check read
+45 renders (up to two of each of 22 record shapes, 40, plus the five claims named in review 9).
+
+NOTE R-N1 (2026-12-13; numerical correction, no change of design or reading): the frozen run stored the reverse-direction
+P value as 1 - p, which is 0 (or imprecise) when p rounds to 1 in double precision; the e-value code then clipped it to
+1e-300. In the corrected arm (make_sv_arms.py, function stable_flip) the reverse tail is recomputed from the signed statistic
+where 1 - p < 1e-10 (t with n - 2 df for the single-predictor linear models concerned, normal for the logistic control K1;
+permutation tables untouched, their reverse P comes from the permutations). Effect: one claim-level value, the reverse
+e-value of Lf1271_1, from about 10^161.5 to 10^54.4; every endpoint, discovery and the single reversal are unchanged.

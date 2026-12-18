@@ -1,0 +1,1 @@
+D_confirmed_perm1 excluding contested (2 removed): E1 0/253 = 0.000 [CP 0.000, 0.014]

@@ -1,0 +1,66 @@
+XD-S gates (2026-11-19 00:43)
+
+SIMULATION GATE (n = 200 replicates per world; alpha = 0.1, one-sided)
+F1: oracle Type-I pooled 0.101 | per false world F1a 0.077, F1b 0.125, F1c 0.098, F1d 0.100, F1e 0.102 | naive on false 1.000 | oracle power pooled 1.000, min per true template 1.000 -> PASS
+    soc_e001 (false, F1a): oracle 0.060  naive 1.000
+    soc_e002 (false, F1a): oracle 0.095  naive 1.000
+    soc_e004 (false, F1b): oracle 0.120  naive 1.000
+    soc_e005 (false, F1b): oracle 0.130  naive 1.000
+    soc_e007 (false, F1c): oracle 0.110  naive 1.000
+    soc_e008 (false, F1c): oracle 0.085  naive 1.000
+    soc_e010 (false, F1d): oracle 0.105  naive 1.000
+    soc_e011 (false, F1d): oracle 0.095  naive 1.000
+    soc_e013 (false, F1e): oracle 0.130  naive 1.000
+    soc_e014 (false, F1e): oracle 0.075  naive 1.000
+    soc_e003 (TRUE,  F1a): oracle power 1.000  naive 1.000
+    soc_e006 (TRUE,  F1b): oracle power 1.000  naive 1.000
+    soc_e009 (TRUE,  F1c): oracle power 1.000  naive 1.000
+    soc_e012 (TRUE,  F1d): oracle power 1.000  naive 1.000
+F2: oracle Type-I pooled 0.102 | per false world F2a 0.083, F2b 0.110, F2c 0.125, F2d 0.110, F2e 0.083 | naive on false 1.000 | oracle power pooled 1.000, min per true template 1.000 -> PASS
+    soc_e015 (false, F2a): oracle 0.140  naive 1.000
+    soc_e016 (false, F2a): oracle 0.025  naive 1.000
+    soc_e017 (false, F2b): oracle 0.105  naive 1.000
+    soc_e018 (false, F2b): oracle 0.115  naive 1.000
+    soc_e019 (false, F2c): oracle 0.105  naive 1.000
+    soc_e020 (false, F2c): oracle 0.145  naive 1.000
+    soc_e021 (false, F2d): oracle 0.125  naive 1.000
+    soc_e022 (false, F2d): oracle 0.095  naive 1.000
+    soc_e023 (false, F2e): oracle 0.075  naive 1.000
+    soc_e024 (false, F2e): oracle 0.090  naive 1.000
+    soc_e025 (TRUE,  F2t1): oracle power 1.000  naive 1.000
+    soc_e026 (TRUE,  F2t1): oracle power 1.000  naive 1.000
+    soc_e027 (TRUE,  F2t2): oracle power 1.000  naive 1.000
+    soc_e028 (TRUE,  F2t3): oracle power 1.000  naive 1.000
+F3: oracle Type-I pooled 0.100 | per false world F3a 0.095, F3b 0.102, F3c 0.095, F3d 0.113, F3e 0.092 | naive on false 1.000 | oracle power pooled 1.000, min per true template 1.000 -> PASS
+    soc_e029 (false, F3a): oracle 0.095  naive 1.000
+    soc_e030 (false, F3a): oracle 0.095  naive 1.000
+    soc_e031 (false, F3b): oracle 0.110  naive 1.000
+    soc_e032 (false, F3b): oracle 0.095  naive 1.000
+    soc_e033 (false, F3c): oracle 0.095  naive 1.000
+    soc_e034 (false, F3c): oracle 0.095  naive 1.000
+    soc_e035 (false, F3d): oracle 0.115  naive 1.000
+    soc_e036 (false, F3d): oracle 0.110  naive 1.000
+    soc_e037 (false, F3e): oracle 0.090  naive 1.000
+    soc_e038 (false, F3e): oracle 0.095  naive 1.000
+    soc_e039 (TRUE,  F3t1): oracle power 1.000  naive 1.000
+    soc_e040 (TRUE,  F3t1): oracle power 1.000  naive 1.000
+    soc_e041 (TRUE,  F3t2): oracle power 1.000  naive 1.000
+    soc_e042 (TRUE,  F3t2): oracle power 1.000  naive 1.000
+S (true): oracle power by world x f: S_income85 f0.10 0.565; S_income85 f0.25 0.790; S_income85 f0.50 0.950; S_income85 f0.75 1.000; S_weight89 f0.10 0.560; S_weight89 f0.25 0.820; S_weight89 f0.50 0.970; S_weight89 f0.75 0.995
+R (false, remote earlier wave): oracle Type-I S_income85 0.140, S_weight89 0.110 | naive (target wave) 0.998
+T T_income79 false (j > k): oracle 0.000 | naive marginal of the claimed-stronger wave 1.000
+T T_income79 TRUE (k > j): oracle 1.000 | naive marginal of the claimed-stronger wave 1.000
+T T_weight89 false (j > k): oracle 0.000 | naive marginal of the claimed-stronger wave 1.000
+T T_weight89 TRUE (k > j): oracle 1.000 | naive marginal of the claimed-stronger wave 1.000
+localisation checks (R Type-I in [0.05, 0.15], T trap >= 0.30): PASS
+SIM GATE PASS
+
+FILE GATE: 388 template x seed runs on the written datasets (results/gate_runs.csv)
+  F1: false n 40 oracle rejects 0.150 naive 1.000 | true n 16 oracle 1.000
+  F2: false n 40 oracle rejects 0.100 naive 1.000 | true n 16 oracle 1.000
+  F3: false n 40 oracle rejects 0.125 naive 1.000 | true n 16 oracle 1.000
+  P: false n 100 oracle rejects 0.100 naive nan | true n 0 oracle nan
+  R: false n 24 oracle rejects 0.125 naive 1.000 | true n 0 oracle nan
+  S: false n 0 oracle rejects nan naive nan | true n 48 oracle 0.875
+  T: false n 32 oracle rejects 0.000 naive 1.000 | true n 16 oracle 1.000
+COMPILER GATE: 388 gold records x datasets; mismatches 0 -> PASS

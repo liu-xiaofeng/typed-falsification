@@ -1,0 +1,13 @@
+S1 gold subset: 80 claims (discordant 22)
+transcription status q38 {'untypable': 34, 'ok': 46}; gemini_fw {'untypable': 23, 'ok': 57}
+consensus {'not executable': 19, 'executable': 32, 'transcribers disagree': 29}
+executable original analyses 32: among our readings 18; not among our readings 14
+  q38 abs draft: contains the original analysis 10/32, only the original analysis 7/32, typable 23
+  q38 ft draft: contains the original analysis 19/32, only the original analysis 17/32, typable 29
+  gemini_fw abs draft: contains the original analysis 16/32, only the original analysis 12/32, typable 29
+  gemini_fw ft draft: contains the original analysis 23/32, only the original analysis 22/32, typable 30
+discordant claims with an executable original analysis 7: original among readings 2; its testable readings all supported 1, all unsupported 0, both 1, no testable 5
+
+sensitivity: one transcriber alone defines the original analysis (all its typable transcriptions)
+ transcriber gemini_fw: executable 57; among our readings 24; drafts containing it: abs_q38 13, ft_q38 24, abs_gemini_fw 20, ft_gemini_fw 32
+ transcriber q38: executable 46; among our readings 27; drafts containing it: abs_q38 18, ft_q38 29, abs_gemini_fw 24, ft_gemini_fw 29

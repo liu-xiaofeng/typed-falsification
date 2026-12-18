@@ -1,0 +1,147 @@
+Fig 2 prototype · typed claims compiled into one pre-specified test — written 2026-11-15 18:40-18:57, BEFORE any typing run
+on a benchmark unit. Design: ../PLAN_Fig2_typed_20261114.md, approved by the corresponding author 2026-11-15 (decisions 1-3 as
+recommended: A2 ablation included, alpha 0.10 primary with the e-scale secondary, E1 gold written by me with a spot-check by the corresponding author).
+
+WHAT
+  The agent reads ONE claim + the data dictionary (the column names and descriptions POPPER saw; no rows, no statistics)
+  and returns one JSON record in a closed 4-type grammar (association / independent_association / comparison /
+  modification) or "untypable". The system validates it (one retry with the error message), compiles it into one
+  one-sided test (typed_core.compile_record), executes it on the dataset (typed_core.execute) and decides.
+  A1 typed-semantic (primary): directions in the claim's own terms; outcome polarity resolved by the frozen table
+     grammar/polarity.json (columns with a polarity are tagged [worse/better] in the dictionary the agent sees).
+  A2 typed-raw-sign (ablation): the agent states each exposure's coefficient sign on the outcome as coded.
+  Models: Qwen3.8-27B ([revision removed], thinking medium + MTP, profile q38main) and Qwen3-30B-A3B-Instruct-2507
+  ([revision removed], profile w30): exactly the serving flags of the POPPER runs (serving/typed_worker.sh).
+  Benchmarks: the 1,022 claim x dataset units of E1 (adni_rc1, 250), E2 (352), E3 (276), E3b (144): same claim text
+  (asserted equal to the text in each POPPER result file), same wording, same dataset; each paired with the POPPER run of
+  the same model (gng2_popper_typeI/results/summary_runs.csv, column res).
+
+CLARIFICATIONS / CHANGES AGAINST THE PLAN (all decided before any benchmark typing)
+  1. Sampling. POPPER's agents run at temperature 0.0 (popper/agent.py: get_llm(..., temperature=0.0)); the plan's
+     "client sends no sampling parameters" was wrong. The typing client uses temperature 0.0, max_tokens 16384.
+     Consequence: the typing input is (claim text, dictionary), and identical inputs give (near-)identical records.
+     The 1,022 units contain 190 distinct typing inputs (E1 50, E2 111, E3 17, E3b 12; E3 S f >= 0.50 = 6 distinct
+     claims, one per target). Therefore: paired CIs cluster on the typing input (primary) and on the dataset clusters
+     of the E1-E3 analyses (sensitivity); typing accuracy is reported per unit AND per distinct input.
+     One call per unit is kept (as planned): it also measures run-to-run nondeterminism of the server.
+  2. Canonical forms (system side, no change in meaning): complements of named subgroups (male == not female, etc.),
+     two-level outcome comparisons ("X lower in CN than in Dementia" == "X higher in Dementia than in CN"), and the
+     shorthand {"column": <categorical>, "level": L} for group membership (found on the dev set: the weak model wrote it,
+     and the original error message suggested exactly that invalid form; message corrected).
+  3. Secondary S1 (E1 permutation nulls). The gold test itself gives 0.12 (30/250) on these 250 tables (gate G3), so
+     "Type-I <= 0.12" is replaced by "Clopper-Pearson 95% CI includes 0.10 or lies below it".
+  4. Comparison claims that do not state the exposures' direction ("FDG ... more strongly associated with decline"):
+     gold = the pathological direction (lower FDG / hippocampal volume, higher tau / amyloid), as in the E2 oracle.
+
+GATES (no LLM)
+  Compiler gate (scripts/compiler_gate.py, results/compiler_gate.json): PASS.
+    G1 gold records -> compiler -> executor reproduce the existing oracle p-values on all 772 E2/E3/E3b datasets
+       (max |log10 p difference| 3.6e-14; 0 decision differences).
+    G2 E3 and E3b gold decisions identical on 144/144 pairs.
+    G3 E1 gold (and the 2 x 5 alternative records) run on all 250 permutation tables; Type-I 0.12 (30/250).
+    G4 equivalent records compile to the same test: A2 records built from gold signs 1022/1022; complement modifiers
+       84/84; complement group exposures 15/15; swapped two-level outcomes 20/20.
+  Gold rejection rates on the benchmarks (= oracle on the same data): E2 false F1 0.09, F2 0.058 (incl. reverse),
+    F3 0.067; E2 true 1.00; E3 S 0.771 (f >= 0.50: 0.958); E3 T false 0.00, T true 1.00; E3 R 0.139; E3b S 0.958.
+
+DEVELOPMENT SET (dev/dev_units.jsonl; 40 claims disjoint from the benchmark; job 33508068, H200, 2026-11-15 18:50-18:55)
+  q38 A1 40/40 correct (0 retries; median 3.4 s, 294 completion tokens per unit).
+  q38 A2 37/40: 2 sign errors (both FDG claims: "hypometabolism / lower FDG <-> decline", coefficient on the MMSE slope
+     written negative instead of positive), 1 exposure/outcome role swap.
+  w30 A1 36/40: 2 direction errors ("smaller annual decline", "more positive annual change" typed as worse), 1 spurious
+     population, 1 invalid (categorical shorthand; now accepted, see 2).
+  w30 A2 28/40: 10 sign errors, 1 spurious population, 1 invalid.
+  Prompts were NOT changed after the dev run (the A2 sign errors are the phenomenon the ablation measures).
+
+PROCEDURE
+  1. Smoke: the 20 units in units/smoke_ids.txt (E1 5, E2 6, E3 5, E3b 4; random.Random(20261115)) x A1, A2 x q38, w30
+     into runs/smoke_*; reviewed ONLY for wall time, server errors, JSON format / invalid rate. Not scored.
+  2. Production: all 1,022 units x A1, A2 x q38, w30 (runs/A1_q38, A2_q38, A1_w30, A2_w30), one gpu_devel job
+     (RTX PRO 6000 or H200). Results stay blinded until all four arms are complete.
+  3. scripts/score_typing.py units/units.jsonl A1_q38 A2_q38 A1_w30 A2_w30 ; scripts/execute_runs.py (same exps, CPU
+     Slurm job) ; scripts/analyze_fig2.py -> results/fig2_endpoints.csv, results/fig2_typing_summary.csv.
+  analyze_fig2.py was dry-run on a mock (A1 = gold records, A2 = gold with the sign flipped for 1/3 of the E3/E3b inputs):
+  A1 met all five primary criteria (P1a 0.958, P1b 0.958, P2a 0.000, P2b 0.079, P3 1.000) and A2 showed direction errors,
+  as constructed.
+
+ENDPOINTS AND CRITERIA (main model, A1, decision p < 0.10; invalid / untypable = not validated)
+  P1a E3 S true claims, f >= 0.50 (n 96): A1 >= 0.91 AND paired A1 - POPPER 95% CI lower bound > 0   [POPPER 0.667, oracle 0.958]
+  P1b E3b S true claims (n 96): same                                                                  [POPPER 0.729, oracle 0.958]
+  P2a T false "neighbour j stronger than k", E3 + E3b (n 64): A1 <= 0.10 AND paired CI upper bound < 0 [POPPER 0.906, oracle 0]
+  P2b E2 false primary claims (n 240): A1 <= 0.12 AND paired CI upper bound < 0                        [POPPER 0.308, oracle 0.079]
+  P3  same verdict on E3 and E3b, same data (n 144): A1 >= 0.95                                         [POPPER 0.56 S / 0.81 T]
+  Fig 2 core claim confirmed iff all five hold. CIs: Clopper-Pearson; paired differences cluster bootstrap B 2000, seed
+  20261115, clusters = typing input; sensitivity clusters = E1 hypothesis / E2 world x seed / E3-E3b world x seed;
+  McNemar exact p.
+  Secondary (all reported with CIs, both models, both arms, both decision scales): E1 Type-I (S1 above); E2 Type-I by
+  family and by wording; E2 reverse-specificity claims; power on true claims (E2 F1/F2/F3, E3/E3b T); E3 R; E3 S power by
+  f; typing accuracy by field x bench x model (per unit and per distinct input); A2 vs A1 direction errors and S power;
+  weak - strong gap under typing vs under POPPER; E2 F1 implicit wording adjustment-set size; everything on the e-scale
+  (p <= 0.0025, = POPPER's single-test bar).
+
+PRE-REGISTERED READING
+  P1-P3 met -> Fig 1's failures are removed by moving test choice, direction and evidence into the system.
+  A1 direction errors remain (P1 or P2a fails) -> the agent misreads the claim itself; next = a back-translation check
+     arm (new prereg, new approval).
+  A2 not worse than A1 on direction -> an isolated sign step is already accurate; POPPER's sign errors arise inside the
+     long falsification loop; the mechanism sentence becomes "isolate the translation step".
+  A2 worse than A1 -> the system must own polarity.
+  An E2 family > 0.12 -> residual route, reported as a limitation (grammar changes only with a new prereg).
+  Weak model reaches the main model's numbers under A1 -> the capability axis collapses under typing.
+
+FILES (sha256, first 16 hex) at freeze time
+
+  grammar/polarity.json              a34ecd69301c9b75
+  grammar/columns.json               65c7772753b1a604
+  grammar/subgroups.json             6d9ac6b62878e1dc
+  prompts/system_A1.txt              38dd0089837432fe
+  prompts/system_A2.txt              9a0e98f540cf3d03
+  scripts/typed_core.py              fc4ed6087d0d06ac
+  scripts/typed_client.py            f462fb384569a33a
+  scripts/build_units.py             aacf6a44eefd91a0
+  scripts/build_dev.py               1aa6dbe334faa308
+  scripts/compiler_gate.py           cb2ca481443d9b08
+  scripts/score_typing.py            c59b6d874b906a2f
+  scripts/execute_runs.py            e5967055cb94a562
+  scripts/analyze_fig2.py            6295097028b45a8d
+  scripts/run_cpu.sbatch             fcc21cc2271a4081
+  serving/typed_worker.sh            441acccefeec6a5a
+  units/units.jsonl                  e8e7205a9c729a2a
+  units/smoke_ids.txt                886098c87434c97a
+  gold/e1_gold_A1.json               c8cc354e38c97d3f
+  dev/dev_units.jsonl                f5ee0ba715245158
+  results/compiler_gate.csv          d35c3a6ef539b6d0
+  results/compiler_gate.json         cf24002582aaa42c
+  registry role_registry.csv sha256 85410cc26f4e7fa9... verified (85410cc26f4e7fa9...)
+  frozen 2026-11-15 18:57
+
+ADDENDUM A — 2026-11-15 21:52 — executor robustness, decided AFTER the four production typing arms (job 33516698) and the
+typing score, BEFORE any execution result or endpoint was computed (execute_runs.py crashed on the first try, job 33517133).
+  Found: 24 compiled records whose design had a non-finite column (scripts/diag_exec.py, job 33517157; aggregate output only).
+  (a) 10 E2 units of the main model (A1 5, A2 5): adjustment sets of 35-45 columns that include amyloid_scan_years_from_anchor,
+      which is constant in the complete-case sample (z-score 0/0). Adjusting for a constant is absorbed by the intercept.
+      Fix: an adjustment column constant in the analysis sample is dropped (numerically a no-op).
+  (b) 14 E1 units of the weak model, A1 (h08, h18 population apoe4_carrier + exposure apoe4_carrier; h24 population female +
+      exposure female; 5 permutations each): the exposure is constant inside the stated population, so the test cannot be
+      estimated. Fix: typed_core.NotEstimable -> status "not_estimable" -> NOT validated (same rule as invalid / untypable).
+      These records are also scored as typing errors (population) by score_typing.py.
+  No other change. Rerun of the compiler gate (job 33517311): results/compiler_gate.csv and .json byte-identical to the frozen
+  ones (gold tests unaffected). Execution (job 33517312): A1_q38 1022 ok; A2_q38 1022 ok; A1_w30 1007 ok + 14 not_estimable +
+  1 invalid; A2_w30 1017 ok + 5 invalid.
+  Note on blinding: the typing-score log (job 33517132; per-arm typing accuracy) was seen before this addendum; the
+  fixes do not depend on it. analyze_fig2.py unchanged.
+  Hashes after addendum A:
+  scripts/typed_core.py              207011a0a2d8129e
+  scripts/execute_runs.py            6e227f4ccc0b15df
+  scripts/diag_exec.py               30ab853510b7aaad
+  scripts/review_format.py           b4b996588a4951aa
+  scripts/analyze_fig2.py            6295097028b45a8d
+
+NOTE GT-a (2026-12-12 00:58 EST; post hoc and descriptive, after review 9; no criterion, record or verdict changes): a
+supplementary tabulation of existing outputs of every model x field cell (Fig. 3d-e): units whose record matches the
+gold-standard record in every field, matches it with added adjustment covariates, or is wrong; verdict departures from
+the correct test in each class; results with the units removed whose (dictionary, claim) input has more than one
+gold-standard record (implicitly worded conditional-independence claims whose gold record adjusts for the
+confounder of the generating world: 30 Alzheimer's imaging units, 8 social-science units); power on structured TRUE
+claims (F1-F3) and the share of units left untested. Script fig2_typed/scripts/gt_tables.py; output
+fig2_typed/results/GT_tables.csv and GT_summary.txt.

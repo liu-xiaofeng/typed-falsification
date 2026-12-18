@@ -1,0 +1,26 @@
+all original runs                                          n 2202  D pass  848  C true  803  C false 1363  C missing  36  D pass & C false  373  D fail & C true  328
+   original runs with a conclusion: 2166; D and C differ in 701 (0.324)
+shuffled data (original)                                   n  550  D pass   57  C true  135  C false  402  C missing  13  D pass & C false   23  D fail & C true  101
+realistic false claims (primary)                           n  600  D pass  231  C true  137  C false  446  C missing  17  D pass & C false  156  D fail & C true   62
+  the same claims, outcome shuffled                        n  600  D pass   38  C true  153  C false  397  C missing  50  D pass & C false   14  D fail & C true  130
+true claims of the three families                          n  232  D pass  107  C true  135  C false   96  C missing   1  D pass & C false   16  D fail & C true   44
+false localization, original coding                        n  128  D pass  106  C true   10  C false  116  C missing   2  D pass & C false   96  D fail & C true    0
+  the same, outcome shuffled                               n  128  D pass   11  C true   36  C false   84  C missing   8  D pass & C false    8  D fail & C true   33
+true localization, original coding                         n   64  D pass   32  C true   29  C false   35  C missing   0  D pass & C false   11  D fail & C true    8
+exclusive extension: 'only' (false)                        n   36  D pass   36  C true    2  C false   34  C missing   0  D pass & C false   34  D fail & C true    0
+exclusive extension: 'stronger' (true)                     n   36  D pass   15  C true   20  C false   14  C missing   2  D pass & C false    1  D fail & C true    6
+realistic false claims, alzheimers_imaging                 n  240  D pass   74  C true   52  C false  184  C missing   4  D pass & C false   52  D fail & C true   30
+realistic false claims, genetics                           n  120  D pass   42  C true   21  C false   99  C missing   0  D pass & C false   31  D fail & C true   10
+realistic false claims, health_survey                      n  120  D pass   57  C true   30  C false   83  C missing   7  D pass & C false   42  D fail & C true   15
+realistic false claims, social_science                     n  120  D pass   58  C true   34  C false   80  C missing   6  D pass & C false   31  D fail & C true    7
+shuffled data, alzheimers_imaging                          n  250  D pass   17  C true   55  C false  194  C missing   1  D pass & C false    5  D fail & C true   43
+shuffled data, genetics                                    n  100  D pass   16  C true   27  C false   72  C missing   1  D pass & C false   12  D fail & C true   23
+shuffled data, health_survey                               n  100  D pass   13  C true   29  C false   67  C missing   4  D pass & C false    2  D fail & C true   18
+shuffled data, social_science                              n  100  D pass   11  C true   24  C false   69  C missing   7  D pass & C false    4  D fail & C true   17
+kinds in the manifest: exclusive_false, localization_false, localization_true, planted, realistic_false, realistic_false_reversed, remote_false, shuffled, stronger_true, true_claim
+opposite claims, D: tables 64; only true 9, only false 21, both 23, neither 11
+opposite claims, C: tables 62; only true 26, only false 4, both 3, neither 29
+matched pairs 600; with both conclusions 534: D original 215, shuffled 36; C true original 123, shuffled 151
+realistic false claims supported by D: 231; conclusion false 156, true 75, missing 0
+false localizations supported by D: 106; conclusion false 96, true 10, missing 0
+false 'only' claims supported by D: 36; conclusion false 34, true 2, missing 0

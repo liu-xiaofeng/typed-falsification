@@ -1,0 +1,5 @@
+claims filled 40/40
+4-class agreement 38/40; kappa 0.926
+T vs U kappa 1.000
+records among both-T: {'match': 16}
+paraphrases answered 20/20; judged same meaning 20

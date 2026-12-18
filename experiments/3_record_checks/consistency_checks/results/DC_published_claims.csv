@@ -1,0 +1,5 @@
+model,claims,decision_supported,conclusion_true,conclusion_false,conclusion_missing,supported_but_called_false,not_supported_but_called_true
+GPT 6,32,0,1,27,4,0,1
+Gemini 4,32,17,17,14,1,0,0
+Qwen3.8-27B,32,19,18,14,0,6,5
+Claude 5.5,32,24,18,14,0,6,0

@@ -1,0 +1,10 @@
+{
+ "_doc": "Named subgroups defined by the system (data-steward definitions). The agent sees name + definition; the compiler computes the indicator. Pairs are complements of each other.",
+ "subgroups": {
+  "female": "sex == Female",
+  "male": "sex == Male",
+  "age_at_least": "age >= value (give \"value\" in years; age at the 1979 interview)",
+  "age_below": "age < value (give \"value\" in years)"
+ },
+ "level_groups": "Any level of a categorical column can also be used as a group: {\"column\": \"race\", \"level\": \"Black\"} (levels Hispanic, Black, Non-Hispanic non-Black); sex (Female, Male)."
+}

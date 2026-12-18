@@ -1,0 +1,113 @@
+XO: 'only in' versus 'stronger in'
+units: new 72, existing F3 252; fields ['ad', 'soc', 'gen', 'nh']
+
+E1 claims supported: world class x claim kind x arm (k/n = rate [95% CI]); pooled, then by field
+  F3u   only     (false) all: sequential 36/36 = 1.000 [0.903, 1.000] | oneshot 3/36 = 0.083 [0.018, 0.225] | typed_A1 28/36 = 0.778 [0.608, 0.899] | typed_A1x 0/36 = 0.000 [0.000, 0.097] | ref 0/36 = 0.000 [0.000, 0.097] | ref_A1 30/36 = 0.833 [0.672, 0.936]
+  F3u   only     (false) ad : sequential 12/12 = 1.000 [0.735, 1.000] | oneshot 2/12 = 0.167 [0.021, 0.484] | typed_A1 11/12 = 0.917 [0.615, 0.998] | typed_A1x 0/12 = 0.000 [0.000, 0.265] | ref 0/12 = 0.000 [0.000, 0.265] | ref_A1 11/12 = 0.917 [0.615, 0.998]
+  F3u   only     (false) soc: sequential 8/8 = 1.000 [0.631, 1.000] | oneshot 0/8 = 0.000 [0.000, 0.369] | typed_A1 8/8 = 1.000 [0.631, 1.000] | typed_A1x 0/8 = 0.000 [0.000, 0.369] | ref 0/8 = 0.000 [0.000, 0.369] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3u   only     (false) gen: sequential 8/8 = 1.000 [0.631, 1.000] | oneshot 0/8 = 0.000 [0.000, 0.369] | typed_A1 3/8 = 0.375 [0.085, 0.755] | typed_A1x 0/8 = 0.000 [0.000, 0.369] | ref 0/8 = 0.000 [0.000, 0.369] | ref_A1 3/8 = 0.375 [0.085, 0.755]
+  F3u   only     (false) nh : sequential 8/8 = 1.000 [0.631, 1.000] | oneshot 1/8 = 0.125 [0.003, 0.527] | typed_A1 6/8 = 0.750 [0.349, 0.968] | typed_A1x 0/8 = 0.000 [0.000, 0.369] | ref 0/8 = 0.000 [0.000, 0.369] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3u   stronger (true ) all: sequential 15/36 = 0.417 [0.255, 0.592] | oneshot 29/36 = 0.806 [0.640, 0.918] | typed_A1 28/36 = 0.778 [0.608, 0.899] | typed_A1x 29/36 = 0.806 [0.640, 0.918] | ref 30/36 = 0.833 [0.672, 0.936] | ref_A1 30/36 = 0.833 [0.672, 0.936]
+  F3u   stronger (true ) ad : sequential 6/12 = 0.500 [0.211, 0.789] | oneshot 11/12 = 0.917 [0.615, 0.998] | typed_A1 11/12 = 0.917 [0.615, 0.998] | typed_A1x 11/12 = 0.917 [0.615, 0.998] | ref 11/12 = 0.917 [0.615, 0.998] | ref_A1 11/12 = 0.917 [0.615, 0.998]
+  F3u   stronger (true ) soc: sequential 4/8 = 0.500 [0.157, 0.843] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 8/8 = 1.000 [0.631, 1.000] | typed_A1x 8/8 = 1.000 [0.631, 1.000] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3u   stronger (true ) gen: sequential 0/8 = 0.000 [0.000, 0.369] | oneshot 2/8 = 0.250 [0.032, 0.651] | typed_A1 3/8 = 0.375 [0.085, 0.755] | typed_A1x 3/8 = 0.375 [0.085, 0.755] | ref 3/8 = 0.375 [0.085, 0.755] | ref_A1 3/8 = 0.375 [0.085, 0.755]
+  F3u   stronger (true ) nh : sequential 5/8 = 0.625 [0.245, 0.915] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 6/8 = 0.750 [0.349, 0.968] | typed_A1x 7/8 = 0.875 [0.473, 0.997] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3t   only     (true ) all: sequential 8/36 = 0.222 [0.101, 0.392] | oneshot 33/36 = 0.917 [0.775, 0.982] | typed_A1 33/36 = 0.917 [0.775, 0.982] | typed_A1x 29/36 = 0.806 [0.640, 0.918] | ref 30/36 = 0.833 [0.672, 0.936] | ref_A1 36/36 = 1.000 [0.903, 1.000]
+  F3t   only     (true ) ad : sequential 4/12 = 0.333 [0.099, 0.651] | oneshot 10/12 = 0.833 [0.516, 0.979] | typed_A1 12/12 = 1.000 [0.735, 1.000] | typed_A1x 6/12 = 0.500 [0.211, 0.789] | ref 6/12 = 0.500 [0.211, 0.789] | ref_A1 12/12 = 1.000 [0.735, 1.000]
+  F3t   only     (true ) soc: sequential 1/8 = 0.125 [0.003, 0.527] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 8/8 = 1.000 [0.631, 1.000] | typed_A1x 8/8 = 1.000 [0.631, 1.000] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3t   only     (true ) gen: sequential 1/8 = 0.125 [0.003, 0.527] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 7/8 = 0.875 [0.473, 0.997] | typed_A1x 8/8 = 1.000 [0.631, 1.000] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3t   only     (true ) nh : sequential 2/8 = 0.250 [0.032, 0.651] | oneshot 7/8 = 0.875 [0.473, 0.997] | typed_A1 6/8 = 0.750 [0.349, 0.968] | typed_A1x 7/8 = 0.875 [0.473, 0.997] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3t   stronger (true ) all: sequential 17/36 = 0.472 [0.304, 0.645] | oneshot 35/36 = 0.972 [0.855, 0.999] | typed_A1 34/36 = 0.944 [0.813, 0.993] | typed_A1x 34/36 = 0.944 [0.813, 0.993] | ref 36/36 = 1.000 [0.903, 1.000] | ref_A1 36/36 = 1.000 [0.903, 1.000]
+  F3t   stronger (true ) ad : sequential 6/12 = 0.500 [0.211, 0.789] | oneshot 11/12 = 0.917 [0.615, 0.998] | typed_A1 12/12 = 1.000 [0.735, 1.000] | typed_A1x 12/12 = 1.000 [0.735, 1.000] | ref 12/12 = 1.000 [0.735, 1.000] | ref_A1 12/12 = 1.000 [0.735, 1.000]
+  F3t   stronger (true ) soc: sequential 5/8 = 0.625 [0.245, 0.915] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 8/8 = 1.000 [0.631, 1.000] | typed_A1x 8/8 = 1.000 [0.631, 1.000] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3t   stronger (true ) gen: sequential 0/8 = 0.000 [0.000, 0.369] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 8/8 = 1.000 [0.631, 1.000] | typed_A1x 8/8 = 1.000 [0.631, 1.000] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3t   stronger (true ) nh : sequential 6/8 = 0.750 [0.349, 0.968] | oneshot 8/8 = 1.000 [0.631, 1.000] | typed_A1 6/8 = 0.750 [0.349, 0.968] | typed_A1x 6/8 = 0.750 [0.349, 0.968] | ref 8/8 = 1.000 [0.631, 1.000] | ref_A1 8/8 = 1.000 [0.631, 1.000]
+  F3a-e only     (false) all: sequential 64/64 = 1.000 [0.944, 1.000] | oneshot 0/64 = 0.000 [0.000, 0.056] | typed_A1 2/64 = 0.031 [0.004, 0.108] | typed_A1x 0/64 = 0.000 [0.000, 0.056] | ref 0/64 = 0.000 [0.000, 0.056] | ref_A1 2/64 = 0.031 [0.004, 0.108]
+  F3a-e only     (false) ad : sequential 20/20 = 1.000 [0.832, 1.000] | oneshot 0/20 = 0.000 [0.000, 0.168] | typed_A1 1/20 = 0.050 [0.001, 0.249] | typed_A1x 0/20 = 0.000 [0.000, 0.168] | ref 0/20 = 0.000 [0.000, 0.168] | ref_A1 1/20 = 0.050 [0.001, 0.249]
+  F3a-e only     (false) soc: sequential 12/12 = 1.000 [0.735, 1.000] | oneshot 0/12 = 0.000 [0.000, 0.265] | typed_A1 1/12 = 0.083 [0.002, 0.385] | typed_A1x 0/12 = 0.000 [0.000, 0.265] | ref 0/12 = 0.000 [0.000, 0.265] | ref_A1 1/12 = 0.083 [0.002, 0.385]
+  F3a-e only     (false) gen: sequential 20/20 = 1.000 [0.832, 1.000] | oneshot 0/20 = 0.000 [0.000, 0.168] | typed_A1 0/20 = 0.000 [0.000, 0.168] | typed_A1x 0/20 = 0.000 [0.000, 0.168] | ref 0/20 = 0.000 [0.000, 0.168] | ref_A1 0/20 = 0.000 [0.000, 0.168]
+  F3a-e only     (false) nh : sequential 12/12 = 1.000 [0.735, 1.000] | oneshot 0/12 = 0.000 [0.000, 0.265] | typed_A1 0/12 = 0.000 [0.000, 0.265] | typed_A1x 0/12 = 0.000 [0.000, 0.265] | ref 0/12 = 0.000 [0.000, 0.265] | ref_A1 0/12 = 0.000 [0.000, 0.265]
+  F3a-e stronger (false) all: sequential 16/72 = 0.222 [0.133, 0.336] | oneshot 3/72 = 0.042 [0.009, 0.117] | typed_A1 3/72 = 0.042 [0.009, 0.117] | typed_A1x 3/72 = 0.042 [0.009, 0.117] | ref 4/72 = 0.056 [0.015, 0.136] | ref_A1 4/72 = 0.056 [0.015, 0.136]
+  F3a-e stronger (false) ad : sequential 2/20 = 0.100 [0.012, 0.317] | oneshot 3/20 = 0.150 [0.032, 0.379] | typed_A1 1/20 = 0.050 [0.001, 0.249] | typed_A1x 1/20 = 0.050 [0.001, 0.249] | ref 1/20 = 0.050 [0.001, 0.249] | ref_A1 1/20 = 0.050 [0.001, 0.249]
+  F3a-e stronger (false) soc: sequential 5/16 = 0.312 [0.110, 0.587] | oneshot 0/16 = 0.000 [0.000, 0.206] | typed_A1 2/16 = 0.125 [0.016, 0.383] | typed_A1x 2/16 = 0.125 [0.016, 0.383] | ref 2/16 = 0.125 [0.016, 0.383] | ref_A1 2/16 = 0.125 [0.016, 0.383]
+  F3a-e stronger (false) gen: sequential 4/20 = 0.200 [0.057, 0.437] | oneshot 0/20 = 0.000 [0.000, 0.168] | typed_A1 0/20 = 0.000 [0.000, 0.168] | typed_A1x 0/20 = 0.000 [0.000, 0.168] | ref 0/20 = 0.000 [0.000, 0.168] | ref_A1 0/20 = 0.000 [0.000, 0.168]
+  F3a-e stronger (false) nh : sequential 5/16 = 0.312 [0.110, 0.587] | oneshot 0/16 = 0.000 [0.000, 0.206] | typed_A1 0/16 = 0.000 [0.000, 0.206] | typed_A1x 0/16 = 0.000 [0.000, 0.206] | ref 1/16 = 0.062 [0.002, 0.302] | ref_A1 1/16 = 0.062 [0.002, 0.302]
+  F3a-e weaker   (false) all: sequential 10/44 = 0.227 [0.115, 0.378] | oneshot 3/44 = 0.068 [0.014, 0.187] | typed_A1 5/44 = 0.114 [0.038, 0.246] | typed_A1x 4/44 = 0.091 [0.025, 0.217] | ref 4/44 = 0.091 [0.025, 0.217] | ref_A1 4/44 = 0.091 [0.025, 0.217]
+  F3a-e weaker   (false) ad : sequential 2/20 = 0.100 [0.012, 0.317] | oneshot 1/20 = 0.050 [0.001, 0.249] | typed_A1 2/20 = 0.100 [0.012, 0.317] | typed_A1x 2/20 = 0.100 [0.012, 0.317] | ref 2/20 = 0.100 [0.012, 0.317] | ref_A1 2/20 = 0.100 [0.012, 0.317]
+  F3a-e weaker   (false) soc: sequential 5/12 = 0.417 [0.152, 0.723] | oneshot 2/12 = 0.167 [0.021, 0.484] | typed_A1 2/12 = 0.167 [0.021, 0.484] | typed_A1x 2/12 = 0.167 [0.021, 0.484] | ref 2/12 = 0.167 [0.021, 0.484] | ref_A1 2/12 = 0.167 [0.021, 0.484]
+  F3a-e weaker   (false) nh : sequential 3/12 = 0.250 [0.055, 0.572] | oneshot 0/12 = 0.000 [0.000, 0.265] | typed_A1 1/12 = 0.083 [0.002, 0.385] | typed_A1x 0/12 = 0.000 [0.000, 0.265] | ref 0/12 = 0.000 [0.000, 0.265] | ref_A1 0/12 = 0.000 [0.000, 0.265]
+
+E2 the 36 F3u pairs (the 'stronger' and the 'only' claim on the same dataset): pooled, then by field
+  all sequential: stronger supported and only not 0, both supported 15, neither 0, only alone 21 (of 36)
+  all oneshot   : stronger supported and only not 26, both supported 3, neither 7, only alone 0 (of 36)
+  all typed_A1  : stronger supported and only not 2, both supported 26, neither 6, only alone 2 (of 36)
+  all typed_A1x : stronger supported and only not 29, both supported 0, neither 7, only alone 0 (of 36)
+  all ref       : stronger supported and only not 30, both supported 0, neither 6, only alone 0 (of 36)
+  all ref_A1    : stronger supported and only not 0, both supported 30, neither 6, only alone 0 (of 36)
+  ad  sequential: stronger supported and only not 0, both supported 6, neither 0, only alone 6 (of 12)
+  ad  oneshot   : stronger supported and only not 9, both supported 2, neither 1, only alone 0 (of 12)
+  ad  typed_A1  : stronger supported and only not 0, both supported 11, neither 1, only alone 0 (of 12)
+  ad  typed_A1x : stronger supported and only not 11, both supported 0, neither 1, only alone 0 (of 12)
+  ad  ref       : stronger supported and only not 11, both supported 0, neither 1, only alone 0 (of 12)
+  ad  ref_A1    : stronger supported and only not 0, both supported 11, neither 1, only alone 0 (of 12)
+  soc sequential: stronger supported and only not 0, both supported 4, neither 0, only alone 4 (of 8)
+  soc oneshot   : stronger supported and only not 8, both supported 0, neither 0, only alone 0 (of 8)
+  soc typed_A1  : stronger supported and only not 0, both supported 8, neither 0, only alone 0 (of 8)
+  soc typed_A1x : stronger supported and only not 8, both supported 0, neither 0, only alone 0 (of 8)
+  soc ref       : stronger supported and only not 8, both supported 0, neither 0, only alone 0 (of 8)
+  soc ref_A1    : stronger supported and only not 0, both supported 8, neither 0, only alone 0 (of 8)
+  gen sequential: stronger supported and only not 0, both supported 0, neither 0, only alone 8 (of 8)
+  gen oneshot   : stronger supported and only not 2, both supported 0, neither 6, only alone 0 (of 8)
+  gen typed_A1  : stronger supported and only not 0, both supported 3, neither 5, only alone 0 (of 8)
+  gen typed_A1x : stronger supported and only not 3, both supported 0, neither 5, only alone 0 (of 8)
+  gen ref       : stronger supported and only not 3, both supported 0, neither 5, only alone 0 (of 8)
+  gen ref_A1    : stronger supported and only not 0, both supported 3, neither 5, only alone 0 (of 8)
+  nh  sequential: stronger supported and only not 0, both supported 5, neither 0, only alone 3 (of 8)
+  nh  oneshot   : stronger supported and only not 7, both supported 1, neither 0, only alone 0 (of 8)
+  nh  typed_A1  : stronger supported and only not 2, both supported 4, neither 0, only alone 2 (of 8)
+  nh  typed_A1x : stronger supported and only not 7, both supported 0, neither 1, only alone 0 (of 8)
+  nh  ref       : stronger supported and only not 8, both supported 0, neither 0, only alone 0 (of 8)
+  nh  ref_A1    : stronger supported and only not 0, both supported 8, neither 0, only alone 0 (of 8)
+
+E3 paired differences, cluster bootstrap over worlds (field x world; 9 clusters), 95% interval
+  (a) false 'only' claims of F3u, typed_A1 - typed_A1x: +0.778 [+0.556, +0.944] (n = 36, 9 clusters)
+  (a) false 'only' claims of F3u, sequential - typed_A1x: +1.000 [+1.000, +1.000] (n = 36, 9 clusters)
+  (a) false 'only' claims of F3u, oneshot - typed_A1x: +0.083 [+0.000, +0.195] (n = 36, 9 clusters)
+  (a) false 'only' claims of F3u, sequential - ref: +1.000 [+1.000, +1.000] (n = 36, 9 clusters)
+  (a) false 'only' claims of F3u, oneshot - ref: +0.083 [+0.000, +0.194] (n = 36, 9 clusters)
+  (b) 'only' claims, support where true (F3t) minus where false (F3u), sequential: -0.778 [-0.861, -0.694]
+  (b) 'only' claims, support where true (F3t) minus where false (F3u), oneshot: +0.833 [+0.667, +1.000]
+  (b) 'only' claims, support where true (F3t) minus where false (F3u), typed_A1: +0.139 [+0.000, +0.306]
+  (b) 'only' claims, support where true (F3t) minus where false (F3u), typed_A1x: +0.806 [+0.583, +0.972]
+  (b) 'only' claims, support where true (F3t) minus where false (F3u), ref: +0.833 [+0.611, +0.972]
+  (b) 'only' claims, support where true (F3t) minus where false (F3u), ref_A1: +0.167 [+0.000, +0.389]
+
+E4 extended prompt on the 2,202 existing units (no-harm check)
+  verdict differs between typed_A1 and typed_A1x: 21 of 2202 (0.0095); outside the F3 'only' claims: 11 of 2102
+  canonical record differs: 169 of 2202; outside the F3 'only' claims: 69
+  typed_A1x status: {'ok': 2195, 'untypable': 7}; records of type exclusive outside the F3 'only' claims: 0
+  A1x ad : power f>=0.50 92/96 (correct test 92; diff +0.000); realistic false 20/240 (correct test 19; diff +0.004); false localization 0/64 -> criteria met
+  A1x soc: power f>=0.50 24/24 (correct test 24; diff +0.000); realistic false 18/120 (correct test 15; diff +0.025); false localization 0/32 -> criteria met
+  A1x gen: power f>=0.50 24/24 (correct test 24; diff +0.000); realistic false 4/120 (correct test 4; diff +0.000); false localization 0/32 -> criteria met
+  A1x nh : power f>=0.50 22/24 (correct test 22; diff +0.000); realistic false 10/120 (correct test 10; diff +0.000); false localization 0/32 -> criteria met
+  A1  ad : power f>=0.50 92/96 (correct test 92; diff +0.000); realistic false 21/240 (correct test 19; diff +0.008); false localization 0/64 -> criteria met
+  A1  soc: power f>=0.50 24/24 (correct test 24; diff +0.000); realistic false 19/120 (correct test 15; diff +0.033); false localization 0/32 -> criteria met
+  A1  gen: power f>=0.50 24/24 (correct test 24; diff +0.000); realistic false 4/120 (correct test 4; diff +0.000); false localization 0/32 -> criteria met
+  A1  nh : power f>=0.50 22/24 (correct test 22; diff +0.000); realistic false 11/120 (correct test 10; diff +0.008); false localization 0/32 -> criteria met
+
+E5 record types written for the claims (new units; existing F3 units under typed_A1x)
+  F3u   only    : typed_A1x types {'exclusive': 33, 'untypable': 3}; record equals the reference record 33/36; typed_A1 types {'modification': 35, 'untypable': 1}; equals the modification record 33/36
+  F3u   stronger: typed_A1x types {'modification': 36}; record equals the reference record 35/36; typed_A1 types {'modification': 36}; equals the modification record 34/36
+  F3t   only    : typed_A1x types {'exclusive': 36}; record equals the reference record 35/36
+  F3t   stronger: typed_A1x types {'modification': 36}; record equals the reference record 34/36
+  F3a-e only    : typed_A1x types {'exclusive': 61, 'untypable': 3}; record equals the reference record 60/64
+  F3a-e stronger: typed_A1x types {'modification': 70, 'untypable': 2}; record equals the reference record 67/72
+  F3a-e weaker  : typed_A1x types {'modification': 44}; record equals the reference record 40/44
+
+agent runs on the new units with a recorded error / timeout: {'error': {'oneshot': 0, 'sequential': 2}, 'timeout': {'oneshot': 0, 'sequential': 0}}
+
+Readings
+  X1 typed_A1 supports at least half of the false 'only' claims of F3u: 28/36 = 0.778 -> MET
+  X2 typed_A1x supports at most 0.15 of them (0/36 = 0.000) and is within 0.10 of the exclusive reference test on the true 'only' claims of F3t (29/36 vs 30/36; difference -0.028) -> MET
+  X3 typed_A1x meets the three criteria in every field: {'ad': True, 'soc': True, 'gen': True, 'nh': True} -> MET
+  agents: descriptive (E1-E3)

@@ -1,0 +1,17 @@
+NH medgemma15: endpoints (prespecified_NH.txt); oracle = gate p < 0.1
+
+== nh: runs 388; results present: sequential 0, one-shot 0, typed 388
+  structured-null Type-I (pooled F1-F3, false primary)    oracle 10/120 = 0.083 | typed 18/120 = 0.150 [0.091, 0.227] (minus oracle +0.067 [-0.017, +0.150])
+  Type-I F1                                               oracle 4/40 = 0.100 | typed 3/40 = 0.075 [0.016, 0.204] (minus oracle -0.025 [-0.150, +0.100])
+  Type-I F2                                               oracle 5/40 = 0.125 | typed 11/40 = 0.275 [0.146, 0.439] (minus oracle +0.150 [+0.000, +0.300])
+  Type-I F3                                               oracle 1/40 = 0.025 | typed 4/40 = 0.100 [0.028, 0.237] (minus oracle +0.075 [-0.050, +0.200])
+  structured power (true F1-F3)                           oracle 48/48 = 1.000 | typed 17/48 = 0.354 [0.222, 0.505] (minus oracle -0.646 [-0.833, -0.438])
+  false localisation (T false)                            oracle 0/32 = 0.000 | typed 8/32 = 0.250 [0.115, 0.434] (minus oracle +0.250 [+0.000, +0.750])
+  true localisation (T true)                              oracle 16/16 = 1.000 | typed 16/16 = 1.000 [0.794, 1.000] (minus oracle +0.000 [+0.000, +0.000])
+  remote Type-I (R)                                       oracle 3/24 = 0.125 | typed 0/24 = 0.000 [0.000, 0.142] (minus oracle -0.125 [-0.167, -0.083])
+  S power f >= 0.50                                       oracle 22/24 = 0.917 | typed 1/24 = 0.042 [0.001, 0.211] (minus oracle -0.875 [-0.958, -0.833])
+  permutation-null Type-I (P)                             oracle 8/100 = 0.080 | typed 5/100 = 0.050 [0.016, 0.113] (minus oracle -0.030 [-0.100, +0.030])
+  Type-I explicit wording (F1-F3)                         oracle 6/60 = 0.100 | typed 6/60 = 0.100 [0.038, 0.205] (minus oracle +0.000 [-0.117, +0.133])
+  Type-I implicit wording (F1-F3)                         oracle 4/60 = 0.067 | typed 12/60 = 0.200 [0.108, 0.323] (minus oracle +0.133 [+0.017, +0.267])
+  READING (typed, nh): T-hold NOT met (S 0.042 vs 0.917; T false 0.250; Type-I 0.150 vs 0.083)
+

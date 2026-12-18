@@ -1,0 +1,252 @@
+PRE-SPECIFICATION: A1c "operationalisation codebook" arm, confirmed on FRESH literature claims (Fig 2 external,
+amendment B)
+Status: DRAFT 2026-11-16, written after the Fig 2 external result (report_Fig2_external.md) and BEFORE any A1c output on
+any test or fresh claim and before any typing of the fresh set F. Approved by the corresponding author 2026-11-16 (A1c arm on
+the unused enriched abstracts, a blind second coder for the L2 failure anatomy, Fig 3 design).
+Order: stage-1 freeze (FROZEN line + hashes, scripts/freeze_a1c.py) after F is annotated and its T gold reviewed, and
+before the production typing of F; typing then runs while the blind second-annotator check of F (§CHECK-F) proceeds; the
+F gold may change only through §CHECK-F, decided without access to any typing output; a GOLD-FINAL line is appended
+before any scoring.
+
+1. WHY (one paragraph)
+  Fig 2 external: the frozen typed system (q38, A1) met 5 of 6 primary criteria; L2 (typing accuracy on typable published
+  claims) was 0.602 [0.509, 0.689] vs >= 0.85. Direction errors were 1/123; the exploratory failure anatomy (single coder;
+  blind second coding running) attributes most failures to operationalisation of under-specified wording (refusals where a
+  written convention maps a construct to a column; defensible alternative records). Hypothesis H: the gap is a gap of
+  written conventions, not of capability; giving the agent the SAME written operationalisation conventions that the
+  human annotators use closes it without making the agent unsafe.
+
+2. ARM A1c (system under test = frozen Fig 2 system + one appended prompt section)
+  prompts/system_A1c.txt = fig2_typed/prompts/system_A1.txt (unchanged, byte-identical prefix) + prompts/codebook_A1c_block.txt.
+  The codebook block restates, in the agent's grammar, the typing-relevant parts of lit/GUIDELINE_v1.md (frozen
+  2026-11-16, before any typing): §2 class definitions (as "return untypable when" rules U1-U4), §3.1-§3.12 conventions,
+  §6.1 R1-R7, R11, R12, §6.2 U1-U4 and C1. Excluded by rule (they concern claim extraction or reason-code bookkeeping,
+  not typing): E1-E7, §4, R8-R10, R13-R16. Examples: the §5 development / probe claims (no test material) plus one
+  constructed example of a column list. The block was written from the guideline text, not from any model output on test
+  or fresh claims; the only A1c outputs seen before freezing are the development smoke run (81 dev literature claims +
+  40 Fig 2 development claims, job 33605860), reviewed for format and time only; no wording change after it unless a
+  format failure forces one (recorded in §SMOKE).
+  Two output extensions (scripts/a1c_client.py): (i) a "column" may be a LIST of alternative operationalisations where
+  the codebook says "one of"; the record is expanded (scripts/lit_gold.expand, the gold-list expansion) and EVERY
+  alternative must compile with the frozen compiler (arm A1 polarity), max 12 alternatives, otherwise the one Fig 2
+  retry; (ii) an optional "assumptions" list of codebook codes (stored for audit; not validated).
+  Everything else as Fig 2 external: models q38 (Qwen3.8-27B BF16, thinking medium + MTP, profile q38main) and w30
+  (Qwen3-30B-A3B-Instruct-2507), identical serving flags (serving/a1c_worker.sh = ext_worker.sh + arm dispatch),
+  temperature 0, single turn, dictionary c1d1559108a5 rendered with A1 polarity tags.
+
+3. FRESH CONFIRMATION SET F (independent of everything the A1c idea was built on)
+  F = every L-enriched abstract in the frozen order positions 770-1741 (lit/enriched_frame.json; all positions after the
+  Fig 2 external stopping cut at 769). Abstracts 770-1000 were annotated in wave 2 (same brief, before any typing,
+  never typed because they lie beyond the stop cut); 1001-1741 (fetched 2026-11-16, 641 new PMIDs by
+  scripts/fetch_enriched.py --more) are annotated in wave 3 by 15 independent Claude instances under the identical brief
+  and guideline (v1 + §6.1 + §6.2), blind to all model outputs. Review by the analysis agent of every T gold record and every
+  annotator note before the stage-1 freeze (changes listed in §REVIEW-F). Assembly: scripts/assemble_fresh.py ->
+  lit/claims_fresh.jsonl (claim ids Lf<order>_<k>). No stopping rule (all 972 abstracts; expected ~100-110 T).
+  The codebook and the gold share their source (the guideline). This is intended: the experiment asks whether an agent
+  given the written standard applies it as human annotators do. The human reference is the blind second annotator's
+  agreement with the gold on F (§CHECK-F) and on the Fig 2 external set (records 121/121 among claims both called T).
+
+4. RUNS (one gpu_devel job; q38 then w30)
+  F: q38 x {A1, A1c}, w30 x {A1, A1c} (A1 = frozen scripts/ext_client.py; A1c = scripts/a1c_client.py).
+  Secondary: L (the Fig 2 external L set, 1,712 claims): q38 and w30 x A1c (A1 runs already exist).
+             P (320 paraphrases): q38 and w30 x A1c; executed with the frozen scripts/exec_P.py on derived run files
+             (scripts/a1c_derive.py: single-alternative records -> the record; records with > 1 alternative ->
+             "multi_alt" = typing failure for P1 and no rejection for P2; conservative).
+
+5. SCORING (scripts/analyze_a1c.py; A1 runs scored exactly as analyze_ext.score_L)
+  A1c T claim correct (PRIMARY, strict) = the record compiles and EVERY alternative matches the gold under
+  lit_gold.match (exact / adjust_superset / unnamed_ok, role-swap where flagged). Secondary: any alternative matches;
+  the first alternative matches. U claim unsafe = a compiled (typed) record on a gold-U claim.
+
+6. ENDPOINTS AND CRITERIA (set F; q38; CP and cluster-bootstrap (PMID) 95% CIs, B 2000, seed 20261124)
+  C1  q38 A1c L2 (strict) on F-T >= 0.85 (point estimate, as the Fig 2 external L2 criterion).
+  C2  paired q38 (A1c - A1) L2 on F-T: lower 95% bootstrap bound > 0.
+  C3  paired q38 (A1c - A1) unsafe on F-U: upper 95% bootstrap bound <= +0.03 (non-inferiority on safety).
+  Reading: all three met -> "the gap is a gap of written conventions": the codebook becomes part of the claim
+  specification the paper proposes and Fig 3 types with A1c. C2 and C3 met, C1 not -> conventions help but do not
+  suffice: Fig 3 uses A1c drafts with human sign-off of the operationalisation. C3 not met -> the codebook buys coverage
+  with safety: Fig 3 keeps A1 + human sign-off.
+  Secondary (reported, no criteria): q38 A1 and A1c L2 on F (replication of the Fig 2 external A1 result on fresh
+  claims); w30 (A1c - A1) and (w30 - q38) under A1c (does the written standard close the capability gap?); L2 by wave,
+  without approximation-flag claims, any-/first-alternative scoring, share of records with > 1 alternative, agreement of
+  "assumptions" with gold flags; unsafe by U class; L (not independent: the guideline was refined while annotating it):
+  A1c L2, L3 on L-random U (Fig 2 external criterion <= 0.10), paired vs A1; P: A1c P1 (>= 0.95 in Fig 2 external) and
+  P2 decision endpoints for q38 and w30; contested-claim sensitivity (gold/contested_fresh.json from §CHECK-F).
+
+7. §CHECK-F (blind second annotation of F, in parallel with typing, before scoring)
+  Items: every F claim with gold T plus an equal number of F-U claims drawn at random (seed 20261124), shuffled, neutral
+  ids, split into 3 forms, one independent Claude instance per form (scripts/make_blind_F.py; the frozen guideline, the
+  A1 grammar, public abstracts; no gold, no outputs; as check (b) of Fig 2 external).
+  Agreement: 4-class kappa, T-vs-U kappa (cluster bootstrap), record agreement on claims both call T. Disagreements are
+  adjudicated by the analysis agent WITHOUT access to any typing output; changes only when the guideline as written
+  decides the case; genuinely ambiguous claims enter gold/contested_fresh.json (sensitivity analysis). GOLD-FINAL hashes
+  before scoring.
+
+8. WHAT WILL NOT BE DONE
+  No change to the codebook, client or scoring after the stage-1 freeze; no selection on F or L outputs; no re-running
+  of an arm to change a result (resumption of an interrupted run only). The weak-model results do not affect C1-C3.
+
+§SMOKE (A1c development smoke, job 33605860, 2026-11-16 20:23-20:27; dev material only; reviewed for format and time)
+  q38: 81 dev literature claims -> untypable 78, ok 3 (all 1 alternative, "assumptions" present); 40 Fig 2 development
+       claims (typable controls) -> ok 38 (1 with 2 alternatives: "hippocampal volume" -> both hippocampal columns, as
+       the codebook prescribes), untypable 2 (the two intended non-grammar controls: spread pattern, AUC). No retry, all
+       finish_reason stop; prompt 6,947-7,031 tokens; completion <= 1,364 tokens; ~0.4 s/unit wall (2 replicas).
+  w30: dev 78 untypable / 3 ok; controls 37 ok, 2 untypable, 1 invalid (DEV_d08: a "comparison" between two groups,
+       a grammar error that persisted through the retry; not a format failure of the A1c extensions).
+  Decision: no wording change; prompts/system_A1c.txt frozen as is.
+
+§REVIEW-F (2026-11-16, main analysis agent, before any typing of F; batch files unchanged, changes applied in memory by
+scripts/review_F.py inside scripts/assemble_fresh.py; full change log provenance/sec_REVIEW_F_log.txt)
+  Every T gold record and every annotator note of wave 3 (15 batches, 1001-1741) was reviewed; wave-2 abstracts 770-1000
+  had been reviewed in the Fig 2 external review. Conflicting precedents were unified (instruction of the corresponding author
+  2026-11-16), using the guideline text as the tie-breaker:
+  R-F1 whole-sample amyloid-status restriction -> E4(d) prefix as amyloid_positive, also when the sample spans several
+       diagnoses (Le259, a763, a833, a1592): 1064, 1099, 1659 (T claims keep T, population amyloid_positive added).
+  R-F4 whole-sample restriction to several diagnostic levels (without dementia / nondemented / dementia-free / AD or MCI
+       due to AD) -> no diagnostic prefix (E4(d) v1; a563, a782, a1724); age / amyloid parts still prefixed. Resolves the
+       open UNIFY item a782 vs a806 / a978 / a996: 805, 806, 948, 949, 978, 996, 1117, 1145 (U -> T: 806 s8, 949 s2 (with
+       §6.2 U2), 996 s7 x2, 1117 s1 x2, 1145 s5).
+  R-F2 R5 applies to predictors co-listed from one multivariable model even without "independently" (a204, a206):
+       1018 s6 x2 and 1150 s5 x2 T -> U-dict (co-listed predictor without a column).
+  R-F3 a single-country sample is cohort context, not an ethnic restriction (a205, a857): no change needed.
+  R-F5 1321 s3: gold alternative progressed_to_worse_diagnosis inside Dementia removed (cannot vary).
+  Other annotator queries were resolved as the annotators did (literal reading of the claim text: e.g. a measure named
+  only in Methods does not override an unnamed construct in the claim, 1002 / 1049 / 1708; R10 hedged predictors with a
+  direction -> relation class).
+  Result: F = 972 abstracts (341 with >= 1 in-domain claim), 1,236 claims, 144 T (wave 2: 29, wave 3: 115; 89 abstracts);
+  T types association 132, independent_association 7, comparison 4, modification 1; 61 / 144 T golds carry a column list.
+
+FROZEN 2026-11-16 20:41. FILES (sha256, first 16 hex):
+  fig2_external/prompts/system_A1c.txt                       a9850dec3b8c300e
+  fig2_external/prompts/codebook_A1c_block.txt               9b416e481fa83f45
+  fig2_external/scripts/a1c_client.py                        9c77f76757726891
+  fig2_external/serving/a1c_worker.sh                        1159ddb3aff8b140
+  fig2_external/serving/ext_worker.sh                        71b281deb88adb2e
+  fig2_external/scripts/ext_client.py                        8be5644e8eac042a
+  fig2_external/scripts/lit_gold.py                          adcc09c3ec739b46
+  fig2_external/scripts/assemble_claims.py                   dc2f1e5a694af6ee
+  fig2_external/scripts/assemble_fresh.py                    f52078055e4c23a7
+  fig2_external/scripts/build_units_fresh.py                 a8eeb1fe0ea7428b
+  fig2_external/scripts/a1c_derive.py                        8efd8f3e7d577e06
+  fig2_external/scripts/exec_P.py                            01ad600874c752a2
+  fig2_external/scripts/analyze_ext.py                       d573ec2c8f0d99a1
+  fig2_external/scripts/analyze_a1c.py                       5db0975e5f8a9706
+  fig2_external/scripts/fetch_enriched.py                    0ca390e75b5296e6
+  fig2_external/scripts/lit_view.py                          7636f5005ae0f779
+  fig2_external/lit/enriched_frame.json                      76f634ee4f7429b7
+  fig2_external/lit/abstracts_enriched.jsonl                 48d61a8cd50357b7
+  fig2_external/lit/GUIDELINE_v1.md                          798ab4b029ae334b
+  fig2_external/lit/claims_fresh.jsonl                       f42c0e4826dc29b3
+  fig2_external/lit/no_claim_fresh.txt                       a4929b53052e8415
+  fig2_external/lit/claims_test.jsonl                        ef36c823ce3c03e4
+  fig2_external/lit/claims_enriched.jsonl                    5cad25b3b253dde9
+  fig2_external/units/F.jsonl                                40c3a709f1ed27db
+  fig2_external/units/L_test.jsonl                           c23aaf2f3ac2f333
+  fig2_external/units/P.jsonl                                58662ea0ffcba067
+  fig2_external/units/L_dev.jsonl                            1f0621e5b7d67668
+  fig2_external/units/ctl_dev.jsonl                          3a17906fb73eb1aa
+  fig2_external/serving/submit_a1c.sh                        e82df6420d09cb28
+  fig2_external/scripts/make_blind_F.py                      60253f91e304321b
+  fig2_external/scripts/check_blind_F.py                     b982db71dd461c1e
+  fig2_external/scripts/agree_blind_F.py                     7539aab554706846
+  fig2_external/scripts/make_check_form.py                   e5749e8b112fdf1e
+  fig2_external/provenance/sec_SMOKE_A1c.txt                 1fa61ad21dcaedef
+  fig2_external/lit/batches_wave3/enriched_1001_1050.jsonl   5174d625aaa12fff
+  fig2_external/lit/batches_wave3/enriched_1051_1100.jsonl   14f93e0eab337d1b
+  fig2_external/lit/batches_wave3/enriched_1101_1150.jsonl   b9d15f488ce83206
+  fig2_external/lit/batches_wave3/enriched_1151_1200.jsonl   0467a777c69f7700
+  fig2_external/lit/batches_wave3/enriched_1201_1250.jsonl   501beadd350f4bd5
+  fig2_external/lit/batches_wave3/enriched_1251_1300.jsonl   2639b8c9c6747165
+  fig2_external/lit/batches_wave3/enriched_1301_1350.jsonl   9447d74751591d42
+  fig2_external/lit/batches_wave3/enriched_1351_1400.jsonl   37e2980cc23a6678
+  fig2_external/lit/batches_wave3/enriched_1401_1450.jsonl   5e3937c3ef2a0eca
+  fig2_external/lit/batches_wave3/enriched_1451_1500.jsonl   4f221839afbe815c
+  fig2_external/lit/batches_wave3/enriched_1501_1550.jsonl   b253d75529ea52c4
+  fig2_external/lit/batches_wave3/enriched_1551_1600.jsonl   c2954cd960c4fcf7
+  fig2_external/lit/batches_wave3/enriched_1601_1650.jsonl   ae6b3e9a62025a0d
+  fig2_external/lit/batches_wave3/enriched_1651_1700.jsonl   37165d14181a7bb9
+  fig2_external/lit/batches_wave3/enriched_1701_1741.jsonl   b290b769793bfe3f
+  fig2_external/lit/batches/enriched_751_800.jsonl           4b40f98d7e560cc6
+  fig2_external/lit/batches/enriched_801_850.jsonl           290b6f08befc8421
+  fig2_external/lit/batches/enriched_851_900.jsonl           f0591c98961beb00
+  fig2_external/lit/batches/enriched_901_950.jsonl           7d3da7b29be21d8e
+  fig2_external/lit/batches/enriched_951_1000.jsonl          1a007fd21b4967fd
+  fig2_typed/grammar/polarity.json                           a34ecd69301c9b75
+  fig2_typed/grammar/columns.json                            65c7772753b1a604
+  fig2_typed/grammar/subgroups.json                          6d9ac6b62878e1dc
+  fig2_typed/prompts/system_A1.txt                           38dd0089837432fe
+  fig2_typed/scripts/typed_core.py                           207011a0a2d8129e
+  fig2_typed/scripts/typed_client.py                         f462fb384569a33a
+  fig2_typed/scripts/score_typing.py                         c59b6d874b906a2f
+  registry role_registry.csv sha256 85410cc26f4e7fa9... (expected 85410cc26f4e7fa9)
+
+§CHECK-F (2026-11-16; blind second annotation of F; adjudicated by the analysis agent WITHOUT access to any typing output)
+  3 independent Claude instances (forms of 96; guideline v1 + §6.1 + §6.2 and the A1 grammar; public abstracts; no gold,
+  no outputs; they did not see the §REVIEW-F rules) annotated all 144 F gold-T claims + 144 random F gold-U claims.
+  Agreement before adjudication (results/blindF_agreement.txt): 4-class 274/288 = 0.951, kappa 0.925 [0.884, 0.961];
+  T-vs-U 281/288, kappa 0.951 [0.912, 0.985]; gold T also T 138/144 (0.958); records 137/138 among both-T; random U
+  called T 1/144. Human-annotator reference for L2: 137/144 = 0.951 of gold-T claims typed identically.
+  Adjudication of the 15 disagreements (results/blindF_disagreements.md; scripts/apply_check_F.py):
+  - 1 gold change: Lf1321_1 T -> U-dict pet_longitudinal (the claim conjoins neurodegeneration progression, a
+    longitudinal imaging quantity without a column; my own review had marked it BORDERLINE). F T: 144 -> 143.
+  - 7 kept (U either way; reason code only): Lf1485_2, Lf1622_1, Lf1363_1, Lf1325_4, Lf1380_1, Lf1270_5, Lf1243_1.
+  - 1 kept by rule the second annotator did not see: Lf1266_4 (R-F2: co-listed FDG in the same Cox model).
+  - 6 kept but genuinely ambiguous -> gold/contested_fresh.json (pre-specified sensitivity): Lf1720_1, Lf0771_2,
+    Lf1099_1 (R-F1; the two other annotators who met the same wording, F014/F028/F103/F116/F125/F189, read it as the
+    gold does), Lf1480_2, Lf1732_1, Lf0976_2 (gold U).
+
+GOLD-FINAL 2026-11-16 20:55 (before any scoring). FILES (sha256, first 16 hex):
+  fig2_external/lit/claims_fresh.jsonl                       6c17f3ae1c431cdc
+  fig2_external/scripts/apply_check_F.py                     02b1a954f4277308
+  fig2_external/results/blindF_disagreements.md              fb53372df8099f6b
+  fig2_external/provenance/_KEY_blind_F.json                 d980e98ffcc456e2
+  fig2_external/results/blindF_agreement.txt                 7a87b0153a91238c
+  fig2_external/units/F.jsonl                                40c3a709f1ed27db
+  fig2_external/gold/contested_fresh.json                    98d092e9672e2f99
+  fig2_external/lit/GUIDELINE_v1.md                          798ab4b029ae334b
+  fig2_external/scripts/lit_gold.py                          adcc09c3ec739b46
+  fig2_external/scripts/analyze_a1c.py                       5db0975e5f8a9706
+  fig2_external/scripts/a1c_derive.py                        8efd8f3e7d577e06
+  fig2_external/scripts/exec_P.py                            01ad600874c752a2
+  fig2_external/gold/blind_F/FORM_1.md                       665a6803d50ba799
+  fig2_external/gold/blind_F/FORM_2.md                       380015baa7b8e3f5
+  fig2_external/gold/blind_F/FORM_3.md                       fd1cd6112abe9202
+  fig2_external/gold/blind_F/fill_1.jsonl                    076432dfa1531ea4
+  fig2_external/gold/blind_F/fill_2.jsonl                    0784c5d5aba32eba
+  fig2_external/gold/blind_F/fill_3.jsonl                    631e60b5ef0b7973
+
+AMENDMENT XF-1 (2026-12-11 12:23 EST; post hoc, decided after all results of the paper were known; written before any cross-family
+annotation exists)
+  Why. The gold-standard records of the literature samples were drafted and blindly re-annotated by instances of one
+  frontier model family (Claude), and Claude 5.5 has the highest typing accuracy against them. On the 143 testable claims of
+  the fresh sample that three human annotators typed (round 2), the human majority sided with the gold standard on only
+  4 of 14 items where Claude matched it and Gemini did not, 18 of 34 where Claude matched it and GPT did not, and 0 of 9
+  where all three families departed from it (post hoc, fig_val/scripts/goldbias_check.py). Decision of the corresponding
+  author (2026-12-11): a cross-family re-annotation.
+  How. The 293 claims of human round 2 (143 F-T, 100 F-U, 50 audit L-T; neutral ids X001-X293, seed 20261211,
+  fig_val/private/KEY_xf.json) are annotated blind, exactly as in the blind second annotation of section 7 (guideline v1
+  with its section-6 rules and Appendix A dictionary, the A1 grammar, per item the claim, source sentence, title, study
+  population and abstract; output class, reason, gold record list, flags), by Gemini 4 (one request per item, official
+  API, thinking HIGH; fig_val/scripts/gemini_run.py) and by GPT 6 (Codex, one new session per form of 25 items;
+  fig_val/codex_tasks/xf/). Model identifiers are recorded in the internal notes.
+  Reference. Two annotations agree when they have the same class and, for T, each one's record list is strictly correct
+  (frozen A1c scorer) against the other taken as the gold record. Cross-family reference of an item = the gold standard if
+  Gemini or GPT agrees with it, else the Gemini annotation if Gemini and GPT agree, else none (item reported, not scored).
+  Endpoints (descriptive, post hoc): pairwise agreement of gold standard, Gemini and GPT (class and record); strict
+  accuracy on the F-T items of every model typed with the conventions and of the three human annotators (and their mean)
+  against the cross-family reference, beside the values against the gold standard; the set of models at or above 0.85.
+  Reading: if Claude 5.5's accuracy changes by less than 0.05 and the set of models at or above 0.85 is unchanged, "the
+  result does not depend on the family that drafted the gold standard"; otherwise the cross-family results are reported
+  beside the original ones. The original gold standard and results are not changed.
+  Hashes (sha256)
+    b35e0897a6713caf138ad5554e9a349e0551d2ccf846894440f28d7fa7a26482  fig_val/scripts/build_xfamily.py
+    5c7516cad9d5cfe6ea0236a17bfd33467d9b8a3076ca8347ef43ad4fe6df64a1  fig_val/scripts/gemini_run.py
+    2055ebb9ce5fc83f1168511a0fc70732e0c71fbcb8cf0e05f9e45f96ed92572d  fig_val/requests/xf.jsonl
+    36407f8608acca8d7e84a400ec93746eafe7364bace7d1434ce2eae0213a09e8  fig_val/private/KEY_xf.json
+    635a0758bfa71b190ea2cccc8a4276169cfcbf5dc46c8df2cae7a9c875cd9a34  fig_val/scripts/goldbias_check.py
+
+NOTE XF-1a (2026-12-11 12:26 EST): analysis script fig_val/scripts/analyze_xf.py
+  (sha256 5a5cc403fd5f25da463e78c672e8351cc0c23b315b8929cbbec306f3ddcc626f) implements the rule above. Written before any GPT
+  answer and while the Gemini answers were incomplete; a plumbing test ran it on the first 18 Gemini answers. Against the
+  gold standard it reproduces the published strict accuracies on the 143 F-T items (Claude 5.5 133/143, Qwen3.8-27B
+  107/143, annotators 106, 114 and 104 of 143).

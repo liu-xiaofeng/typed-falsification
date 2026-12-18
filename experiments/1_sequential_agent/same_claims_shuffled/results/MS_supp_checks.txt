@@ -1,0 +1,18 @@
+ad: primary set n = 240; sequential original 74, shuffled 15
+  effective n of the correct test: mean 711.4 -> 489.4; smaller in 240 of 240 units; equal in 0
+  units keeping >= 75% of n: 72; sequential original 15/72, shuffled 3/72; correct test on shuffled 5/72
+  pairs without an error on either side: 228; sequential original 72, shuffled 15
+  extreme scoring (errors count as support on the shuffled side, as no support on the original side): difference +0.212
+soc: primary set n = 120; sequential original 58, shuffled 10
+  effective n on the shuffled copies: min 3126, max 5242 (original n not stored per unit for this field)
+  pairs without an error on either side: 102; sequential original 54, shuffled 9
+  extreme scoring (errors count as support on the shuffled side, as no support on the original side): difference +0.300
+gen: primary set n = 120; sequential original 42, shuffled 4
+  effective n on the shuffled copies: min 2355, max 2435 (original n not stored per unit for this field)
+  pairs without an error on either side: 112; sequential original 41, shuffled 4
+  extreme scoring (errors count as support on the shuffled side, as no support on the original side): difference +0.250
+nh: primary set n = 120; sequential original 57, shuffled 9
+  effective n on the shuffled copies: min 14344, max 31893 (original n not stored per unit for this field)
+  pairs without an error on either side: 92; sequential original 48, shuffled 8
+  extreme scoring (errors count as support on the shuffled side, as no support on the original side): difference +0.225
+dual-sentence units, four fields pooled: false units 130, true units 110; sequential agent shuffled 10/130, false 69/130, true 41/110; correct test false 7/130, true 110/110

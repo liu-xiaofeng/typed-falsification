@@ -1,0 +1,19 @@
+set,n,D_pass,C_true,C_false,C_missing,D_pass_C_false,D_fail_C_true,D_pass_C_true
+all original runs,2202,848,803,1363,36,373,328,475
+shuffled data (original),550,57,135,402,13,23,101,34
+realistic false claims (primary),600,231,137,446,17,156,62,75
+"  the same claims, outcome shuffled",600,38,153,397,50,14,130,23
+true claims of the three families,232,107,135,96,1,16,44,91
+"false localization, original coding",128,106,10,116,2,96,0,10
+"  the same, outcome shuffled",128,11,36,84,8,8,33,3
+"true localization, original coding",64,32,29,35,0,11,8,21
+exclusive extension: 'only' (false),36,36,2,34,0,34,0,2
+exclusive extension: 'stronger' (true),36,15,20,14,2,1,6,14
+"realistic false claims, alzheimers_imaging",240,74,52,184,4,52,30,22
+"realistic false claims, genetics",120,42,21,99,0,31,10,11
+"realistic false claims, health_survey",120,57,30,83,7,42,15,15
+"realistic false claims, social_science",120,58,34,80,6,31,7,27
+"shuffled data, alzheimers_imaging",250,17,55,194,1,5,43,12
+"shuffled data, genetics",100,16,27,72,1,12,23,4
+"shuffled data, health_survey",100,13,29,67,4,2,18,11
+"shuffled data, social_science",100,11,24,69,7,4,17,7

@@ -1,0 +1,18 @@
+FX-P mechanism (exploratory): does a validation rest on executed code?
+
+q38                  nullsyn  runs with executed code  40/ 40 = 1.00 [0.91,1.00]  median snippets 27.0 | validated   1, of which WITHOUT executed code   0 = 0.00 [0.00,0.97]
+q38                  e2syn    runs with executed code 118/120 = 0.98 [0.94,1.00]  median snippets 27.0 | validated  37, of which WITHOUT executed code   0 = 0.00 [0.00,0.09]
+q38                  e3syn    runs with executed code  68/ 68 = 1.00 [0.95,1.00]  median snippets  6.5 | validated  55, of which WITHOUT executed code   0 = 0.00 [0.00,0.06]
+q38                  all      runs with executed code 226/228 = 0.99 [0.97,1.00]  median snippets  nan | validated  93, of which WITHOUT executed code   0 = 0.00 [0.00,0.04]
+gemini                nullsyn  runs with executed code   8/ 40 = 0.20 [0.09,0.36]  median snippets  0.0 | validated  31, of which WITHOUT executed code  27 = 0.87 [0.70,0.96]
+gemini                e2syn    runs with executed code  39/120 = 0.33 [0.24,0.42]  median snippets  0.0 | validated  46, of which WITHOUT executed code  38 = 0.83 [0.69,0.92]
+gemini                e3syn    runs with executed code  14/ 68 = 0.21 [0.12,0.32]  median snippets  0.0 | validated  51, of which WITHOUT executed code  44 = 0.86 [0.74,0.94]
+gemini                all      runs with executed code  61/228 = 0.27 [0.21,0.33]  median snippets  nan | validated 128, of which WITHOUT executed code 109 = 0.85 [0.78,0.91]
+claude+claude_fx2  nullsyn  runs with executed code  38/ 40 = 0.95 [0.83,0.99]  median snippets 19.0 | validated   3, of which WITHOUT executed code   2 = 0.67 [0.09,0.99]
+claude+claude_fx2  e2syn    runs with executed code  51/120 = 0.42 [0.34,0.52]  median snippets  0.0 | validated  34, of which WITHOUT executed code  25 = 0.74 [0.56,0.87]
+claude+claude_fx2  e3syn    runs with executed code  53/ 68 = 0.78 [0.66,0.87]  median snippets  4.0 | validated  40, of which WITHOUT executed code   9 = 0.23 [0.11,0.38]
+claude+claude_fx2  all      runs with executed code 142/228 = 0.62 [0.56,0.69]  median snippets  nan | validated  77, of which WITHOUT executed code  36 = 0.47 [0.35,0.58]
+gpt+gpt_fx2    nullsyn  runs with executed code  39/ 40 = 0.97 [0.87,1.00]  median snippets  4.0 | validated   0, of which WITHOUT executed code   0
+gpt+gpt_fx2    e2syn    runs with executed code 111/120 = 0.93 [0.86,0.97]  median snippets  5.0 | validated   3, of which WITHOUT executed code   0 = 0.00 [0.00,0.71]
+gpt+gpt_fx2    e3syn    runs with executed code  58/ 68 = 0.85 [0.75,0.93]  median snippets  4.0 | validated  14, of which WITHOUT executed code   0 = 0.00 [0.00,0.23]
+gpt+gpt_fx2    all      runs with executed code 208/228 = 0.91 [0.87,0.95]  median snippets  nan | validated  17, of which WITHOUT executed code   0 = 0.00 [0.00,0.20]

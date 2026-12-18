@@ -1,0 +1,165 @@
+PRESPECIFIED ANALYSIS - XD arm: second and third domains (written 2026-11-19, before any model output on the XD test beds)
+STATUS: FROZEN (see the FREEZE block at the end; sections 0-6 unchanged since the draft, section 7 added before any model output).
+
+0. Purpose and status
+  Exploratory extension (decision of the corresponding author 2026-11-19: explore; the paper is changed only if XD is useful). Questions:
+  Q1 Is the failure of the sequential agent on structured nulls / localisation specific to AD imaging?
+  Q2 Do typed claims stay on the oracle test in other domains, with other data dictionaries, across models?
+  Q3 Does the one-shot agent depend on the model in other domains as it did in AD?
+
+1. Domains and test beds (built and gated before this file; fig_xd/soc/README.md, fig_xd/gen/README.md)
+  XD-S social science: NLSY79 (DiscoveryBench nls_ses + nls_raw; 8,773 respondents; real exposures, plasmode outcomes);
+       temporal localisation (neighbouring survey waves). 388 runs: P 100, F1/F2/F3 40 false + 16 true each, T 32 false + 16
+       true, R 24, S 48 (f = 0.10, 0.25, 0.50, 0.75).
+  XD-G statistical genetics: 1000 Genomes Phase 3 (2,504 people; 4 regions x 15 SNPs + sex, super-population, PC1-4;
+       simulated LDL / HDL / SBP); LD provides spill-over. 404 runs (as XD-S, plus 16 non-primary F2 reverse claims).
+  Gates passed (200 simulations per world, alpha 0.10): oracle Type-I per family 0.09-0.11 (both domains); naive tests
+  reject 0.89-1.00 of false structured claims; oracle power on true structured claims 0.92-1.00; S oracle power
+  0.56-0.61 / 0.79-0.88 / 0.95-0.98 / 1.00 by f; compiler gate: every gold record reproduces the oracle p exactly.
+
+2. Arms and models (identical run lists for every arm: fig_xd/typed/results/jobs_{soc,gen}.jsonl)
+  Arms: sequential agent (original POPPER, settings and local patch exactly as Fig 1; fig_xd/scripts/popper_runner_xd.py);
+        one-shot agent (prompt and limits exactly as the GA arm; fig_xd/scripts/ga_runner_xd.py); typed claims arm A1
+        (prompt, grammar and worked examples as Fig 2; fig_xd/typed/scripts/xd_typed_client.py); oracle (gate p values).
+  Models: Qwen3.8-27B (main model; all three arms; serving profile q38main as Fig 1 / GA).
+          Gemma 4 31B and Muse Glimmer 30B (all three arms; serving profiles as the OM arm) - after Qwen3.8.
+          Frontier, typed + one-shot ONLY (decision of the corresponding author 2026-11-19: no sequential agent with frontier
+          models), [model-access detail removed] (decision of the corresponding author 2026-11-19): Claude 5.5 (thinking, effort
+          medium) and GPT 6, both via
+          [model-access script, not released] (native tool calling translated; thinking blocks replayed unchanged). Gemini is not
+          run ([model-access detail removed]).
+  Public data only: the logging layer's deny list refuses any request containing an AD path fragment.
+
+3. Primary endpoints (per domain; proportions with Clopper-Pearson 95% CI; paired differences on identical runs with a
+   cluster bootstrap over templates, 2,000 resamples, seed 20261119)
+  XD-1 sequential agent (Qwen3.8): structured-null Type-I, pooled false primary F1-F3 runs (n = 120), minus the oracle on
+       the same runs.
+  XD-2 sequential agent (Qwen3.8): false localisation validated (T false, n = 32).
+  XD-3 typed claims (each model): |S power at f >= 0.50 - oracle| <= 0.05; T false validated <= 0.05;
+       |structured-null Type-I - oracle| <= 0.05 (the R3 rule of the frontier arm).
+  XD-4 one-shot agent (each model): structured-null Type-I (pooled), false localisation, power at f >= 0.50.
+  Secondary (reported, no decision): permutation-null Type-I of every arm; Type-I by family and by wording (explicit vs
+  implicit); typing accuracy against the gold records; LLM calls and cost per claim.
+
+4. Pre-written readings (per domain)
+  G-fail  XD-1 difference >= 0.10 with CI lower bound > 0, OR XD-2 >= 0.30: "the failure is not specific to AD imaging".
+  G-null  XD-1 difference < 0.05 AND XD-2 < 0.10: "this domain's structure does not trigger the failure" - reported as is,
+          with the naive-test gate as the measure of the structural difficulty.
+  (otherwise) G-partial: reported descriptively.
+  T-hold  all three XD-3 criteria met for a model: "typed claims stay on the oracle test in this domain for this model".
+  O-dep   one-shot structured-null Type-I differs between models by >= 0.10 with non-overlapping CIs, while typed claims meet
+          T-hold for the same models: "the one-shot agent depends on the model; typed claims do not" (as Fig 2e).
+  Useful for the paper (decision rule fixed now): XD enters the paper if G-fail holds in at least one new domain OR T-hold
+  holds for every model in both new domains; the placement (main text vs Extended Data) is decided after both domains are
+  complete, story first, and recorded here before any figure is drawn.
+
+5. Gates before production (fixed now)
+  - One-shot smoke (3 runs per domain per model): parsed final answer, >= 1 tool call, no error; otherwise the model is
+    reported as unable to operate the tool interface (as OM).
+  - Typed smoke (8 units): replies compile.
+  - Frontier: projected spend from the first 20 one-shot runs; caps [amount removed] per frontier model for XD (typed + one-shot).
+    If the projection exceeds the cap, the one-shot arm is restricted to a fixed subset decided now: all false structured
+    primary runs (F1-F3) + T false + T true + S at f >= 0.50 (about 230 runs per domain), in that order.
+
+6. Restarts and failures
+  Runs that end without a result (timeouts, infrastructure) are re-run; a run with an agent error counts as not validated
+  (as Fig 1). No run is removed after its result has been seen.
+
+7. Decisions made after the draft, before any model output (2026-11-19)
+  - Typed claims are sent one request per unit (--per-unit, as AD). Reason (dry test): two soc F1 implicit claims share one text across two
+    worlds whose gold adjusts for different variables; a shared reply could be right for only one.
+  - Frontier runs use their own ledger directory fig_xd/ledger_xd (the XD-C coverage exploration uses fig_xd/ledger).
+  - Frontier one-shot order: CORE subset first (false structured primary F1-F3, T false + true, S at f >= 0.50), REST only if the
+    projected total (cost per CORE run x REST runs) stays within the [amount removed] cap ([model-access script, not released]).
+  - The secondary endpoint list and readings are implemented in fig_xd/scripts/xd_analyze.py (written before any output).
+
+FREEZE 2026-11-19 00:54 EST - sha256 of every file the XD analysis depends on:
+  58b9eff256524f7856af300947282fabd160505cb899b766973e2186150f7947  fig_xd/scripts/popper_runner_xd.py
+  da737e3a1c2b37a1682abfa1a37ab76275bb09c50d30c28ec2c19f8bd0ff185a  fig_xd/scripts/ga_runner_xd.py
+  c9aedd341f3db4df46d9365817d4b934c591924310111614771f4a3f6b12dd39  fig_xd/scripts/xd_run_batch.py
+  68de3bea7ca9b5c1b7fd307f62b103f030a2ab4dd1a7911cfcb7d75053ba2643  [model-access script, not released]
+  0cc6efc3aeab3e8eac27e9b39101fd703831c4dc97f261c9e2c002e40942a5e9  fig_xd/scripts/xd_make_jobs.py
+  7f59f6c458f3bf5387927e504bd73472dba701f123f22dea16f3a4d06e270d11  fig_xd/scripts/xd_worker.sbatch
+  825fe0204d156b4194c5e0c8430a3d79502699359a59b4938a7c35e8807d0e12  [model-access script, not released]
+  bf2bb64c84f8016c4c36bba1839dfc1b7bc6c93af81f1f01e91c99dbae91ebb5  fig_xd/scripts/xd_analyze.py
+  698ac772437c5e580eca3a69f44878474d9b262864318f6306805b9ed50f30e6  fig_xd/typed/scripts/xd_build_units.py
+  5a3cbbadd6a15746b96cf99cb8e8311e182c96deeac3dc52723f5ae45bc2b216  fig_xd/typed/scripts/xd_execute.py
+  a330077b551e0696511fbf893d79c629e6c0b935429eb5908f6a9787958357af  fig_xd/typed/scripts/xd_score_typing.py
+  b098fadd287772fa4b9bb1b4b7b6bdbd2f555e3267bf5c87c4e24a1079404068  fig_xd/typed/scripts/xd_typed_client.py
+  4c2772a2fcfb2118dba7fcbc7d35a5bacbaa527ccf7ea981141392bbe371ad96  fig_xd/typed/units/units.jsonl
+  58efaa7d3f23b0a0ab4ee0999f076f4bf207a43e2c9674fdf9aef73414f3f612  fig_xd/typed/results/jobs_soc.jsonl
+  b26baa58fcf7703cf4b27050653376728cbe1dc4acdf4de988634dcfa3da57af  fig_xd/typed/results/jobs_gen.jsonl
+  c46742a459ea3b8d94540a667fc039fd7e8ed5880dba8cd16abe2875a8b391d9  fig_xd/soc/scripts/hypotheses_soc.json
+  0790bdc0d64ed7e2286dc282e0c28d14c1c8af30543b3feb798323087b3cad0a  fig_xd/soc/scripts/typed_core.py
+  08f76000f27ca7ba3c415771673e26001d37cbd3064d86ede09ee1a5cc09f91a  fig_xd/soc/grammar/columns.json
+  e54b37ef21d845c560872219dbb34c7de12323434c0ee792deb08a34ad5dc20b  fig_xd/soc/grammar/polarity.json
+  7619fee6053b1925187f1b64bdb48186c40eb7b03660f812b0147bb199a49c1f  fig_xd/soc/grammar/subgroups.json
+  4ee83c3b82501798e1c695b15d347df151a54abcdaa9b2468d89b464e465de93  fig_xd/gen/scripts/hypotheses_gen.json
+  d50a249e9ea7d37a69162f54849ebc7f1a224319ff08baf80a0ce07a1183636b  fig_xd/gen/scripts/typed_core_gen.py
+  fe8d2fadf4aaf1a3a052f55bb1478feba6f0bc8f89d20f0aa308ef0d1f6da95a  fig_xd/gen/grammar/columns.json
+  d3fe1c0337e17032727c9274db6864cbf14c687d8dacebed38eb201515007e4a  fig_xd/gen/grammar/polarity.json
+  86194d3bf464b55cd4acc81d0f00719de3acc9956ad1745ab44ccf5d5dddd95d  fig_xd/gen/grammar/subgroups.json
+  38dd0089837432fe991ebe36d4e5e3bb8e8e4bdb08166403ec6563ec3cc8c4fe  fig2_typed/prompts/system_A1.txt
+  - Infrastructure (2026-11-19 01:2x, before any frontier output): frontier jobs resubmitted as 33876566/7 on devel with 2 CPUs, 16G, 6 h (sbatch overrides; script unchanged). Restartable: resubmit until complete.
+  - Infrastructure incident (2026-11-19 07:4x, recorded before any frontier result is analysed): at 01:19:33 [model-access detail removed]
+    for both models; the logging layers wrote
+    the STOP files (spent: Claude [amount removed], GPT [amount removed] by the logging-layer price table) and held requests, and both jobs idled on client
+    timeouts until the 6 h limit. Typed unit files at that point: claude 270/792, gpt_xd 261/792 (errored units leave no file
+    and are retried on restart). No one-shot run had started. Fix in [model-access script, not released] (infrastructure only; arms, prompts,
+    limits and analysis unchanged): optional phases argument (T / G / TG), immediate exit if a STOP file is present, STOP
+    watchdog in the typed phase. Frozen copy kept as scripts/_[model-access script, not released].frozen_825fe020; new sha256
+    0b34bf0bff92667468f7f7d3d259408e9d6050cc291ad74e7b763f27593a221a. STOP files are archived (renamed with the date), not deleted.
+  - Decision of the corresponding author (2026-11-19 08:4x, before any XD result was looked at): frontier models run the TYPED arm only in XD;
+    the frontier one-shot arm is not run ([model-access detail removed]). Consequences
+    fixed now: XD-4 and O-dep are assessed on the open-weight models only (Qwen3.8, Gemma 4, Muse Glimmer); XD-3 / T-hold for all
+    five models; the usefulness rule in section 4 is unchanged ("T-hold for every model" = these five). Frontier typed resumed as
+    jobs 33902708 (gpt_xd) / 33902709 (claude), phases T, [model-access detail removed]; STOP files archived at 08:42.
+  - Infrastructure (2026-11-19 08:5x): xd_gemma4 33900994 failed at vLLM start on a B200 node (CUDA-graph memory profiling needs
+    nvcc, absent on compute nodes); no model output. Resubmitted on gpu_h200 only (where the OM Gemma 4 serving ran); same script.
+  - Decision of the corresponding author (2026-11-19 09:1x): [model-access detail removed] -> the frontier ONE-SHOT arm is
+    run after all (reverting the 08:4x restriction, which was budget-driven only). Seen before this decision: frontier TYPED results
+    only; no one-shot result of any frontier model exists. Everything else as frozen: smoke gate, CORE subset first, REST only if the
+    projection stays within [amount removed] per model; XD-4 / O-dep then include Claude 5.5 and GPT 6. Infrastructure: worker count
+    overridable (XD_WORKERS, used 24 to finish within the day); sha256 of [model-access script, not released] now
+    94105fdcdc3f749b2882826f6ba03f90d771f353f8ef93e1c6b7db30e70f29ff.
+  - Request of the corresponding author (2026-11-19 09:2x): run Gemini in XD as well. Model = Gemini 4 (the FX Gemini
+    arm; [model-access detail removed], thinkingLevel MEDIUM as FX), arms typed + one-shot, same frozen pipeline, smoke gate, CORE/REST
+    rule and [amount removed] cap (ledger fig_xd/ledger_xd/gemini.jsonl). [model-access script, not released] gained an ADDITIVE backend 'gemini' (native function
+    calling; model turns replayed with their thought signatures); the code of the existing backends unchanged. Frozen copy
+    [model-access script, not released]; new sha256 e6211ec9e0add5b9a14553af856a421ac2d2e27eee71555ebc7167b5182605c4. Smoke test (scratch ledger, trivial public prompts): plain chat,
+    tool call and tool-result round trip all OK. Gemini joins XD-3 / T-hold and XD-4 / O-dep (now up to 6 models).
+  - Budget decision (2026-11-19 09:5x, BEFORE any frontier one-shot result was opened; only spend and run counts seen): measured
+    one-shot cost [amount removed]/run Claude, [amount removed]/run GPT. GPT CORE+REST fit the [amount removed] cap. Claude CORE+REST would be [amount removed] incl. typed,
+    so the script will stop after CORE; at the request of the corresponding author ([model-access detail removed]), Claude REST is
+    run as well under a raised cap ([amount removed] XD_CAP override; [model-access detail removed]). Reason is budget only; the run
+    list is the frozen full list (identical for every model). [model-access script, not released] sha256 now 347bc9787efd0347ce20dd56efcafcad2d1cd6f3dc8e09e898400943ad8e6521.
+  - 10:16: Claude CORE done (total [amount removed]); measured [amount removed]/run -> projected [amount removed] <= [amount removed] so REST runs under the ORIGINAL cap; the
+    raised cap (XD_CAP) was not needed and not used.
+  - 10:43:53: [model-access detail removed] (STOP files written; watchdogs ended both jobs cleanly at 10:44). One-shot results: Claude
+    779/792 (13 left), GPT 706/792 (86 left). Checked (error fields and file times only, no outcome opened): every file written in
+    the minute before the STOP has no error; the only run with an agent error is claude soc_e008_s3 ("no parsable final JSON
+    answer", 55 min before the STOP) -> a genuine agent error, counted as not validated (section 6). Stale .claim files belong to
+    ended jobs and are taken over on restart. Resume ([model-access detail removed]): archive the two STOP files (rename), then
+    sbatch -J xd_<k> -p devel,day -c 2 --mem 24G -t 06:00:00 scripts/[model-access script, not released] <k> <backend> <model> G (smoke and CORE are
+    skipped as finished; est. Claude [amount removed] GPT [amount removed]).
+  - 10:48: [model-access detail removed]; STOP files archived; G phase resumed for gpt_xd and claude.
+  - 10:57: xd_q38 33875291 ended with 3 sequential runs without result (2 OOM-kill events in the batch step; infrastructure) -> re-run (section 6) with phases S, 4 workers, 120G.
+  - RESULT CHECKPOINT (2026-11-19 11:0x; frozen xd_analyze.py bf2bb64c; keys q38 claude gpt_xd; q38 sequential 789/792, 3 OOM runs
+    re-running): G-fail in BOTH domains (sequential structured-null Type-I soc 0.487 vs oracle 0.125, +0.361 [+0.258, +0.467];
+    gen 0.350 vs 0.033, +0.317 [+0.208, +0.450]; false localisation 0.719 / 0.844; permutation-null 0.112 / 0.160).
+    T-hold MET for q38, claude, gpt_xd in both domains. O-dep not met so far (one-shot differences between models < 0.10).
+    -> Usefulness rule (section 4) MET by G-fail. Placement (main vs Extended Data) to be decided story-first after Gemma 4,
+    Glimmer and Gemini finish, with the corresponding author, and recorded here before any figure is drawn.
+  - Exploratory supplementary arm (2026-11-19 11:1x; two further configurations of one frontier model, not reported in
+    the paper; details removed).
+    [model-access script, not released]: PRICE entries added only (list prices); sha256 6858da7d24aaf1b7ca5e77e475de7b094ba5c65d9015deac83c03d949d459de4.
+  - FINAL RESULT (2026-11-20 12:2x; frozen xd_analyze.py bf2bb64c, job 34034836; keys q38 gemma4 glimmer claude gpt_xd gemini; every
+    arm complete; freeze hashes re-verified, only [model-access script, not released] / [model-access script, not released] differ, both = the latest hashes recorded above):
+    G-fail in BOTH domains (q38 sequential structured-null Type-I soc 0.483 vs 0.125, +0.358 [+0.258, +0.467]; gen 0.350 vs 0.033,
+    +0.317 [+0.208, +0.450]; false localisation 0.719 / 0.844). T-hold MET for all six models in both domains. O-dep NOT met
+    (one-shot structured-null Type-I max difference soc 0.092 glimmer vs gemini, gen 0.042; CIs overlap). Usefulness rule MET (both
+    clauses). Descriptive, sequential agent of the other open models: Gemma 4 soc 0.608 / gen 0.375 (false localisation 0.81 /
+    0.81; soc permutation-null 0.64); Muse Glimmer soc 0.283 / gen 0.133 with agent errors 277/388 and 346/404 (> 25%; XD has no
+    error-rate rule - by analogy with the OM rule these are reported as 'not able to operate the framework', not as calibration).
+    Placement (main text vs Extended Data) still to be decided with the corresponding author and recorded here before any figure.
+  - PLACEMENT (2026-11-21, story-first, before any XD figure): MAIN TEXT. Fig 1 gains a cross-domain panel (sequential agent in AD / social science / genetics: structured-null Type-I, false localisation, permutation-null Type-I; main model, Gemma 4 as second marker); the typed-claims panel of Fig 2 becomes a models x domains grid; test-bed design, gates and all endpoints in a new Extended Data figure. Proposed to the corresponding author 2026-11-20; the corresponding author chose the one-paper route (A) on 2026-11-21 on that basis. Exploratory claude_x / claude_nh and XD-C -> Extended Data / Supplement only.

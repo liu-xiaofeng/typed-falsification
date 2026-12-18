@@ -1,0 +1,153 @@
+PRESPECIFIED ANALYSIS - HUMAN TYPING ROUND 2 (v3 2026-11-21; FROZEN 2026-11-21 13:33 EST before any form was sent; no annotation exists)
+
+0. Status and purpose
+  Prepared at the analysis agent's request after the corresponding author offered to recruit more human annotators (2026-11-21). v2 applies the
+  corresponding author's decisions of 2026-11-21: three independent annotators + one adjudicator, the adjudicator being X.L., an author
+  who is NOT blind to the curated records (disclosed); therefore no primary endpoint depends on adjudication. v3 (decision of the
+  main analysis agent before freeze, no data seen): the primary human reference is the MEAN of the three annotators' individual strict
+  accuracies (like-for-like with one model typing alone); the majority record and 'at least 2 of 3 correct' are secondary
+  consensus measures, the majority record labelled conservative. Replaces the
+  40-claim + 20-paraphrase human check (prespecified_Fig3 AMENDMENT C1) as the human reference for Fig 3d and validates the
+  curated records of Fig 3 (fresh set F) and the Fig 4 audit. The curated records and the earlier blind second annotation were
+  produced by independent model instances; the manuscript never calls them human. Result reported whichever way it comes out
+  (provenance/sec_CHECK_F_readers_20261118.txt). Full protocol: PROTOCOL.md.
+
+1. Sample (scripts/build_round2.py; seed 20261121; private/KEY_round2.json; built before any annotation)
+  All 143 F claims with a curated T record (all are audit claims) + 100 F claims with a curated U class, stratified U-dict 40 /
+  U-form 40 / U-vague 20 (U-vague over-sampled; U rates reweighted to the F shares 537 / 495 / 61 of 1,093) + 50 of the 123
+  audit claims outside F (L-random 8 of 20, L-enriched 42 of 103). Total 293 (curated T 193, U 100); 193 of 266 audit claims.
+  Neutral ids H001-H293, individually shuffled order per annotator; annotators see the claim text only. Practice: 18 items
+  outside the sample with an answer key. Encoding check: all 268 curated T records (and both dev T) survive record -> form
+  row -> record with identical compiled specifications (0 failures).
+
+2. Inputs (identical to the A1c models): claim text; DATA_DICTIONARY.txt = the dictionary rendering the models received
+  (typed_client.render_dictionary, arm A1); CODEBOOK_A1c_v1.txt = prompts/system_A1c.txt verbatim (grammar + written
+  conventions; unchanged). Instructions in English only. Human-only additions, disclosed: the form layout; a U code (U1-U5)
+  with the priority U1, U5, U2, U3, U4 (for the 4-class secondary endpoint; models give free text); the stated limit of 12
+  alternative combinations (models learn it from the compile error on their single retry).
+
+3. People. Three independent annotators (A, B, C) each code all 293 items. Adjudicator: X.L. (author; NOT blind to
+  the curated records and model outputs; disclosed), who decides ONLY items without a 2-of-3 majority, from a form showing the
+  claim and the three annotators' entries. Annotator eligibility and exposure rules: PROTOCOL.md section 3 (rater 2 of
+  the 40-claim check eligible only with written confirmation; OPEN). Annotators are identified by code only on the server.
+  Dropout of one annotator: 2-of-2 agreement replaces the majority and Cohen's kappa replaces Fleiss' kappa, reported as a
+  deviation; the readings of section 7 are then not computed.
+
+4. Procedure. Practice (questions allowed, answers shared with all) -> instructions frozen -> main form -> receipt with
+  sha256 (received/RECEIPTS.txt) -> ONE format check (convert_round2.py --validate: compile errors only, no correctness
+  information; 48 h) -> conversion (convert_round2.py; frozen compiler, every alternative compiled, at most 12) ->
+  make_adjudication.py:
+    MAJORITY record (runs/H2_MAJ): >= 2 annotators typed the item with the SAME compiled canonical specification set (identical
+    sorted spec keys of all alternatives), or >= 2 returned untypable (majority U code = a code shared by >= 2, else
+    undetermined); invalid / missing entries never form a majority; otherwise 'no majority'.
+    Adjudication form: no-majority items only -> adjudicator -> same format check -> runs/H2_ADJ (= majority where it exists,
+    otherwise the adjudicator's record).
+  -> analyze_round2.py, run once. Entries still not compilable after the format check are 'invalid' (= not correct on T items,
+  not typed on U items), as for the models. Missing entries are reported and never imputed.
+
+5. Endpoints (scorer = the frozen A1c scorer, scripts/analyze_a1c.score: strict L2 = every alternative matches a curated
+   reading; Clopper-Pearson 95% CI and cluster bootstrap by PMID; paired differences: cluster bootstrap, 2,000 resamples,
+   seed 20261121)
+  PRIMARY (no consensus step, no adjudication)
+   P1 each annotator's strict L2 accuracy on the 143 F-T items vs the curated record, and their MEAN (cluster bootstrap CI of
+      the per-item mean correctness, by PMID). P1 mean = the Fig 3d human reference; the three annotators = its spread.
+   P2 Fleiss' kappa (T/U) among the three annotators (items with three valid entries; n reported; cluster bootstrap CI).
+   P3 each model (A1c) minus the per-item mean annotator correctness on the 143 F-T items (paired cluster bootstrap by PMID,
+      2,000 resamples); per-model label below / above / not distinguishable.
+  SECONDARY
+   S1 consensus, CONSERVATIVE: strict L2 accuracy of the 2-of-3 MAJORITY record on the 143 F-T items (items without a
+      majority = not correct; their number reported, F-T and all items).
+   S2 consensus: share of F-T items on which >= 2 of 3 annotators are individually correct (number of no-majority items with
+      >= 2 correct reported); kappa of the majority T/U class (>= 2 typed -> T, >= 2 untypable -> U, else 'none' = never
+      matches) vs the curated class over all 293 items.
+   S3 adjudicated consensus (runs/H2_ADJ): F-T strict accuracy, kappas, audit validation - always labelled 'decided by a
+      non-blind author'.
+   S4 per-annotator kappas vs the curated class (T/U and 4-class: U1, U3, U5 -> U-form; U2 -> U-dict; U4 -> U-vague); Fleiss
+      4-class; pairwise Cohen's kappa; identical records when two annotators both typed the item.
+   S5 audit validation: share of the 193 audit claims whose record equals the curated record (each annotator, majority,
+      adjudicated).
+   S6 unsafe forcing on the 100 U items per class and reweighted (each annotator; majority = >= 2 annotators typed it).
+   S7 paired model minus the MAJORITY record (A1c main, A1 context; audit-L items vs q38 / w30 A1c) and model minus the
+      adjudicated consensus (A1c), labelled non-blind.
+   S8 effort (minutes per item, total hours).
+  Precision: n 143 at 0.85 -> 95% CI about 0.78-0.90; paired difference with ~15% discordance -> about +-0.06.
+
+6. Gate. Readings are computed only if all three annotators have an entry for >= 95% of items. Neither the majority set nor
+   the adjudicated set is required for the readings.
+
+7. Pre-written readings (on the P1 MEAN and the P2 Fleiss kappa; thresholds as in v2)
+   HR-valid   P1 mean >= 0.85 AND Fleiss >= 0.80: "the curated records are reproducible by independent trained human annotators
+              from the claim text and the written conventions"; Fig 3d shows the mean-annotator band with the three annotators.
+   HR-low     P1 mean < 0.70 OR Fleiss < 0.60: "published claims are underspecified for trained human readers too; the curated
+              record is one admissible reading"; Fig 4 adds the sensitivity restricted to claims whose majority record equals
+              the curated record (frozen audit pipeline; separate approval for the compute).
+   HR-partial otherwise: "independent trained annotators reproduce most but not all curated records"; the mean-annotator band
+              is the Fig 3d reference; remaining disagreement is reported as part of the specification gap.
+   Per model (P3, A1c vs the per-item mean annotator): 'below' (paired CI upper < 0), 'above' (CI lower > 0), else 'not
+   distinguishable from the human reference'.
+   Consensus measures (S1, S2) and the adjudicated (non-blind) result enter no reading. No curated record is changed under
+   any reading.
+
+8. Code check. analyze_round2.py --mock (three synthetic annotators from the curated records, different acceptable readings
+   allowed -> converter -> majority / adjudication -> analysis; outputs *_MOCK and runs/MOCK only) ran end to end on 2026-11-21
+   (v2 and v3): mean-annotator, paired-vs-mean, majority, no-majority, Fleiss and adjudication paths exercised; real model rates reproduce the published F A1c values
+   (e.g. q38 0.748 on the 143 F-T items).
+
+9. Freeze (2026-11-21 13:33 EST). Annotators A = S.L., B = Y.G., C = X.Y. (named by the corresponding author, 2026-11-21; codes in the order named);
+   adjudicator and coordinator X.L. (non-blind, disclosed). Eligibility confirmation signed by each annotator before
+   starting (materials/ELIGIBILITY_CONFIRMATION_template.md; covers rater 2 of the 40-claim check). Hashes of the protocol,
+   materials, sample key, practice key and scripts: MANIFEST_sha256.txt (FROZEN); this file's own sha256:
+   prereg_human_round2_frozen_sha256.txt. Folders sent: distribution/ (one per annotator; coordinator-only folder kept apart).
+
+AMENDMENT H2-A1 (2026-12-07, before any form was sent; no annotation exists. The frozen text above is unchanged: its sha256 at
+freeze, 0266bab9a70463f18a23bc86860e83e6f74de08ce85bb4fa4b8166cf197441d5, is recorded in prereg_human_round2_frozen_sha256.txt
+and was re-verified on 2026-12-07 just before this amendment was appended.)
+  Why now: an internal pre-submission review (2026-12-07) made the human
+  validation of the literature gold standard its consensus blocking concern; the corresponding author decided to run this round (2026-12-07).
+  1. People (decision of the corresponding author 2026-12-07). Annotator A = Y.H. (replaces S.L.); B = Y.G. and C = X.Y.
+     unchanged. Adjudicator and coordinator X.L. unchanged (not blind to the curated records; disclosed). S.L. is
+     replaced because S.L. rated the 40-claim check and checked the coded failure reasons.
+  2. Correction of the record. The 40-claim check (prespecified_Fig3 AMENDMENT C1) was rated by S.L. (rater 1) and F.Z.
+     (rater 2) and adjudicated by X.L. (fig3_audit/gold/user_adjudication.json). The sentence of PROTOCOL.md
+     section 3 that names rater 1 is superseded by this item. Eligibility rules are unchanged: every annotator signs the
+     ELIGIBILITY_CONFIRMATION before starting, and anyone who has seen the curated records or model outputs for these claims
+     is not eligible.
+  3. Distribution. distribution/Annotator_A_<Y.H.>/ is the unsent S.L. folder with only the name fields changed
+     (00_START_HERE.md, ELIGIBILITY_CONFIRMATION_A.md, INDEPENDENCE_STATEMENT_A.md); the form FORM_round2_annotatorA (neutral
+     code A), the materials, the sample key, the practice key and the frozen scripts are unchanged (MANIFEST_sha256.txt
+     unchanged). The unsent S.L. folder and zip are kept in distribution/_superseded_20261207/. DISTRIBUTION_sha256.txt was
+     regenerated; Annotator_A_<Y.H.>.zip sha256 4781c27bb6f7f5c020cf3c7bac231a18c08938a88dd4b151a94086b9b84df56c.
+  4. Added secondary endpoint S9 (descriptive; enters no reading). Among the sampled audit claims that the frozen audit could
+     test outside their source cohorts (ST1 discovered_prespecified yes or no), the share discovered when the 2-of-3 majority
+     record equals the curated record (strict, frozen A1c scorer) versus otherwise, and the same split for 'at least 2 of 3
+     annotators individually correct'; Clopper-Pearson and PMID-cluster bootstrap intervals, difference by cluster bootstrap
+     (2,000 resamples, seed 20261121). The frozen audit is not re-run and no curated record changes. Script
+     scripts/analyze_round2_A1.py (imports the frozen analyze_round2.py unchanged), sha256
+     5c54ee0c62375a7f48a3e0043eea382deffb4b92bad485f1ac6e515043a03109; code check on the existing runs/MOCK ran end to end on
+     2026-12-07 (results/H2_S9_MOCK.txt and .csv).
+  5. Nothing else changes: sample, forms, instructions, codebook, dictionary, procedure, endpoints P1-P3 and S1-S8, gate and
+     readings are as frozen.
+
+AMENDMENT H2-A2 = deviation log (2026-12-08 19:11 EST; all forms and the adjudication form are in and converted; analyze_round2.py has
+NOT been run and no endpoint has been computed. The frozen text above is unchanged: its sha256 at freeze,
+0266bab9a70463f18a23bc86860e83e6f74de08ce85bb4fa4b8166cf197441d5, was re-verified just before this amendment.)
+  1. Returns (details and checksums in received/RECEIPTS.txt). Main forms of A, B and C on 2026-12-08; the one format check
+     flagged A 1 item and B 2 items, fixed within the day (only the listed items changed); C needed no fix. No-majority
+     items: 6. Adjudication form returned 2026-12-08 (received/ADJ/ADJ_FORM copy.xlsx, sha256 6be68a7d...; uploaded first to
+     adjudication/ and moved unchanged); format check 0 items to fix; converted to runs/H2_ADJ.
+  2. Deviations. (a) Independence statements: the coordinator did not collect them with the forms (they were in each
+     annotator's packet, 4_return/, but were not returned); they were requested on 2026-12-08 with one added line saying
+     so (distribution/_statements_requested_20261208/). analyze_round2.py is run once, after the three statements are back;
+     any departure an annotator reports is logged here before that run. (b) Column 'minutes' was left empty by all three
+     annotators; S8 (effort) is taken from the time stated in the statements. (c) Eligibility item 3 (earlier annotation)
+     was left blank by A and B; the coordinator confirmed that neither took part in any earlier annotation for this study.
+     (d) The coordinator confirmed that all three annotators received the practice key before starting the main form, that
+     no question was asked, and that all three worked independently.
+
+NOTE to H2-A2 (2026-12-08 21:13 EST; before analyze_round2.py is run; text above unchanged, sha256 54ed469a874bd55ab5387628061db88bb9a3012dbb1ca0ddc6c283225b4cfef0
+re-verified): the three signed statements are back (received/STATEMENTS/, checksums in received/RECEIPTS.txt). None reports a
+departure from points 1-5; tools 'No' for all three. Stated time: A 9 h over 4 sessions, B 10.5 h over 6, C 11 h over 5
+(2026-12-07 to 2026-12-08); S8 uses these totals (per item = total / 293). The adjudicator's time for the 6 items was not
+recorded. analyze_round2.py and then analyze_round2_A1.py are now run once each.
+Time correction to the NOTE above: it was appended at 2026-12-08 21:12:04 EST (file time), not 21:13; analyze_round2.py
+then started at 21:12:09 and analyze_round2_A1.py at about 21:12:30 (outputs in results/, logged in received/RECEIPTS.txt).

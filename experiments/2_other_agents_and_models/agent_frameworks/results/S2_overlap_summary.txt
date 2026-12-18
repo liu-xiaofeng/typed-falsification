@@ -1,0 +1,26 @@
+Qwen3.8-27B, 600 realistic false and 232 true claims in four fields (Table 1b); binary decisions on identical run_ids.
+A run without a verdict and a claim without a usable record count as not supported.
+
+Supported (false claims / true claims) and decisions that differ from the reference test (false / true):
+  reference_test          48 / 232    differs   0 /   0
+  typed_falsification     55 / 220    differs  27 /  12
+  one_shot_agent          51 / 224    differs  49 /   8
+  biodsa_agent            51 / 223    differs  53 /   9
+  data_interpreter       208 /  93    differs 220 / 139
+  sequential_agent       231 / 107    differs 235 / 125
+
+Status (false claims / true claims):
+  typed falsification without a usable record   5 / 2
+  BioDSA agent without a verdict                12 / 4
+  Data Interpreter without a verdict            2 / 0
+
+False claims supported by the one-shot agent and by the BioDSA agent:
+  one-shot 51, BioDSA 51, both 31, one-shot only 20, BioDSA only 20
+  on the 588 tasks with a BioDSA verdict: one-shot 49, BioDSA 51, both 31
+
+False claims supported by each approach, split by the reference test (both / approach only / reference only):
+  typed_falsification     38 /  17 /  10
+  one_shot_agent          25 /  26 /  23
+  biodsa_agent            23 /  28 /  25
+  data_interpreter        18 / 190 /  30
+  sequential_agent        22 / 209 /  26

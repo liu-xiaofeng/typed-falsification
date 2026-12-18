@@ -1,0 +1,60 @@
+XO: sensitivity of the exclusive test to its bound LAMBDA (exploratory; aggregates only; main value 1/3)
+'only' units: 136 (new data 36, group-alone data 36, equal-association data 64); support = P < 0.1
+
+LAMBDA = 1/5
+  exclusive reference test           new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  exclusive reference test           group-alone data ('only' true)                                         29/36   by field Alzheimer's imaging 6/12, social science 8/8, genetics 7/8, health survey 8/8
+  exclusive reference test           equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  typed falsification, five types    new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  typed falsification, five types    group-alone data ('only' true)                                         28/36   by field Alzheimer's imaging 6/12, social science 8/8, genetics 7/8, health survey 7/8
+  typed falsification, five types    equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  pairs of the new data, 'stronger' supported and 'only' not, reference tests                    30/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 8/8
+  pairs of the new data, 'stronger' supported and 'only' not, typed falsification, five types    29/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 7/8
+  typed records on the new 'only' claims: {'exclusive': 33, 'untypable': 3}; status {'ok': 33, 'untypable': 3}
+
+LAMBDA = 1/4
+  exclusive reference test           new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  exclusive reference test           group-alone data ('only' true)                                         30/36   by field Alzheimer's imaging 6/12, social science 8/8, genetics 8/8, health survey 8/8
+  exclusive reference test           equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  typed falsification, five types    new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  typed falsification, five types    group-alone data ('only' true)                                         29/36   by field Alzheimer's imaging 6/12, social science 8/8, genetics 8/8, health survey 7/8
+  typed falsification, five types    equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  pairs of the new data, 'stronger' supported and 'only' not, reference tests                    30/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 8/8
+  pairs of the new data, 'stronger' supported and 'only' not, typed falsification, five types    29/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 7/8
+  typed records on the new 'only' claims: {'exclusive': 33, 'untypable': 3}; status {'ok': 33, 'untypable': 3}
+
+LAMBDA = 1/3
+  exclusive reference test           new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  exclusive reference test           group-alone data ('only' true)                                         30/36   by field Alzheimer's imaging 6/12, social science 8/8, genetics 8/8, health survey 8/8
+  exclusive reference test           equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  typed falsification, five types    new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  typed falsification, five types    group-alone data ('only' true)                                         29/36   by field Alzheimer's imaging 6/12, social science 8/8, genetics 8/8, health survey 7/8
+  typed falsification, five types    equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  pairs of the new data, 'stronger' supported and 'only' not, reference tests                    30/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 8/8
+  pairs of the new data, 'stronger' supported and 'only' not, typed falsification, five types    29/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 7/8
+  typed records on the new 'only' claims: {'exclusive': 33, 'untypable': 3}; status {'ok': 33, 'untypable': 3}
+
+LAMBDA = 2/5
+  exclusive reference test           new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  exclusive reference test           group-alone data ('only' true)                                         32/36   by field Alzheimer's imaging 8/12, social science 8/8, genetics 8/8, health survey 8/8
+  exclusive reference test           equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  typed falsification, five types    new data: both groups, twice as strong in the group ('only' false)      0/36   by field Alzheimer's imaging 0/12, social science 0/8, genetics 0/8, health survey 0/8
+  typed falsification, five types    group-alone data ('only' true)                                         31/36   by field Alzheimer's imaging 8/12, social science 8/8, genetics 8/8, health survey 7/8
+  typed falsification, five types    equal-association data ('only' false)                                   0/64   by field Alzheimer's imaging 0/20, social science 0/12, genetics 0/20, health survey 0/12
+  pairs of the new data, 'stronger' supported and 'only' not, reference tests                    30/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 8/8
+  pairs of the new data, 'stronger' supported and 'only' not, typed falsification, five types    29/36   by field Alzheimer's imaging 11/12, social science 8/8, genetics 3/8, health survey 7/8
+  typed records on the new 'only' claims: {'exclusive': 33, 'untypable': 3}; status {'ok': 33, 'untypable': 3}
+
+validity gate: rejection rate of the exclusive test at 0.1 on 200 fresh datasets per world (mean over the worlds of a field; in brackets the largest rate over worlds where the claim is false, the smallest where it is true)
+  LAMBDA = 1/5  new data: both groups, twice as strong in the group ('only' false)     Alzheimer's imaging 0.000 [max 0.000], social science 0.000 [max 0.000], genetics 0.000 [max 0.000], health survey 0.000 [max 0.000]
+  LAMBDA = 1/5  group-alone data ('only' true)                                         Alzheimer's imaging 0.347 [min 0.000], social science 1.000 [min 1.000], genetics 0.752 [min 0.505], health survey 1.000 [min 1.000]
+  LAMBDA = 1/5  equal-association data ('only' false)                                  Alzheimer's imaging 0.000 [max 0.000], social science 0.000 [max 0.000], genetics 0.000 [max 0.000], health survey 0.000 [max 0.000]
+  LAMBDA = 1/4  new data: both groups, twice as strong in the group ('only' false)     Alzheimer's imaging 0.000 [max 0.000], social science 0.000 [max 0.000], genetics 0.003 [max 0.005], health survey 0.000 [max 0.000]
+  LAMBDA = 1/4  group-alone data ('only' true)                                         Alzheimer's imaging 0.510 [min 0.000], social science 1.000 [min 1.000], genetics 0.893 [min 0.785], health survey 1.000 [min 1.000]
+  LAMBDA = 1/4  equal-association data ('only' false)                                  Alzheimer's imaging 0.000 [max 0.000], social science 0.000 [max 0.000], genetics 0.000 [max 0.000], health survey 0.000 [max 0.000]
+  LAMBDA = 1/3  new data: both groups, twice as strong in the group ('only' false)     Alzheimer's imaging 0.005 [max 0.010], social science 0.000 [max 0.000], genetics 0.010 [max 0.015], health survey 0.000 [max 0.000]
+  LAMBDA = 1/3  group-alone data ('only' true)                                         Alzheimer's imaging 0.688 [min 0.175], social science 1.000 [min 1.000], genetics 0.982 [min 0.965], health survey 1.000 [min 1.000]
+  LAMBDA = 1/3  equal-association data ('only' false)                                  Alzheimer's imaging 0.000 [max 0.000], social science 0.000 [max 0.000], genetics 0.000 [max 0.000], health survey 0.000 [max 0.000]
+  LAMBDA = 2/5  new data: both groups, twice as strong in the group ('only' false)     Alzheimer's imaging 0.022 [max 0.035], social science 0.000 [max 0.000], genetics 0.025 [max 0.035], health survey 0.000 [max 0.000]
+  LAMBDA = 2/5  group-alone data ('only' true)                                         Alzheimer's imaging 0.785 [min 0.380], social science 1.000 [min 1.000], genetics 0.992 [min 0.985], health survey 1.000 [min 1.000]
+  LAMBDA = 2/5  equal-association data ('only' false)                                  Alzheimer's imaging 0.000 [max 0.000], social science 0.000 [max 0.000], genetics 0.000 [max 0.000], health survey 0.000 [max 0.000]

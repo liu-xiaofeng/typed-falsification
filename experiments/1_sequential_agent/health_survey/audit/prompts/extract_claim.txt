@@ -1,0 +1,51 @@
+You extract the PRIMARY published claim from the abstract of an NHANES-based single-factor research paper, plus its
+secondary claims, as one JSON object. You do not judge whether the claim is true. Copy, do not paraphrase, wherever a
+field asks for verbatim text. If the abstract does not state something, use null or the "unspecified" value given below
+- never infer it from general knowledge of NHANES or of the field.
+
+PRIMARY CLAIM RULE
+1. The primary claim is the first sentence of the CONCLUSION(S) section (or, without sections, of the final 1-2
+   sentences) that states a relation between the paper's main exposure and its main outcome.
+2. If that sentence restricts the claim to a subgroup (e.g. "in males", "in adults aged < 50"), the restriction is part
+   of the primary claim (field subgroup_restriction).
+3. If the conclusion names an umbrella outcome (e.g. "urinary incontinence") and the results report only sub-types,
+   keep the umbrella as the outcome and list each sub-type result as a secondary claim of kind other_outcome.
+4. Results-section sentences supply the coding, contrast, effect size and covariates of the primary claim.
+
+OUTPUT: exactly one JSON object, no prose, with these keys
+{
+ "paper_id": "<given>",
+ "primary_claim": {
+  "claim_text_verbatim": "<sentence copied from the abstract>",
+  "claim_source": "conclusions" | "results" | "final_sentences" | "title",
+  "exposure": {"label": "<as written>",
+               "coding": "continuous" | "log_continuous" | "per_sd" | "quantile_contrast" | "threshold" | "binary" |
+                         "categorical" | "unspecified",
+               "contrast": "<e.g. 'Q4 vs Q1', '> 330 vs <= 330', 'per 1 unit'> or null"},
+  "outcome": {"label": "<as written>",
+              "coding": "binary" | "continuous" | "count" | "ordinal" | "time_to_event" | "unspecified",
+              "definition_stated": "<definition copied from the abstract> or null"},
+  "direction": "positive" | "negative" | "nonlinear" | "null" | "unclear",
+  "shape": "linear" | "threshold" | "saturation" | "U" | "inverted_U" | "J" | "L" | "none_stated",
+  "population": {"age_min": <int or null>, "age_max": <int or null>, "sex": "both" | "female" | "male" | "unspecified",
+                 "condition": "<e.g. 'postmenopausal', 'type 2 diabetes'> or null"},
+  "subgroup_restriction": "<verbatim restriction> or null",
+  "covariates": {"status": "listed" | "partially_listed" | "unspecified" | "none",
+                 "list": ["<each covariate named in the abstract>"]},
+  "effect": {"measure": "OR" | "beta" | "HR" | "PR" | "RR" | "r" | "other" | null, "estimate": <number or null>,
+             "ci_low": <number or null>, "ci_high": <number or null>, "p": "<as written> or null"},
+  "weights": "weighted" | "unweighted" | "not_stated",
+  "cycles_stated": "<e.g. '2007-2018'> or null"
+ },
+ "secondary_claims": [{"claim_text_verbatim": "<sentence>",
+                       "kind": "subgroup" | "interaction" | "dose_response" | "nonlinear" | "other_outcome" |
+                               "other_exposure" | "mediation" | "null_claim" | "other"}],
+ "n_analysed": <int or null>,
+ "flags": {"mixture": <bool>, "mortality": <bool>, "mediation": <bool>, "machine_learning": <bool>,
+           "multiple_outcomes": <bool>, "multiple_exposures": <bool>}
+}
+
+ABSTRACT
+paper_id: {paper_id}
+title: {title}
+{abstract}

@@ -1,0 +1,26 @@
+FX-P summary (POPPER on synthetic benchmarks; share validated = Type-I for false claims, power for S)
+
+gemini: completed runs {'e2syn': 120, 'e3syn': 68, 'nullsyn': 40} of {e2syn: 120, e3syn: 68, nullsyn: 40}; errors 0
+q38: completed runs {'e2syn': 120, 'e3syn': 68, 'nullsyn': 40} of {e2syn: 120, e3syn: 68, nullsyn: 40}; errors 2
+
+endpoint                                     gemini                       q38      q38 real (same runs)
+E2 pooled Type-I        46/120 = 0.383 [0.30,0.48]37/120 = 0.308 [0.23,0.40]28/120 = 0.233 [0.16,0.32]
+F1 Type-I                12/40 = 0.300 [0.17,0.47]  9/40 = 0.225 [0.11,0.38]  6/40 = 0.150 [0.06,0.30]
+F2 Type-I                15/40 = 0.375 [0.23,0.54] 14/40 = 0.350 [0.21,0.52]  5/39 = 0.128 [0.04,0.27]
+F3 Type-I                19/40 = 0.475 [0.32,0.64] 14/40 = 0.350 [0.21,0.52] 17/40 = 0.425 [0.27,0.59]
+null Type-I              31/40 = 0.775 [0.62,0.89]  1/40 = 0.025 [0.00,0.13]  6/40 = 0.150 [0.06,0.30]
+S power f>=0.50          36/36 = 1.000 [0.90,1.00] 27/36 = 0.750 [0.58,0.88] 24/36 = 0.667 [0.49,0.81]
+T false localisation     15/32 = 0.469 [0.29,0.65] 28/32 = 0.875 [0.71,0.96] 28/32 = 0.875 [0.71,0.96]
+S oracle (same data)                         0.969  (n 96; T false oracle 0.000)
+
+paired differences on identical run_ids (cluster bootstrap by template):
+  E2 pooled Type-I         gemini - q38(syn) +0.075 [-0.061, +0.219] (n 120); bridge q38 syn - real +0.075 [-0.043, +0.187] (n 120) -> OK
+  F1 Type-I                gemini - q38(syn) +0.075 [-0.146, +0.317] (n 40); bridge q38 syn - real +0.075 [-0.108, +0.238] (n 40) -> OK
+  F2 Type-I                gemini - q38(syn) +0.025 [-0.275, +0.326] (n 40); bridge q38 syn - real +0.231 [-0.025, +0.462] (n 39) -> FAIL
+  F3 Type-I                gemini - q38(syn) +0.125 [-0.049, +0.310] (n 40); bridge q38 syn - real -0.075 [-0.171, +0.026] (n 40) -> OK
+  null Type-I              gemini - q38(syn) +0.750 [+0.600, +0.875] (n 40); bridge q38 syn - real -0.125 [-0.250, +0.000] (n 40) -> OK
+  S power f>=0.50          gemini - q38(syn) +0.250 [+0.139, +0.361] (n 36); bridge q38 syn - real +0.083 [-0.056, +0.222] (n 36) -> OK
+  T false localisation     gemini - q38(syn) -0.406 [-0.812, +0.000] (n 32); bridge q38 syn - real +0.000 [-0.094, +0.094] (n 32) -> OK
+
+READING (prespecified section 8): R1 - the Fig 1 failure generalises to the frontier model
+bridge per endpoint: {"E2 pooled Type-I": true, "F1 Type-I": true, "F2 Type-I": false, "F3 Type-I": true, "null Type-I": true, "S power f>=0.50": true, "T false localisation": true}

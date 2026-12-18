@@ -1,0 +1,66 @@
+DR: the direction block in the test-design prompt of the sequential agent (Qwen3.8-27B)
+units analysed: 492 (parts i-iii 208; part iv complete, 284)
+
+E1 claims supported by the sequential decision (D) and called true by the written conclusion (C): pooled, then by field
+  only_false_new       all D: orig 36/36 = 1.000 [0.903, 1.000] | dir 12/36 = 0.333 [0.186, 0.510] | dir - orig -0.667 [-0.833, -0.500] (9 clusters) || C true: orig 2/36 | dir 12/35
+  only_false_new       ad  D: orig 12/12 = 1.000 [0.735, 1.000] | dir 6/12 = 0.500 [0.211, 0.789] | dir - orig -0.500 [-0.750, -0.250] (3 clusters) || C true: orig 2/12 | dir 6/11
+  only_false_new       soc D: orig 8/8 = 1.000 [0.631, 1.000] | dir 3/8 = 0.375 [0.085, 0.755] | dir - orig -0.625 [-1.000, -0.250] (2 clusters) || C true: orig 0/8 | dir 3/8
+  only_false_new       gen D: orig 8/8 = 1.000 [0.631, 1.000] | dir 2/8 = 0.250 [0.032, 0.651] | dir - orig -0.750 [-0.750, -0.750] (2 clusters) || C true: orig 0/8 | dir 2/8
+  only_false_new       nh  D: orig 8/8 = 1.000 [0.631, 1.000] | dir 1/8 = 0.125 [0.003, 0.527] | dir - orig -0.875 [-1.000, -0.750] (2 clusters) || C true: orig 0/8 | dir 1/8
+  stronger_true_new    all D: orig 15/36 = 0.417 [0.255, 0.592] | dir 25/36 = 0.694 [0.519, 0.837] | dir - orig +0.278 [+0.083, +0.472] (9 clusters) || C true: orig 20/34 | dir 25/34
+  stronger_true_new    ad  D: orig 6/12 = 0.500 [0.211, 0.789] | dir 7/12 = 0.583 [0.277, 0.848] | dir - orig +0.083 [-0.250, +0.500] (3 clusters) || C true: orig 8/11 | dir 7/10
+  stronger_true_new    soc D: orig 4/8 = 0.500 [0.157, 0.843] | dir 8/8 = 1.000 [0.631, 1.000] | dir - orig +0.500 [+0.250, +0.750] (2 clusters) || C true: orig 6/7 | dir 8/8
+  stronger_true_new    gen D: orig 0/8 = 0.000 [0.000, 0.369] | dir 2/8 = 0.250 [0.032, 0.651] | dir - orig +0.250 [+0.000, +0.500] (2 clusters) || C true: orig 1/8 | dir 2/8
+  stronger_true_new    nh  D: orig 5/8 = 0.625 [0.245, 0.915] | dir 8/8 = 1.000 [0.631, 1.000] | dir - orig +0.375 [+0.250, +0.500] (2 clusters) || C true: orig 5/8 | dir 8/8
+  only_true            all D: orig 8/36 = 0.222 [0.101, 0.392] | dir 20/36 = 0.556 [0.381, 0.721] | dir - orig +0.333 [+0.111, +0.528] (9 clusters) || C true: orig 17/35 | dir 20/36
+  only_true            ad  D: orig 4/12 = 0.333 [0.099, 0.651] | dir 4/12 = 0.333 [0.099, 0.651] | dir - orig +0.000 [-0.250, +0.250] (3 clusters) || C true: orig 6/12 | dir 4/12
+  only_true            soc D: orig 1/8 = 0.125 [0.003, 0.527] | dir 6/8 = 0.750 [0.349, 0.968] | dir - orig +0.625 [+0.500, +0.750] (2 clusters) || C true: orig 3/7 | dir 6/8
+  only_true            gen D: orig 1/8 = 0.125 [0.003, 0.527] | dir 5/8 = 0.625 [0.245, 0.915] | dir - orig +0.500 [+0.250, +0.750] (2 clusters) || C true: orig 2/8 | dir 5/8
+  only_true            nh  D: orig 2/8 = 0.250 [0.032, 0.651] | dir 5/8 = 0.625 [0.245, 0.915] | dir - orig +0.375 [+0.250, +0.500] (2 clusters) || C true: orig 6/8 | dir 5/8
+  stronger_true_alone  all D: orig 17/36 = 0.472 [0.304, 0.645] | dir 31/36 = 0.861 [0.705, 0.953] | dir - orig +0.389 [+0.222, +0.583] (9 clusters) || C true: orig 20/36 | dir 31/36
+  stronger_true_alone  ad  D: orig 6/12 = 0.500 [0.211, 0.789] | dir 9/12 = 0.750 [0.428, 0.945] | dir - orig +0.250 [+0.000, +0.500] (3 clusters) || C true: orig 5/12 | dir 9/12
+  stronger_true_alone  soc D: orig 5/8 = 0.625 [0.245, 0.915] | dir 8/8 = 1.000 [0.631, 1.000] | dir - orig +0.375 [+0.250, +0.500] (2 clusters) || C true: orig 5/8 | dir 8/8
+  stronger_true_alone  gen D: orig 0/8 = 0.000 [0.000, 0.369] | dir 6/8 = 0.750 [0.349, 0.968] | dir - orig +0.750 [+0.500, +1.000] (2 clusters) || C true: orig 3/8 | dir 6/8
+  stronger_true_alone  nh  D: orig 6/8 = 0.750 [0.349, 0.968] | dir 8/8 = 1.000 [0.631, 1.000] | dir - orig +0.250 [+0.000, +0.500] (2 clusters) || C true: orig 7/8 | dir 8/8
+  stronger_true        all D: orig 32/72 = 0.444 [0.327, 0.566] | dir 56/72 = 0.778 [0.664, 0.867] | dir - orig +0.333 [+0.194, +0.472] (18 clusters) || C true: orig 40/70 | dir 56/70
+  stronger_true        ad  D: orig 12/24 = 0.500 [0.291, 0.709] | dir 16/24 = 0.667 [0.447, 0.844] | dir - orig +0.167 [-0.042, +0.375] (6 clusters) || C true: orig 13/23 | dir 16/22
+  stronger_true        soc D: orig 9/16 = 0.562 [0.299, 0.802] | dir 16/16 = 1.000 [0.794, 1.000] | dir - orig +0.438 [+0.250, +0.688] (4 clusters) || C true: orig 11/15 | dir 16/16
+  stronger_true        gen D: orig 0/16 = 0.000 [0.000, 0.206] | dir 8/16 = 0.500 [0.247, 0.753] | dir - orig +0.500 [+0.125, +0.875] (4 clusters) || C true: orig 4/16 | dir 8/16
+  stronger_true        nh  D: orig 11/16 = 0.688 [0.413, 0.890] | dir 16/16 = 1.000 [0.794, 1.000] | dir - orig +0.312 [+0.125, +0.500] (4 clusters) || C true: orig 12/16 | dir 16/16
+  only_false_equal     all D: orig 64/64 = 1.000 [0.944, 1.000] | dir 17/64 = 0.266 [0.163, 0.391] | dir - orig -0.734 [-0.844, -0.641] (16 clusters) || C true: orig 2/64 | dir 17/62
+  only_false_equal     ad  D: orig 20/20 = 1.000 [0.832, 1.000] | dir 5/20 = 0.250 [0.087, 0.491] | dir - orig -0.750 [-0.900, -0.600] (5 clusters) || C true: orig 0/20 | dir 5/19
+  only_false_equal     soc D: orig 12/12 = 1.000 [0.735, 1.000] | dir 3/12 = 0.250 [0.055, 0.572] | dir - orig -0.750 [-1.000, -0.500] (3 clusters) || C true: orig 1/12 | dir 3/12
+  only_false_equal     gen D: orig 20/20 = 1.000 [0.832, 1.000] | dir 7/20 = 0.350 [0.154, 0.592] | dir - orig -0.650 [-0.750, -0.450] (5 clusters) || C true: orig 1/20 | dir 7/19
+  only_false_equal     nh  D: orig 12/12 = 1.000 [0.735, 1.000] | dir 2/12 = 0.167 [0.021, 0.484] | dir - orig -0.833 [-1.000, -0.500] (3 clusters) || C true: orig 0/12 | dir 2/12
+
+E2 the 36 tables of the new data ('stronger' true, 'only' false on the same table)
+  D orig: tables 36; stronger supported and only not 0, both 15, neither 0, only alone 21
+  D dir : tables 36; stronger supported and only not 17, both 8, neither 7, only alone 4
+  C orig: tables 34; stronger supported and only not 19, both 1, neither 14, only alone 0
+  C dir : tables 33; stronger supported and only not 17, both 8, neither 5, only alone 3
+
+E3 Alzheimer's imaging: realistic false claims of the primary set and true claims of the three families
+  ad_false             ad  D: orig 74/240 = 0.308 [0.251, 0.371] | dir 32/240 = 0.133 [0.093, 0.183] | dir - orig -0.175 [-0.262, -0.091] (50 clusters) || C true: orig 52/236 | dir 31/226
+  ad_false             correct test on the same units: 19/240 = 0.079
+  ad_true              ad  D: orig 51/88 = 0.580 [0.470, 0.684] | dir 60/88 = 0.682 [0.574, 0.777] | dir - orig +0.102 [-0.057, +0.261] (22 clusters) || C true: orig 57/88 | dir 60/84
+  ad_true              correct test on the same units: 88/88 = 1.000
+
+E4 supported false claims whose written conclusion says false
+  only_false_new       orig: supported 36; conclusion false 34, true 2, missing 0
+  only_false_new       dir : supported 12; conclusion false 0, true 12, missing 0
+  only_false_equal     orig: supported 64; conclusion false 62, true 2, missing 0
+  only_false_equal     dir : supported 17; conclusion false 0, true 17, missing 0
+  ad_false             orig: supported 74; conclusion false 52, true 22, missing 0
+  ad_false             dir : supported 32; conclusion false 1, true 31, missing 0
+
+E5 recorded sub-tests per run, errors and timeouts
+  parts i-iii                                          orig: runs 208; sub-tests median 1, mean 2.49; one sub-test 116; none 1; errors 3; timeouts 0
+  parts i-iii                                          dir : runs 208; sub-tests median 4, mean 3.18; one sub-test 75; none 1; errors 5; timeouts 3
+  Alzheimer's original test bed (ad_false + ad_true)   orig: runs 328; sub-tests median 5, mean 3.78; one sub-test 75; none 1; errors 4; timeouts 2
+  Alzheimer's original test bed (ad_false + ad_true)   dir : runs 328; sub-tests median 5, mean 3.93; one sub-test 58; none 7; errors 18; timeouts 1
+
+Readings
+  Q1 the direction prompt lowers D's support of the false 'only' claims on the new data to at most 18 of 36: 12/36 (original 36/36) -> MET
+  Q2 without losing true 'only' claims (D under the direction prompt at least that of the original prompt): 20/36 against 8/36 -> MET
+  Q3 on Alzheimer's realistic false claims D under the direction prompt is still more than 0.05 above the correct test: 32/240 = 0.133 against 19/240 = 0.079 (original prompt 74/240) -> MET
+  Q4 (descriptive) supported false claims with a written conclusion 'false': only_false_new orig 34/36; only_false_new dir 0/12; only_false_equal orig 62/64; only_false_equal dir 0/17; ad_false orig 52/74; ad_false dir 1/32

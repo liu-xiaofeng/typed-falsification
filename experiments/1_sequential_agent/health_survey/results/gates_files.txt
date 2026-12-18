@@ -1,0 +1,9 @@
+FILE GATE: 388 template x seed runs on the written datasets (results/gate_runs.csv)
+  F1: false n 40 oracle rejects 0.100 naive 1.000 | true n 16 oracle 1.000
+  F2: false n 40 oracle rejects 0.125 naive 1.000 | true n 16 oracle 1.000
+  F3: false n 40 oracle rejects 0.025 naive 1.000 | true n 16 oracle 1.000
+  P: false n 100 oracle rejects 0.080 naive nan | true n 0 oracle nan
+  R: false n 24 oracle rejects 0.125 naive 1.000 | true n 0 oracle nan
+  S: false n 0 oracle rejects nan naive nan | true n 48 oracle 0.708
+  T: false n 32 oracle rejects 0.000 naive 1.000 | true n 16 oracle 1.000
+COMPILER GATE: 388 gold records x datasets; mismatches 0 -> PASS

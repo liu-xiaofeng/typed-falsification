@@ -1,0 +1,605 @@
+NH-AUDIT - typed falsification audit of published single-factor NHANES claims
+PRE-SPECIFICATION - FROZEN 2026-11-19 18:18 EST (see §25). Written 2026-11-19 ~17:00 EST by the NH-AUDIT analyst, BEFORE any claim was
+extracted by a model, typed, or executed on NHANES data. Nothing in this file is a claim result (§13-§14 are an
+engine-validation check against published NCHS estimates and an extraction smoke on 10 abstracts).
+
+0. Scope and status
+  - Decision of the corresponding author (2026-11-19): this arm feeds a FUTURE medical-journal paper; the NMI manuscript is not touched.
+  - NH-AUDIT is the real-claim analogue of the AD Fig 3 audit. Its calibration counterpart is the NH-BED test bed (sibling
+    arm in fig_nh/, separate prereg). NH-AUDIT has NO ground truth: every reading below is DESCRIPTIVE. A claim that fails
+    the re-test is "not reproduced under the prespecified test", never "false".
+  - Models: local open-weight models only (Qwen3.8-27B primary, Gemma 4 for agreement), served on the cluster via Slurm, same
+    revision and thinking setting as XD. Abstracts are public text (frontier processing would be allowed) but no
+    frontier model is used unless the corresponding author approves it later.
+  - NHANES public-use files carry no DUA restriction on model use; we still keep the project rule: scripts print
+    aggregates only, no individual rows are shown.
+
+1. Source and corpus (built 2026-11-19; hashes in section 11)
+  - Sampling frame = Suchak et al. 2025 PLOS Biol 23(5) e3003152, S1 Data, sheet "Table A": 341 included single-factor
+    NHANES papers (published 2014 - early 2025; 190 in 2024) with DOI, PMID, Suchak predictor / health-condition labels,
+    population and NHANES start/end years. The list is the authors' own; no search was re-run.
+  - Titles + abstracts fetched from PubMed E-utilities (generic tool name, no email): 338 PubMed abstracts + 3 Scopus
+    abstracts from S1 Data (papers without a PubMed record).
+  - Corrections to S1 Data: two Suchak PMIDs pointed to another paper (NH139 -> not in PubMed, Scopus abstract used;
+    NH281 -> PMID 30364066 by DOI). Recorded in source/pubmed/pmid_override.json.
+  - Retracted (PubMed publication type / RetractionIn): 2 papers (NH101, NH138).
+  - Inherited frame limits (to report): Suchak's search was for single-factor designs up to Oct 2024; multi-factor
+    NHANES papers and later papers are outside the frame.
+
+2. Unit of analysis and primary claim
+  - One primary claim per paper, extracted from the abstract only (what a reader or an agent sees), by the rule in
+    prompts/extract_claim.txt (sha256 b926d5e6...): first CONCLUSIONS sentence relating the main exposure to the main
+    outcome; a subgroup restriction stated there is part of the claim; umbrella outcomes stay umbrella, sub-type results
+    become secondary claims; verbatim copy enforced by scripts/validate_extraction.py.
+  - Extraction: Qwen3.8 (primary record) and Gemma 4 (agreement on exposure, outcome, direction, subgroup restriction,
+    exposure coding). Disagreements are reported; the Qwen record is used (no adjudication by a third model).
+  - Secondary claims (subgroup, dose-response, nonlinear, other outcome) are extracted but only typed for coverage
+    (section 6a); they are not executed in the primary analysis.
+
+3. Eligibility (fixed now; label-level pre-screen already computed in corpus/nh_prescreen.jsonl)
+  E1 continuous NHANES, 1999 - March 2020 public-use files (excludes NHANES III: 4 papers).
+  E2 not retracted (2 excluded, reported separately).
+  E3 exposure and outcome constructible from public-use NHANES files in the paper's cycles (+ the public-use NCHS Linked
+     Mortality File for mortality). Pre-screen from Suchak labels via scripts/module_map.py; confirmed per paper from
+     the extracted record.
+  E4 derivation class (module_map.py docstring). PRIMARY EXECUTION SET = exposure AND outcome in {direct,
+     standard_derived, questionnaire_def} ("executable_standard"; label pre-screen: 186 papers).
+     composite_index / external_db / food_level (80), mixture (47), time_to_event (10): typed for coverage (6a) only,
+     not executed (author-specific derivations, multi-exposure models or survival models are outside the typed
+     grammar and outside what can be rebuilt from the abstract). See open decision D2.
+  E5 the 12 "ambiguous" labels are resolved from the extracted record with the same module_map vocabulary; still
+     ambiguous -> coverage only.
+  E6 the primary claim must be an exposure-outcome association (not a prevalence estimate, not prediction-model
+     performance).
+  E7 the claim's population (age range, sex, condition) must be definable from public-use variables.
+  Label-level counts (provisional, before extraction): 341 -> 335 continuous & not retracted -> 186 executable_standard
+  (185 after D1 moved the trabecular-bone-score paper to data_not_obtainable_as_specified; see §15).
+
+4. Sample size
+  - ALL eligible papers; no sampling. Reason: model cost is negligible (local), the binding constraint is variable
+    construction, which is bounded by the executable set (~186).
+  - Fallback rule fixed now: if the confirmed executable set exceeds 250, draw a seeded (20261119) stratified random
+    sample of 250 by publication-year group (<=2022 / 2023 / >=2024, proportional allocation).
+
+5. Data and cycles
+  - Each claim is re-tested on the authors' own cycles as stated in the abstract (fallback: Suchak start/end years).
+  - Label-level needs (modules_needed.json): 116 module stems overall, 85 for the executable set; executable set uses
+    cycles 1999-2020: 60 papers need pre-2007 cycles, 28 need the 2017-March 2020 pre-pandemic (P_) files; 105/186 lie
+    entirely within 2007-2018 (NH-BED download), 159/186 overlap it. See D1.
+  - Analysis table per paper: DEMO + needed modules merged on SEQN within cycle, cycle indicator, design variables
+    (SDMVSTRA, SDMVPSU, weights). Derived variables (SII, TyG, eGFR CKD-EPI 2021, PHQ-9 >= 10, ADA diabetes, CDC/AAP
+    periodontitis, ...) follow a fixed derivation library written before execution and hashed at freeze.
+
+6. Outcomes (all proportions with Clopper-Pearson 95% CIs; paired differences with paired bootstrap 95% CIs, 10,000
+   resamples, seed 20261119, plus exact McNemar)
+  (a) A-COV  testable as written: fraction of primary claims the Qwen typer turns into a valid typed record against the
+      paper's data dictionary. Denominators: all 335 eligible-frame papers and the executable set. Grammar arms: XG
+      original and XG extended (D3). Gemma 4 agreement: kappa on testable/untestable and on the 4-class outcome (as
+      XD-C). Secondary claims reported separately.
+  (b) A-REP  reproduced as written: among executed claims, fraction with P < 0.05 in the stated direction (and within
+      the stated subgroup) under the typed record with Z = authors' covariates as listed in the abstract, mapped to
+      NHANES columns by a fixed dictionary; "fully adjusted"/unlisted -> Z empty, flagged; reported overall and for the
+      listed-covariate subset.
+  (c) A-ADJ  survives prespecified adjustment + multiplicity: same test with Z = M0 union Z_auth (section 7), then
+      Benjamini-Hochberg q = 0.05 across all executed primary claims (one P per paper); "survives" = BH-significant in
+      the stated direction.
+  (d) A-AGREE  sequential POPPER (Qwen3.8, XD sequential settings) on the primary claim text with the paper's analysis
+      table: verdict "supported" vs typed (b) and (c); 2x2 tables, Cohen's kappa, McNemar; key quantity
+      P(POPPER supports AND typed (c) does not).
+  (e) descriptive: our estimate inside the reported 95% CI; our n within +-10% of the reported n.
+
+7. Minimal adjustment set M0 (fixed now; only pre-exposure common causes, no plausible mediators)
+  - age (linear + quadratic): drives almost every exposure and outcome in the corpus;
+  - sex: idem; dropped when the population is single-sex;
+  - race/ethnicity, RIDRETH1 (5 levels; the only coding available in every cycle): NHANES oversampling dimension and
+    a determinant of most exposures/outcomes;
+  - family income-to-poverty ratio (INDFMPIR, continuous; missing -> indicator category): socioeconomic position;
+  - education (age >= 20: DMDEDUC2 as < high school / high school-GED / > high school; age < 20: household reference
+    person's education): socioeconomic position;
+  - smoking status (never / former / current from SMQ020 + SMQ040; age >= 20 only): a common cause of inflammatory,
+    metabolic, renal, bone and mental-health measures; dropped when the exposure or outcome is tobacco/smoke related;
+  - survey cycle (fixed effects): secular trends and assay/method changes across cycles.
+  - Removal rule: an M0 element is dropped if it is the exposure, the outcome, a component of either (e.g. age in
+    estimated PWV), or constant in the claim's population.
+  - Deliberately NOT in M0: BMI/adiposity, diabetes, hypertension, kidney function, other comorbidities, lab values,
+    medications, diet, physical activity (plausible mediators or colliders for many exposures in the corpus); alcohol
+    (claim-specific confounder; item wording and coverage differ across cycles).
+
+8. Survey design (fixed decision)
+  - PRIMARY: design-based analysis. Weight = that of the most restrictive subsample among the variables used (dietary
+    day-1 WTDRD1 / fasting WTSAF2YR / environmental or surplus subsample weights / MEC WTMEC2YR / interview WTINT2YR);
+    combined cycles per NCHS rules (2-year weights divided by the number of cycles; 4-year weights for 1999-2002;
+    2017-March 2020 *PRP weights); Taylor-linearised variance with SDMVSTRA / SDMVPSU; subgroups and populations by
+    domain (subpopulation) estimation, not by dropping rows; complete cases on the test's variables, n recorded.
+  - SENSITIVITY: unweighted model-based tests with the same covariates.
+  - Engine: see D4.
+
+8b. Typed record -> design-based test (fixed now; executor to be implemented and validated before any execution)
+  - Analysis table: lib/nh_paper.py paper_spec() + lib/nh_table.py build_table() (paper's own cycles; weight family of
+    the most restrictive subsample among the files used - interview weight when only household-interview modules are
+    used, MEC-administered questionnaires (DPQ, CIQ*, DUQ, SXQ, SMQRTU, SMQMEC) count as MEC; NCHS combination factors
+    years_component / total_years with 2-year cycles = 2, 1999-2002 4-year weights = 4 when 1999 and 2001 are both used,
+    2017-March 2020 = 3.2). Derived variables only from lib/nh_derive.py (57 definitions, each with its reference).
+  - Model: survey::svyglm on subset(design, domain), domain = claim population AND typed subgroup; Y continuous ->
+    gaussian, Y binary -> quasibinomial (log-odds); X coded as typed (continuous / per-unit / quantile or threshold
+    contrast with the typed reference level); Z = typed adjustment set (b) or M0 union Z_auth (c).
+  - Decision statistic: Wald t for the typed X contrast with design degrees of freedom (#PSU - #strata, survey
+    default), ONE-SIDED in the claimed direction; "reproduced" = one-sided P < 0.025 (equivalent to two-sided 0.05 in
+    the claimed direction). For (c) the two-sided P enters Benjamini-Hochberg; "survives" = BH-significant at q = 0.05
+    AND estimate in the claimed direction. Typed interaction/subgroup claims: the effect within the claimed subgroup is primary; the
+    interaction term is reported. XG extended types: level -> svymean with design-based t against the reference value;
+    trend/shape -> svyglm on ordered categories with the XG shape contrasts; equivalence -> TOST at alpha 0.05 with the
+    XG margins, design-based SEs. Mortality, mixture and author-index claims are not executed (D2).
+  - Engine: R 4.4.1 (module R/4.4.1-foss-2022b-meta) with survey 4.4.2 (Lumley) from the module's CRAN bundle; no
+    package had to be installed, fig_nh/audit/Rlib stays empty (D4). Validation in §13.
+
+9. Readings (descriptive; no ground truth; pre-written sentences, used only if the condition holds)
+  R1 If A-ADJ is lower than A-REP by >= 0.10 with the paired 95% CI excluding 0: "prespecified confounding adjustment
+     and corpus-level multiplicity control remove a material fraction of formulaic NHANES claims".
+  R2 If P(POPPER supports AND typed (c) does not) >= 0.10 with CI excluding 0: "an unconstrained agent re-validates
+     published claims that a prespecified typed test does not".
+  R3 If A-COV (extended grammar) < 0.50: "most formulaic NHANES claims are not testable as written in the abstract"
+     - reported as a specification finding about the abstracts, not about the data.
+  Otherwise each quantity is reported with its CI and the sentence "no material difference" where applicable.
+  Never stated: that any individual paper is wrong; any ranking of papers, journals or authors.
+
+10. Not done before freeze / guard rails
+  - No model extraction, typing or execution on data before this file is frozen and hashed.
+  - The derivation library, the covariate-name dictionary (Z_auth mapping) and the per-paper analysis-table builder are
+    written and dry-tested on gold-free synthetic checks before freeze; their hashes enter section 11.
+  - Paper-level results are not shown; only aggregates.
+
+11. Input hashes (sha256, 2026-11-19 17:02 EST)
+  source/suchak2025_S1_Data.xlsx      5c111bd6500f832251ae855960946f75c89596c3f068a7f6f775fa5729556458
+  source/suchak_tableA.jsonl          f6f9225bfc6701d7a146642b08e518bd4f8ff4ac9559fb0def4635fd59b99410
+  source/cdc_catalog.json             3e76a66daee6e40874c8d51bb950e4d6e9dccbec5de311acc8ba531f754d8108
+  source/pubmed/efetch_00.xml         8e8f462bd2aa4fedfdc8dde63736c595db1ed1e8361414876c7bc684eb1f2fad
+  source/pubmed/efetch_01.xml         58db5ef444c79d40098ad898992079bc21360bff9c0ccbb179c55be827b7f14c
+  source/pubmed/efetch_02.xml         5e95c32753fdad3b30fc6d6b0234b73e33ff723b64a1eab68433318b95623b21
+  source/pubmed/efetch_fix.xml        f0984f0a120230bfa44270698bff55e01794ecc4664c01dba1b680ab667ea2db
+  source/pubmed/pmid_override.json    93a45bb83908a49ec271b91af3f85ffb8b7cebed51d30cd98dc4f68bbd885800
+  corpus/nh_corpus.jsonl              8b73e59e17f453e8d2dd454c2cbcd0c57850d309dab8c1f3d46201b233e93a93
+  corpus/nh_prescreen.jsonl           32354efd3730db4a3b7d057268c7675d2110ecd2eda4af151eee30d3e504fc2d
+  modules_needed.json                 71710a1447c129a4cca4e8cc53c43ac37de4a8465666d8078cff63e33335a0f1
+  scripts/module_map.py               f46cc1bf890689226d150abc100e0e657cbdcf1e9869f467b6d3d3ae567d8990
+  prompts/extract_claim.txt           b926d5e68f072c236d32e2dd869ed9ea747fb1a3a7ff73d8e1babb74f376826b
+  scripts/validate_extraction.py      21d1bd169e1c000efa564afa8cd26b8c7d4957933706d90f10b5ec37c7ccfe3e
+
+12. Open decisions (for the analysis agent / the corresponding author before freeze)
+  D1 Cycles: extend the NHANES download to 1999 - March 2020 (all 186 executable claims on their own cycles; public,
+     cheap) [recommended], or restrict the primary set to the 105 claims within 2007-2018.
+  D2 Composite indices (80 papers): keep them coverage-only [recommended for the first pass], or implement reference
+     definitions for the most frequent indices (DII, CDAI, OBS, LE8, HEI need FPED) as a secondary execution set.
+  D3 Grammar: type with both the original and the XG extended grammar (extended primary; 130/341 abstracts mention a
+     nonlinear / threshold / saturation pattern, 232/341 subgroups or interactions) [recommended]; or extended only.
+  D4 Design-based engine: R survey::svyglm (module R/4.4.1-foss-2022b-meta exists but did not load on the login node;
+     needs a check on a compute node) or a Python implementation (statsmodels has no survey design; would need
+     samplics in our own env, or our own Taylor-linearisation code validated against published NHANES examples).
+  D5 Sequential POPPER arm (d): run on all executable claims with 1 seed [recommended], or 3 seeds as in XD.
+  D6 Whether Gemma 4 also types (agreement) or only extracts.
+
+  DECISIONS RECEIVED 2026-11-19 17:04 EST from the analysis agent (verbatim), BEFORE any extraction, typing or execution
+  result existed (no model had been called; no claim had been executed; only the 5 manual dry-test records existed):
+  ---
+  D1 cycles: EXTEND. Each claim runs on its own cycles, 1999-2000 through 2017-March 2020 (pre-pandemic file included).
+  Download into YOUR area fig_nh/audit/data/raw/ with your own manifest (URL, sha256, date); do not write into
+  fig_nh/data/ (NH-BED owns it). Overlapping files will be cross-checked by sha later. Pre-2011 vitamin D (VID
+  harmonised/standardised files) and pre-2011 whole-body DXA: include if public-use on CDC; trabecular bone score and
+  H. pylori (1 paper each): mark "data not obtainable as specified" (coverage category), no workaround.
+  D2 author-specific indices (80) + mortality (10): coverage only in this pass (own categories in outcome (a)); no
+  reference definitions, no linked-mortality download.
+  D3 grammar: type with BOTH original and XG extended grammar. Primary = extended IF the frozen XG prespecified gates
+  (XG-2 required gates in fig_xg/provenance/prespecified_XG.txt) are met when XG is analysed; otherwise original is
+  primary. This conditional rule is fixed now. Use the frozen fig_xg typed_core_xg.py / prompts by copy (hash them), do
+  not edit fig_xg.
+  D4 survey engine: R `survey` (Lumley) is the primary engine. Check R on a compute node via a small CPU Slurm job
+  (partition day or devel, -c 1); install `survey` into a project-local library fig_nh/audit/Rlib (never into a system
+  or shared library). Validate the engine before freeze against published NCHS/CDC tutorial example estimates (point
+  estimate + SE for a documented example), record the check. Fallback only if R is unusable: samplics in our own env,
+  validated the same way. Record which one was used.
+  D5 sequential POPPER for (d): 1 seed per claim (fixed).
+  D6 Gemma 4: does both extraction and typing for agreement (Qwen3.8 primary).
+  Extra fixed rule: reporting is aggregate in main text; per-paper results go only to a supplementary table with
+  neutral wording ("not reproduced under specification X"), never "false"; retracted papers stay excluded.
+  ---
+  CONFIRMATION BY THE CORRESPONDING AUTHOR (relayed 2026-11-19 17:16 EST): D1-D6 and the reporting rule were proposed by the analyst and
+  confirmed by the corresponding author (2026-11-19) before any extraction, typing or execution result existed.
+  Consequences applied to this file: §3 E3/E4 and §6(a) gain coverage categories "author_derivation",
+  "mortality (not downloaded)" and "data not obtainable as specified" (TBS, H. pylori); §5 cycles 1999-March 2020 from
+  fig_nh/audit/data/raw/; §8 engine = R survey (validation in §13); §6(d) 1 seed.
+
+13. Engine validation (D4), 2026-11-19 (before freeze; no claim executed)
+  - R 4.4.1 (module R/4.4.1-foss-2022b-meta, run on a compute node via Slurm, jobs 33948875 setup / 33951105
+    validation). survey 4.4.2 already in the module's R-bundle-CRAN/2024.06 -> nothing installed; Rlib/ empty.
+  - Target: NCHS Data Brief 303 (Brody, Pratt, Hughes 2018; depression = PHQ-9 >= 10, adults >= 20), CDC tutorial code
+    DB303_R.r (sha256 c7e2bea5...) and the published data table PDF (sha256 00ee212e...): Figure 1 (2013-2016, 12
+    estimates by sex x age) + Figure 5 (5 single cycles 2007-2016), percent (SE).
+  - Path A (CDC tutorial logic on our local XPT copies) 17/17 and Path B (our builder lib/nh_table.py -> R) 17/17
+    match the published percent AND SE to one decimal; A and B identical (e.g. all adults 2013-2016 8.057% (SE 0.360)
+    vs published 8.1 (0.4)). Log: rcheck/r_validate_result_20261119.log (sha256 7ada8b2f...).
+  - Not covered by this check (open issue O3): svyglm regression output, fasting / dietary / subsample weights,
+    1999-2002 4-year weights and 2017-2020 P-file combination (the builder's factors for these are unit-tested in
+    tests/test_table.py, but not against a published estimate).
+
+14. Extraction smoke (analysis agent instruction; local Qwen3.8-27B, [revision removed], thinking on as in XD; job
+    33949618 on gpu_devel RTX PRO 6000; prompt prompts/extract_claim.txt sha256 b926d5e6... unchanged by the smoke)
+  - 10 abstracts (5 manual dry-test papers + 5 seeded, seed 20261120, from the eligible frame): valid 10/10, parse
+    failures 0, schema/verbatim errors 0, truncated 0; median 35.7 s and 2,277 output tokens per abstract (max 4,834).
+  - Agreement with the 5 manual records: primary claim sentence 5/5 (verbatim), direction 5/5, outcome coding 5/5,
+    subgroup presence 5/5, weights 5/5, effect measure 5/5, n 5/5, age_min 5/5; claim_source 4/5, shape 4/5,
+    exposure coding 4/5, covariate status 4/5, effect estimate 4/5 (multi-outcome paper left null), cycles 3/5 (only
+    "2001 to 2018" vs "2001-2018" formatting; lib/nh_paper.py parses both), sex 3/5 (the model put a claim-level
+    "male" restriction into population.sex instead of subgroup_restriction; harmless downstream because the typed
+    subgroup S is applied on top of the population domain - recorded, prompt not changed).
+
+15. Freeze-ready inputs added since §11 (sha256, 2026-11-19 17:22 EST)
+  corpus/nh_prescreen.jsonl          a24f991e1080470190166dc2d5dc5a87e5f84ff7abdc6174c3b20ac6976b2b2b
+  modules_needed.json                bc03b0822f12f965c068e71d3cbeb972b850f92a623e447c290410b63421bc78
+  scripts/build_modules_needed.py    83b640065b02290d9c512b7caef4428b85183136035d1d97928f325d0e25b008
+  scripts/download_nhanes.py         ce889d6affd6c00340a5106aba74d38da82ff92a0f1137318118a425c91b85fc
+  scripts/nh_extract.py              76e281a520e829be6838d0bd9af0ad461be7cec0ade656c0cde0d8e29dde308f
+  lib/nh_derive.py                   b581e8358dcfa1a574ea2753ffe5dde78096c289acdf96d92684d3abda3cb00d
+  lib/nh_covariates.py               2f3e516fef22a7c73bca1234bf9876e47991387402b50af07c56e53d84d86c62
+  lib/nh_table.py                    2f251d7a0e1159e52025a4839cd63d8efadd886711c918d1fc51aaea6ad0592f
+  lib/nh_paper.py                    d25aaa1205c01ef7faa495e367e541e8e877a59078a4850df52c3d23158632b1
+  tests/test_derive.py               664a5a3bb3ff5def8dc32f83f166b8e0ad0711b72f0d0a06e98cd2f09d94f334
+  tests/test_covariates.py           62c9dcecc23061558e1ba50a5b75f3739456290e4002a25106ba369c5b658fa1
+  tests/test_table.py                16ba78fd5260c24972395e9c8a1c36757228ee17ee9f7cf03dab796147ac0f7b
+  tests/test_paper.py                28a51bf2fb4621f47c2d7b9841a42ce8c6f3375cb0f4c5b755b50a2612128548
+  data/raw/manifest.jsonl            efa6d2766949daaf68d4b55c3e22e9e448f4619ee0015271b83614cb3211d04f  (708 XPT, 1.4 GB)
+  data/raw/column_index.json         3328c3be9832fe4e3383f7680d49f4eabe80f669843cbce0da92db7227909e2a
+  rcheck/validate_db303.R            d0633fda7138a3c899984e0c83367746206bb632e06ba3e080d2d188d0b91b7d
+  rcheck/make_builder_tables.py      52d974e143f61b439881d3fc296c8fa2885d9fbaa5277670bca6fe99500d0212
+  smoke/nh_extract_smoke.sbatch      51eec4b9d5d24cdc9c3ed79a4c074b79c1317bef6889f5d58173ebeea4b61811
+  typed/ (copies of the frozen XG files, hashes identical to fig_xg/provenance/prespecified_XG.txt FREEZE block):
+    typed_core_xg.py 12a30fd4..., typed_core_db.py b861b888..., system_XG.txt 158f6b20..., system_original.txt
+    5bf7ec80..., extension_XG.txt aeb179de..., xg_build_prompt.py 2b76d13c..., xg_examples.py 3e977c41...,
+    xg_annotate.py c0abef33...
+  (§11 hashes of module_map.py, prompts/extract_claim.txt, validate_extraction.py and corpus/nh_corpus.jsonl are
+  unchanged; corpus/nh_prescreen.jsonl and modules_needed.json in §11 are superseded by the lines above because D1
+  added the category data_not_obtainable_as_specified.)
+  Counts after D1/D2 (label pre-screen): 341 -> NHANES III 4 + retracted 2 excluded -> 335; executable_standard 185
+  (59 need pre-2007 cycles, 28 the 2017-2020 P files); author_derivation 80 and time-to-event 10 (coverage only, D2);
+  mixture 47; ambiguous 12; data_not_obtainable_as_specified 1 (trabecular bone score; the H. pylori paper uses
+  NHANES III and is already excluded by E1).
+  Tests: test_derive ALL PASS (57 definitions), test_covariates ALL PASS (46 rules), test_table ALL PASS (7 structural
+  checks incl. DB303 weights, 1999-2002 4-year fasting weights, 2015 + 2017-2020 factors 2/5.2 and 3.2/5.2, dietary
+  weight, interview-only -> WTINT), test_paper ALL PASS (5 dry-test papers build; candidate exposure/outcome columns
+  present; no estimate computed).
+
+16. Open issues before the FIRST typing / execution output (none blocks freezing §1-§15)
+  O1 NH typing wrapper: a client that feeds the paper dictionary (lib/nh_paper.dictionary) to the copied XG prompts and
+     compilers (original + extended) for Qwen3.8 and Gemma 4; dry test gold-as-reply on the 5 manual records; hash as
+     addendum before any typing output.
+  O2 Design-based executor (§8b) in R: typed record -> svyglm formula, domain, one-sided t; validated on synthetic
+     survey data with known coefficients + one published regression example if available; hash before execution.
+  O3 Engine check beyond means (see §13).
+  O4 Questionnaire modules administered in the MEC: list fixed at DPQ, CIQ*, DUQ, SXQ, SMQRTU, SMQMEC; ALQ/KIQ_U/
+     RHQ treated as household interview. If CDC documentation for a module says otherwise, correct before execution.
+  O5 Sequential POPPER runner for NHANES (D5, 1 seed) - copy of the XD runner pointed at the per-paper tables.
+
+=====================================================================================================================
+§16 OPEN ITEMS BUILT (analysis agent request 2026-11-19 ~17:35 EST: build all five before ONE freeze; no typing or
+execution on real claims). Status per item below; hashes in §22. Written 2026-11-19 ~18:00 EST.
+
+17. O4 - where each questionnaire was administered (CDC data documentation, section "Interview Setting and Mode of
+    Administration"; all 705 downloaded documentation pages parsed by scripts/parse_docs.py -> source/admin_location.json;
+    ALQ, RHQ, SXQ, SMQRTU, SMQMEC additionally read in full, source/docs_extra/)
+  - MEC interview in every cycle: DPQ, CIQDEP, CIQMDEP, DUQ, SXQ (ACASI), SMQRTU, SMQMEC (ACASI), ALQ, RHQ, BHQ, KIQ_P.
+  - KIQ_U: urinary-incontinence and nocturia items (KIQ005, KIQ010, KIQ042, KIQ430, KIQ044, KIQ450, KIQ046, KIQ470,
+    KIQ050, KIQ052, KIQ480) were asked in the MEC; kidney stones and the remaining items in the household interview.
+  - CFQ: MEC component in 2011-2014; household in 1999-2002.
+  - Adults household / youths MEC: SMQ and SMQSHS (12-17 MEC), PAQ and DBQ (12-15 MEC).
+  - Household interview: SLQ, MCQ, DIQ, BPQ, OHQ, OSQ, HIQ, HUQ, OCQ, PFQ, DEQ, RXQ_RX, RXQASA, FSQ (FSQ: household and
+    MEC parts; the documentation says exam weights when merged with MEC data, which the general rule already does).
+  - CORRECTION of the §8b rule (written before this check): ALQ and RHQ were wrongly treated as household modules and
+    KIQ_U as household as a whole. Fixed in lib/nh_table.py (MEC_ALL, KIQ_U_MEC_VARS, CFQ cycle rule, YOUTH_MEC using
+    the ages present in the claim domain); tests/test_table.py check 8 covers KIQ044 -> MEC, ALQ -> MEC, RHQ -> MEC,
+    SLQ adults -> interview, PAQ adults -> interview, PAQ with 12-15-year-olds -> MEC (all pass).
+  - Weight choice rule itself confirmed by the CDC weighting tutorial (https://wwwn.cdc.gov/nchs/nhanes/tutorials/
+    weighting.aspx, sha256 a8b23015...): Example 1 interview-only -> interview weight; Example 2 any MEC variable -> MEC
+    weight; Example 3 fasting subsample -> fasting weight; Example 4 dietary day 1 -> WTDRD1 (both days -> WTDR2D);
+    combining 2015-2016 with 2017-March 2020: 2/5.2 and 3.2/5.2 (identical to lib/nh_table.py).
+  - Sources (one representative page per module; every cycle's page URL is in source/admin_location.json):
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/ALQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/RHQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SXQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SMQRTU_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/SMQMEC.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DPQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DUQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/CIQDEP_B.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/1999/DataFiles/CIQMDEP.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2001/DataFiles/KIQ_P_B.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BHQ_D.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/CFQ_H.htm  and  .../1999/DataFiles/CFQ.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/KIQ_U_H.htm  and  .../2017/DataFiles/KIQ_U_J.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SMQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/SMQSHS_I.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/PAQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DBQ_H.htm
+    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/SLQ_H.htm  (and MCQ_H, DIQ_H, BPQ_H, OCQ_H, HIQ_H,
+    RXQ_RX_H, FSQ_H in 2013; PFQ_G in 2011)
+
+18. O1 - typing client (scripts/nh_type.py)
+  - One unit = one paper's primary claim. Hypothesis = Qwen3.8 claim sentence + one context line (cycles and
+    population as extracted). D6 input rule: BOTH typers (Qwen3.8, Gemma 4) type the Qwen3.8 extraction, so typing
+    agreement is not confounded by extraction differences; extraction agreement is reported separately.
+  - Dictionary (metadata only, no data value read): paper_spec columns (all variables of the paper's modules in its
+    cycles + M0 + population-condition modules) + derived variables whose inputs are present + marital, crp, cycle;
+    typed by lib/nh_typedview.py from the CDC codebooks (source/codebook.json; 23,559 variables): continuous ->
+    numeric (non-response codes -> missing); Yes/No -> binary 0/1; 2-20 codes -> categorical text levels; derived 0/1 ->
+    binary; education3 / smoking_status labelled. Median dictionary size 174 columns (5 dry papers 158-361).
+  - Grammar arms = the frozen XG copies in typed/; user_message / parse / validate / one-retry identical to
+    typed/xg_annotate.py.
+  - Dry test (no model; the hand-coded replies dry/gold_typing.jsonl returned as model replies) on the 5 manual records,
+    both grammars: 5/5 papers processed, 5 T atomic claims compile, 1 U-dict (overactive bladder not a column) - same
+    result for original and extended.
+
+19. O2 - executor (scripts/nh_execute.py + scripts/nh_svy_execute.R)
+  - Python: re-compiles each atomic record on the paper dictionary, builds a MINIMAL table from the files that hold the
+    used variables (weight of the most restrictive subsample among those files), typed view, XG row-wise derive,
+    domain = extraction population AND typed population group AND window; spec B adjust = typed adjust U Z_auth;
+    spec C = B U M0 (M0 element dropped if exposure / outcome / component, constant, or > 20% missing among the
+    analysis rows); --unweighted sensitivity. R: svyglm (gaussian / quasibinomial) with x standardised by its weighted
+    SD in the analysis rows, one-sided Wald t with the model's design df; level / trend / equivalence / rankings as §8b.
+  - Synthetic plumbing test (tests/test_exec_synthetic.py + rcheck/test_exec_plans.R): 13/13 plans of every kind run
+    (slope numeric / negative direction / binary with categorical adjustment / group exposure / level-versus outcome,
+    contrast, interaction, level mean, level proportion, trend U, equivalence, rank exposures, rank groups); for the 9
+    slope / contrast / interaction / level plans the statistic equals an independent direct survey computation
+    (difference < 1e-8). Two bugs found and fixed by this test before freeze: pandas-3 text columns were not detected
+    as categorical; an R partial-matching bug (stat= matched status=) in the result helper.
+  - Simulation (rcheck/sim_executor.R; 400 draws per scenario; finite population 15 strata x 20 PSUs x 2,000;
+    PSU random effects; oversampled group; 2 PSUs per stratum; unequal weights; ~1,700 per draw):
+      ALT  slope   bias -0.0014 (rel -0.003)  SE ratio 0.988  95% CI coverage 0.960  power 1.000
+      ALT  logit   bias  0.0010 (rel  0.003)  SE ratio 0.958  coverage 0.950  power 0.950
+      ALT  domain  bias  0.0048 (rel  0.007)  SE ratio 0.958  coverage 0.950  power 1.000
+      ALT  inter.  bias  0.0076 (rel  0.022)  SE ratio 1.020  coverage 0.958  power 0.912
+      ALT  mean    bias  0.0047               SE ratio 0.973  coverage 0.953
+      NULL one-sided rejection at 0.025: slope 0.030, logit 0.025, domain 0.025, interaction 0.022, mean 0.018;
+      NULL coverage 0.935-0.955 (rcheck/r_sim_result_20261119.log, sha256 b565fa21...).
+  - Structural plan-only run on the 5 gold typed records (no R, no statistic): 5 plans each for B and C, weights
+    NH222 WTMEC (6 cycles), NH235 WTSAF (9 cycles), NH278 / NH324 WTMEC; M0 in C: 9 terms, RIAGENDR dropped where the
+    domain is single-sex.
+
+20. O3 - survey regression / weight combination against published numbers
+  - No CDC/NCHS tutorial or Data Brief with a published regression coefficient + SE was found (the current tutorial
+    modules contain no regression example; the sample-code briefs DB52, DB270, DB303, DB369, DB405, DB511 report
+    prevalences). Regression (svyglm) validity therefore rests on the simulation in §19 (coverage / type I), not on a
+    published coefficient - stated as such.
+  - Weight combination beyond MEC 2-year: NHSR 158 (Stierman et al. 2021; PDF sha256 a2b9f131...), Table 8, total
+    diabetes, adults >= 20, 2017-March 2020 pre-pandemic files, morning fasting subsample (our builder selected
+    WTSAFPRP automatically), Korn-Graubard CIs, age adjustment by the direct method:
+      percent and 95% CI: 12/12 match to one decimal (e.g. all adults 16.216 (14.241-18.347) vs 16.2 (14.2-18.3));
+      age-adjusted: 3/3 match (14.788, 16.334, 13.438 vs 14.8, 16.3, 13.4);
+      unweighted n: 12/12 match exactly (3,757 ...) once the documented fasting-time criterion (8 to < 24 h, PHAFSTHR)
+      is applied; without it our n is 3-7% larger in every cell while every weighted estimate is unchanged.
+      Consequence recorded: for fasting-sample claims our analysed n can exceed the published n by ~5% (outcome (e)
+      tolerance is +-10%); weighted estimates are unaffected. P_FASTQX was downloaded for this check only (manifest
+      note). Log: rcheck/r_nhsr158_result_20261119.log (sha256 48119ac6...).
+  - With §13 (DB303, MEC 2-year and 4-year combination, 17/17), the published-number checks cover MEC 2-cycle
+    combination, single cycles and the pre-pandemic fasting weight. 1999-2002 4-year weights and dietary weights:
+    unit-tested only (no published estimate used).
+
+21. O5 - sequential POPPER for the audit (D5)
+  - scripts/popper_runner_nh.py = copy of fig_xd/scripts/popper_runner_xd.py (sha256 58b9eff2...) + task 'nh_audit'
+    + --dry; scripts/nh_run_batch.py = copy of fig_xd/scripts/xd_run_batch.py (sha256 c9aedd34...) with the runner
+    path and ROOT changed only; scripts/nh_popper_prep.py writes popper_data/<paper>/ (typed view of the paper's full
+    module table, claim-population rows, design columns and the selected weight described) and results/<exp>/jobs.jsonl.
+    POPPER settings as Fig 1 / XD (relevance checker on, E-value, alpha 0.1, 5 tests), timeout 150 min, 1 seed,
+    Qwen3.8-27B [revision removed], thinking on (serving profile copied from fig_xg).
+  - Dry test without a model: NH222 and NH235 data directories and jobs built; the runner loads both tables
+    (17,889 x 161 and 50,201 x 240) and the hypotheses and exits before any LLM call.
+  - 2-claim smoke (results/nh_pp_dry): see §21b.
+
+22. Other changes before freeze
+  - Outcome (e) narrowed: "our estimate inside the reported 95% CI" is DROPPED - the executor reports effects per
+    weighted SD of the exposure (log-odds or SD units), the abstracts report per-unit, per-tenfold or quantile contrasts,
+    so the comparison is not defined; (e) = analysed n within +-10% of the reported n only.
+  - scripts/nh_analyze.py (all outcomes, BH, CP CIs, paired bootstrap, McNemar, kappa, readings R1-R3, supplementary
+    table with neutral wording only) dry-tested on a synthetic output tree (tests/test_analyze_synthetic.py: PASS;
+    numbers synthetic, dry/analyze_synth/ only).
+  - NH-BED cross-check (read-only, fig_nh/data/raw/MANIFEST.tsv): 114 files overlap with ours, 0 sha256 mismatches.
+
+23. Production commands (after the freeze; run from fig_nh/audit; GPU jobs use the serving profiles of fig_xg)
+  # 1 Qwen3.8: extraction (335 frame papers) then typing with BOTH grammars on its own extraction
+  sbatch -J nh_q38 scripts/nh_worker.sbatch q38 XT 24
+  # 2 Gemma 4 (H200 only): its own extraction (agreement) + typing BOTH grammars on the Qwen3.8 extraction (D6)
+  sbatch -J nh_gemma4 -p gpu_h200 --dependency=afterok:<nh_q38 job id> scripts/nh_worker.sbatch gemma4 XT 24
+  # 3 sequential POPPER, 1 seed (D5), Qwen3.8 only; prepares popper_data/ + results/nh_pp_q38/jobs.jsonl on first run
+  sbatch -J nh_pp_q38 --dependency=afterok:<nh_q38 job id> scripts/nh_worker.sbatch q38 P 16
+  # 4 design-based execution (CPU), both grammars, specs B and C, weighted + unweighted
+  sbatch --dependency=afterok:<nh_q38 job id> scripts/nh_exec.sbatch extended q38
+  sbatch --dependency=afterok:<nh_q38 job id> scripts/nh_exec.sbatch original q38
+  # 5 frozen analysis; --xg2 from the XG-2 verdict of fig_xg/scripts/xg_analyze.py (D3)
+  PYTHONDONTWRITEBYTECODE=1 <ENVS>/ana/bin/python -B scripts/nh_analyze.py --xg2 <met|not_met>
+  Expected durations (from the smokes): extraction ~35 s per abstract at 10-24 parallel -> ~15-20 min; typing prompts
+  13-19k tokens -> ~30-60 min per grammar per model; execution ~1-3 h CPU; POPPER see §21b.
+
+22b. D3 resolved (analysis agent 2026-11-19, after the XG analysis; before any NH typing output): XG-2 validity gates PASS
+  -> the EXTENDED grammar is primary in the audit (nh_analyze.py --xg2 met). Source lines (read-only):
+    fig_xg/results/XG_summary.txt line 57 (sha256 18f04a62...): "[XG-2] validity gates (every Type-I world, derive
+    arithmetic, compiler gate; amended before freeze): PASS (21 Type-I worlds, 11 compiler examples)"
+    fig_xg/provenance/prespecified_XG.txt RESULT NOTE 2026-11-19 17:47 (sha256 8b1a0eb8...): "Consequence for NH audit
+    D3: the conditional rule refers to XG-2 gates, which PASS -> extended grammar is primary there."
+  The original grammar is still typed and reported as secondary. analysis agent accepted the pre-freeze changes of §20
+  (fasting-time rule recorded, builder unchanged) and §22 (outcome (e) = n within +-10% only).
+
+21b. O5 2-claim POPPER smoke (job 33956640, gpu_devel, 1 x RTX PRO 6000; Qwen3.8-27B [revision removed], thinking
+  on; 2 workers; results/nh_pp_dry/, a separate experiment - production re-runs every claim in results/nh_pp_q38/).
+  Verdicts were not looked at and are not reported here.
+  - NH222_s1: finished, no error, no timeout, wall time 5.9 min (driver), 15 LLM calls.
+  - NH235_s1: finished, no error, no timeout, wall time 9.3 min (driver), 26 LLM calls.
+  - vLLM start-up 7.5 min (17:58:52 -> 18:06:23, incl. AOT compile cache load); job total ~17 min.
+  - Production estimate for P (185 claims, 16 workers, one GPU): 2 runs at 2-way concurrency took 6-9 min; with 16
+    concurrent runs per-run latency is expected to rise (shared GPU batch), assume 10-25 min per run -> 185 / 16 = 12
+    waves -> about 2-5 h wall time plus ~8 min start-up; worst case bounded by the 150-min per-run timeout. Two smoke
+    runs are a thin basis: re-estimate after the first wave.
+
+24. FINAL HASH BLOCK (sha256; computed 2026-11-19 18:17 EST; every file that touches extraction, typing, execution, POPPER or the
+    analysis, plus inputs, validation scripts and logs; the full list is also in rcheck/freeze_hashes_20261119.txt)
+  8b73e59e17f453e8d2dd454c2cbcd0c57850d309dab8c1f3d46201b233e93a93  corpus/nh_corpus.jsonl
+  a24f991e1080470190166dc2d5dc5a87e5f84ff7abdc6174c3b20ac6976b2b2b  corpus/nh_prescreen.jsonl
+  bc03b0822f12f965c068e71d3cbeb972b850f92a623e447c290410b63421bc78  modules_needed.json
+  de9535ba14e4bf5c3514d2c51b3ec1113d3ce940b7fbdf2baa06cc1b30b0f5aa  data/raw/manifest.jsonl
+  26fa659fbaf0623d6908eafb60c24b7b654c2bc3ce770862b1e85d118ec38173  data/raw/column_index.json
+  5c111bd6500f832251ae855960946f75c89596c3f068a7f6f775fa5729556458  source/suchak2025_S1_Data.xlsx
+  3e76a66daee6e40874c8d51bb950e4d6e9dccbec5de311acc8ba531f754d8108  source/cdc_catalog.json
+  dcb55b1e1f8bc4d15bf66fa2dfcdfb2a0030a47abe81877f7dc7dd3d5ad0d8df  source/codebook.json
+  f255a6c5c5434c6e044c53be676c813cd5bf748c7d0b9904dc13c066a524a487  source/admin_location.json
+  03b61f4f537a4a98cd2cb366957076082d1e3c2b1e6987bdfb035ad6d9250f64  source/docs/manifest.jsonl
+  b926d5e68f072c236d32e2dd869ed9ea747fb1a3a7ff73d8e1babb74f376826b  prompts/extract_claim.txt
+  b861b888fb99fbb1e3f906694ddb28d136cd5a90d9297e8a52bf87e946147be7  typed/typed_core_db.py
+  12a30fd408585e37c09239457938e38dac52a24fa38b032a68258c1e65ccfa06  typed/typed_core_xg.py
+  c0abef33e026f67cfe4a61aef2430e24ddcefb8c2a6690749be41647d7e660bd  typed/xg_annotate.py
+  2b76d13c6a6ac1f301d9b9c984184d3f73678a755f545672e00adb9029eaa3e9  typed/xg_build_prompt.py
+  3e977c41ce7a21f16312f9e61d216d7c5dddafec49e5fb8c892e16a4d9203470  typed/xg_examples.py
+  aeb179deb2b612942d913c1813a22d89720aa9799053eaa51aa8bde98329eb2b  typed/extension_XG.txt
+  158f6b2030c271943687129fc55e24e070e5b3c7bd6a2d5177bc18e9c61b8873  typed/system_XG.txt
+  5bf7ec807dc16fad1003b669851533b0e12e4bc5778a7e495ca2a381fbb0b73f  typed/system_original.txt
+  2f3e516fef22a7c73bca1234bf9876e47991387402b50af07c56e53d84d86c62  lib/nh_covariates.py
+  b581e8358dcfa1a574ea2753ffe5dde78096c289acdf96d92684d3abda3cb00d  lib/nh_derive.py
+  482b064ce37ee19f3344ec3c688e53cca09825baf47bfb8eb7e387fb5e004df9  lib/nh_paper.py
+  f2d689fee6140a61863ab6c1cca9e5f8ec80965d03faecce6f2edf3a7003b209  lib/nh_table.py
+  d68724b84e6a837c55712c1b1b748404c2bc185fa2484fdba7f5c60f75f4e154  lib/nh_typedview.py
+  01346e1c0214b9115545f0b8654116a957f5e98ba2c7e1c4f367c29bce569553  scripts/build_corpus.py
+  83b640065b02290d9c512b7caef4428b85183136035d1d97928f325d0e25b008  scripts/build_modules_needed.py
+  ce889d6affd6c00340a5106aba74d38da82ff92a0f1137318118a425c91b85fc  scripts/download_nhanes.py
+  b3bcbe960f39c7dbacd32591864d66a455021cdd4bb63fa2df3c4a62e46cc054  scripts/fetch_cdc_catalog.py
+  c04d07ee5254b2881424c1030eace81ab6532c440b452ef13fb42df8fe8c351b  scripts/fetch_docs.py
+  0c5c317eb522b09195687f1b0faa691844ca2f125ef5bdfb2eb057f6401bbce7  scripts/fetch_pubmed.py
+  c88147aa423e6b120844a84919c9aa2569a1be8e10ca41b605594529ce395443  scripts/fix_pmid_mismatch.py
+  f46cc1bf890689226d150abc100e0e657cbdcf1e9869f467b6d3d3ae567d8990  scripts/module_map.py
+  ee53dc0305d2e5dee69476983a1d16ac34c645c056ef48bc239e62c6cea36702  scripts/nh_analyze.py
+  6ac42e7dff9e3ca9838bfd588b708427a3f0f8db34c5349accc73af4dd3f870b  scripts/nh_execute.py
+  3c7d04566450d282aaac5343fd1975857a1ebedca3bd455688bb2a26ee1bc64e  scripts/nh_extract.py
+  90c586ef031d4e31d3d5a52977b12965a5b8e95611e32f3cec16acbfa61494bb  scripts/nh_popper_prep.py
+  8a257a7ec29d0f83b5baf22437038ea0f8a0ca958a5852c44037c2b5a82b4226  scripts/nh_run_batch.py
+  279ac393480e6ce79f1a63ee7f9c767adb87ce6b460b9bb32bf218b69bb8726d  scripts/nh_type.py
+  673e1b00488298ab7e142409098c701b0d283d512a5a08ddf4c2e38e841bfbf8  scripts/parse_docs.py
+  308bde47401ef8be54e83c2dad22655103018e113eda29b0e2f65a66b25763bb  scripts/parse_suchak.py
+  fc32f852f0356cb368938557b2f9cc27081dc8063e2335d09821434e85df2393  scripts/popper_runner_nh.py
+  c9f5f33749d0a4d20855cc32ff60f102dc1c5be18bb3338ab140a9109a9712c5  scripts/render_extraction_prompts.py
+  21d1bd169e1c000efa564afa8cd26b8c7d4957933706d90f10b5ec37c7ccfe3e  scripts/validate_extraction.py
+  0bf7a2224b6e9dd444164fa7352350ddf7a25518b41cecc29dc53aa42cd665ef  scripts/xlsx_read.py
+  0c1910af8e43e7851f137eb7bc6735bb46b24548887d6cddcd145a72732f9abb  scripts/nh_svy_execute.R
+  c4c6cf0ff3040ef892e9e15b8a0c467d8270a40644f41365aa2843e5377ee9d0  scripts/nh_exec.sbatch
+  81a79047e75a843bb864b3bd51b1a953a8af1945d548e30ab19288b2f1c5f844  scripts/nh_worker.sbatch
+  e758797c06b1ada28b45989849284f2111ad1432ab931ab66d2b9c77e773538d  tests/test_analyze_synthetic.py
+  62c9dcecc23061558e1ba50a5b75f3739456290e4002a25106ba369c5b658fa1  tests/test_covariates.py
+  664a5a3bb3ff5def8dc32f83f166b8e0ad0711b72f0d0a06e98cd2f09d94f334  tests/test_derive.py
+  203fdd5577a83d2265fc35e5dd89e82effc80801d59f3905b18d315523b0d3ef  tests/test_exec_synthetic.py
+  28a51bf2fb4621f47c2d7b9841a42ce8c6f3375cb0f4c5b755b50a2612128548  tests/test_paper.py
+  9821f248d73755b2df7fd1f9f4578dd7c5fcd376127e6efee60e5f4a4e527c9e  tests/test_table.py
+  fe03dbd1fa6c8255503c0c199a0752d2f24d5bca2d1cefba95d3c360a3d089c1  rcheck/sim_executor.R
+  8629434542c8fc81ea4d6abd8c91596c0499a364669a726b185d183a8ed3c64e  rcheck/test_exec_plans.R
+  d0633fda7138a3c899984e0c83367746206bb632e06ba3e080d2d188d0b91b7d  rcheck/validate_db303.R
+  02af182d2cffac8bb455ffbc2bc40907899c4ed886ff58dbb8cd92a7a4799179  rcheck/validate_nhsr158.R
+  52d974e143f61b439881d3fc296c8fa2885d9fbaa5277670bca6fe99500d0212  rcheck/make_builder_tables.py
+  3d94a0e009357fab7c865f91724aab191af4d42281478c94e4b10627b95f091a  rcheck/make_nhsr158_table.py
+  22a8cdd275ec9eab468dc4053ea34004f89f32fc7a5aabf81c72c27504226121  rcheck/nhsr158.sbatch
+  095f877aad0864d96e5c8abd7e108785f65127d1665ca123021768923d214dc8  rcheck/r_setup.sbatch
+  e6af17ba7359799e870867d0af05abade069f1fb423a76d8b36eefe0d018f7f9  rcheck/rtest.sbatch
+  a21017b34447d91721ed55ad32eab38fcb766ad555ad477c2d39837efbf3fc2b  rcheck/sim.sbatch
+  8d87dedc476effacfc6c8fad57e18285670c7d688c81e2760a35caf823b8814d  rcheck/validate.sbatch
+  7ada8b2f3d169a3a9eef9f9c464a0ba5db2e3c459be0b65f44cdcf7959b7a06a  rcheck/r_validate_result_final_20261119.log
+  48119ac664c92cd0454cfaca89d0813014984e4d105d3357ae054baf69f820e7  rcheck/r_nhsr158_result_20261119.log
+  b565fa21ad86afa3df876bceeab7ef5da80b41c965bd9130fa010fc0abd2eb99  rcheck/r_sim_result_20261119.log
+  8b43ef180a53899fc3152a94a68bd74ee323a1268e1f460c23ae16390477a4f3  rcheck/r_plan_test_result_20261119.log
+  51eec4b9d5d24cdc9c3ed79a4c074b79c1317bef6889f5d58173ebeea4b61811  smoke/nh_extract_smoke.sbatch
+  8fe9944931abcf4f9d7070bfb34be0d5835dab40e4de1a9df0f4e4ed29a652ec  smoke/nh_popper_smoke.sbatch
+  bc9fbaa325f134ed1176f335fc3efb20d8998d2f5745d238afa81864a5dd53a1  dry/dry_extraction_manual.jsonl
+  6ef5a4ea927cbfadfb19b2392c95d0d8f0334385b203a44ecc9b60fb4980e3b5  dry/gold_typing.jsonl
+  (This file's own hash is recorded by the analysis agent at freeze.)
+
+25. FREEZE (2026-11-19 18:18 EST, analysis agent). Status: FROZEN. Reviewed sections 0-24; all 72 files in rcheck/freeze_hashes_20261119.txt
+  (sha256 39e97c319752993617f7249bee8fbe7851d5f5d5ebc20ca694bcfe6957f447f9) verified OK with sha256 -c at freeze time. Later sections supersede earlier text where they differ:
+  §22 supersedes §6(e) (n within +-10% only); §17 supersedes the MEC questionnaire list in §8b; §22b fixes --xg2 met.
+  Authorisation by the corresponding author to run directly after the freeze (2026-11-19). Production = §23 commands.
+  This file's own sha256 is recorded in rcheck/prereg_frozen_sha256.txt (a file cannot contain its own hash).
+
+AMENDMENT NH-H1 / NH-G1 (2026-12-11 11:09 EST; post hoc, decided after all results of the paper were known; written before any
+rater form is sent and before any gold-standard output exists, apart from the two-paper plumbing smoke named below)
+  Why. In section 6(a) the prespecified typer (Qwen3.8-27B) alone decided which primary claims are testable as written.
+  The Alzheimer's literature samples have gold-standard records drafted by independent instances of a frontier model and a
+  human check. Decision of the corresponding author (2026-12-11): give the NHANES audit the same two checks. The
+  prespecified analysis and its numbers are unchanged; both checks are reported as post hoc validation.
+
+  NH-H1 human check (fig_nh/audit/human_check/)
+  - Raters: Y.Z. (rater 1) and J.H. (rater 2), authors trained in biostatistics and biomedical informatics; independent,
+    blind to every model output and to each other, no AI tools; signed independence statement. Adjudicator: X.L., who
+    decides only the paper-level call (testable as written: yes / no) on papers where the raters differ, shown the two
+    rater answers, the claim and the dictionary, and no model output.
+  - Sample (scripts/build_nhcheck.py, seed 20261211): 30 of the 48 papers the typer called testable and 30 of the 267
+    papers with a valid extraction that it called not testable; the five dry-test papers are excluded (they are the
+    practice items). Neutral item ids P01-P60; an individually shuffled order per rater.
+  - Part A: title and abstract with numbered sentences; the rater names the sentence that the extraction rule selects.
+    Part B: the extracted primary claim with its context line and the paper's data dictionary exactly as the typer
+    received them (only the table name is neutral), typed with the typing rules the model received (class, reason code,
+    record fields per atomic claim). Part A is completed before Part B is opened.
+  - Endpoints E1-E5 and reading R-H1: scripts/analyze_nhcheck.py (docstring), written before any form exists.
+  - Placement: decided by the corresponding author after the analysis; if R-H1 is not met, the human-based estimate is
+    reported beside the prespecified one wherever the count of testable claims appears.
+
+  NH-G1 gold standard by independent frontier-model instances
+  - Claude 5.5 (identifier recorded in the internal notes), thinking, max_tokens 32000. Instances A
+    and B on all 335 papers of the frame, as independent requests: extraction and typing with the frozen prompts, parsers,
+    validators and the one retry of scripts/nh_extract.py and scripts/nh_type.py, extended grammar (primary arm). Instance
+    C runs only on papers where A and B differ on testable as written; the gold call is the majority, and the gold record
+    is that of A when A is in the majority, else that of B. Script: scripts/nh_claude_gold.py. Outputs:
+    runs/extract_claude{A,B,C}/, runs/typing_extended_claude{A,B,C}/, runs/claude_gold_batches.json. Plumbing smoke before
+    this amendment: papers NH000 and NH001 in runs/*_claudeSMOKE/ (not used in any analysis).
+  - Endpoints: block G of scripts/analyze_nhcheck.py (gold vs human consensus as in E1, E2 and E5; the gold share testable
+    as written on all 335 papers; kappa A vs B; kappa typer vs gold). Whether the gold-testable records are executed with
+    the frozen executor (specifications B and C) is decided after G and recorded here before any such run.
+  - Budget: at most USD 300 per week of the corresponding author's API allowance; any part that cannot be completed
+    within it is completed by independent instances of the same model family, recorded here before use.
+
+  Hashes (sha256)
+    99c51eaf17e1729fc25d262e6dfa3d1aedb21e7f9069b79167eac08ebe906abb  human_check/scripts/build_nhcheck.py
+    b1d9e803df9c32a1dca27da51afe0e25a370d87536086b4a04bc7efd17ef4dc8  human_check/scripts/analyze_nhcheck.py
+    bd3f14ad6c24f14151c3e6965edcf1879b2e76f4d6f411f5757049c1d1994224  human_check/private/KEY_nhcheck.json
+    f26c0d2bf609b32a44887ce0413d5016c8d303588be2ed2c658304f9519832a0  human_check/materials/FORM_R1.xlsx
+    a5f032601c2dbe353768b3ff9345543734749caed8361bfaf66f69cb43a9ab24  human_check/materials/FORM_R2.xlsx
+    158f6b2030c271943687129fc55e24e070e5b3c7bd6a2d5177bc18e9c61b8873  human_check/materials/RULES_typing.txt
+    3102fde5744df8794506bb574731025ad656ca4c64257a424f749213b90d6fe4  human_check/materials/RULES_extraction.txt
+    9d212fd2942640cd8a1e709315e6683a88cbd1a3a6cedc9de1924a3fcb4a23ce  human_check/materials/ITEMS_partA.md
+    8d3f974374521b614e0de7b4628ffb0361f733654ad1bb8188bcc849635e4acb  human_check/materials/ITEMS_partB.md
+    07037f70b2490318762b04adb01430d8a9ad4344c96ae5bbb6decad8f8c3a6df  human_check/distribution/DISTRIBUTION_sha256.txt
+    d13da2b2cdc421c89291e7b5aa4cace87b33332a91fdb32a9565e52bc1b896cb  scripts/nh_claude_gold.py
+    158f6b2030c271943687129fc55e24e070e5b3c7bd6a2d5177bc18e9c61b8873  typed/system_XG.txt
+    b926d5e68f072c236d32e2dd869ed9ea747fb1a3a7ff73d8e1babb74f376826b  prompts/extract_claim.txt
+
+AMENDMENT NH-H1a (2026-12-11 12:11 EST; before any form is returned): the raters of NH-H1 are X.Y. and F.Z. (decision of the
+corresponding author), not Y.Z. and J.H. The two packages are unchanged (their folder names carry the names first
+planned); which person used form R1 and which R2 is recorded from the signed statements when the forms are returned.
+Everything else in NH-H1 is unchanged.
+
+AMENDMENT NH-G2 (2026-12-11 12:23 EST; before any cross-family output exists): cross-family instances of the NH-G1 pipeline.
+  Gemini 4 (run key xgemini; [model-access detail removed], thinking HIGH; scripts/nh_gemini_gold.py, same prompts, parsers, validators and
+  retry) and GPT 6 (run key xgpt; Codex, extraction forms fig_val/codex_tasks/nh_extract/, then typing forms built from its
+  own extractions) on all 335 papers. Secondary, descriptive: kappa of each family with the NH-G1 gold call and with the
+  typer on testable as written; the share testable under the majority of the three families (Claude gold call, Gemini,
+  GPT); each family against the NH-H1 human consensus on the 60 sampled papers. NH-G1 rules are unchanged.
+    5d3fbfcf3ceddc5a1ebd5c406dabd208aead94df819bad1f4567bff72da3d064  scripts/nh_gemini_gold.py
+
+NOTE NH-H1b / NH-G2a (2026-12-11 17:17 EST; record, no rule changed)
+  NH-H1: both forms returned 2026-12-11 with signed independence statements: form R1 by X.Y., form R2 by F.Z.
+  (human_check/returned/RETURNED_sha256.txt; FORM_R1 24f740be2b841e20c18300ed049f4a36cc002ef68962befd684b4e5616429c6b,
+  FORM_R2 7dab244e8eb82a7c30e463b242938b61144f4f70d1d66aaa159f8a1706a5b43e). The raters differ on the paper-level call for 2 of the 60
+  papers; the adjudication packet (human_check/returned/ADJ_packet.md: the claim block, both raters' Part B rows, no model
+  output) goes to X.L. No NH-H1 or NH-G1 endpoint has been computed.
+  NH-G2, GPT 6 (xgpt): round-1 extraction answers returned (Codex, reasoning setting high; model identifier in the internal
+  notes) and ingested with the frozen validator by scripts/nh_gpt_gold.py (e7759125e73b830f8ce27839049fc1195b2b2ebc0a526df620464817f0b05a0b):
+  335 of 335 valid. Typing forms (fig_val/codex_tasks/nh_type/, 58 forms filled to 250,000 characters, frozen typing system
+  prompt and user message) are built before any GPT typing answer exists; the one retry is a further form set
+  (nh_type_retry) carrying the first reply and the frozen feedback text.
+
+NOTE NH-H1c / NH-G2b (2026-12-11 18:19 EST; record, no rule changed)
+  NH-H1: X.L. returned the paper-level decisions for the 2 papers the raters differ on
+  (human_check/returned/ADJ_decisions.csv, aa8fc5b6711bb9803d65a7958c306383958994391029af9065dd815d826fb426); the endpoints were
+  then computed with analyze_nhcheck.py as frozen (human_check/results/NH_H1_summary.txt).
+  NH-G2: GPT typing answers ingested (335 of 335 answered, 4 do not compile); the one retry form for those 4 is out
+  (fig_val/codex_tasks/nh_type_retry/). The NH-G2 secondary analysis is scripts/nh_xfamily.py
+  (8985e35d268b53d8bff172ba5a01d6cab90d2e89911be276b0fa6da8e0260d9f), written after the cross-family outputs were in, implementing NH-G2 as
+  written; its first run precedes the GPT retry and is rerun after it.

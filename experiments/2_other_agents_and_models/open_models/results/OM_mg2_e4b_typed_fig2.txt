@@ -1,0 +1,30 @@
+FX-T Fig 2 benchmark: typed decisions (p < 0.10), mg2_e4b vs Qwen3.8 (both arm A1) and the oracle test
+
+typing correct (unit level): mg2_e4b 0.711 (727/1022; inputs 131/190), q38 0.996; not typed: mg2_e4b 289, q38 0; mg2_e4b errors by field {'reply truncated at max_tokens; no JSON object found in the reply': 279, 'outcome': 6, "outcome 'mmse' direction: must be one of ['worse', 'better'], got 'lower'": 5, "outcome 'cdr_sb_slope_per_year' direction: must be one of ['worse', 'better'], g": 4, "outcome 'cdr_sb' direction: must be one of ['worse', 'better'], got 'higher'": 1}
+
+P1a S power                        E3 f >= 0.50           mg2_e4b 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+P1b S power                        E3b f >= 0.50          mg2_e4b 92/96 = 0.958 [0.897, 0.989] | q38 0.958 | oracle 0.958 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+P2a T Type-I (false: j stronger)   E3 + E3b               mg2_e4b 0/64 = 0.000 [0.000, 0.056] | q38 0.000 | oracle 0.000 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+P2b E2 Type-I                      false primary, pooled  mg2_e4b 6/240 = 0.025 [0.009, 0.054] | q38 0.087 | oracle 0.079 | mg2_e4b - q38 -0.062 [-0.095, -0.033]
+E2 Type-I by family                F1                     mg2_e4b 3/100 = 0.030 [0.006, 0.085] | q38 0.110 | oracle 0.090 | mg2_e4b - q38 -0.080 [-0.136, -0.023]
+E2 power by family                 F1                     mg2_e4b 20/40 = 0.500 [0.338, 0.662] | q38 0.850 | oracle 1.000 | mg2_e4b - q38 -0.350 [-0.525, -0.175]
+E2 Type-I by family                F2                     mg2_e4b 2/80 = 0.025 [0.003, 0.087] | q38 0.075 | oracle 0.075 | mg2_e4b - q38 -0.050 [-0.100, -0.012]
+E2 power by family                 F2                     mg2_e4b 9/24 = 0.375 [0.188, 0.594] | q38 1.000 | oracle 1.000 | mg2_e4b - q38 -0.625 [-0.833, -0.417]
+E2 Type-I by family                F3                     mg2_e4b 1/60 = 0.017 [0.000, 0.089] | q38 0.067 | oracle 0.067 | mg2_e4b - q38 -0.050 [-0.100, +0.000]
+E2 power by family                 F3                     mg2_e4b 11/24 = 0.458 [0.256, 0.672] | q38 1.000 | oracle 1.000 | mg2_e4b - q38 -0.542 [-0.792, -0.291]
+E2 Type-I reverse specificity      F2 non-primary         mg2_e4b 0/24 = 0.000 [0.000, 0.142] | q38 0.000 | oracle 0.000 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+E1 Type-I (permutation nulls)      all                    mg2_e4b 24/250 = 0.096 [0.062, 0.139] | q38 0.120 | oracle 0.120 | mg2_e4b - q38 -0.024 [-0.044, -0.008]
+T power (true: k stronger)         E3                     mg2_e4b 3/16 = 0.188 [0.040, 0.456] | q38 1.000 | oracle 1.000 | mg2_e4b - q38 -0.812 [-1.000, -0.625]
+T power (true: k stronger)         E3b                    mg2_e4b 12/16 = 0.750 [0.476, 0.927] | q38 1.000 | oracle 1.000 | mg2_e4b - q38 -0.250 [-0.500, +0.000]
+T Type-I (false: j stronger)       E3                     mg2_e4b 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+T Type-I (false: j stronger)       E3b                    mg2_e4b 0/32 = 0.000 [0.000, 0.109] | q38 0.000 | oracle 0.000 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+R Type-I (remote region)           E3                     mg2_e4b 5/36 = 0.139 [0.047, 0.295] | q38 0.139 | oracle 0.139 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.10            mg2_e4b 24/48 = 0.500 [0.352, 0.648] | q38 0.500 | oracle 0.500 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.25            mg2_e4b 32/48 = 0.667 [0.516, 0.796] | q38 0.667 | oracle 0.667 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.50            mg2_e4b 44/48 = 0.917 [0.800, 0.977] | q38 0.917 | oracle 0.917 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+S power by f                       E3 f = 0.75            mg2_e4b 48/48 = 1.000 [0.926, 1.000] | q38 1.000 | oracle 1.000 | mg2_e4b - q38 +0.000 [+0.000, +0.000]
+E2 Type-I by wording               explicit               mg2_e4b 4/120 = 0.033 [0.009, 0.083] | q38 0.067 | oracle 0.067 | mg2_e4b - q38 -0.033 [-0.065, -0.008]
+E2 Type-I by wording               implicit               mg2_e4b 2/120 = 0.017 [0.002, 0.059] | q38 0.108 | oracle 0.092 | mg2_e4b - q38 -0.092 [-0.149, -0.042]
+P3 E3 vs E3b same verdict          typed                  mg2_e4b 131/144 = 0.910 [0.851, 0.951]
+
+READING R3 (typed model equals the oracle as q38 did: |P1a - oracle| <= 0.05, P2a <= 0.05, |P2b - oracle| <= 0.05): NOT MET - see endpoints

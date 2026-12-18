@@ -1,0 +1,102 @@
+PRESPECIFIED_OC - M4: which words of a claim the model reads for each field of the typed record (occlusion)
+Written 2026-12-02, BEFORE any occluded or baseline record was produced. Frozen by the sha256 block at the end.
+Requested by the corresponding author on 2026-12-02 (interpretability / mechanism; Supplementary Figure only, not main text).
+Scope: descriptive interpretability of the typing step of typed falsification. No data are read (claims are benchmark
+templates and public abstract text; the model sees the data dictionary only, exactly as in Fig 2). No test-set selection.
+
+0. What was seen before writing this file
+   Claim texts of the benchmark (fig2_typed/units/units.jsonl: 190 unique claims) and of set L testable claims
+   (fig2_external/lit/claims_{test,enriched}.jsonl, class T: 123), their gold records, the frozen typing code and prompt,
+   the throughput of earlier typing runs (about 300 requests/min on 2 GPUs; median 462 completion tokens per request).
+   A mock run of oc_analyze.py (gold records in place of model output) to test the pipeline; no model output.
+
+1. Model, prompt, procedure (identical to the primary typed arm of Fig 2)
+   Qwen3.8-27B, [revision removed], served by vLLM with exactly the flags of profile q38main
+   (fig2_typed/serving/typed_worker.sh: BF16, thinking on, MTP 3, max-model-len 65536, prefix
+   caching); one replica on one GPU (scripts/oc_worker.sbatch).
+   Typing = fig2_typed/scripts/typed_client.process, imported read-only (same request: system prompt + data dictionary of
+   the claim's dataset + CLAIM; temperature 0; one retry if the record does not compile), arm A1 (system-owned sign),
+   prompt fig2_typed/prompts/system_A1.txt. Client: scripts/oc_client.py. Output: runs/oc_q38/<unit_id>.json.
+
+2. Claim sets and edits (scripts/oc_build.py; rules written in its docstring)
+   Set A (slot occlusion): the 140 templated benchmark claims (E2 F1-F3, E3 / E3b R, S, T). Nine fixed regular
+     expressions locate the slots; all 140 match exactly one template. Slots and operators:
+       DIR-flip  exposure direction word flipped (Higher <-> Lower, Older -> Younger)          own: direction
+       EXP       exposure noun phrase replaced by "[...]"                                        own: exposure
+       OUT-ALL   outcome phrase "cognitive decline (...)" replaced by "[...]"                    own: outcome
+       ADJ       adjustment phrase deleted ("independently of Z" / "that is not explained by")  own: adjustment, type
+       CMP       comparator phrase deleted ("than B" / "rather than B")                          own: exposure, type
+       MOD       modifier phrase(s) deleted ("only in M, not in M'", "in M (than in M')", ...)   own: modifier, type
+     primary operators = the six above. Secondary (descriptive): DIR-del (direction word deleted), OUT-HEAD
+     ("cognitive decline" replaced by "[...]", operationalisation kept), OUT-OP (parenthetical operationalisation
+     deleted, concept kept). Units: 89 DIR-flip, 140 EXP, 140 OUT-ALL, 57 ADJ, 36 CMP, 30 MOD (+ 89, 140, 140 secondary).
+     Why own sets include "type" for ADJ / CMP / MOD: deleting the phrase that makes a claim adjusted, comparative or
+     modified necessarily changes the claim type. Why DIR uses a flip for the primary row: deleting "Higher" leaves the
+     default reading "higher", so deletion cannot test whether the word is read; the deletion is reported separately.
+   Set B (word occlusion): the 50 E1 benchmark claims (free wording, no template) and the 123 testable published claims of
+     set L (dictionary of the L experiments). Each whitespace token deleted in turn (width 1, primary; 2,097 L and 624 E1
+     deletions); secondary: non-overlapping 3-token windows (740 L, 226 E1).
+   Baselines: every claim unoccluded, 3 repeats (313 claims x 3 = 939 requests). Total 5,487 requests.
+
+3. Record fields and comparison (scripts/oc_analyze.py)
+   Fields: type, exposure, outcome, direction, adjustment, population, modifier (definitions in the script docstring;
+   direction is the semantic sign of the claimed effect, invariant to the coding of the outcome; modifier includes the
+   side where the effect is claimed stronger). Comparison is against the claim's MODAL baseline record (most frequent of
+   the 3 repeats; ties -> repeat 0). Claims whose modal baseline does not compile are excluded from the matrices
+   (counted). 'No test' = the occluded request gave no compiled record.
+   Cell(op, field) = share of occlusions whose record compiled AND whose field differs from the baseline.
+   Own-field sensitivity(op) = share whose own field(s) changed OR that gave no test.
+
+4. Prediction and readings (set A, primary operators; point estimates, Clopper-Pearson 95% CIs reported)
+   P-OC: diagonal dominance - own-field sensitivity >= 0.60 for every primary operator, and every off-diagonal cell
+         (primary operator x field outside its own set) <= 0.15.
+   READING
+     SPECIFIC         P-OC met.
+     PARTLY SPECIFIC  not SPECIFIC, but own-field sensitivity >= 0.60 for at least 4 of the 6 primary operators and no
+                      off-diagonal cell > 0.30.
+     DIFFUSE          otherwise.
+   Reported alongside, not part of the reading: share of EXP / ADJ / CMP / MOD occlusions whose direction changed (no
+   direction word occluded); DIR-del by deleted word; results by template; noise floor = share of claims whose 3
+   baseline repeats disagree on status or on any field; agreement of the modal baseline with the original production
+   typing (fig2_typed runs/A1_q38, fig2_external runs/L_A1_q38).
+
+5. Set B statistics (descriptive)
+   Per set and width: share of deletions changing each field, share giving no test, share with any change; per-claim
+   share of sensitive words (median, IQR); direction specificity: share of direction changes caused by deleting a word of
+   the fixed lexicon DIRLEX in oc_analyze.py, and share of non-lexicon deletions that changed the direction.
+   Illustrative examples for the figure: set L, one claim per gold claim type (association, independent_association,
+   comparison, modification), the one whose word count is closest to 16 (ties: claim id) - chosen without results.
+
+6. Placement (written before results): Supplementary Figure (matrix of set A, word maps of the examples, set B
+   aggregates) and one Supplementary Note paragraph; no main-text claim. If DIFFUSE, the figure still goes in with the
+   honest reading.
+
+7. Infrastructure: smoke (exp oc_smoke, separate output folder, NOT reused) = all units of the first claim of templates
+   F1-explicit, F2-explicit, F3-implicit and E3-single in units/oc_claims.jsonl order, plus the first 5 word1 units of the
+   first set-L claim; infrastructure fields only (status counts, throughput, request errors). Then production (exp oc_q38)
+   from scratch, restartable; missing units are resubmitted with the same script.
+
+==== FILE HASHES (sha256) at freeze
+204a09cc9d680db08ac0dad94fc51438ecad56a52f4093b1d354793f7cb9059f  fig_mech/occlusion/scripts/oc_build.py
+2d6e2efa0782f1c1d11cc2e531cd98154dd298759b10bd67a3abe1cf278bb613  fig_mech/occlusion/scripts/oc_client.py
+aff5f0fc8b53edfaa880e852c939a23686a2b853a706f287dae79cd16e9fc7ab  fig_mech/occlusion/scripts/oc_worker.sbatch
+02df6518b5ac23a5a7c54be8bd43178c671f557a1f1af819e75e299358d71598  fig_mech/occlusion/scripts/oc_analyze.py
+e0b17fff36ab3054277daa0bf5b039412be02ac316cb301b7f2bd631d1e113a9  fig_mech/occlusion/units/oc_units.jsonl
+85e3cd74d4493adcab21ea8a27ab60fc3fc87e0aed8db0876a7abc510f968696  fig_mech/occlusion/units/oc_claims.jsonl
+6a814ea85a8d45e7784907da9a493b8e70e8bab0afbc88f1d792127490c48108  fig_mech/occlusion/units/smoke_ids.txt
+f462fb384569a33acbff5f7966ab71f15ead92f7fc3b23c73bf9ce6624493793  fig2_typed/scripts/typed_client.py
+207011a0a2d8129e3e1d51258c3c0a1fc27bb4c60a6d6e1af14220530b08fe0b  fig2_typed/scripts/typed_core.py
+38dd0089837432fe991ebe36d4e5e3bb8e8e4bdb08166403ec6563ec3cc8c4fe  fig2_typed/prompts/system_A1.txt
+441acccefeec6a5a17c2c5a259026ca3eba6e8502820a4e41c330c1fde737e32  fig2_typed/serving/typed_worker.sh
+
+==== FROZEN 2026-12-02 11:28  sha256(prespecified_OC.txt above this block) = cf4d3ba6030f49c1d7a17cb65974384a4f8e9409b147fde2a750055237212656
+
+==== INFRA NOTES (appended after the freeze; no change to design, predictions or analysis)
+2026-12-02 11:35 smoke job 35460865 (gpu_devel, RTX PRO 6000 Blackwell): 42/42 result files, 0 request errors; status
+  ok 33, untypable 9 (infrastructure fields only; smoke output in runs/oc_smoke is not reused). 79 requests/min on a
+  42-request batch. Production submitted as job 35461362 with partitions gpu_devel,gpu_h200,gpu_rtx6000 and --mem=60G on the
+  command line (gpu_devel QOS cap; the sbatch file itself is unchanged).
+2026-12-02 12:34 production job 35461362 done: 5,487/5,487 result files, 0 request errors (ok 4,062, untypable 1,424,
+  invalid 1), 57 min. Analysis run once (oc_analyze.py unchanged, sha256 02df6518...).
+RESULT: READING = SPECIFIC (6/6 primary edits own-or-no-test >= 0.60; largest off-diagonal cell 0.101, direction flip ->
+  adjustment, at the repeat noise of the adjustment field). Details: results/OC_REPORT.md, results/OC_summary.txt.

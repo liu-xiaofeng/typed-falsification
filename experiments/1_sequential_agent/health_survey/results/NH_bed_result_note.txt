@@ -1,0 +1,6 @@
+NH-BED RESULT NOTE 2026-11-20 08:12 (analysis-agent; frozen nh_analyze.py, job 34016177; copy of output in results/NH_bed_summary.txt).
+  Pre-written readings: G-fail (Qwen3.8, primary): structured-null Type-I 0.475 vs oracle 0.083 (+0.392 [+0.267, +0.517]); false
+  localisation 28/32 = 0.875; permutation-null 0.13 (near nominal). Secondary: Gemma 4 +0.383, Glimmer +0.200 (Glimmer 278/388
+  sequential runs ended in an agent error = not validated). T-hold MET for all 3 models. One-shot structured-null Type-I 0.075 /
+  0.108 / 0.108 -> O-dep NOT met (differences < 0.10). No implicit-wording excess for one-shot in NHANES (unlike XD-G).
+  Typed power on true structured claims 0.92 / 0.92 / 0.81 (not part of T-hold; reported).

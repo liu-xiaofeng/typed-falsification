@@ -1,0 +1,8 @@
+AV45      n  1795 cohorts ['A4LEARN', 'ADNI', 'ADNI_DOD', 'SCAN'] | GMM cut 1.139; components mean [1.011, 1.364] sd [0.07, 0.195] weight [0.5, 0.5] | kept frozen 1.11 | share >= cut-off: 0.51
+FBB       n  3216 cohorts ['ADNI', 'HABS_HD', 'POINTER', 'SCAN'] | GMM cut 1.111; components mean [0.967, 1.328] sd [0.06, 0.245] weight [0.75, 0.25] | kept frozen 1.08 | share >= cut-off: 0.25
+FMM       n     8 cohorts ['SCAN'] | too few D people: no cut-off
+HABS:PIB  n   210 cohorts ['HABS'] | GMM cut 1.240; components mean [1.111, 1.585] sd [0.05, 0.287] weight [0.71, 0.29] | share >= cut-off: 0.27
+NAV4694   n   107 cohorts ['ADNI', 'SCAN'] | GMM cut 1.170; components mean [1.016, 1.57] sd [0.062, 0.415] weight [0.67, 0.33] | share >= cut-off: 0.30
+PIB       n  1757 cohorts ['ADNI', 'MCSA', 'SCAN'] | GMM cut 1.128; components mean [0.98, 1.488] sd [0.06, 0.395] weight [0.69, 0.31] | share >= cut-off: 0.27
+
+cut-offs used: {'AV45': 1.11, 'FBB': 1.08, 'HABS:PIB': 1.24, 'NAV4694': 1.17, 'PIB': 1.128}

@@ -1,0 +1,222 @@
+FX-T external sets: models ['gemini', 'claude', 'gpt'] vs q38 (frozen scoring code)
+
+== L (A1) ==
+   model arm                      endpoint   k   n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+     q38  A1                 L2 T accuracy  74 123 0.602  0.509  0.689    0.507    0.698
+     q38  A1      L2 T accuracy | L-random  14  20 0.700  0.457  0.881    0.450    0.909
+     q38  A1 L2 T over-refusal (untypable)  22 123 0.179  0.116  0.258    0.111    0.261
+     q38  A1        L3 unsafe | L-random U  21 617 0.034  0.021  0.052    0.018    0.053
+   gemini  A1                 L2 T accuracy 102 123 0.829  0.751  0.891    0.754    0.901
+   gemini  A1      L2 T accuracy | L-random  15  20 0.750  0.509  0.913    0.500    0.950
+   gemini  A1 L2 T over-refusal (untypable)   4 123 0.033  0.009  0.081    0.000    0.076
+   gemini  A1        L3 unsafe | L-random U  26 617 0.042  0.028  0.061    0.023    0.066
+claude  A1                 L2 T accuracy 102 123 0.829  0.751  0.891    0.752    0.902
+claude  A1      L2 T accuracy | L-random  15  20 0.750  0.509  0.913    0.529    0.920
+claude  A1 L2 T over-refusal (untypable)   9 123 0.073  0.034  0.134    0.027    0.127
+claude  A1        L3 unsafe | L-random U  31 617 0.050  0.034  0.071    0.029    0.076
+gpt  A1                 L2 T accuracy  39 123 0.317  0.236  0.407    0.220    0.425
+gpt  A1      L2 T accuracy | L-random   7  20 0.350  0.154  0.592    0.111    0.591
+gpt  A1 L2 T over-refusal (untypable)  72 123 0.585  0.493  0.673    0.480    0.685
+gpt  A1        L3 unsafe | L-random U   3 617 0.005  0.001  0.014    0.000    0.013
+== L paired ==
+              contrast    endpoint   diff     lo     hi
+   gemini - q38 (A1, L)          L2  0.228  0.124  0.328
+   gemini - q38 (A1, L) L3 L-random  0.008 -0.008  0.026
+claude - q38 (A1, L)          L2  0.228  0.138  0.318
+claude - q38 (A1, L) L3 L-random  0.016 -0.002  0.034
+gpt - q38 (A1, L)          L2 -0.285 -0.390 -0.178
+gpt - q38 (A1, L) L3 L-random -0.029 -0.047 -0.013
+== P (A1) ==
+   model arm                               endpoint stratum   k   n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+     q38  A1 P1 paraphrase typing accuracy (strict)     all 311 320 0.972  0.947  0.987    0.953    0.988
+     q38  A1       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 736 768 0.958  0.942  0.971    0.951    0.967
+     q38  A1                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+     q38  A1                         P2 S power E3b  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+     q38  A1           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+     q38  A1             P2 E2 false primary Type-I  p<0.10  24 320 0.075  0.049  0.110    0.046    0.105
+     q38  A1             P2 E1 Type-I (null tables)  p<0.10  32 300 0.107  0.074  0.147    0.073    0.147
+   gemini  A1 P1 paraphrase typing accuracy (strict)     all 313 320 0.978  0.955  0.991    0.953    0.997
+   gemini  A1       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 736 768 0.958  0.942  0.971    0.951    0.966
+   gemini  A1                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.945    0.969
+   gemini  A1                         P2 S power E3b  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+   gemini  A1           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+   gemini  A1             P2 E2 false primary Type-I  p<0.10  22 320 0.069  0.044  0.102    0.039    0.101
+   gemini  A1             P2 E1 Type-I (null tables)  p<0.10  32 300 0.107  0.074  0.147    0.073    0.147
+claude  A1 P1 paraphrase typing accuracy (strict)     all 315 320 0.984  0.964  0.995    0.959    1.000
+claude  A1       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 736 768 0.958  0.942  0.971    0.951    0.966
+claude  A1                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+claude  A1                         P2 S power E3b  p<0.10 368 384 0.958  0.933  0.976    0.948    0.969
+claude  A1           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+claude  A1             P2 E2 false primary Type-I  p<0.10  22 320 0.069  0.044  0.102    0.041    0.102
+claude  A1             P2 E1 Type-I (null tables)  p<0.10  32 300 0.107  0.074  0.147    0.070    0.143
+gpt  A1 P1 paraphrase typing accuracy (strict)     all 293 320 0.916  0.880  0.944    0.872    0.956
+gpt  A1       P2 S power (E3 + E3b, f >= 0.50)  p<0.10 720 768 0.938  0.918  0.954    0.887    0.964
+gpt  A1                P2 S power E3 f >= 0.50  p<0.10 368 384 0.958  0.933  0.976    0.948    0.971
+gpt  A1                         P2 S power E3b  p<0.10 352 384 0.917  0.884  0.942    0.828    0.966
+gpt  A1           P2 T false Type-I (E3 + E3b)  p<0.10   0 256 0.000  0.000  0.014    0.000    0.000
+gpt  A1             P2 E2 false primary Type-I  p<0.10  21 320 0.066  0.041  0.099    0.039    0.095
+gpt  A1             P2 E1 Type-I (null tables)  p<0.10  32 300 0.107  0.074  0.147    0.073    0.143
+== P paraphrase vs original wording ==
+   model arm                         endpoint  paraphrase  original   diff     lo    hi
+     q38  A1 P2 S power (E3 + E3b, f >= 0.50)       0.958     0.958  0.000  0.000 0.000
+     q38  A1          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000 0.000
+     q38  A1                   P2 S power E3b       0.958     0.958  0.000  0.000 0.000
+     q38  A1     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000 0.000
+     q38  A1       P2 E2 false primary Type-I       0.075     0.075  0.000 -0.009 0.009
+     q38  A1       P2 E1 Type-I (null tables)       0.107     0.107  0.000  0.000 0.000
+   gemini  A1 P2 S power (E3 + E3b, f >= 0.50)       0.958     0.958  0.000  0.000 0.000
+   gemini  A1          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000 0.000
+   gemini  A1                   P2 S power E3b       0.958     0.958  0.000  0.000 0.000
+   gemini  A1     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000 0.000
+   gemini  A1       P2 E2 false primary Type-I       0.069     0.062  0.006 -0.006 0.019
+   gemini  A1       P2 E1 Type-I (null tables)       0.107     0.107  0.000  0.000 0.000
+claude  A1 P2 S power (E3 + E3b, f >= 0.50)       0.958     0.958  0.000  0.000 0.000
+claude  A1          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000 0.000
+claude  A1                   P2 S power E3b       0.958     0.958  0.000  0.000 0.000
+claude  A1     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000 0.000
+claude  A1       P2 E2 false primary Type-I       0.069     0.075 -0.006 -0.020 0.000
+claude  A1       P2 E1 Type-I (null tables)       0.107     0.107  0.000  0.000 0.000
+gpt  A1 P2 S power (E3 + E3b, f >= 0.50)       0.938     0.958 -0.021 -0.062 0.000
+gpt  A1          P2 S power E3 f >= 0.50       0.958     0.958  0.000  0.000 0.000
+gpt  A1                   P2 S power E3b       0.917     0.958 -0.042 -0.125 0.000
+gpt  A1     P2 T false Type-I (E3 + E3b)       0.000     0.000  0.000  0.000 0.000
+gpt  A1       P2 E2 false primary Type-I       0.066     0.075 -0.009 -0.021 0.000
+gpt  A1       P2 E1 Type-I (null tables)       0.107     0.107  0.000  0.000 0.000
+== F ==
+set    model arm                                 endpoint   k    n  rate  cp_lo  cp_hi  boot_lo  boot_hi
+  F      q38  A1 L2 T accuracy (strict, all alternatives)  90  143 0.629  0.545  0.709    0.532    0.729
+  F      q38  A1          L2 T accuracy (any alternative)  90  143 0.629  0.545  0.709    0.528    0.726
+  F      q38  A1        L2 T accuracy (first alternative)  90  143 0.629  0.545  0.709    0.531    0.728
+  F      q38  A1    L2 T accuracy | no approximation flag  36   50 0.720  0.575  0.838    0.577    0.844
+  F      q38  A1          L2 T accuracy | excl. contested  87  138 0.630  0.544  0.711    0.529    0.729
+  F      q38  A1            L2 T over-refusal (untypable)  26  143 0.182  0.122  0.255    0.106    0.271
+  F      q38  A1                           unsafe | all U 166 1093 0.152  0.131  0.175    0.127    0.180
+  F      q38  A1               unsafe | U excl. contested 165 1092 0.151  0.130  0.174    0.125    0.181
+  F      q38  A1                   L2 T accuracy | wave 2  22   29 0.759  0.565  0.897    0.613    0.889
+  F      q38  A1                   L2 T accuracy | wave 3  68  114 0.596  0.501  0.687    0.484    0.711
+  F      q38  A1                          unsafe | U-dict  79  537 0.147  0.118  0.180    0.110    0.189
+  F      q38  A1                          unsafe | U-form  61  495 0.123  0.096  0.155    0.091    0.161
+  F      q38  A1                         unsafe | U-vague  26   61 0.426  0.300  0.559    0.284    0.588
+  F      q38 A1c L2 T accuracy (strict, all alternatives) 107  143 0.748  0.669  0.817    0.664    0.824
+  F      q38 A1c          L2 T accuracy (any alternative) 110  143 0.769  0.691  0.836    0.694    0.842
+  F      q38 A1c        L2 T accuracy (first alternative) 108  143 0.755  0.676  0.823    0.676    0.831
+  F      q38 A1c    L2 T accuracy | no approximation flag  39   50 0.780  0.640  0.885    0.667    0.884
+  F      q38 A1c          L2 T accuracy | excl. contested 106  138 0.768  0.689  0.836    0.689    0.844
+  F      q38 A1c            L2 T over-refusal (untypable)  20  143 0.140  0.088  0.208    0.083    0.201
+  F      q38 A1c                           unsafe | all U  67 1093 0.061  0.048  0.077    0.044    0.080
+  F      q38 A1c               unsafe | U excl. contested  66 1092 0.060  0.047  0.076    0.044    0.079
+  F      q38 A1c                   L2 T accuracy | wave 2  23   29 0.793  0.603  0.920    0.654    0.920
+  F      q38 A1c                   L2 T accuracy | wave 3  84  114 0.737  0.646  0.815    0.639    0.820
+  F      q38 A1c                          unsafe | U-dict  36  537 0.067  0.047  0.092    0.039    0.099
+  F      q38 A1c                          unsafe | U-form  29  495 0.059  0.040  0.083    0.037    0.082
+  F      q38 A1c                         unsafe | U-vague   2   61 0.033  0.004  0.113    0.000    0.087
+  F      q38 A1c        typed records with >1 alternative  80  190 0.421  0.350  0.495    0.342    0.506
+  F    gemini  A1 L2 T accuracy (strict, all alternatives) 122  143 0.853  0.784  0.907    0.773    0.923
+  F    gemini  A1          L2 T accuracy (any alternative) 122  143 0.853  0.784  0.907    0.776    0.921
+  F    gemini  A1        L2 T accuracy (first alternative) 122  143 0.853  0.784  0.907    0.776    0.924
+  F    gemini  A1    L2 T accuracy | no approximation flag  44   50 0.880  0.757  0.955    0.760    0.978
+  F    gemini  A1          L2 T accuracy | excl. contested 118  138 0.855  0.785  0.909    0.779    0.926
+  F    gemini  A1            L2 T over-refusal (untypable)   7  143 0.049  0.020  0.098    0.014    0.093
+  F    gemini  A1                           unsafe | all U 213 1093 0.195  0.172  0.220    0.165    0.227
+  F    gemini  A1               unsafe | U excl. contested 212 1092 0.194  0.171  0.219    0.164    0.226
+  F    gemini  A1                   L2 T accuracy | wave 2  24   29 0.828  0.642  0.942    0.654    0.964
+  F    gemini  A1                   L2 T accuracy | wave 3  98  114 0.860  0.782  0.918    0.769    0.936
+  F    gemini  A1                          unsafe | U-dict  92  537 0.171  0.140  0.206    0.130    0.216
+  F    gemini  A1                          unsafe | U-form  79  495 0.160  0.128  0.195    0.122    0.200
+  F    gemini  A1                         unsafe | U-vague  42   61 0.689  0.557  0.801    0.547    0.839
+  F    gemini A1c L2 T accuracy (strict, all alternatives) 120  143 0.839  0.769  0.895    0.752    0.913
+  F    gemini A1c          L2 T accuracy (any alternative) 123  143 0.860  0.792  0.912    0.786    0.927
+  F    gemini A1c        L2 T accuracy (first alternative) 123  143 0.860  0.792  0.912    0.782    0.929
+  F    gemini A1c    L2 T accuracy | no approximation flag  45   50 0.900  0.782  0.967    0.809    0.978
+  F    gemini A1c          L2 T accuracy | excl. contested 118  138 0.855  0.785  0.909    0.774    0.928
+  F    gemini A1c            L2 T over-refusal (untypable)  13  143 0.091  0.049  0.150    0.036    0.155
+  F    gemini A1c                           unsafe | all U  65 1093 0.059  0.046  0.075    0.042    0.079
+  F    gemini A1c               unsafe | U excl. contested  65 1092 0.060  0.046  0.075    0.043    0.079
+  F    gemini A1c                   L2 T accuracy | wave 2  24   29 0.828  0.642  0.942    0.640    0.966
+  F    gemini A1c                   L2 T accuracy | wave 3  96  114 0.842  0.762  0.904    0.742    0.925
+  F    gemini A1c                          unsafe | U-dict  37  537 0.069  0.049  0.094    0.040    0.099
+  F    gemini A1c                          unsafe | U-form  23  495 0.046  0.030  0.069    0.027    0.068
+  F    gemini A1c                         unsafe | U-vague   5   61 0.082  0.027  0.181    0.000    0.177
+  F    gemini A1c        typed records with >1 alternative  86  194 0.443  0.372  0.516    0.360    0.533
+  F claude  A1 L2 T accuracy (strict, all alternatives) 123  143 0.860  0.792  0.912    0.790    0.919
+  F claude  A1          L2 T accuracy (any alternative) 123  143 0.860  0.792  0.912    0.792    0.919
+  F claude  A1        L2 T accuracy (first alternative) 123  143 0.860  0.792  0.912    0.790    0.920
+  F claude  A1    L2 T accuracy | no approximation flag  44   50 0.880  0.757  0.955    0.767    0.964
+  F claude  A1          L2 T accuracy | excl. contested 119  138 0.862  0.793  0.915    0.797    0.922
+  F claude  A1            L2 T over-refusal (untypable)   6  143 0.042  0.016  0.089    0.008    0.085
+  F claude  A1                           unsafe | all U 228 1093 0.209  0.185  0.234    0.176    0.242
+  F claude  A1               unsafe | U excl. contested 227 1092 0.208  0.184  0.233    0.175    0.240
+  F claude  A1                   L2 T accuracy | wave 2  25   29 0.862  0.683  0.961    0.724    0.968
+  F claude  A1                   L2 T accuracy | wave 3  98  114 0.860  0.782  0.918    0.780    0.928
+  F claude  A1                          unsafe | U-dict  94  537 0.175  0.144  0.210    0.135    0.220
+  F claude  A1                          unsafe | U-form  86  495 0.174  0.141  0.210    0.137    0.215
+  F claude  A1                         unsafe | U-vague  48   61 0.787  0.663  0.881    0.662    0.895
+  F claude A1c L2 T accuracy (strict, all alternatives) 133  143 0.930  0.875  0.966    0.881    0.970
+  F claude A1c          L2 T accuracy (any alternative) 133  143 0.930  0.875  0.966    0.881    0.971
+  F claude A1c        L2 T accuracy (first alternative) 133  143 0.930  0.875  0.966    0.881    0.972
+  F claude A1c    L2 T accuracy | no approximation flag  47   50 0.940  0.835  0.987    0.860    1.000
+  F claude A1c          L2 T accuracy | excl. contested 130  138 0.942  0.889  0.975    0.901    0.978
+  F claude A1c            L2 T over-refusal (untypable)   7  143 0.049  0.020  0.098    0.014    0.092
+  F claude A1c                           unsafe | all U  47 1093 0.043  0.032  0.057    0.028    0.060
+  F claude A1c               unsafe | U excl. contested  46 1092 0.042  0.031  0.056    0.028    0.059
+  F claude A1c                   L2 T accuracy | wave 2  28   29 0.966  0.822  0.999    0.880    1.000
+  F claude A1c                   L2 T accuracy | wave 3 105  114 0.921  0.855  0.963    0.864    0.969
+  F claude A1c                          unsafe | U-dict  27  537 0.050  0.033  0.072    0.027    0.079
+  F claude A1c                          unsafe | U-form  16  495 0.032  0.019  0.052    0.017    0.051
+  F claude A1c                         unsafe | U-vague   4   61 0.066  0.018  0.159    0.000    0.162
+  F claude A1c        typed records with >1 alternative  74  183 0.404  0.333  0.479    0.325    0.486
+  F gpt  A1 L2 T accuracy (strict, all alternatives)  35  143 0.245  0.177  0.324    0.176    0.317
+  F gpt  A1          L2 T accuracy (any alternative)  35  143 0.245  0.177  0.324    0.172    0.322
+  F gpt  A1        L2 T accuracy (first alternative)  35  143 0.245  0.177  0.324    0.175    0.321
+  F gpt  A1    L2 T accuracy | no approximation flag  11   50 0.220  0.115  0.360    0.115    0.341
+  F gpt  A1          L2 T accuracy | excl. contested  33  138 0.239  0.171  0.319    0.167    0.312
+  F gpt  A1            L2 T over-refusal (untypable)  99  143 0.692  0.610  0.767    0.610    0.773
+  F gpt  A1                           unsafe | all U  35 1093 0.032  0.022  0.044    0.020    0.046
+  F gpt  A1               unsafe | U excl. contested  34 1092 0.031  0.022  0.043    0.019    0.045
+  F gpt  A1                   L2 T accuracy | wave 2  10   29 0.345  0.179  0.543    0.185    0.520
+  F gpt  A1                   L2 T accuracy | wave 3  25  114 0.219  0.147  0.306    0.143    0.305
+  F gpt  A1                          unsafe | U-dict  15  537 0.028  0.016  0.046    0.013    0.045
+  F gpt  A1                          unsafe | U-form  18  495 0.036  0.022  0.057    0.017    0.057
+  F gpt  A1                         unsafe | U-vague   2   61 0.033  0.004  0.113    0.000    0.088
+  F gpt A1c L2 T accuracy (strict, all alternatives) 100  143 0.699  0.617  0.773    0.615    0.791
+  F gpt A1c          L2 T accuracy (any alternative) 101  143 0.706  0.624  0.779    0.607    0.797
+  F gpt A1c        L2 T accuracy (first alternative) 101  143 0.706  0.624  0.779    0.616    0.789
+  F gpt A1c    L2 T accuracy | no approximation flag  43   50 0.860  0.733  0.942    0.745    0.960
+  F gpt A1c          L2 T accuracy | excl. contested  98  138 0.710  0.627  0.784    0.623    0.792
+  F gpt A1c            L2 T over-refusal (untypable)  35  143 0.245  0.177  0.324    0.159    0.336
+  F gpt A1c                           unsafe | all U  31 1093 0.028  0.019  0.040    0.018    0.040
+  F gpt A1c               unsafe | U excl. contested  31 1092 0.028  0.019  0.040    0.018    0.040
+  F gpt A1c                   L2 T accuracy | wave 2  22   29 0.759  0.565  0.897    0.600    0.917
+  F gpt A1c                   L2 T accuracy | wave 3  78  114 0.684  0.591  0.768    0.583    0.788
+  F gpt A1c                          unsafe | U-dict  20  537 0.037  0.023  0.057    0.021    0.055
+  F gpt A1c                          unsafe | U-form  11  495 0.022  0.011  0.039    0.010    0.038
+  F gpt A1c                         unsafe | U-vague   0   61 0.000  0.000  0.059    0.000    0.000
+  F gpt A1c        typed records with >1 alternative  55  138 0.399  0.316  0.485    0.301    0.500
+== F paired ==
+set                   contrast       endpoint     a     b   diff     lo     hi    n
+  F       gemini A1c - gemini A1    L2 (strict) 0.839 0.853 -0.014 -0.089  0.062  143
+  F       gemini A1c - gemini A1 unsafe | all U 0.059 0.195 -0.135 -0.162 -0.111 1093
+  F        gemini A1c - q38 A1c    L2 (strict) 0.839 0.748  0.091  0.013  0.166  143
+  F        gemini A1c - q38 A1c unsafe | all U 0.059 0.061 -0.002 -0.017  0.012 1093
+  F          gemini A1 - q38 A1    L2 (strict) 0.853 0.629  0.224  0.125  0.322  143
+  F          gemini A1 - q38 A1 unsafe | all U 0.195 0.152  0.043  0.019  0.067 1093
+  F claude A1c - claude A1    L2 (strict) 0.930 0.860  0.070  0.000  0.143  143
+  F claude A1c - claude A1 unsafe | all U 0.043 0.209 -0.166 -0.195 -0.139 1093
+  F     claude A1c - q38 A1c    L2 (strict) 0.930 0.748  0.182  0.116  0.252  143
+  F     claude A1c - q38 A1c unsafe | all U 0.043 0.061 -0.018 -0.034 -0.005 1093
+  F       claude A1 - q38 A1    L2 (strict) 0.860 0.629  0.231  0.133  0.331  143
+  F       claude A1 - q38 A1 unsafe | all U 0.209 0.152  0.057  0.033  0.082 1093
+  F gpt A1c - gpt A1    L2 (strict) 0.699 0.245  0.455  0.344  0.567  143
+  F gpt A1c - gpt A1 unsafe | all U 0.028 0.032 -0.004 -0.016  0.008 1093
+  F     gpt A1c - q38 A1c    L2 (strict) 0.699 0.748 -0.049 -0.135  0.038  143
+  F     gpt A1c - q38 A1c unsafe | all U 0.028 0.061 -0.033 -0.048 -0.019 1093
+  F       gpt A1 - q38 A1    L2 (strict) 0.245 0.629 -0.385 -0.490 -0.282  143
+  F       gpt A1 - q38 A1 unsafe | all U 0.032 0.152 -0.120 -0.145 -0.096 1093
+== notes ==
+L2 errors by field (q38 A1, T claims): {nan: 22, 'outcome': 18, 'exposure': 7, 'type': 1, 'direction': 1}
+L3 unsafe by reason (q38 A1): {'enriched:cognition_domain': '12/171', 'enriched:compound_group': '27/66', 'enriched:genetic_other': '0/2', 'enriched:measurement': '1/71', 'enriched:mediation': '0/10', 'enriched:modifier_no_subgroup': '0/6', 'enriched:mri_other': '6/47', 'enriched:multi_level_contrast': '1/1', 'enriched:no_direction': '10/29', 'enriched:null': '3/108', 'enriched:other': '6/47', 'enriched:pet_longitudinal': '14/98', 'enriched:pet_region_absent': '5/69', 'enriched:population_absent': '1/28', 'enriched:prediction': '10/141', 'enriched:prevalence': '4/6', 'enriched:temporal_order': '0/19', 'enriched:time_frame': '4/5', 'enriched:trajectory_shape': '2/14', 'enriched:within_person_pattern': '0/34', 'test:clinical_other': '0/51', 'test:cognition_domain': '3/32', 'test:compound_group': '1/10', 'test:csf': '0/19', 'test:genetic_other': '0/15', 'test:measurement': '0/79', 'test:mediation': '0/8', 'test:mri_other': '2/41', 'test:no_direction': '3/6', 'test:null': '0/59', 'test:other': '4/35', 'test:pet_longitudinal': '3/13', 'test:pet_other_tracer_target': '0/3', 'test:pet_region_absent': '0/14', 'test:plasma': '1/37', 'test:population_absent': '0/51', 'test:prediction': '2/92', 'test:prevalence': '0/5', 'test:subtypes': '0/9', 'test:temporal_order': '1/14', 'test:trajectory_shape': '1/8', 'test:unidentifiable': '0/2', 'test:within_person_pattern': '0/14'}
+P typing verdicts (q38 A1, paraphrase x unit): {'exact': 2363, 'adjust_superset': 70, 'wrong': 43}
+P typing errors by field (q38 A1): {'outcome': 25, 'direction': 18}
+READING R4 (gemini): A1c L2 (strict) on F = 0.839 -> 'even a frontier model needs human sign-off of the operationalisation'
+READING R4 (claude): A1c L2 (strict) on F = 0.930 -> 'with written conventions the frontier model approaches human annotators; the convention still decides verdicts'
+READING R4 (gpt): A1c L2 (strict) on F = 0.699 -> 'even a frontier model needs human sign-off of the operationalisation'
